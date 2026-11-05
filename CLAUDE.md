@@ -130,7 +130,7 @@ Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
 2. Coletar odds (com horário e fonte) e notícias de desfalques/rotação.
 3. Copiar o último `scripts/loteca_<N>.py`, atualizar `JOGOS`, `ODDS`, `AJ`, `TAGS` e rodar com `--registrar` (grava em `dados/jogos.csv`).
 4. Escrever `relatorios/loteca-<N>-relatorio.md` no formato A–H.
-5. Perto do fechamento: rodar `scripts/fronteira.py <N>` e escolher a estrutura junto com ele (teto R$ 486, sem estruturas dominadas).
+5. Perto do fechamento: rodar `scripts/fronteira.py <N>` e escolher a estrutura junto com ele (teto R$ 600, sem estruturas dominadas).
 6. Após a aposta: `cartoes/loteca-<N>-cartao-apostado.md` com P(14), P(≥13) e E[#13].
 7. Após os jogos: `banco.registrar_resultados(N, {...})`, `banco.registrar_cartao(...)` com acertos/prêmio, rodar `python3 scripts/banco.py` e escrever `apuracoes/loteca-<N>-apuracao.md`.
 8. Commit por etapa, com mensagem clara (ex.: `relatorio 1281`, `cartao apostado 1281`, `apuracao 1281`).
