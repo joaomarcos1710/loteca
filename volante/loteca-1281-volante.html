@@ -76,7 +76,7 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
 /* Volante */
 .volante { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .vhead, .row {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr) 168px minmax(0, 1fr) 92px; gap: 10px; align-items: center;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) 168px minmax(0, 1fr) 190px; gap: 10px; align-items: center;
   padding: 8px 12px;
 }
 .vhead { font-family: var(--f-data); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 2px solid var(--print); }
@@ -88,7 +88,11 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
 .n { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--print); text-align: center; font-variant-numeric: tabular-nums; }
 .team { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
 .team.home { text-align: right; }
-.team small .pos { font-weight: 700; color: var(--ink); }
+.posl { display: flex !important; gap: 6px; align-items: center; margin-top: 3px; font-family: var(--f-data) !important; font-size: 11.5px !important; }
+.team.home .posl { justify-content: flex-end; }
+.posb { font: 700 11.5px var(--f-data); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; }
+.meta-s { flex-basis: 100%; text-align: right; font: 11px var(--f-data); color: var(--muted); white-space: nowrap; }
+@media (max-width: 720px) { .meta-s { text-align: left; } .team.home .posl { justify-content: flex-start; } .team.away .posl { justify-content: flex-end; } }
 .team small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--muted); }
 .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .cell {
@@ -357,6 +361,15 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }
   }
 
+  // "2º · 28 pts" -> selo "2º" + "28 pts"
+  function posTag(t) {
+    if (!t) return "";
+    const m = String(t).match(/^(\d+º)\s*·\s*(.+)$/);
+    return m ? `<small class="posl"><span class="posb">${m[1]}</span><span>${esc(m[2])}</span></small>` : `<small>${esc(t)}</small>`;
+  }
+  // "dom 08/11 · 17h" -> "dom 17h"
+  const curto = (q) => String(q || "").replace(/(\w{3})\s+\d{2}\/\d{2}\s*·\s*/, "$1 ");
+
   function chips(j) {
     const out = [];
     const p = j.prob || [0, 0, 0];
@@ -366,9 +379,10 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (zb.length) out.push(`<span class="chip bad" title="Zebra (regra do Vovoteca): probabilidade de mercado de 0% a 12%">🦓 ${zb.map((i) => R[i]).join("·")}</span>`);
     const sb = subapostados(j);
     if (sb.length) out.push(`<span class="chip zebra" title="Pouco apostado: a multidão marca ≥ ${SUB_PP} p.p. abaixo do mercado (${sb.map((i) => R[i]).join(", ")}). Se sair, pouca gente divide o prêmio. Não é zebra.">👥↓ ${sb.map((i) => R[i]).join("·")}</span>`);
+    const NOME_TAG = { rotacao: "rotação", classico: "clássico", "desfalques-multiplos": "desfalques", "desfalque-confirmado": "desfalque", "champions-meio-semana": "Champions na semana", "serieB-reta-final": "reta final", "mata-mata": "mata-mata", copa: "copa", tabu: "tabu" };
     (j.tags || []).forEach((t) => {
       const cls = /adiamento/.test(t) ? "bad" : /rotac|meio-semana|mata/.test(t) ? "warn" : "";
-      out.push(`<span class="chip ${cls}">${esc(t)}</span>`);
+      out.push(`<span class="chip ${cls}">${esc(NOME_TAG[t] || t)}</span>`);
     });
     return out.join("");
   }
@@ -548,10 +562,10 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" ${zb.includes(i) ? 'data-zebra="1"' : ""} data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span>${zb.includes(i) ? '<i class="zb" title="Zebra (regra do Vovoteca): 0% a 12%">🦓</i>' : ""}</div>`).join("");
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
-        <span class="team home">${esc(j.mandante)}<small>${j.pos ? `<b class="pos">${esc(j.pos.mandante)}</b> · ` : ""}${esc(j.competicao || "")}</small></span>
+        <span class="team home">${esc(j.mandante)}${posTag(j.pos?.mandante)}</span>
         <div class="cellwrap"><div class="cells">${cells}</div></div>
-        <span class="team away">${esc(j.visitante)}<small>${j.pos ? `<b class="pos">${esc(j.pos.visitante)}</b> · ` : ""}${esc(j.quando || "")}</small></span>
-        <span class="tags">${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
+        <span class="team away">${esc(j.visitante)}${posTag(j.pos?.visitante)}</span>
+        <span class="tags"><span class="meta-s">${esc((j.pos?.liga || j.competicao || "").replace("Premier League", "Premier"))} · ${esc(curto(j.quando))}</span>${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
       </div>${exp ? ficha(j) : ""}`;
     }).join("");
     $("#rows").innerHTML = html || '<div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">Nenhum jogo neste filtro.</span></div>';
