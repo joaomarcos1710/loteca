@@ -140,14 +140,30 @@ table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { colo
 .ficha-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
 .ficha-head h2 { font-family: var(--f-display); font-size: 26px; margin: 0; line-height: 1.05; text-wrap: balance; }
 .ficha-head .when { font-size: 13px; color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 12px 14px; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 14px 16px; min-width: 0; display: grid; gap: 6px; align-content: start; }
 .box h3 { margin: 0; font: 600 12px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--print); display: flex; justify-content: space-between; gap: 8px; }
 .box h3 .src { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .box p { margin: 0; }
 .box ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 .empty { color: var(--muted); font-style: italic; font-size: 14px; }
-.side { font: 600 11px var(--f-data); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.side { font: 700 16px var(--f-display); color: var(--ink); letter-spacing: .02em; margin-top: 6px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+.side ~ .side { margin-top: 14px; }
+.fx { display: grid; gap: 7px; font-size: 14.5px; line-height: 1.55; }
+.fx .ln { margin: 0; }
+.fx .k { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 2px; }
+.fx ul.res { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.fx ul.res li { display: flex; gap: 8px; align-items: baseline; }
+.fx ul.lst { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.r { font: 700 11px var(--f-data); min-width: 22px; text-align: center; border-radius: 3px; padding: 1px 0; flex: none; }
+.r.v { background: var(--b-sf-bg); color: var(--b-sf); }
+.r.e { background: var(--b-nr-bg); color: var(--b-nr); }
+.r.d { background: var(--b-zb-bg); color: var(--b-zb); }
+.r.n { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+.q { font-size: 12px; color: var(--muted); }
+.num { font-family: var(--f-data); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.fx b.lb { font-weight: 700; }
+.src { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; border-top: 1px dashed var(--rule); padding-top: 5px; }
 .st { font: 600 10px var(--f-data); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
 .st.fora, .st.suspenso { background: var(--bad-soft); color: var(--bad); }
 .st.duvida { background: var(--warn-soft); color: var(--warn); }
@@ -329,7 +345,64 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!vazio(v.geral)) h += render(v.geral);
     return h || '<p class="empty">a coletar</p>';
   }
-  const txt = (x) => (Array.isArray(x) ? "<ul>" + x.map((s) => `<li>${esc(s)}</li>`).join("") + "</ul>" : `<p>${esc(x)}</p>`);
+  // Formata textos densos: separa fonte, frases, listas de jogos (com selo V/E/D) e destaca campanhas.
+  const SRC_RE = /consulta|via |ESPN|FotMob|FBref|Mole|Meteo|MET |Norway|\bge\b|UEFA|Sky|Gazzetta|predictions|LiveScore|Squawka|Povo|Noticio|Trivela|Olympics|Oddspedia|Climatempo|INMET|NETVASCO|UOL/i;
+  function destacar(t) {
+    return esc(t)
+      .replace(/(\d+\s?J\s+\d+\s?V\s?-\s?\d+\s?E\s?-\s?\d+\s?D|\d+V\s?-\s?\d+E\s?-\s?\d+D)/g, '<span class="num">$1</span>')
+      .replace(/(\d+\s?GP\s?\/\s?\d+\s?GC)/g, '<span class="num">$1</span>')
+      .replace(/(\d+[.,]\d+\s?(?:gols?|gol)\s?(?:sofridos?\s?)?(?:por jogo|\/jogo))/gi, '<span class="num">$1</span>');
+  }
+  function itemJogo(it) {
+    let t = it.trim().replace(/\.$/, "");
+    let badge = '<span class="r n">·</span>', extra = "";
+    const m = t.match(/\s*\(([^()]*)\)\s*$/);
+    if (m) {
+      const partes = m[1].split(/,\s*/);
+      const r = partes.find((x) => /^(V|E|D)$/.test(x.trim()));
+      if (r) badge = `<span class="r ${r.trim().toLowerCase()}">${r.trim()}</span>`;
+      extra = partes.filter((x) => !/^(V|E|D)$/.test(x.trim())).join(", ");
+      t = t.slice(0, m.index);
+    }
+    if (badge.includes("r n")) {
+      const g = t.match(/(\d+)\s?x\s?(\d+)/);
+      if (g && g[1] === g[2]) badge = '<span class="r e">E</span>';
+    }
+    return `<li>${badge}<span>${destacar(t)}${extra ? ` <span class="q">${esc(extra)}</span>` : ""}</span></li>`;
+  }
+  function fmt(raw) {
+    let s = String(raw ?? "").trim(), fonte = "";
+    if (s.endsWith(")")) {
+      let depth = 0;
+      for (let i = s.length - 1; i >= 0; i--) {
+        if (s[i] === ")") depth++;
+        else if (s[i] === "(" && --depth === 0) {
+          const inner = s.slice(i + 1, -1);
+          if (inner.length > 14 && SRC_RE.test(inner)) { fonte = inner; s = s.slice(0, i).trim(); }
+          break;
+        }
+      }
+    }
+    const frases = s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“])/).filter(Boolean);
+    let h = "";
+    for (const f of frases) {
+      const m = f.match(/^([^:;]{2,45}):\s*(.+)$/);
+      const corpo = m ? m[2] : f;
+      const itens = corpo.split(/;\s+/);
+      if (itens.length >= 3 && itens.filter((x) => /\d{1,2}\/\d{1,2}|\dx\d/.test(x)).length >= 2) {
+        if (m) h += `<div class="k">${esc(m[1])}</div>`;
+        h += `<ul class="res">${itens.map(itemJogo).join("")}</ul>`;
+      } else if (itens.length >= 3) {
+        if (m) h += `<div class="k">${esc(m[1])}</div>`;
+        h += `<ul class="lst">${itens.map((x) => `<li>${destacar(x.replace(/\.$/, ""))}</li>`).join("")}</ul>`;
+      } else {
+        h += `<p class="ln">${m ? `<b class="lb">${esc(m[1])}:</b> ${destacar(m[2])}` : destacar(f)}</p>`;
+      }
+    }
+    if (fonte) h += `<p class="src">Fonte: ${esc(fonte)}</p>`;
+    return `<div class="fx">${h}</div>`;
+  }
+  const txt = (x) => (Array.isArray(x) ? x.map(fmt).join("") : fmt(x));
 
   function box(titulo, corpo, src, extra = "") {
     return `<section class="box ${extra}"><h3><span>${titulo}</span>${src ? `<span class="src">${esc(src)}</span>` : ""}</h3>${corpo}</section>`;
