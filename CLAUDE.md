@@ -103,7 +103,7 @@ radares/        notícias e adendos entre o relatório e o prazo
 metodologia/    loteca-metodologia-v2.md (protocolo completo)
 scripts/        loteca_model.py (modelo), banco.py (banco + avaliação), loteca_<N>.py
 dados/          jogos.csv e cartoes.csv — banco de dados de todos os concursos
-volante/        volante interativo em HTML do último concurso
+volante/        volante interativo (HTML publicado como artifact; dados no banco do artifact). 1281: https://claude.ai/artifact/U4b47XSpVuLCggZDkW62ni
 ```
 
 Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
