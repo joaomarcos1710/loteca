@@ -338,3 +338,25 @@ def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=(
             print(f"   pior {pct(r.pior, 3)} | base {pct(r.base, 3)} | {' '.join(mult)}")
         saidas[e] = {"tipos": best.tipos, "coberturas": covs, "metricas": m, "comb": comb}
     return cens, saidas
+
+
+# ---------------------------------------------------------------------------
+# 8. Previsão de rateio pela multidão (método reconstruído da "VovoPrevisões")
+# ---------------------------------------------------------------------------
+
+def previsao_rateio(pct_multidao_no_resultado, combinacoes_totais):
+    """
+    Estima quantas apostas fizeram 14 e 13 a partir da enquete da multidão.
+      pct_multidao_no_resultado: para cada jogo, a fração da multidão que marcou
+        o resultado que ACONTECEU (ex.: VovoEnquete, 0.34 = 34%).
+      combinacoes_totais: arrecadação / R$ 2,00.
+    Premissa (forte): apostas independentes entre jogos. Na prática a multidão
+    é correlacionada (quem crava favoritos crava todos), então é ordem de grandeza.
+    Conferido no 1280: enquete (2.300 votos) + arrecadação ~R$ 1,5 mi
+    -> E[14] = 0,17 (acumula) e E[13] = 8,4, batendo com "acumulado / 6 a 10" do Vovô.
+    """
+    w = list(pct_multidao_no_resultado)
+    p14 = math.prod(w)
+    p13 = sum(p14 / w[i] * (1 - w[i]) for i in range(len(w)))
+    return {"P14_aposta": p14, "P13_aposta": p13,
+            "E14": combinacoes_totais * p14, "E13": combinacoes_totais * p13}

@@ -18,6 +18,12 @@
   --bad: #a2322a;
   --bad-soft: #f5dcd8;
   --ok: #2f6b4f;
+  /* faixas de probabilidade (ideia da Bolsa do Vovoteca, paleta própria) */
+  --b-sf: #1f6b45; --b-sf-bg: #cfe8d9;   /* super favorito 70–100 */
+  --b-fv: #4f8a2a; --b-fv-bg: #e2efcf;   /* favorito 45–69 */
+  --b-nr: #3d6680; --b-nr-bg: #dde9f0;   /* normal 26–44 */
+  --b-su: #9a6a00; --b-su-bg: #f7ebc4;   /* surpresa 13–25 */
+  --b-zb: #a2322a; --b-zb-bg: #f5d9d5;   /* zebra 0–12 */
   --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -27,12 +33,16 @@
     --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
     --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --warn: #e3a64a; --warn-soft: #3a2d17;
     --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
+    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
   --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --warn: #e3a64a; --warn-soft: #3a2d17;
   --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
+    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
 }
 * { box-sizing: border-box; }
 body {
@@ -84,8 +94,36 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
   position: relative; height: 40px; border: 1.5px solid var(--print); border-radius: 4px; display: grid; place-items: center;
   font-family: var(--f-data); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); overflow: hidden;
 }
-.cell .fill { position: absolute; inset: auto 0 0 0; background: var(--print); opacity: .26; }
-.cell.fav .fill { opacity: .5; }
+.cell .fill { position: absolute; inset: auto 0 0 0; background: var(--bc, var(--print)); opacity: .28; }
+.cell.fav { border-width: 2.5px; }
+.cell.fav .fill { opacity: .42; }
+.cell[data-b="sf"] { --bc: var(--b-sf); background: var(--b-sf-bg); border-color: var(--b-sf); }
+.cell[data-b="fv"] { --bc: var(--b-fv); background: var(--b-fv-bg); border-color: var(--b-fv); }
+.cell[data-b="nr"] { --bc: var(--b-nr); background: var(--b-nr-bg); border-color: var(--b-nr); }
+.cell[data-b="su"] { --bc: var(--b-su); background: var(--b-su-bg); border-color: var(--b-su); }
+.cell[data-b="zb"] { --bc: var(--b-zb); background: var(--b-zb-bg); border-color: var(--b-zb); }
+.bands { display: flex; flex-wrap: wrap; gap: 0; border-radius: 4px; overflow: hidden; font: 600 11px var(--f-data); }
+.bands span { padding: 4px 9px; }
+.bands .sf { background: var(--b-sf-bg); color: var(--b-sf); } .bands .fv { background: var(--b-fv-bg); color: var(--b-fv); }
+.bands .nr { background: var(--b-nr-bg); color: var(--b-nr); } .bands .su { background: var(--b-su-bg); color: var(--b-su); }
+.bands .zb { background: var(--b-zb-bg); color: var(--b-zb); }
+.views { display: flex; gap: 0; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; width: max-content; }
+.views button { font: 600 13px var(--f-body); background: transparent; color: var(--ink); border: 0; padding: 6px 14px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; }
+.summary b { color: var(--ink); font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.bolsa-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+table.bolsa { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.bolsa th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 6px; border-bottom: 2px solid var(--print); text-align: center; }
+table.bolsa td { padding: 6px; border-top: 1px solid var(--rule); text-align: center; font-family: var(--f-data); font-size: 13px; }
+table.bolsa td.t { font-family: var(--f-display); font-size: 17px; font-weight: 600; text-align: left; }
+table.bolsa td.t.h { text-align: right; }
+table.bolsa td.p { font-weight: 600; }
+table.bolsa td.p[data-b="sf"] { background: var(--b-sf-bg); color: var(--b-sf); } table.bolsa td.p[data-b="fv"] { background: var(--b-fv-bg); color: var(--b-fv); }
+table.bolsa td.p[data-b="nr"] { background: var(--b-nr-bg); color: var(--b-nr); } table.bolsa td.p[data-b="su"] { background: var(--b-su-bg); color: var(--b-su); }
+table.bolsa td.p[data-b="zb"] { background: var(--b-zb-bg); color: var(--b-zb); }
+table.bolsa td.o.fav { font-weight: 600; color: var(--print); }
+table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
 .cell.lean::after {
   content: ""; position: absolute; inset: 3px; border: 2.5px solid var(--pen); border-radius: 50%; transform: rotate(-4deg);
@@ -178,12 +216,20 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <div class="status" id="status" role="status">Carregando as fichas…</div>
   </header>
 
+  <div class="bands" aria-label="Faixas de probabilidade">
+    <span class="sf">Super favorito 70–100%</span><span class="fv">Favorito 45–69%</span><span class="nr">Normal 26–44%</span><span class="su">Surpresa 13–25%</span><span class="zb">Zebra 0–12%</span>
+  </div>
+  <div class="summary" id="summary"><span>Odd total dos favoritos: <b>–</b></span></div>
   <div class="legend">
-    <span><i class="sw print"></i>tinta = probabilidade do mercado (sem margem)</span>
+    <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
     <span><i class="sw pen"></i>caneta = sua leitura</span>
     <span>Ficha: 9 blocos (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
 
+  <div class="views" role="group" aria-label="Modo de visualização">
+    <button type="button" data-v="volante" aria-pressed="true">Volante</button>
+    <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
+  </div>
   <div class="filters" role="group" aria-label="Filtrar jogos">
     <button type="button" data-f="todos" aria-pressed="true">Todos</button>
     <button type="button" data-f="moeda" aria-pressed="false">Par-moeda</button>
@@ -193,7 +239,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <button type="button" data-f="sem-leitura" aria-pressed="false">Sem sua leitura</button>
   </div>
 
-  <section class="volante" aria-label="Os 14 jogos">
+  <div class="bolsa-wrap" id="bolsa" hidden></div>
+  <section class="volante" id="volante" aria-label="Os 14 jogos">
     <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
     <div id="rows">
       <div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">As fichas dos 14 jogos aparecem aqui assim que o banco responde. O Claude preenche e atualiza cada ficha conforme coleta odds, desfalques e notícias.</span></div>
@@ -240,6 +287,9 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     (typeof v === "object" && !Array.isArray(v) && Object.values(v).every(vazio));
   const preenchidos = (j) => BLOCOS.filter((b) => !vazio(j[b])).length;
   const ordem = (p) => [0, 1, 2].sort((a, b) => p[b] - p[a]);
+  const faixa = (x) => (x >= 0.70 ? "sf" : x >= 0.45 ? "fv" : x >= 0.26 ? "nr" : x >= 0.13 ? "su" : "zb");
+  const NOME_FAIXA = { sf: "super favorito", fv: "favorito", nr: "normal", su: "surpresa", zb: "zebra" };
+  let modo = "volante";
   const moeda = (p) => { const o = ordem(p); return Math.abs(p[o[1]] - p[o[2]]) < 0.02; };
 
   function visivel(j) {
@@ -337,12 +387,16 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     $("#filled").textContent = jogos.length ? `${com} de ${jogos.length}` : "–";
     $("#leans").textContent = jogos.length ? `${ord.filter((j) => sent[idOf(j.n)]?.lean).length} de ${jogos.length}` : "–";
     if (!jogos.length) return;
+    resumo(ord);
+    $("#bolsa").hidden = modo !== "bolsa";
+    $("#volante").hidden = modo !== "volante";
+    if (modo === "bolsa") { bolsa(ord.filter(visivel)); return; }
     const html = ord.filter(visivel).map((j) => {
       const p = j.prob || [0, 0, 0];
       const fav = ordem(p)[0];
       const lean = sent[idOf(j.n)]?.lean || "";
       const exp = aberto === j.n;
-      const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" aria-label="${R[i]} ${pct(x)}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span></div>`).join("");
+      const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span></div>`).join("");
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
         <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
@@ -354,6 +408,30 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     $("#rows").innerHTML = html || '<div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">Nenhum jogo neste filtro.</span></div>';
   }
 
+  function resumo(ord) {
+    const comOdds = ord.filter((j) => j.odds?.v?.length === 3 && j.prob);
+    if (!comOdds.length) return;
+    let odd = 1, pfav = 1;
+    const cont = { sf: 0, fv: 0, nr: 0, su: 0, zb: 0 };
+    comOdds.forEach((j) => { const f = ordem(j.prob)[0]; odd *= j.odds.v[f]; pfav *= j.prob[f]; cont[faixa(j.prob[f])]++; });
+    const fmt = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+    $("#summary").innerHTML = `<span>Odd total dos favoritos: <b>${fmt(odd)}</b></span>
+      <span>Chance de todos os favoritos vencerem: <b>${(100 * pfav).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}%</b> (1 em ${fmt(1 / pfav)})</span>
+      <span>Favoritos por faixa: <b>${cont.sf}</b> super · <b>${cont.fv}</b> favorito · <b>${cont.nr}</b> normal</span>`;
+  }
+
+  function bolsa(lista) {
+    const linhas = lista.map((j) => {
+      const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0];
+      return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}</td>
+        ${p.map((x) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%</td>`).join("")}
+        <td class="t">${esc(j.visitante)}</td>
+        ${v.map((x, i) => `<td class="o ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
+        <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
+    }).join("");
+    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3">Odds (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
+  }
+
   // Interação
   document.addEventListener("click", (e) => {
     const f = e.target.closest(".filters button");
@@ -362,6 +440,10 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === f));
       render(); return;
     }
+    const v = e.target.closest(".views button");
+    if (v) { modo = v.dataset.v; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b === v)); render(); return; }
+    const tr = e.target.closest("tr.click");
+    if (tr) { aberto = +tr.dataset.n; modo = "volante"; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "volante")); render(); document.getElementById("ficha-" + aberto)?.scrollIntoView({ block: "start" }); return; }
     const row = e.target.closest(".row[data-n]");
     if (row) { const n = +row.dataset.n; aberto = aberto === n ? null : n; render(); return; }
     const fic = e.target.closest(".ficha");
