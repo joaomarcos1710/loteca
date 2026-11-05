@@ -45,6 +45,7 @@
     --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -299,6 +300,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="views" role="group" aria-label="Modo de visualização">
     <button type="button" data-v="volante" aria-pressed="true">Volante</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
+    <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
   </div>
   <div class="filters" role="group" aria-label="Filtrar jogos">
     <button type="button" data-f="todos" aria-pressed="true">Todos</button>
@@ -362,6 +364,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   const faixa = (x) => (x >= 0.70 ? "sf" : x >= 0.45 ? "fv" : x >= 0.26 ? "nr" : x >= 0.13 ? "su" : "zb");
   const NOME_FAIXA = { sf: "super favorito", fv: "favorito", nr: "normal", su: "surpresa", zb: "zebra" };
   let modo = "volante";
+  let radarPronto = false;
   // 🦓 ZEBRA = regra do Vovoteca: resultado com probabilidade de mercado entre 0% e 12%.
   const zebras = (j) => (j.prob || []).map((x, i) => [x, i]).filter(([x]) => x != null && x <= 0.12).map(([, i]) => i);
   // Skill v2 (João, 05/11): 👥↓ VALOR ESCONDIDO = P_mercado ≥ 15% e (Lev ≥ 1,25 ou Δ ≥ 8 p.p.)
@@ -617,7 +620,10 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!jogos.length) return;
     resumo(ord);
     $("#bolsa").hidden = modo !== "bolsa";
-    $("#volante").hidden = modo !== "volante";
+    $("#volante").hidden = modo === "bolsa" || modo === "radar";
+    $("#radar").hidden = modo !== "radar" || !radarPronto;
+    document.querySelector(".filters").hidden = modo === "radar";
+    if (modo === "radar") return;
     if (modo === "bolsa") { bolsa(ord.filter(visivel)); return; }
     const html = ord.filter(visivel).map((j) => {
       const p = j.prob || [0, 0, 0];
@@ -742,7 +748,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${r.ranking?.length ? `<div><b>🎯 Top alvos de quebra</b><ol>${r.ranking.map((x) => `<li><b>${jn(x.jogo)}</b> · ${esc(x.favorito || "")} · Lev ${String(x.lev_quebra ?? "–").replace(".", ",")} · fragilidade ${esc(x.score ?? "–")}/8 · ${esc(x.onde || "")}<br><span class="meter">${esc(x.resumo || "")} ${x.fruto ? "→ " + esc(x.fruto) : ""}</span></li>`).join("")}</ol></div>` : ""}
         ${r.blindados?.length ? `<div><b>🛡️ Blindados (não gastar duplo)</b><ul class="lst">${r.blindados.map((x) => `<li><b>${jn(x.jogo)}</b>: ${esc(x.porque || "")}</li>`).join("")}</ul></div>` : ""}
         <p class="src">Contraditório gerado por agente (skill radar-zebras). Opinião e tag; as probabilidades continuam as do mercado.</p>`;
-      el.hidden = false;
+      radarPronto = true;
+      el.hidden = modo !== "radar";
     }, () => {});
     db.collection("sentimentos").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
       sent = {}; snap.docs.forEach((d) => (sent[d.id] = d.data())); render();
