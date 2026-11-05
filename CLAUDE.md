@@ -72,7 +72,8 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 
 - **Vovoteca** (grade, cotas médias "Bolsa", desempenho casa/fora, "analisando a bolsa"): vovoteca.com — imagens em `wp-content/uploads/AAAA/MM/<concurso>-*.png`.
 - **BNLData** (programação, prazo, prêmio estimado), **Tribuna de Jundiaí / MixVale** (resultados e rateio).
-- Odds atuais: Oddspedia, BetMines, Kalshi, casas citadas em prévias. Oddschecker/OddsPortal/Forebet/Foresportia costumam **bloquear** acesso automatizado — não contornar.
+- **Odds atuais, fonte principal automatizada: `python3 scripts/kalshi.py <AAAA-MM-DD>`.** Usa a API pública do Kalshi (mercado de previsão regulado nos EUA, sem login). Cobre Premier, LaLiga, Serie A, Ligue 1, Bundesliga, Brasileirão, Série B e Copa do Brasil, com regra de 90 min + acréscimos, igual à Loteca. Grava um retrato com horário em `dados/odds/`. Rodar a cada coleta para medir o movimento das odds.
+- Odds atuais, outras fontes: SportyTrader (média de ~13 casas), SportPesa (casa única), Oddspedia, BetMines e casas citadas em prévias. Oddschecker/OddsPortal/Forebet/Foresportia costumam **bloquear** acesso automatizado — não contornar.
 - Modelos independentes: **Opta / The Analyst** (Champions).
 - Notícias BR: O Tempo, Gazeta Esportiva, CartaCapital, FogãoNet, NetVasco, ge. Europa: UEFA.com (escalações prováveis), Sports Mole, footballpredictions.com.
 - Apostas de cota fixa estão suspensas no Brasil — usar mercado internacional.
