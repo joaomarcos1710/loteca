@@ -80,6 +80,11 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 - Apostas de cota fixa estão suspensas no Brasil — usar mercado internacional.
 - **Leitura obrigatória 1 dia antes do fechamento** (pedido do João, 05/11/2026): **sites-de-apostas.net** (https://www.sites-de-apostas.net/prognosticos-noticias/category/prognosticos-de-apostas) e **Arena do AZ** (https://arenadoaz.com/). São opinião de analista e prognóstico: registrar como "opinião", checar se só repetem o mercado e não contar como fonte independente.
 - **VovoEnquete** = enquete da multidão do Vovoteca, servida por `lotecaenquete.com.br/externo/enquete`. Os percentuais só aparecem para quem vota: **não votar para destravar** (contaminaria o dado que queremos medir). Os percentuais finais saem na imagem `<concurso>-PLACAR-14.png` depois dos jogos; usar para `previsao_rateio()` e para o banco.
+- **Confronto direto (H2H):**
+  - Ligas europeias e Brasileirão: calculado por `scripts/tabela.py` (football-data).
+  - Série B e outras: **FootyStats** (`footystats.org/brazil/<time-a>-vs-<time-b>-h2h-stats`). O robots.txt permite ClaudeBot, com crawl-delay de 1 s.
+  - **ogol.com.br bloqueia** acesso automatizado (403 e checagem de cookie); não contornar.
+- **🦓 Zebra de valor (volante):** resultado que a multidão (enquete) marca **≥ 10 p.p. abaixo do mercado**. Serve para rateio e par-moeda. **Não é** "zebra com evidência", que continua exigindo 2 dos 4 critérios do método.
 - Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós: serve de checagem, não de fonte independente.
 
 ## Histórico e aprendizados

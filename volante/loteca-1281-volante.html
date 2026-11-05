@@ -128,6 +128,8 @@ table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { colo
 .cell.lean::after {
   content: ""; position: absolute; inset: 3px; border: 2.5px solid var(--pen); border-radius: 50%; transform: rotate(-4deg);
 }
+.cell .zb { position: absolute; top: -1px; right: 1px; font-size: 13px; line-height: 1; }
+.chip.zebra { background: var(--b-su-bg); color: var(--b-su); }
 .cellwrap { display: grid; gap: 3px; min-width: 0; }
 .crowd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font: 10.5px var(--f-data); text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
 .crowd .hi { color: var(--pen); font-weight: 600; }
@@ -253,6 +255,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="summary" id="summary"><span>Odd total dos favoritos: <b>–</b></span></div>
   <div class="legend">
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
+    <span>🦓 = zebra de valor: resultado que a multidão marca 10 p.p. ou mais abaixo do mercado (se sair, pouca gente divide o prêmio). Não é "zebra com evidência".</span>
     <span>👥 = % da multidão (enquete) em cada coluna; azul = a coluna mais marcada</span>
     <span><i class="sw pen"></i>círculo azul = o resultado que você marcou em "Sua leitura" (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
@@ -269,6 +272,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <button type="button" data-f="incerto" aria-pressed="false">Favorito &lt; 45%</button>
     <button type="button" data-f="faltam" aria-pressed="false">Faltam dados</button>
     <button type="button" data-f="sem-leitura" aria-pressed="false">Sem sua leitura</button>
+    <button type="button" data-f="zebras" aria-pressed="false">🦓 Zebras de valor</button>
   </div>
 
   <div class="bolsa-wrap" id="bolsa" hidden></div>
@@ -322,6 +326,14 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   const faixa = (x) => (x >= 0.70 ? "sf" : x >= 0.45 ? "fv" : x >= 0.26 ? "nr" : x >= 0.13 ? "su" : "zb");
   const NOME_FAIXA = { sf: "super favorito", fv: "favorito", nr: "normal", su: "surpresa", zb: "zebra" };
   let modo = "volante";
+  // 🦓 "zebra de valor": resultado que a multidão marca ≥ 10 p.p. MENOS do que o mercado dá.
+  // Se acontecer, divide-se o prêmio com pouca gente. NÃO é "zebra com evidência" (critério do método).
+  const ZEBRA_PP = 10;
+  const zebras = (j) => {
+    const p = j.prob || [], c = j.multidao_pct;
+    if (!c) return [];
+    return [0, 1, 2].filter((i) => p[i] != null && 100 * p[i] - c[i] >= ZEBRA_PP && i !== ordem(p)[0]);
+  };
   const moeda = (p) => { const o = ordem(p); return Math.abs(p[o[1]] - p[o[2]]) < 0.02; };
 
   function visivel(j) {
@@ -332,6 +344,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       case "incerto": return Math.max(...p) < 0.45;
       case "faltam": return preenchidos(j) < BLOCOS.length;
       case "sem-leitura": return !sent[idOf(j.n)]?.lean;
+      case "zebras": return zebras(j).length > 0;
       default: return true;
     }
   }
@@ -340,6 +353,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const out = [];
     const p = j.prob || [0, 0, 0];
     if (moeda(p)) out.push('<span class="chip warn">par-moeda</span>');
+    const zb = zebras(j);
+    if (zb.length) out.push(`<span class="chip zebra" title="Resultado subapostado pela multidão (≥ ${ZEBRA_PP} p.p. abaixo do mercado): ${zb.map((i) => R[i]).join(", ")}">🦓 ${zb.map((i) => R[i]).join("·")}</span>`);
     (j.tags || []).forEach((t) => {
       const cls = /adiamento/.test(t) ? "bad" : /rotac|meio-semana|mata/.test(t) ? "warn" : "";
       out.push(`<span class="chip ${cls}">${esc(t)}</span>`);
@@ -470,7 +485,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${box("Clima no estádio", porLado(j.clima, j, txt))}
         ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
         ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
-        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr><tr><th>enquete</th>${j.multidao_pct.map((x) => `<td>${x.toFixed(1).replace(".", ",")}%</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
+        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr><tr><th>enquete</th>${j.multidao_pct.map((x) => `<td>${x.toFixed(1).replace(".", ",")}%</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${zebras(j).length ? `<p class="ln">🦓 <b class="lb">Zebra de valor:</b> ${zebras(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
         ${j.analistas ? box("Analistas (opinião)", txt(j.analistas), "só pesa se trouxer fato novo") : ""}
       </div>
       ${box("Notícias", news)}
@@ -506,7 +521,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       const fav = ordem(p)[0];
       const lean = sent[idOf(j.n)]?.lean || "";
       const exp = aberto === j.n;
-      const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span></div>`).join("");
+      const zb = zebras(j);
+      const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" ${zb.includes(i) ? 'data-zebra="1"' : ""} data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span>${zb.includes(i) ? '<i class="zb" title="Zebra de valor: a multidão marca bem menos do que o mercado dá">🦓</i>' : ""}</div>`).join("");
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
         <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
