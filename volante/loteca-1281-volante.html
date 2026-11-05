@@ -204,6 +204,15 @@ table.h2h td.cp { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .mapa .cob { font: 700 13px var(--f-data); background: var(--pen); color: var(--sheet); border-radius: 4px; padding: 2px 8px; }
 .mapa .pri { font: 600 12px var(--f-data); color: var(--muted); }
 .mapa .alerta { font-weight: 600; }
+.adv { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 4%, var(--sheet)); }
+.adv h3 { color: var(--bad); }
+.adv .nums { display: flex; flex-wrap: wrap; gap: 6px; }
+.adv .nums span { font: 600 12px var(--f-data); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 7px; }
+.adv .tese { font-size: 15px; font-style: italic; }
+.radar { background: var(--sheet); border: 1.5px solid var(--bad); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; }
+.radar h2 { margin: 0; font: 700 20px var(--f-display); color: var(--bad); }
+.radar ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.radar .sv { font-size: 14px; }
 .src { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; border-top: 1px dashed var(--rule); padding-top: 5px; }
 .st { font: 600 10px var(--f-data); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
 .st.fora, .st.suspenso { background: var(--bad-soft); color: var(--bad); }
@@ -286,6 +295,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
 
+  <section class="radar" id="radar" hidden></section>
   <div class="views" role="group" aria-label="Modo de visualização">
     <button type="button" data-v="volante" aria-pressed="true">Volante</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
@@ -524,10 +534,22 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       ${mp.alerta ? `<p class="alerta">⚡ ${esc(mp.alerta)}</p>` : ""}
       <div class="passo"><span class="ic">🌳</span><div><b>Tronco</b> · ${esc(mp.tronco || "")}</div></div>
       <div class="passo"><span class="ic">🌿</span><div><b>Galhos</b><div class="gal">
-        ${g.A ? `<span><b>A</b> · confirma: ${esc(g.A)}</span>` : ""}${g.B ? `<span><b>B</b> · desgaste: ${esc(g.B)}</span>` : ""}${g.C ? `<span><b>C</b> · necessidade: ${esc(g.C)}</span>` : ""}</div></div></div>
+        ${g.A ? `<span><b>A</b> · ${esc(g.A)}</span>` : ""}${g.B ? `<span><b>B</b> · ${esc(g.B)}</span>` : ""}${g.C ? `<span><b>C</b> · ${esc(g.C)}</span>` : ""}</div></div></div>
       <div class="passo"><span class="ic">🪱</span><div><b>Raízes</b><ul class="lst">${lis(mp.raizes)}</ul></div></div>
       <div class="passo"><span class="ic">🍎</span><div><b>Fruto</b><div class="fruto"><span class="cob">${esc(f.cobertura || "")}</span>${f.prioridade ? `<span class="pri">prioridade de cobertura ${f.prioridade}/14</span>` : ""}</div><p class="ln">${esc(f.porque || "")}</p></div></div>
       <p class="src">O plano do Professor: roteiro do João aplicado por um agente sobre os dados da ficha. É análise (estimativa e opinião), não muda as probabilidades. A estrutura do cartão é decidida junto, perto do fechamento.</p>
+    </section>`;
+  }
+
+  function advBox(a) {
+    if (!a) return "";
+    const n = (x, suf = "%") => (x == null || x === "" ? "–" : `${String(x).replace(".", ",")}${suf}`);
+    return `<section class="box adv"><h3><span>⚖️ Advogado do Azarão</span><span class="src">${esc(a.classe || "")}</span></h3>
+      ${a.tese ? `<p class="tese">“${esc(a.tese)}”</p>` : ""}
+      <div class="nums"><span>favorito: ${esc(a.favorito || "–")}</span><span>quebra mercado ${n(a.quebra_merc)} × multidão ${n(a.quebra_mult)}</span><span>Lev quebra ${n(a.lev_quebra, "")}</span><span>quebra no X ${n(a.fracao_x)}</span><span>over 2,5: ${esc(a.over25 || "–")}</span><span>fragilidade ${a.score ?? "–"}/8</span></div>
+      ${a.gatilhos && a.gatilhos.length ? `<ul class="lst">${a.gatilhos.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+      <p class="ln"><b class="lb">Onde o tropeço mora:</b> ${esc(a.anatomia || "–")} · <b class="lb">Cobertura sugerida:</b> ${esc(a.cobertura || "–")}</p>
+      <p class="src">Contraditório: a melhor tese honesta contra o favorito (skill radar-zebras). É opinião e tag para o banco; não muda as probabilidades.</p>
     </section>`;
   }
 
@@ -553,6 +575,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       <div class="ficha-head"><h2>${esc(j.mandante)} x ${esc(j.visitante)}</h2><span class="when">${esc(j.competicao || "")} · ${esc(j.quando || "")}${j.local ? " · " + esc(j.local) : ""}</span></div>
       ${j.pos || j.fase ? `<p class="ln" style="margin:0;font-size:14px">${j.pos ? `<b>${esc(j.mandante)}</b> ${esc(j.pos.mandante)} e <b>${esc(j.visitante)}</b> ${esc(j.pos.visitante)} no ${esc(j.pos.liga)}` : ""}${j.fase ? ` · ${esc(j.fase)}` : ""}<br><span class="meter">Classificação: ${esc(j.pos?.fonte || "")}</span></p>` : ""}
       ${mapaBox(j.mapa)}
+      ${advBox(j.advogado)}
       ${j.logica ? box("Lógica do jogo", `<p>${esc(j.logica)}</p>`, j.classificacao, "logica") : ""}
       <div class="grid">
         ${box("Probabilidade por fonte", fontesBox(j) ?? oddsBody, j.fontes ? `${j.fontes.length} fontes` : [o.fonte, o.hora].filter(Boolean).join(" · "))}
@@ -562,6 +585,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${box("Defesa (gols sofridos)", porLado(j.defesa, j, txt))}
         ${box("Confronto direto (H2H)", h2hBox(j.h2h, j) ?? porLado(j.h2h, j, txt))}
         ${box("Clima no estádio", porLado(j.clima, j, txt))}
+        ${box("🟨 Arbitragem", j.arbitro ? txt(j.arbitro) : '<p class="empty">[PENDENTE NA COLETA]</p>', "coleta de sábado")}
         ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
         ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
         ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${e.n} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}<tr style="border-top:2px solid var(--pen)"><th><b>Multidão (média ponderada)</b></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>Alavancagem (mercado ÷ multidão)</th>${[0, 1, 2].map((i) => `<td>${lev(j, i) != null ? lev(j, i).toFixed(2).replace(".", ",") : "–"}</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Valor escondido:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
@@ -709,6 +733,17 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       status(jogos.length ? `Fichas atualizadas${ult ? " em " + new Date(ult).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : ""}.` : "O Claude ainda não lançou as fichas deste concurso.");
       render();
     }, () => { clearTimeout(timer); status("A conexão com o banco caiu. Recarregue a página para tentar de novo.", true); });
+    db.collection("concurso").doc(String(CONCURSO)).onSnapshot((snap) => {
+      const r = snap.exists ? snap.data().radar : null, el = $("#radar");
+      if (!r) { el.hidden = true; return; }
+      const jn = (n) => { const j = jogos.find((x) => x.n === n); return j ? `${n}. ${esc(j.mandante)} x ${esc(j.visitante)}` : `Jogo ${n}`; };
+      el.innerHTML = `<h2>⚖️ Radar de Zebras · o Advogado do Azarão</h2>
+        ${r.sobrevivencia ? `<p class="sv">📊 ${esc(r.sobrevivencia.frase || "")}</p>` : ""}
+        ${r.ranking?.length ? `<div><b>🎯 Top alvos de quebra</b><ol>${r.ranking.map((x) => `<li><b>${jn(x.jogo)}</b> · ${esc(x.favorito || "")} · Lev ${String(x.lev_quebra ?? "–").replace(".", ",")} · fragilidade ${x.score ?? "–"}/8 · ${esc(x.onde || "")}<br><span class="meter">${esc(x.resumo || "")} ${x.fruto ? "→ " + esc(x.fruto) : ""}</span></li>`).join("")}</ol></div>` : ""}
+        ${r.blindados?.length ? `<div><b>🛡️ Blindados (não gastar duplo)</b><ul class="lst">${r.blindados.map((x) => `<li><b>${jn(x.jogo)}</b>: ${esc(x.porque || "")}</li>`).join("")}</ul></div>` : ""}
+        <p class="src">Contraditório gerado por agente (skill radar-zebras). Opinião e tag; as probabilidades continuam as do mercado.</p>`;
+      el.hidden = false;
+    }, () => {});
     db.collection("sentimentos").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
       sent = {}; snap.docs.forEach((d) => (sent[d.id] = d.data())); render();
     }, () => {});
