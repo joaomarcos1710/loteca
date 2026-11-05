@@ -167,3 +167,44 @@ Os demais estão a ≤ 1 p.p. Parte da diferença é só método: a Bolsa usa no
 - **Vídeo do Vovô (VovotecaTV):** não assistido.
 
 Próxima visita: checar o post do 1281 (bolsa atualizada, matriz, enquete) e o rateio do 1280.
+
+## Prints enviados pelo João (05/11/2026, noite)
+
+### VovoEnquete 1281: 980 votos (fato: dado medido, amostra autosselecionada)
+| J | 1 | X | 2 |
+|---|---|---|---|
+| 1 | 19,18 | 23,27 | 57,55 |
+| 2 | 62,14 | 28,47 | 9,39 |
+| 3 | 17,35 | 20,82 | 61,84 |
+| 4 | 12,96 | 17,45 | 69,59 |
+| 5 | 16,75 | 25,00 | 57,35 |
+| 6 | 19,08 | 32,04 | 48,88 |
+| 7 | 74,80 | 19,69 | 5,51 |
+| 8 | 55,10 | 26,33 | 18,57 |
+| 9 | 27,86 | 29,32 | 42,96 |
+| 10 | 47,35 | 27,55 | 25,10 |
+| 11 | 19,39 | 31,73 | 48,88 |
+| 12 | 72,45 | 19,80 | 7,76 |
+| 13 | 82,35 | 13,78 | 3,88 |
+| 14 | 21,63 | 33,27 | 45,10 |
+
+### "Analisando a Bolsa 1281" (opinião do Vovô)
+- Odd final moderada: 8.392. "Abaixo de 10 mil pontos indica possibilidade de ganhadores."
+- Favoritos: 1 cota abaixo de 1,50 (Goiás) e 7 entre 1,50 e 2,00.
+- Jogos mais divididos: Vasco x Palmeiras e Brest x Lyon, "boas indicações para triplo".
+- Favoritismo dividido: 7 jogos com favorito na coluna 1 e 7 na coluna 2.
+- Maior tendência de empate, "para cercar": Vasco x Palmeiras, Brest x Lyon e Sunderland x Chelsea.
+- Melhores secos: Goiás, Liverpool, R. Sociedad e Ceará.
+- Zebra "vista com respeito": Como. Ponte Preta (odd 18) é "quase impossível".
+
+### "Planilha desempenho 1281" (dados do Vovô, casa x fora)
+Destaques:
+- Inter tem 100% em casa (5V).
+- Barcelona tem 100% fora (5V).
+- Juventus tem 47% fora.
+- Fiorentina tem 13% em casa (0V-2E-3D).
+- Atalanta tem 8% fora (0V-1E-3D).
+- Rayo tem 13% fora.
+- América-MG tem 15% fora.
+- Ponte Preta tem 6% fora (1V-0E-17D).
+Batem com o que foi calculado a partir do football-data.

@@ -108,15 +108,40 @@ TAGS = {
     8: "champions-meio-semana", 9: "copa;mata-mata;classico", 10: "desfalque-confirmado",
     11: "rotacao", 12: "serieB-reta-final", 13: "serieB-reta-final", 14: "rotacao;classico;tabu",
 }
-# Multidão: enquete do Guia da Loteria (n=156, voto seco, autosselecionada), lida em 05/11 ~19h35.
-# Serve para RATEIO e par-moeda; não é probabilidade. Atualizar no sábado 22h e domingo 08h30.
-MULTIDAO = {
-    1: (19.0, 20.3, 60.8), 2: (61.5, 24.3, 14.2), 3: (17.6, 16.9, 65.5), 4: (11.4, 12.8, 75.8),
-    5: (14.9, 18.2, 66.9), 6: (16.9, 31.8, 51.4), 7: (83.7, 10.9, 5.4), 8: (60.1, 18.9, 20.9),
-    9: (19.6, 33.8, 46.6), 10: (46.6, 21.6, 31.8), 11: (15.5, 27.0, 57.4), 12: (81.9, 12.1, 6.0),
-    13: (92.6, 4.1, 3.4), 14: (20.3, 31.8, 48.0),
-}
-MULTIDAO_FONTE = "Guia da Loteria, enquete n=156, 05/11 19h35"
+# Multidão (onde o público aposta). Serve para RATEIO e par-moeda; não é probabilidade.
+# Cada enquete separada; MULTIDAO = média ponderada pelo nº de votos.
+ENQUETES = [
+    {"nome": "VovoEnquete", "n": 980, "hora": "05/11 (print do João)", "dados": {
+        1: (19.18, 23.27, 57.55), 2: (62.14, 28.47, 9.39), 3: (17.35, 20.82, 61.84), 4: (12.96, 17.45, 69.59),
+        5: (16.75, 25.00, 57.35), 6: (19.08, 32.04, 48.88), 7: (74.80, 19.69, 5.51), 8: (55.10, 26.33, 18.57),
+        9: (27.86, 29.32, 42.96), 10: (47.35, 27.55, 25.10), 11: (19.39, 31.73, 48.88), 12: (72.45, 19.80, 7.76),
+        13: (82.35, 13.78, 3.88), 14: (21.63, 33.27, 45.10)}},
+    {"nome": "Guia da Loteria", "n": 156, "hora": "05/11 19h35", "dados": {
+        1: (19.0, 20.3, 60.8), 2: (61.5, 24.3, 14.2), 3: (17.6, 16.9, 65.5), 4: (11.4, 12.8, 75.8),
+        5: (14.9, 18.2, 66.9), 6: (16.9, 31.8, 51.4), 7: (83.7, 10.9, 5.4), 8: (60.1, 18.9, 20.9),
+        9: (19.6, 33.8, 46.6), 10: (46.6, 21.6, 31.8), 11: (15.5, 27.0, 57.4), 12: (81.9, 12.1, 6.0),
+        13: (92.6, 4.1, 3.4), 14: (20.3, 31.8, 48.0)}},
+]
+
+
+def _multidao():
+    out = {}
+    for j in range(1, 15):
+        tot = [0.0, 0.0, 0.0]; n = 0
+        for e in ENQUETES:
+            v = e["dados"].get(j)
+            if not v:
+                continue
+            s = sum(v)
+            for k in range(3):
+                tot[k] += e["n"] * 100 * v[k] / s
+            n += e["n"]
+        out[j] = tuple(round(x / n, 1) for x in tot)
+    return out
+
+
+MULTIDAO = _multidao()
+MULTIDAO_FONTE = " + ".join(f"{e['nome']} (n={e['n']}, {e['hora']})" for e in ENQUETES) + "; média ponderada pelos votos"
 
 COMP = {1: "LaLiga", 2: "Premier", 3: "Premier", 4: "Premier", 5: "Serie A", 6: "Serie A",
         7: "LaLiga", 8: "Premier", 9: "Copa do Brasil", 10: "Serie A", 11: "Ligue 1",
