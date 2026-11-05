@@ -16,6 +16,7 @@
 | Preço | R$ 2,00 por combinação | tabela de preços da Caixa |
 
 **Riscos específicos deste concurso:**
+- ✅ **Atualização 05/11 19h:** o adiamento na LaLiga foi **descartado**. A rodada da 1ª divisão está mantida, e nenhum jogo adiado está na grade (El Mundo, 05/11 18h32 CET: https://www.elmundo.es/deportes/2026/11/05/6aeca23821efa0862d8b45a5.html). Mantenho o item abaixo só como registro.
 - **Possível adiamento na LaLiga (jogos 1 e 7).** A AFE pediu a suspensão da rodada após a morte de Jesús de Miguel, jogador do Tenerife.
   - A rádio COPE (05/11) informa que LaLiga e RFEF decidiram manter a rodada. É uma reportagem, **ainda sem comunicado oficial**.
   - Pela regra da Caixa, um jogo adiado tem o resultado **definido por sorteio**. Não sei como o sorteio pesa os três resultados. Antes de apostar, conferir se saiu comunicado oficial.
@@ -124,7 +125,7 @@ Na C, a alternativa "11 duplo + 14 triplo" empata em P(14), 0,376%.
 - **⚠️ Jogos 4 e 14 são par-moeda:** o empate está a 0,4 p.p. do mandante. Pela regra do projeto, o par **não** deve ser decidido pelo modelo, e sim por:
   - evidência (escalação, "tendência de empate" do Vovoteca); ou
   - menor concentração da multidão: o radar diário do Vovoteca vai medir isso nos comentários.
-  - Hoje está "12" por padrão. **Decidir até sábado à noite.** Trocar para "2X" muda P(14) em menos de 1%, mas pode reduzir a divisão do prêmio se a multidão estiver no "12".
+  - Hoje está "12" por padrão. **Decidir até sábado à noite.** Primeiro sinal, de 05/11: a Bolsa do Vovoteca inverte a ordem e põe o X à frente do 1 nos dois jogos (4: X 27 x 1 25; 14: X 27 x 1 26), e o Vovô vê tendência de empate no 4. É uma diferença do tamanho de ruído e não é fonte independente. Trocar para "2X" muda P(14) em menos de 1%, mas pode reduzir a divisão do prêmio se a multidão estiver no "12".
 - **Jogo 2 também é par-moeda**, mas fica seco: não afeta o cartão.
 - **No jogo 9 o triplo é natural (B e C):** é o jogo de três vias mais aberto do concurso.
 

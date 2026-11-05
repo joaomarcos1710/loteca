@@ -1,0 +1,169 @@
+# Radar Vovoteca — Loteca 1281
+
+## Visita 2026-11-05 18:50 (BRT)
+
+**Horário da consulta:** 05/11/2026, 18h50–18h55 (BRT) = 21h50 UTC. Páginas raspadas ao vivo (Firecrawl, `maxAge: 0`); imagens baixadas com `curl` e lidas uma a uma.
+
+### 1. Posts recentes (home do Vovoteca)
+
+| Data | Título | URL |
+|---|---|---|
+| 02/11/2026 (atualizado 05/11 17h33 BRT) | 1280 MS: Placar-Rateio-Festa das feras / Bolões oficiais / 1281 Programação postada | https://vovoteca.com/2026/11/02/1280-ms-bolsa-loteca-analises-da-bolsa-planilha-desempenho-boloes-oficiais/ |
+| 31/10/2026 | Loteca 1279 FS: Placar-Rateio-Festa das feras / 1280 MS Bolsa esportiva | https://vovoteca.com/2026/10/31/loteca-1279-fsplacar-rateio-1280-ms-bolsa-esportiva/ |
+| 29/10/2026 | Loteca 1279FS: Programação-Bolsa Loteca / Bolões oficiais - Loteca 1280 programação | https://vovoteca.com/2026/10/29/loteca-1279fsprogramacao-bolsa-loteca/ |
+| 25/10/2026 | Loteca 1278 MS: Placar-Rateio / Bolões oficiais / 1279 Programação | https://vovoteca.com/2026/10/25/loteca-1278-ms-bolsa-da-loteca-show-de-informacoes-boloes-oficiais/ |
+| 24/10/2026 | LOTECA 1277 FS: Placar-Rateio / 1278: Concentração | https://vovoteca.com/2026/10/24/loteca-1277-fsplacar-rateio-1278-concentracao/ |
+
+- **Ainda não há post próprio do 1281.** O post do 1280 tem a grade do 1281 no corpo e 239 comentários no total (3 páginas: 90 + 75 + 74).
+- No corpo do post, a única imagem do 1281 é a `1281-GRADE.png`. As imagens `1281-bolsa.png`, `1281-analisando.png` e `1281-desempenho.png` **já estão no servidor** (uploads/2026/11), mas ainda não aparecem em nenhum post. Provavelmente vão para o post do 1281.
+
+### 2. O que foi lido (fato, conforme publicado pelo Vovoteca)
+
+**Grade (`1281-GRADE.png`):** todos os jogos são no domingo 08/11. Registro de quinta até **domingo 10h**. É o "55º do ano dourado 2026".
+
+| Jg | Jogo | Competição | Horário (BRT) |
+|---|---|---|---|
+| 1 | Atl. Madrid x Barcelona | La Liga 12ª | 17h |
+| 2 | Brighton x Brentford | Premier 10ª | 11h |
+| 3 | Crystal Palace x Liverpool | Premier 10ª | 11h |
+| 4 | Sunderland x Chelsea | Premier 10ª | 11h |
+| 5 | Genoa x Milan | Itália 11ª | 11h |
+| 6 | Monza x Atalanta | Itália 11ª | 11h |
+| 7 | R. Sociedad x R. Vallecano | La Liga 12ª | 12h15 |
+| 8 | Manchester United x Aston Villa | Premier 10ª | 13h30 |
+| 9 | Vasco x Palmeiras | **Copa do Brasil – volta** | 17h |
+| 10 | Inter x Como | Itália 11ª | 14h |
+| 11 | Brest x Lyon | França | 13h15 |
+| 12 | Ceará x América-MG | Série B 37ª | 19h15 |
+| 13 | Goiás x Ponte Preta | Série B 37ª | 19h15 |
+| 14 | Fiorentina x Juventus | Itália 11ª | 16h45 |
+
+**Prêmio estimado do 1281:** não está publicado no post nem nas imagens. **Não lido.**
+
+**Bolsa Esportiva (`1281-bolsa.png`, "Mercado europeu 05/11/26"):** os percentuais são as cotas médias normalizadas de forma proporcional. Conferi no jogo 1: 1/3,90, 1/4,41 e 1/1,90 dão 25,4/22,5/52,1.
+
+| Jg | Bolsa 1/X/2 (%) | Cotas médias 1 / X / 2 |
+|---|---|---|
+| 1 | 25 / 23 / 52 | 3,90 / 4,41 / 1,90 |
+| 2 | 50 / 24 / 26 | 1,98 / 4,05 / 3,80 |
+| 3 | 19 / 21 / 60 | 5,40 / 4,57 / 1,66 |
+| 4 | 25 / 27 / 48 | 3,80 / 3,82 / 2,06 |
+| 5 | 20 / 26 / 54 | 4,83 / 3,73 / 1,85 |
+| 6 | 28 / 25 / 47 | 3,50 / 4,01 / 2,10 |
+| 7 | 57 / 23 / 20 | 1,72 / 4,33 / 4,92 |
+| 8 | 46 / 24 / 30 | 2,23 / 3,94 / 3,20 |
+| 9 | 38 / 28 / 34 | 2,45 / 3,25 / 2,66 |
+| 10 | 52 / 23 / 25 | 1,91 / 4,32 / 3,94 |
+| 11 | 34 / 27 / 39 | 2,92 / 3,67 / 2,50 |
+| 12 | 56 / 23 / 21 | 1,62 / 3,50 / 5,00 |
+| 13 | 85 / 11 / 4 | 1,10 / 7,50 / 18,00 |
+| 14 | 26 / 27 / 47 | 3,72 / 3,70 / 2,10 |
+
+"Odd total" das colunas favoritas = **8.392**. Conferi: é o produto das 14 cotas dos favoritos.
+
+**Planilha Desempenho (`1281-desempenho.png`):** aproveitamento recente, mandante em casa x visitante fora. A imagem é pequena e os números foram lidos a olho, então pode haver erro de 1 dígito.
+
+| Jg | Mandante (casa, últimos jogos) | Visitante (fora) |
+|---|---|---|
+| 1 | Atl. Madrid 87% (5J: 4V-1E) | Barcelona 100% (5J: 5V) |
+| 2 | Brighton 83% (4J: 3V-1E) | Brentford 33% (4J: 4E) |
+| 3 | C. Palace 25% (4J: 1V-3D) | Liverpool 83% (4J: 3V-1E) |
+| 4 | Sunderland 33% (4J: 1V-1E-2D) | Chelsea 50% (4J: 2V-2D) |
+| 5 | Genoa 56% (6J: 3V-1E-2D) | Milan 60% (5J: 2V-3E) |
+| 6 | Monza 50% (4J: 2V-2D) | Atalanta 8% (4J: 1E-3D) |
+| 7 | R. Sociedad 67% (5J: 3V-1E-1D) | R. Vallecano 13% (5J: 2E-3D) |
+| 8 | Man. United 33% (4J: 1V-1E-2D) | Aston Villa 58% (4J: 2V-1E-1D) |
+| 9 | Vasco 47% (geral, 5J) | Palmeiras 53% (geral, 5J) |
+| 10 | Inter 100% (5J: 5V) | Como 72% (6J: 4V-1E-1D) |
+| 11 | Brest 33% (4J: 1V-1E-2D) | Lyon 33% (4J: 1V-1E-2D) |
+| 12 | Ceará 52% (18J casa) | América-MG 15% (18J fora: 2V-2E-14D) |
+| 13 | Goiás 59% (18J casa) | Ponte Preta 6% (18J fora: 1E-17D) |
+| 14 | Fiorentina 13% (5J: 2E-3D) | Juventus 47% (5J: 2V-1E-2D) |
+
+Classificação, conforme a imagem: Ponte Preta 20ª com 15 pts; América-MG 19º com 26 pts; Ceará 16º com 43 pts; Goiás 7º com 55 pts; Fiorentina 16ª com 8 pts; Monza 18º com 7 pts; Atalanta 13ª com 11 pts.
+
+**Placar do 1280** (widget do placar ao vivo no post, todos "FIM"): São Paulo 0x0 Corinthians · Athletico-PR 1x3 Vasco · Flamengo 3x1 Grêmio · Dortmund 2x1 Betis · Lens 1x9 Como · Porto 4x1 Napoli · Leipzig 2x3 Man. City · Slavia 1x2 Arsenal · Botafogo 1x0 Atlético-MG · Milan 0x2 Ferencváros · Anderlecht 2x0 Salzburg · C. Palace 1x1 Hoffenheim · R. Sociedad 1x1 Lyon · Sparta 1x3 Bournemouth.
+
+**Rateio oficial do 1280:** ainda não publicado no post. O Vovô só publicou a previsão matemática dele, não o rateio: **14 acertos: acumulado**; **13 acertos: entre 6 e 10 apostas**. Um leitor afirma que acumulou R$ 1,5 mi; isso não foi verificado.
+- Para comparação, o Vovô transcreveu nos comentários o rateio do **1279**: 5 apostas com 14 (R$ 106.901,06), 158 com 13 (R$ 690,39), arrecadação de R$ 1.983.322,00.
+- Também segundo comentário do Vovô (03/11), havia R$ 1.239.362,28 reservados para a Loteca Especial. Os próximos especiais seriam o **1284** (rateio em 23/11) e o **1285** (rateio em 30/11).
+
+### 3. Opinião do Vovô ("Analisando a Bolsa 1281 FS", `1281-analisando.png`, e comentários)
+
+> Isto é opinião de analista, não é evidência independente: o quadro é derivado das mesmas cotas da Bolsa.
+
+- **Odd final 8.392**, "moderada". Pela regra dele, odds abaixo de 10 mil indicam possibilidade de ganhadores.
+- Só **1 cota abaixo de 1,50** (Goiás) e **7 entre 1,50 e 2,00**.
+- **Jogos mais divididos, "boas indicações para triplo":** Vasco x Palmeiras (9) e Brest x Lyon (11).
+- **Favoritismo dividido:** 7 na coluna 1 e 7 na coluna 2.
+- **Maior tendência de empate, para cercar:** Vasco x Palmeiras (9), Brest x Lyon (11) e **Sunderland x Chelsea (4)**.
+- **Melhores secos:** Goiás (13), Liverpool (3), R. Sociedad (7), Ceará (12).
+- **Zebra "vista com respeito":** **Como** (jogo 10), "a sensação europeia no momento".
+- Ponte Preta a 18,00 é "quase impossível".
+- Em comentário de 03/11, o Vovô diz preferir as ligas europeias às copas, porque "ligas são mais previsíveis".
+
+### 4. Termômetro da multidão (comentários)
+
+**Base:** li as 3 páginas, 239 comentários. Quase todos tratam do 1280, com resenha, lamentos e bolões. **Só uns 12 comentários falam de jogos do 1281.**
+- A **vovoenquete do 1281** existe no site, mas o widget veio vazio na raspagem (é carregado por JavaScript) e a página de enquetes não mostra números. **Não lido.**
+- Ficou de fora uma lista de palpites de 04/11 às 14h28 que bate jogo a jogo com a grade do **1280**, não com a do 1281 (ex.: "jogo 3 coluna 1" = Flamengo; "jogo 9 coluna 1" = Botafogo).
+- **Comentário não é evidência de probabilidade.** Ninguém aparece identificado.
+
+| Jg | n coment. | 1 | X | 2 | Duplo/Triplo | Zebra citada / tom |
+|---|---|---|---|---|---|---|
+| 1 Atl. Madrid x Barça | 3 | – | – | – | – | 1 leitor diz que o jogo "vai ter surpresas"; 2 falam do possível adiamento da La Liga (ver boatos) |
+| 2 Brighton x Brentford | 0 | – | – | – | – | – |
+| 3 C. Palace x Liverpool | 1 | – | – | 1 | – | "Liverpool deve passar o trator" (Palace "horroroso" no 1280) |
+| 4 Sunderland x Chelsea | 0 | – | – | – | – | **nada da multidão.** Só o Vovô aponta tendência de empate |
+| 5 Genoa x Milan | 0 | – | – | – | – | Milan criticado pelo 0x2 no 1280, sem falar do 1281 |
+| 6 Monza x Atalanta | 0 | – | – | – | – | – |
+| 7 R. Sociedad x Rayo | 1 | – | – | – | – | só o boato do adiamento |
+| 8 Man. Utd x Villa | 0 | – | – | – | – | – |
+| 9 Vasco x Palmeiras | 4 | 2 | – | – | – | Vasco "com força total/titulares"; outro desafia "quem vai seco ou X2 no Palmeiras"; um lembra que Vasco 1x0 leva aos pênaltis |
+| 10 Inter x Como | 2 | – | – | 2 (alerta) | – | "cuidado com o Como" e "Inter que fique esperta" (após Lens 1x9 Como) |
+| 11 Brest x Lyon | 1 | – | – | – | – | só crítica à escolha do jogo |
+| 12 Ceará x América | 1 | – | – | – | – | Ceará ainda corre risco de rebaixamento (depende de Avaí x São Bernardo no sábado) |
+| 13 Goiás x Ponte | 2 | 1 (com dúvida) | – | – | – | Ponte "aprontando" (empates com Fortaleza e Atlético-GO, vitória sobre CRB); Goiás precisa vencer para a 6ª vaga |
+| 14 Fiorentina x Juventus | 1 | – | – | – | – | tom negativo sobre a Juventus ("time safado"); não indica coluna |
+
+**Leitura:** não há **concentração forte** de multidão mensurável em nenhum jogo, e a amostra é minúscula. Para os par-moeda **4 e 14**, os comentários **não trazem informação**. O critério de desempate pela "menor concentração com a multidão" (passo 6) fica sem dado até a vovoenquete do 1281 ser legível.
+
+### 5. Boatos de leitores e verificação
+
+| Jg | Boato (leitor) | Status | Fonte primária |
+|---|---|---|---|
+| 1 e 7 | La Liga pode adiar a rodada da 1ª e 2ª divisão pela morte de Jesús de Miguel (Tenerife) | **Fato: rodada da 1ª divisão MANTIDA.** LaLiga recusou o pedido da AFE e fará homenagem no minuto 9 de cada jogo. Adiamentos citados pelo El Mundo: Castellón-Eibar, Granada-Tenerife, Andorra-Mallorca e Costa Adeje Tenerife-Alavés (feminino). Nenhum jogo da grade foi afetado. Monitorar até domingo | El Mundo, 05/11 18h32 CET: https://www.elmundo.es/deportes/2026/11/05/6aeca23821efa0862d8b45a5.html · contexto: https://cadenaser.com/nacional/2026/11/03/la-rfef-suspende-la-jornada-de-futbol-de-este-3-de-noviembre-por-el-fallecimiento-de-jesus-de-miguel-cadena-ser/ |
+| 9 | Palmeiras venceu a ida por 1x0; Vasco 1x0 leva aos pênaltis | **Fato: Palmeiras 1x0 Vasco** (01/11, semifinal da Copa do Brasil, gol de Maurício; houve expulsão no jogo). **Empate classifica o Palmeiras.** A Loteca conta só os 90 min: o Vasco precisa vencer e o Palmeiras pode jogar pelo empate | ge: https://ge.globo.com/sp/futebol/copa-do-brasil/jogo/01-11-2026/palmeiras-vasco.ghtml · UOL: https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/11/01/palmeiras-x-vasco-copa-do-brasil-semifinal-ida.ghtm |
+| 9 | Vasco "com força total"; poupou titulares contra o Flamengo; Adson decisivo | **Parcialmente confirmado.** A ESPN diz que o Vasco usou time misto contra o Flamengo, poupando titulares para a ida. Adson foi titular na ida. A escalação da volta **não foi confirmada**. O Vasco também jogou na quarta (3x1 no Athletico-PR, fora): checar desgaste | ESPN: https://www.espn.com.br/futebol/copa-do-brasil/artigo/_/id/17453839/palmeiras-x-vasco-onde-assistir-ao-vivo-horario-palpite-escalacoes-jogo-copa-brasil |
+| 3 | "Zebra do Liverpool" no meio de semana | **Dúvida.** Só fontes secundárias (vídeos e redes sociais) dizem Fenerbahçe 3x2 Liverpool em 04/11. Confirmar na UEFA.com. Se for real, é jogo de quarta antes de domingo 11h: checar rotação | sem fonte primária lida |
+| 12 | Ceará pode depender do resultado do Avaí no sábado para escapar do Z-4 | **A verificar** (tabela da Série B) | – |
+
+### 6. Divergências Bolsa (05/11) x modelo
+
+**Nenhum jogo tem divergência ≥ 3 p.p.** As maiores estão nesta tabela.
+
+| Jg | Resultado | Modelo | Bolsa | Diferença (modelo − Bolsa) |
+|---|---|---|---|---|
+| 8 | 1 (Man. Utd) | 43,5 | 46 | −2,5 |
+| 8 | X | 26,1 | 24 | +2,1 |
+| 12 | 2 (América) | 18,9 | 21 | −2,1 |
+| 4 | X | 25,8 | 27 | −1,2 |
+| 9 | 1 | 36,9 | 38 | −1,1 |
+| 14 | 2 | 45,7 | 47 | −1,3 |
+
+Os demais estão a ≤ 1 p.p. Parte da diferença é só método: a Bolsa usa normalização proporcional e o modelo usa Shin. Essa convergência **não é confirmação independente**, porque a Bolsa provavelmente parte das mesmas casas que alimentam o modelo.
+
+⚠️ **Inversão nos par-moeda (relevante para a regra do gap < 2 p.p.):**
+- **Jogo 4:** modelo 1 = 26,2 > X = 25,8, mas a Bolsa dá X = 27 > 1 = 25. O Vovô também marca "tendência de empate" neste jogo.
+- **Jogo 14:** modelo 1 = 27,3 > X = 26,9, mas a Bolsa dá X = 27 > 1 = 26. As cotas da Bolsa são praticamente iguais: 3,72 e 3,70.
+- Nos dois casos a ordem entre 2º e 3º é ruído. O sinal da Vovoteca (tendência de empate no jogo 4) é **opinião registrada como fonte** (aprendizado 6 do 1280), não evidência de probabilidade.
+
+### 7. O que não deu para ler
+
+- **Prêmio estimado do 1281:** não publicado.
+- **Vovoenquete do 1281:** widget JavaScript vazio, sem números.
+- **Matriz 14 secos do 1281** (`1281-matriz.png`) e **dorminhocas**: os nomes testados (`1281-matriz.png`, `1281-MATRIZ.png`, `1281-DORMINHOCAS.png`) deram 404, ou seja, ainda não foram publicados ou têm outro nome.
+- **Rateio oficial do 1280:** não estava no post.
+- **Vídeo do Vovô (VovotecaTV):** não assistido.
+
+Próxima visita: checar o post do 1281 (bolsa atualizada, matriz, enquete) e o rateio do 1280.

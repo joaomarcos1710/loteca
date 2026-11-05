@@ -71,6 +71,9 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 - Modelos independentes: **Opta / The Analyst** (Champions).
 - Notícias BR: O Tempo, Gazeta Esportiva, CartaCapital, FogãoNet, NetVasco, ge. Europa: UEFA.com (escalações prováveis), Sports Mole, footballpredictions.com.
 - Apostas de cota fixa estão suspensas no Brasil — usar mercado internacional.
+- **Leitura obrigatória 1 dia antes do fechamento** (pedido do João, 05/11/2026): **sites-de-apostas.net** (https://www.sites-de-apostas.net/prognosticos-noticias/category/prognosticos-de-apostas) e **Arena do AZ** (https://arenadoaz.com/). São opinião de analista e prognóstico: registrar como "opinião", checar se só repetem o mercado e não contar como fonte independente.
+- **VovoEnquete** = enquete da multidão do Vovoteca, servida por `lotecaenquete.com.br/externo/enquete`. Os percentuais só aparecem para quem vota: **não votar para destravar** (contaminaria o dado que queremos medir). Os percentuais finais saem na imagem `<concurso>-PLACAR-14.png` depois dos jogos; usar para `previsao_rateio()` e para o banco.
+- Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós: serve de checagem, não de fonte independente.
 
 ## Histórico e aprendizados
 
