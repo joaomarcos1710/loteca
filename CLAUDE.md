@@ -84,7 +84,8 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
   - Ligas europeias e Brasileirão: calculado por `scripts/tabela.py` (football-data).
   - Série B e outras: **FootyStats** (`footystats.org/brazil/<time-a>-vs-<time-b>-h2h-stats`). O robots.txt permite ClaudeBot, com crawl-delay de 1 s.
   - **ogol.com.br bloqueia** acesso automatizado (403 e checagem de cookie); não contornar.
-- **🦓 Zebra de valor (volante):** resultado que a multidão (enquete) marca **≥ 10 p.p. abaixo do mercado**. Serve para rateio e par-moeda. **Não é** "zebra com evidência", que continua exigindo 2 dos 4 critérios do método.
+- **🦓 Zebra (volante) = regra do Vovoteca:** resultado com probabilidade de mercado **de 0% a 12%** (faixas: super favorito 70–100, favorito 45–69, normal 26–44, surpresa 13–25, zebra 0–12). Definida pelo João em 05/11/2026.
+- **👥↓ Pouco apostado:** a multidão (enquete) marca **≥ 10 p.p. abaixo do mercado**. É dado de rateio e par-moeda, **não é zebra**. "Zebra com evidência" (critério do método) continua exigindo 2 dos 4 sinais.
 - Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós: serve de checagem, não de fonte independente.
 
 ## Histórico e aprendizados
