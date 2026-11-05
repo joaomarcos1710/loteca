@@ -88,6 +88,7 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
 .n { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--print); text-align: center; font-variant-numeric: tabular-nums; }
 .team { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
 .team.home { text-align: right; }
+.team small .pos { font-weight: 700; color: var(--ink); }
 .team small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--muted); }
 .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .cell {
@@ -359,6 +360,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   function chips(j) {
     const out = [];
     const p = j.prob || [0, 0, 0];
+    if (j.fase && /volta|ida/i.test(j.fase)) out.push(`<span class="chip bad" title="${esc(j.fase)}">🏆 ${/volta/i.test(j.fase) ? "volta" : "ida"}${(j.fase.match(/ida: ([^·]+)/) || [])[1] ? " · ida " + esc(j.fase.match(/ida: ([^(·]+)/)[1].trim()) : ""}</span>`);
     if (moeda(p)) out.push('<span class="chip warn">par-moeda</span>');
     const zb = zebras(j);
     if (zb.length) out.push(`<span class="chip bad" title="Zebra (regra do Vovoteca): probabilidade de mercado de 0% a 12%">🦓 ${zb.map((i) => R[i]).join("·")}</span>`);
@@ -494,6 +496,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
 
     return `<div class="ficha" id="ficha-${j.n}">
       <div class="ficha-head"><h2>${esc(j.mandante)} x ${esc(j.visitante)}</h2><span class="when">${esc(j.competicao || "")} · ${esc(j.quando || "")}${j.local ? " · " + esc(j.local) : ""}</span></div>
+      ${j.pos || j.fase ? `<p class="ln" style="margin:0;font-size:14px">${j.pos ? `<b>${esc(j.mandante)}</b> ${esc(j.pos.mandante)} e <b>${esc(j.visitante)}</b> ${esc(j.pos.visitante)} no ${esc(j.pos.liga)}` : ""}${j.fase ? ` · ${esc(j.fase)}` : ""}<br><span class="meter">Classificação: ${esc(j.pos?.fonte || "")}</span></p>` : ""}
       ${j.logica ? box("Lógica do jogo", `<p>${esc(j.logica)}</p>`, j.classificacao, "logica") : ""}
       <div class="grid">
         ${box("Probabilidade por fonte", fontesBox(j) ?? oddsBody, j.fontes ? `${j.fontes.length} fontes` : [o.fonte, o.hora].filter(Boolean).join(" · "))}
@@ -545,9 +548,9 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" ${zb.includes(i) ? 'data-zebra="1"' : ""} data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span>${zb.includes(i) ? '<i class="zb" title="Zebra (regra do Vovoteca): 0% a 12%">🦓</i>' : ""}</div>`).join("");
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
-        <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
+        <span class="team home">${esc(j.mandante)}<small>${j.pos ? `<b class="pos">${esc(j.pos.mandante)}</b> · ` : ""}${esc(j.competicao || "")}</small></span>
         <div class="cellwrap"><div class="cells">${cells}</div></div>
-        <span class="team away">${esc(j.visitante)}<small>${esc(j.quando || "")}</small></span>
+        <span class="team away">${esc(j.visitante)}<small>${j.pos ? `<b class="pos">${esc(j.pos.visitante)}</b> · ` : ""}${esc(j.quando || "")}</small></span>
         <span class="tags">${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
       </div>${exp ? ficha(j) : ""}`;
     }).join("");
