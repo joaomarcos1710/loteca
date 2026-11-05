@@ -561,7 +561,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const cont = { sf: 0, fv: 0, nr: 0, su: 0, zb: 0 };
     comOdds.forEach((j) => { const f = ordem(j.prob)[0]; odd *= j.odds.v[f]; pfav *= j.prob[f]; cont[faixa(j.prob[f])]++; });
     const fmt = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-    $("#summary").innerHTML = `<span>Odd total dos favoritos: <b>${fmt(odd)}</b></span>
+    $("#summary").innerHTML = `<span title="Produto das odds sem margem dos 14 favoritos (= 1 / chance de todos vencerem). O Vovoteca mostra 8.392 porque multiplica cotas com a margem das casas.">Odd total justa dos favoritos (sem margem): <b>${fmt(1 / pfav)}</b> <span class=\"q\">· Vovoteca, com margem: 8.392</span></span>
       <span>Chance de todos os favoritos vencerem: <b>${(100 * pfav).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}%</b> (1 em ${fmt(1 / pfav)})</span>
       <span>Favoritos por faixa: <b>${cont.sf}</b> super · <b>${cont.fv}</b> favorito · <b>${cont.nr}</b> normal</span>`;
   }
