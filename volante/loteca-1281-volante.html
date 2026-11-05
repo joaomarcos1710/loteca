@@ -113,7 +113,7 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
 .summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; }
 .summary b { color: var(--ink); font-family: var(--f-data); font-variant-numeric: tabular-nums; }
 .bolsa-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
-table.bolsa { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.bolsa { width: 100%; min-width: 820px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table.bolsa th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 6px; border-bottom: 2px solid var(--print); text-align: center; }
 table.bolsa td { padding: 6px; border-top: 1px solid var(--rule); text-align: center; font-family: var(--f-data); font-size: 13px; }
 table.bolsa td.t { font-family: var(--f-display); font-size: 17px; font-weight: 600; text-align: left; }
@@ -123,6 +123,9 @@ table.bolsa td.p[data-b="sf"] { background: var(--b-sf-bg); color: var(--b-sf); 
 table.bolsa td.p[data-b="nr"] { background: var(--b-nr-bg); color: var(--b-nr); } table.bolsa td.p[data-b="su"] { background: var(--b-su-bg); color: var(--b-su); }
 table.bolsa td.p[data-b="zb"] { background: var(--b-zb-bg); color: var(--b-zb); }
 table.bolsa td.o.fav { font-weight: 600; color: var(--print); }
+table.bolsa td.mu { color: var(--muted); font-size: 12.5px; }
+table.bolsa td.mu.top { color: var(--pen); font-weight: 600; }
+table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-weight: 700; }
 table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
 .cell.lean::after {
@@ -257,7 +260,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
     <span>🦓 = zebra pela regra do Vovoteca: resultado com 0% a 12% no mercado</span>
     <span>👥↓ = pouco apostado: a multidão marca 10 p.p. ou mais abaixo do mercado (se sair, pouca gente divide o prêmio). Não é zebra.</span>
-    <span>👥 = % da multidão (enquete) em cada coluna; azul = a coluna mais marcada</span>
+    <span>Botão "Bolsa": mercado × 👥 multidão lado a lado (azul = coluna mais marcada pela multidão; ↓ = pouco apostado)</span>
     <span><i class="sw pen"></i>círculo azul = o resultado que você marcou em "Sua leitura" (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
@@ -543,7 +546,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
         <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
-        <div class="cellwrap"><div class="cells">${cells}</div>${j.multidao_pct ? `<div class="crowd" title="Multidão: ${esc(j.multidao_fonte || "")}">${j.multidao_pct.map((x) => `<span class="${x === Math.max(...j.multidao_pct) ? "hi" : ""}">👥 ${Math.round(x)}%</span>`).join("")}</div>` : ""}</div>
+        <div class="cellwrap"><div class="cells">${cells}</div></div>
         <span class="team away">${esc(j.visitante)}<small>${esc(j.quando || "")}</small></span>
         <span class="tags">${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
       </div>${exp ? ficha(j) : ""}`;
@@ -566,13 +569,15 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   function bolsa(lista) {
     const linhas = lista.map((j) => {
       const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0];
+      const c = j.multidao_pct, sb = subapostados(j);
       return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}</td>
-        ${p.map((x) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%</td>`).join("")}
+        ${p.map((x, i) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%${zebras(j).includes(i) ? " 🦓" : ""}</td>`).join("")}
         <td class="t">${esc(j.visitante)}</td>
+        ${c ? c.map((x, i) => `<td class="mu${sb.includes(i) ? " sub" : ""}${x === Math.max(...c) ? " top" : ""}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu">–</td>'}
         ${v.map((x, i) => `<td class="o ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
         <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
     }).join("");
-    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3">Odds (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3" style="color:var(--pen)">👥 Multidão (1 · X · 2)</th><th colspan="3" title="Odds de uma fonte de referência; as % ao lado são a média de 5 fontes">Odds ref. (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
   }
 
   // Interação
