@@ -40,7 +40,11 @@ Alternativas, **não cumulativas**:
 
 - Preço: **R$ 2,00 por combinação**; aposta mínima R$ 4,00 com 1 duplo (página da Caixa, 04/11/2026). A própria página tem trechos desatualizados (cita R$ 3,00 e "sábado 14h") — confirmar no app.
 - Premiação: 55% da arrecadação → **70%** para 14 acertos, **10%** para 13, **10%** acumulados para concursos final 0/5, **10%** para especiais (comunicados da Caixa). A divisão 70/15/15 que circula em sites é desatualizada.
-- Prazo varia por concurso (meio de semana: quarta 16h no 1280). Sempre confirmar.
+- Distribuição efetiva (regulamento colado por ele em 05/11/2026): **90% para 14 acertos** (70% do concurso + 10% acumulados final 0/5 + 10% especiais, quando aplicáveis) e **10% para 13**.
+- **Sem acertador de 14, o prêmio da 1ª faixa é rateado entre os de 13.** Só acumula se ninguém fizer 13. Por isso, reportar sempre P(≥13) e E[#13] além de P(14).
+- Combinações de 13 por aposta (tabela da Caixa): acertando 14, cada duplo gera 1 e cada triplo gera 2; errando 1 jogo, gera 1 se o erro foi num seco e 2 se foi num duplo. Já implementado em `scripts/loteca_model.py`.
+- Limites de estrutura (tabela de preços): máx. de duplos por nº de triplos = 0T:9 · 1T:8 · 2T:6 · 3T:5 · 4T:3 · 5T:1 · 6T:0.
+- Prazo varia por concurso (1281: até **10h de domingo 08/11/2026**) (meio de semana: quarta 16h no 1280). Sempre confirmar.
 
 ## Formato obrigatório do relatório semanal
 
