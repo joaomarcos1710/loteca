@@ -19,7 +19,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loteca_model as m  # noqa: E402
-from modelo_dc import carregar  # noqa: E402  (mesmo leitor de CSV)
+from modelo_dc import carregar, TEMPORADA  # noqa: E402  (mesmo leitor de CSV)
 
 
 def temporada_de(liga, d):
@@ -29,13 +29,29 @@ def temporada_de(liga, d):
     return dt.date(d.year if d.month >= 7 else d.year - 1, 7, 1)
 
 
+def temporada_alvo(jogos, liga, ate):
+    """Temporada oficial do jogo mais recente antes de `ate` (coluna Season / arquivo)."""
+    ant = [j for j in jogos if j[0] < ate]
+    if not ant:
+        return None
+    d, h, a = ant[-1][0], ant[-1][1], ant[-1][2]
+    return TEMPORADA.get((liga, d, h, a))
+
+
 def tabela(jogos, liga, ate):
-    """Classificação com jogos da temporada anteriores a `ate`."""
+    """Classificação com jogos da temporada OFICIAL (não por data) anteriores a `ate`.
+    Corrige temporadas que atravessam o ano civil (ex.: Brasileirão 2020 jogado em 2021)."""
+    alvo = temporada_alvo(jogos, liga, ate)
     ini = temporada_de(liga, ate)
     t = defaultdict(lambda: {"J": 0, "V": 0, "E": 0, "D": 0, "GP": 0, "GC": 0, "ult": [],
                              "casa": [0, 0, 0, 0, 0], "fora": [0, 0, 0, 0, 0]})
     for d, h, a, gh, ga, _ in jogos:
-        if not (ini <= d < ate):
+        if d >= ate:
+            continue
+        if alvo is not None:
+            if TEMPORADA.get((liga, d, h, a)) != alvo:
+                continue
+        elif d < ini:
             continue
         for time_, gp, gc, lado in ((h, gh, ga, "casa"), (a, ga, gh, "fora")):
             r = "V" if gp > gc else ("E" if gp == gc else "D")

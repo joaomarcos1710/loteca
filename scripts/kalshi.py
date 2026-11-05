@@ -23,6 +23,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from zoneinfo import ZoneInfo
+
+BRT = ZoneInfo("America/Sao_Paulo")
 
 API = "https://api.elections.kalshi.com/trade-api/v2"
 UA = "loteca-analise/1.0 (uso pessoal)"
@@ -91,7 +94,7 @@ def coletar(data):
             s = sum(p)
             spread = max((res[k][1] or 0) for k in res)
             linhas.append({
-                "coleta": dt.datetime.now().isoformat(timespec="minutes"), "competicao": comp,
+                "coleta": dt.datetime.now(BRT).isoformat(timespec="minutes"), "competicao": comp,
                 "evento": ev.get("event_ticker"), "inicio_brt": t.strftime("%d/%m %H:%M"),
                 "mandante": times[0], "visitante": times[1],
                 "p1": round(100 * p[0] / s, 1), "pX": round(100 * p[1] / s, 1), "p2": round(100 * p[2] / s, 1),
@@ -108,7 +111,7 @@ def main():
         print("Nenhum jogo encontrado nessa data.")
         return
     os.makedirs(DIR, exist_ok=True)
-    arq = os.path.join(DIR, f"kalshi_{dt.datetime.now().strftime('%Y-%m-%d_%H%M')}.csv")
+    arq = os.path.join(DIR, f"kalshi_{dt.datetime.now(BRT).strftime('%Y-%m-%d_%H%M')}_BRT.csv")
     with open(arq, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(linhas[0]))
         w.writeheader()

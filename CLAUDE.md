@@ -29,7 +29,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 - Nunca recomendar estrutura **dominada** (existe outra mais barata com P(14) maior). No 1281, por exemplo, 6 duplos (R$ 128) é dominada por 1 duplo + 3 triplos (R$ 108).
 - P(14) por real **cai** conforme o custo sobe. Gastar mais compra chance absoluta, não eficiência. O valor esperado é negativo em todas as estruturas.
 - Nunca passar de **R$ 600 por concurso** sem autorização expressa.
-- No volante simples, nada entre R$ 486 e R$ 600 vale a pena: 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor custa R$ 972. Gastar acima de R$ 486 só faz sentido com **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
+- No 1281, entre R$ 486 e R$ 600 as estruturas 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor que 5T é **2D+4T (R$ 648)**, acima do teto. Isso **depende das probabilidades de cada concurso**: rodar `fronteira.py` sempre. Outra opção acima de R$ 486 são **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
 ## Regras oficiais (confirmar a cada concurso)
@@ -63,8 +63,8 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 
 - `scripts/historico.py`: histórico oficial da Loteca (API da Caixa `servicebus2.caixa.gov.br/portaldeloterias/api/loteca/<n>`), gravado em `dados/historico_loteca.csv`. `scripts/analise_historico.py` resume esse histórico.
 - `scripts/dados_fd.py`: resultados e odds de football-data.co.uk, gravados em `dados/fd/` (fora do git).
-- `scripts/calibrar_mercado.py`: com 10.877 jogos, **Shin ≈ potência ≈ proporcional**. O empate ×1,15 superestima o X e serve só como estresse.
-- `scripts/modelo_dc.py`: Dixon-Coles **perde para o mercado** (skill −10%) e **não serve** como critério de zebra.
+- `scripts/calibrar_mercado.py`: com 19.832 jogos, **Shin ≈ potência ≈ proporcional**. O empate ×1,15 superestima o X e serve só como estresse. Favorito bem calibrado (sem viés nos fortes).
+- `scripts/modelo_dc.py`: Dixon-Coles **perde para o mercado** (skill −4,35%) e **não serve** como critério de zebra.
 - Detalhes em `metodologia/estudos-2026-11-05.md`.
 - Preço histórico: R$ 2,00 desde 09/07/2025; ≈ R$ 1,50 antes (reajuste de 33,4%).
 - Repositórios externos avaliados (12): úteis só o endpoint da Caixa (cx_loteria, MIT) e ideias de métricas. Descartados: smartbetsAPI (contorna bloqueio, inseguro) e os demais (mortos ou irrelevantes).
@@ -100,7 +100,7 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 | 1279 | 2T + 4D (R$ 288) | 8 | sem relatório prévio |
 | 1280 | 2T + 4D (R$ 288) | **12** | 9/9 na quarta; caiu em Milan (0x2) e R. Sociedad (1x1) |
 
-Calibração 1280: mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
+Calibração 1280 (de sessão anterior; **não reproduzível pelo banco**, porque os arquivos de cartões e apurações de 1275–1280 não estão no repositório): mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
 
 Aprendizados do 1280 (ver `apuracoes/loteca-1280-apuracao.md`):
 1. Aplicar sempre a regra do par-moeda (gap < 2 p.p.).

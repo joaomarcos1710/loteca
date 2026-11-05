@@ -89,8 +89,8 @@ def linhas(d: dict) -> list[dict]:
             "visitante": j["nomeEquipeDois"].strip(),
             "uf_pais_visitante": j.get("siglaUFDois") or j.get("siglaPaisDois"),
             "gols_mandante": g1, "gols_visitante": g2, "placar": f"{g1}x{g2}",
-            # ATENÇÃO: jogo cancelado/adiado tem resultado por sorteio da Caixa;
-            # ainda não vimos um caso real — conferir campos 'icSorteioResultado'/'resultado'.
+            # Jogo cancelado/adiado tem resultado por SORTEIO da Caixa: icSorteioResultado=1
+            # (119 casos no histórico até o 1279; o placar desses jogos é sintético).
             "resultado": j.get("resultado") or resultado(g1, g2),
             "ic_sorteio": j.get("icSorteioResultado"),
         })

@@ -1,3 +1,52 @@
+# ⚠️ Loteca 1281: relatório, versão 2 (06/11/2026, madrugada)
+
+**A versão 1, logo abaixo, está SUPERADA** nas seções B, D, E e F. Naquela versão, a base vinha de uma fonte por jogo; agora é a **média de 4 fontes** (Kalshi, SportyTrader/SportPesa, bet365 e Bolsa Vovoteca). O otimizador também passou a escolher o cartão por **maximin**, como manda o método. Os números abaixo vêm de `scripts/loteca_1281.py` e de `scripts/fronteira.py 1281`.
+
+## Probabilidades atuais (média das fontes, sem margem) e multidão (VovoEnquete 980 + Guia 156)
+| # | Jogo | 1 | X | 2 | Multidão 1/X/2 |
+|---|---|---|---|---|---|
+| 1 | Atlético de Madrid x Barcelona | 25.4 | 21.9 | 52.7 | 19/23/58 |
+| 2 | Brighton x Brentford | 50.1 | 24.4 | 25.5 | 62/28/10 |
+| 3 | Crystal Palace x Liverpool | 17.6 | 21.8 | 60.6 | 17/20/62 |
+| 4 | Sunderland x Chelsea | 25.7 | 25.9 | 48.4 | 13/17/70 |
+| 5 | Genoa x Milan | 20.1 | 26.3 | 53.6 | 17/24/59 |
+| 6 | Monza x Atalanta | 28.1 | 25.0 | 46.9 | 19/32/49 |
+| 7 | Real Sociedad x Rayo Vallecano | 57.8 | 22.3 | 19.9 | 76/18/6 |
+| 8 | Manchester United x Aston Villa | 44.3 | 25.4 | 30.3 | 56/25/19 |
+| 9 | Vasco x Palmeiras | 37.1 | 27.9 | 35.1 | 27/30/44 |
+| 10 | Inter x Como | 51.2 | 22.6 | 26.1 | 47/27/26 |
+| 11 | Brest x Lyon | 33.8 | 27.1 | 39.2 | 19/31/50 |
+| 12 | Ceará x América-MG | 57.6 | 24.4 | 18.0 | 74/19/8 |
+| 13 | Goiás x Ponte Preta | 86.7 | 9.9 | 3.5 | 84/12/4 |
+| 14 | Fiorentina x Juventus | 26.9 | 26.6 | 46.5 | 21/33/46 |
+
+## Fronteira até R$ 600 (sem as dominadas; a estrutura será decidida junto com o João perto do fechamento)
+| Estrutura | Custo | P(14) | 1 em | Pior cenário | P(≥13) | Cartão (maximin) |
+|---|---|---|---|---|---|---|
+| 0D3T | R$ 54 | 0.127% | 786 | 0.063% | 1.33% | 9T 11T 14T |
+| 5D0T | R$ 64 | 0.132% | 755 | 0.072% | 1.30% | 6D 8D 9D 11D 14D |
+| 2D2T | R$ 72 | 0.149% | 669 | 0.081% | 1.49% | 6D 9T 11T 14D |
+| 4D1T | R$ 96 | 0.184% | 545 | 0.099% | 1.74% | 6D 8D 9T 11D 14D |
+| 1D3T | R$ 108 | 0.204% | 491 | 0.110% | 1.96% | 6D 9T 11T 14T |
+| 3D2T | R$ 144 | 0.252% | 397 | 0.135% | 2.29% | 6D 8D 9T 11T 14D |
+| 0D4T | R$ 162 | 0.271% | 368 | 0.146% | 2.53% | 6T 9T 11T 14T |
+| 5D1T | R$ 192 | 0.274% | 365 | 0.161% | 2.40% | 4T 6D 8D 9D 11D 14D |
+| 2D3T | R$ 216 | 0.343% | 291 | 0.184% | 2.99% | 6D 8D 9T 11T 14T |
+| 4D2T | R$ 288 | 0.379% | 264 | 0.222% | 3.18% | 4T 6D 8D 9T 11D 14D |
+| 1D4T | R$ 324 | 0.460% | 217 | 0.247% | 3.86% | 6D 8T 9T 11T 14T |
+| 3D3T | R$ 432 | 0.520% | 192 | 0.303% | 4.17% | 4T 6D 8D 9T 11T 14D |
+| 0D5T | R$ 486 | 0.613% | 163 | 0.330% | 4.94% | 6T 8T 9T 11T 14T |
+
+Dominadas (há opção mais barata com P(14) maior): 6D0T, 7D0T, 6D1T, 8D0T, 5D2T
+
+**Correções desta versão:**
+- A antiga "checagem com o Kalshi" era circular, porque o Kalshi já entra na média. Agora cada fonte é comparada com a média das outras: **nenhuma se afasta 3 p.p. ou mais em nenhum jogo**.
+- O horário do Kalshi é **19h21 de Brasília** (22h21 UTC). As notícias de Rodri, Saldivia e do Liverpool saíram antes desse horário e seguem precificadas (AJ = 0).
+- A afirmação "favoritos fortes são subestimados" foi retirada (ver `metodologia/estudos-2026-11-05.md`).
+- As seções do Professor e do Advogado do Azarão estão em `radares/loteca-1281-professor.md` e no volante.
+
+---
+
 # Loteca 1281 — Relatório pré-concurso
 
 **Versão 1:** 05/11/2026, por volta de 19h (horário de Brasília). As odds são de 05/11, entre 12h e 18h30 (Brasília).

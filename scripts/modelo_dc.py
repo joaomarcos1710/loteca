@@ -60,8 +60,12 @@ def _odd(x):
         return None
 
 
+TEMPORADA = {}  # (liga, data, casa, fora) -> temporada (coluna Season do BRA.csv ou prefixo do arquivo, ex.: "2526")
+
+
 def carregar(liga):
-    """Lista de jogos (data, casa, fora, gc, gf, odds_fech|None) de uma liga."""
+    """Lista de jogos (data, casa, fora, gc, gf, odds_fech|None) de uma liga.
+    Preenche TEMPORADA com a temporada oficial de cada jogo."""
     js = []
     arqs = [os.path.join(DIR, "BRA.csv")] if liga == "BRA" else sorted(glob.glob(os.path.join(DIR, f"*_{liga}.csv")))
     for arq in arqs:
@@ -74,6 +78,7 @@ def carregar(liga):
                     continue
                 o = [_odd(r.get("AvgCH")), _odd(r.get("AvgCD")), _odd(r.get("AvgCA"))]
                 js.append((d, h, a, int(float(gh)), int(float(ga)), None if None in o else o))
+                TEMPORADA[(liga, d, h, a)] = (r.get("Season") or "").strip() if liga == "BRA" else os.path.basename(arq).split("_")[0]
     js.sort(key=lambda x: x[0])
     return js
 

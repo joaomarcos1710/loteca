@@ -42,8 +42,17 @@ def carregar(desde=1):
     return dict(sorted(concursos.items()))
 
 
+UFS = {"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR",
+       "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"}
+
+
+def sorteado(j):
+    return str(j.get("ic_sorteio", "")).strip() in ("1", "True", "true")
+
+
 def taxas(jogos):
-    c = Counter(j["resultado"] for j in jogos if j["resultado"] in ("1", "X", "2"))
+    """Taxas 1/X/2 de jogos realmente disputados (exclui resultado por sorteio da Caixa)."""
+    c = Counter(j["resultado"] for j in jogos if j["resultado"] in ("1", "X", "2") and not sorteado(j))
     n = sum(c.values()) or 1
     return n, [c["1"] / n, c["X"] / n, c["2"] / n]
 
@@ -72,7 +81,9 @@ def main():
         if js:
             n, t = taxas(js)
             print(f"   {ini:>4}–{ini + 199:<5}       n={n:>6} | {pct(t[0])} {pct(t[1])} {pct(t[2])}")
-    br = [j for j in todos if len(j["uf_pais_mandante"] or "") == 2 and len(j["uf_pais_visitante"] or "") == 2]
+    sor = sum(sorteado(j) for j in todos)
+    print(f"   (excluídos {sor} jogos com resultado por sorteio da Caixa)")
+    br = [j for j in todos if (j["uf_pais_mandante"] or "") in UFS and (j["uf_pais_visitante"] or "") in UFS]
     ex = [j for j in todos if j not in br]
     for nome, js in (("brasileiros (UF)", br), ("com estrangeiro", ex)):
         if js:
@@ -83,7 +94,8 @@ def main():
     print(f"   últimos 100      n={n:>6} | {pct(t[0])} {pct(t[1])} {pct(t[2])}")
 
     # 2. Distribuição por concurso
-    print("\n2) Por concurso (média e faixa de 80% central)")
+    incompletos = [c for c, l in C.items() if len(l) != 14]
+    print(f"\n2) Por concurso (média e faixa de 80% central; {len(incompletos)} concursos sem 14 jogos ficam de fora: {incompletos})")
     for r, nome in (("1", "vitórias do mandante"), ("X", "empates"), ("2", "vitórias do visitante")):
         xs = sorted(sum(j["resultado"] == r for j in l) for l in C.values() if len(l) == 14)
         if xs:

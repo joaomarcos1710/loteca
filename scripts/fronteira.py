@@ -1,14 +1,15 @@
 """
 Fronteira de estruturas: TODAS as combinações de duplos (D) e triplos (T) com
-custo até o teto (padrão R$ 486 = 5 triplos), cada uma com o melhor cartão.
+custo até o teto (padrão R$ 600), cada uma com o melhor cartão.
 
 Para cada estrutura (D, T):
-  - cartão ótimo no cenário base, por programação dinâmica exata (P(14) é um
-    produto, então maximizar a soma dos logs das coberturas é exato);
+  - cartão escolhido por MAXIMIN entre os cenários (critério do método:
+    melhor pior-cenário; desempate pelo P(14) base). Com --base, usa o cartão
+    ótimo só no cenário base (programação dinâmica exata, mais rápido);
   - P(14), P(>=13), E[#13] no base e P(14) no pior cenário (sensibilidade);
   - custo, P(14) por R$ 100 e custo marginal de cada ponto de P(14).
 
-Uso: python3 scripts/fronteira.py 1281 [--teto 486]
+Uso: python3 scripts/fronteira.py 1281 [--teto 600] [--base]
 """
 
 from __future__ import annotations
@@ -67,6 +68,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("concurso", type=int)
     ap.add_argument("--teto", type=float, default=600)
+    ap.add_argument("--base", action="store_true", help="cartão ótimo só no cenário base (DP), em vez de maximin")
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
     cens = L.cenarios() if hasattr(L, "cenarios") else m.cenarios(L.ODDS, L.AJ)
@@ -74,24 +76,32 @@ def main():
     par = getattr(L, "PAR", {})
     linhas = []
     for D, T, comb in estruturas(a.teto):
-        tipos, covs = melhor_cartao(base, D, T, par)
+        if a.base:
+            tipos, covs = melhor_cartao(base, D, T, par)
+        else:
+            r = m.otimizar(cens, D, T, par, top=1)[0]
+            tipos = r.tipos
+            covs = [m.cobertura(base[i], tipos[i], par.get(i + 1)) for i in range(len(base))]
         mt = m.metricas_cartao(base, covs)
         pior = min(math.prod(sum(p[k] for k in cv) for p, cv in zip(ps, covs)) for ps in cens.values())
         custo = comb * m.PRECO
         cart = " ".join(f"{i + 1}{t}" for i, t in enumerate(tipos) if t != "S")
         linhas.append((D, T, comb, custo, mt["P14"], pior, mt["P>=13"], mt["E13"], cart))
 
-    print(f"Concurso {a.concurso} — todas as estruturas até R$ {a.teto:.0f} (cartão ótimo no cenário base)\n")
+    crit = "cartão ótimo no cenário base" if a.base else "cartão por maximin entre cenários"
+    print(f"Concurso {a.concurso} — todas as estruturas até R$ {a.teto:.0f} ({crit})\n")
     print(f"{'D':>2} {'T':>2} {'comb':>5} {'custo':>8} {'P(14)':>8} {'1 em':>7} {'pior':>7} {'P(>=13)':>8} "
           f"{'P14/R$100':>10} {'R$ por +0,1pp':>13}  cartão")
-    ant = None
+    dom_set = {(l[0], l[1]) for l in linhas if any(o[3] <= l[3] and o[4] > l[4] for o in linhas if o is not l)}
+    ant = None  # última estrutura NÃO dominada (para o custo marginal)
     for D, T, comb, custo, p14, pior, pge, e13, cart in linhas:
         marg = ""
-        if ant and p14 > ant[1]:
+        if ant and p14 > ant[1] and (D, T) not in dom_set:
             marg = f"{(custo - ant[0]) / ((p14 - ant[1]) * 1000):13.0f}"
         print(f"{D:>2} {T:>2} {comb:>5} {custo:8.0f} {100 * p14:7.3f}% {1 / p14:7.0f} {100 * pior:6.3f}% "
               f"{100 * pge:7.2f}% {100 * p14 / custo * 100:10.4f} {marg:>13}  {cart}")
-        ant = (custo, p14)
+        if (D, T) not in dom_set:
+            ant = (custo, p14)
 
     # Estruturas dominadas: existe outra mais barata (ou igual) com P(14) maior ou igual
     dom = [l for l in linhas if any(o[3] <= l[3] and o[4] > l[4] for o in linhas if o is not l)]

@@ -260,7 +260,7 @@ def brier(probs, resultados):
 ESTRATEGIAS = {
     "A": {"duplos": 6, "triplos": 0, "desc": "6 duplos (64 comb., R$ 128)"},
     "B": {"duplos": 0, "triplos": 5, "desc": "5 triplos (243 comb., R$ 486)"},
-    "C": {"duplos": 4, "triplos": 2, "desc": "2 triplos + 4 duplos (144 comb., R$ 288) — NÃO oficializada"},
+    "C": {"duplos": 4, "triplos": 2, "desc": "2 triplos + 4 duplos (144 comb., R$ 288) — referência antiga; hoje vale qualquer estrutura até R$ 600"},
 }
 PRECO = 2.00
 
@@ -289,7 +289,7 @@ def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=(
     print("=" * 96)
     print("PROBABILIDADES (cenário base = Shin + ajustes)")
     print("=" * 96)
-    print(f"{'#':>2}  {'Jogo':<34} {'Odds 1/X/2':<20} {'p1':>6} {'pX':>6} {'p2':>6}  classificação / alertas")
+    print(f"{'#':>2}  {'Jogo':<34} {'Odds ref. 1/X/2':<20} {'p1':>6} {'pX':>6} {'p2':>6}  classificação / alertas")
     for i, (j, o, p) in enumerate(zip(jogos, odds, base), 1):
         al = []
         if par_moeda(p):
@@ -300,7 +300,7 @@ def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=(
         print(f"{i:>2}  {j:<34} {o_txt:<20} {pct(p[0])} {pct(p[1])} {pct(p[2])}  {classificar(p)}"
               + (f"  [{'; '.join(al)}]" if al else ""))
     over = [sum(1 / x for x in o) - 1 for o in odds]
-    print(f"\nMargem média das odds: {100 * sum(over) / len(over):.1f}%")
+    print(f"\nMargem média das odds de referência (1 fonte por jogo; a base usa a média das fontes): {100 * sum(over) / len(over):.1f}%")
     if motivos_aj:
         print("\nAjustes registrados:")
         for k, v in motivos_aj.items():
@@ -355,7 +355,8 @@ def previsao_rateio(pct_multidao_no_resultado, combinacoes_totais):
     Conferido no 1280: enquete (2.300 votos) + arrecadação ~R$ 1,5 mi
     -> E[14] = 0,17 (acumula) e E[13] = 8,4, batendo com "acumulado / 6 a 10" do Vovô.
     """
-    w = list(pct_multidao_no_resultado)
+    # Piso de 0,1% evita divisão por zero quando a enquete não teve nenhum voto no resultado.
+    w = [max(float(x), 0.001) for x in pct_multidao_no_resultado]
     p14 = math.prod(w)
     p13 = sum(p14 / w[i] * (1 - w[i]) for i in range(len(w)))
     return {"P14_aposta": p14, "P13_aposta": p13,
@@ -387,6 +388,8 @@ def consenso(fontes, n_jogos=14, metodo="shin"):
     for j in range(1, n_jogos + 1):
         ps = [(f["nome"], probs_fonte(f, j, metodo)) for f in fontes]
         ps = [(nm, p) for nm, p in ps if p]
+        if not ps:
+            raise ValueError(f"jogo {j}: nenhuma fonte de mercado com dados")
         media = [sum(p[k] for _, p in ps) / len(ps) for k in range(3)]
         disp = [max(p[k] for _, p in ps) - min(p[k] for _, p in ps) for k in range(3)]
         out.append((media, disp, ps))
@@ -405,3 +408,22 @@ def cenarios_consenso(fontes, aj_por_jogo, n_jogos=14):
         "empate x1,15": [empate_x(p) for p in base],
         "encolhido 20%": [encolher(p) for p in base],
     }
+
+
+
+def comparar_fontes(fontes, n_jogos=14, metodo="shin", limite=0.03):
+    """Cada fonte contra a média das OUTRAS (deixa ela de fora). Devolve
+    [(jogo, fonte, diff[3])] só onde |diff| ≥ limite em algum resultado."""
+    alertas = []
+    for j in range(1, n_jogos + 1):
+        ps = [(f["nome"], probs_fonte(f, j, metodo)) for f in fontes]
+        ps = [(nm, p) for nm, p in ps if p]
+        if len(ps) < 2:
+            continue
+        for nm, p in ps:
+            outras = [q for n2, q in ps if n2 != nm]
+            med = [sum(q[k] for q in outras) / len(outras) for k in range(3)]
+            d = [p[k] - med[k] for k in range(3)]
+            if max(abs(x) for x in d) >= limite:
+                alertas.append((j, nm, d))
+    return alertas

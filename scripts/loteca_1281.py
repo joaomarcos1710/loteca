@@ -4,7 +4,8 @@ Loteca 1281 — domingo 08/11/2026. Prazo: 10h de 08/11 (Caixa).
 Odds coletadas em 05/11/2026 (detalhes e links em relatorios/loteca-1281-relatorio.md):
   Jogos 1–7 : média de 13 casas no SportyTrader (jogo 6: 12 casas, 22bet excluída).
   Jogos 8–14: SportPesa (casa única, três vias).
-  Checagem: Kalshi (jogos 1–7), Oddspedia (melhores odds, 8–14).
+  Base do modelo: MÉDIA das fontes em FONTES (Kalshi, SportyTrader/SportPesa, bet365, Bolsa Vovoteca).
+  Checagem: cada fonte contra a média das outras (checar_fontes).
 
 Premissa: jogos independentes. Base = Shin + AJ.
 """
@@ -65,7 +66,7 @@ KALSHI = {
 # Vovoteca é média de casas). A média reduz o ruído de uma fonte isolada.
 # ---------------------------------------------------------------------------
 FONTES = [
-    {"nome": "Kalshi", "hora": "05/11 22h21", "tipo": "prob", "dados": {
+    {"nome": "Kalshi", "hora": "05/11 19h21 BRT (22h21 UTC)", "tipo": "prob", "dados": {
         1: (25.4, 21.4, 53.2), 2: (49.7, 24.6, 25.6), 3: (16.4, 22.4, 61.2), 4: (25.9, 25.9, 48.2),
         5: (19.6, 26.6, 53.8), 6: (29.0, 24.5, 46.5), 7: (57.2, 22.4, 20.4), 8: (44.7, 24.6, 30.7),
         9: (36.2, 28.6, 35.2), 10: (51.2, 22.4, 26.4), 11: (34.0, 27.5, 38.5), 12: (58.1, 23.7, 18.2),
@@ -113,8 +114,10 @@ TAGS = {
 ENQUETES = [
     {"nome": "VovoEnquete", "n": 980, "hora": "05/11 (print do João)", "dados": {
         1: (19.18, 23.27, 57.55), 2: (62.14, 28.47, 9.39), 3: (17.35, 20.82, 61.84), 4: (12.96, 17.45, 69.59),
-        5: (16.75, 25.00, 57.35), 6: (19.08, 32.04, 48.88), 7: (74.80, 19.69, 5.51), 8: (55.10, 26.33, 18.57),
-        9: (27.86, 29.32, 42.96), 10: (47.35, 27.55, 25.10), 11: (19.39, 31.73, 48.88), 12: (72.45, 19.80, 7.76),
+        5: (17.65, 25.00, 57.35),  # print dizia 16,75: soma 99,10; com 980 votos só 17,65 fecha — confirmar
+        6: (19.08, 32.04, 48.88), 7: (74.80, 19.69, 5.51), 8: (55.10, 26.33, 18.57),
+        9: (27.86, 29.18, 42.96),  # print dizia 29,32: soma 100,14; 29,18 = 286 votos — confirmar
+        10: (47.35, 27.55, 25.10), 11: (19.39, 31.73, 48.88), 12: (72.45, 19.80, 7.76),
         13: (82.35, 13.78, 3.88), 14: (21.63, 33.27, 45.10)}},
     {"nome": "Guia da Loteria", "n": 156, "hora": "05/11 19h35", "dados": {
         1: (19.0, 20.3, 60.8), 2: (61.5, 24.3, 14.2), 3: (17.6, 16.9, 65.5), 4: (11.4, 12.8, 75.8),
@@ -125,6 +128,12 @@ ENQUETES = [
 
 
 def _multidao():
+    # Trava: cada enquete precisa ter os 14 jogos e cada linha somar ~100%.
+    for e in ENQUETES:
+        faltam = sorted(set(range(1, 15)) - set(e["dados"]))
+        assert not faltam, f"enquete {e['nome']} sem os jogos {faltam}"
+        for j, v in e["dados"].items():
+            assert abs(sum(v) - 100) < 0.6, f"enquete {e['nome']}, jogo {j}: soma {sum(v):.2f}"
     out = {}
     for j in range(1, 15):
         tot = [0.0, 0.0, 0.0]; n = 0
@@ -148,13 +157,16 @@ COMP = {1: "LaLiga", 2: "Premier", 3: "Premier", 4: "Premier", 5: "Serie A", 6: 
         12: "Série B", 13: "Série B", 14: "Serie A"}
 
 
-def checar_kalshi(cens):
-    base = cens["base (Shin+AJ)"]
-    print("\nChecagem com Kalshi (diferença em p.p., alerta se ≥ 3):")
-    for j, k in KALSHI.items():
-        d = [100 * base[j - 1][i] - k[i] for i in range(3)]
-        al = "  <-- divergência" if max(abs(x) for x in d) >= 3 else ""
-        print(f"  jogo {j:>2}: " + " ".join(f"{m.RES[i]} {d[i]:+5.1f}" for i in range(3)) + al)
+def checar_fontes():
+    """Cada fonte contra a média das OUTRAS, nos 14 jogos (alerta se ≥ 3 p.p.).
+    Substitui a antiga checagem com o Kalshi, que era circular (o Kalshi já entra na média)."""
+    al = m.comparar_fontes(FONTES)
+    print("\nCada fonte x média das outras (alerta se ≥ 3 p.p.):")
+    if not al:
+        print("  nenhuma fonte se afasta 3 p.p. ou mais das demais em nenhum jogo")
+    for j, nm, d in al:
+        print(f"  jogo {j:>2} · {nm}: " + " ".join(f"{m.RES[i]} {100 * d[i]:+5.1f}" for i in range(3)))
+    return al
 
 
 if __name__ == "__main__":
@@ -163,12 +175,15 @@ if __name__ == "__main__":
     for j, (med, disp, ps) in enumerate(m.consenso(FONTES), 1):
         alerta = "  <-- fontes discordam ≥ 3 p.p." if max(disp) >= 0.03 else ""
         print(f"  {j:>2} média {' / '.join(f'{100 * x:4.1f}' for x in med)} | dispersão {' / '.join(f'{100 * x:3.1f}' for x in disp)} | n={len(ps)}{alerta}")
-    checar_kalshi(cens)
+    checar_fontes()
     if "--registrar" in sys.argv:
+        base = cens["base (Shin+AJ)"]
+        # No banco, odd* = odds JUSTAS do consenso (1/p), coerentes com mkt*/mod* (média das fontes).
+        odds_justas = [[round(1 / x, 3) for x in p] for p in base]
         info = {i: {"data": "2026-11-08", "competicao": COMP[i], "tags": TAGS[i],
-                    "fonte_odds": "SportyTrader média" if i <= 7 else "SportPesa",
-                    "hora_odds": "2026-11-05",
+                    "fonte_odds": "consenso: " + " + ".join(f["nome"] for f in FONTES if i in f["dados"]) + " (odds justas = 1/p)",
+                    "hora_odds": "2026-11-05 (Kalshi 19h21 BRT)",
                     "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
                 for i in range(1, 15)}
-        banco.registrar_previsoes(N, JOGOS, ODDS, cens, AJ, MOTIVOS_AJ, info)
+        banco.registrar_previsoes(N, JOGOS, odds_justas, cens, AJ, MOTIVOS_AJ, info)
         print(f"\nPrevisões do {N} gravadas em dados/jogos.csv")
