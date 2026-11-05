@@ -194,6 +194,16 @@ table.h2h td.dt { font: 12px var(--f-data); color: var(--muted); white-space: no
 table.h2h td.hm { text-align: right; } table.h2h td.sc { text-align: center; font: 700 13.5px var(--f-data); white-space: nowrap; }
 table.h2h td.cp { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .h2h-wrap { overflow-x: auto; }
+.mapa { border-color: var(--pen); background: color-mix(in srgb, var(--pen) 4%, var(--sheet)); }
+.mapa h3 { color: var(--pen); }
+.mapa .passo { display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: start; }
+.mapa .passo .ic { font-size: 18px; line-height: 1.3; }
+.mapa .passo b { font-family: var(--f-display); font-size: 15px; letter-spacing: .02em; }
+.mapa .gal { display: grid; gap: 3px; margin-top: 2px; }
+.mapa .fruto { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mapa .cob { font: 700 13px var(--f-data); background: var(--pen); color: var(--sheet); border-radius: 4px; padding: 2px 8px; }
+.mapa .pri { font: 600 12px var(--f-data); color: var(--muted); }
+.mapa .alerta { font-weight: 600; }
 .src { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; border-top: 1px dashed var(--rule); padding-top: 5px; }
 .st { font: 600 10px var(--f-data); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
 .st.fora, .st.suspenso { background: var(--bad-soft); color: var(--bad); }
@@ -496,6 +506,22 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       <p class="meter">${maxd >= 0.03 ? "⚠️ As fontes discordam 3 p.p. ou mais: sinal de notícia ou mercado pouco líquido." : "As fontes concordam (diferença menor que 3 p.p.)."} Odds sem margem (Shin); Kalshi já vem em %. As fontes não são totalmente independentes: casas copiam umas às outras.</p>`;
   }
 
+  function mapaBox(mp) {
+    if (!mp) return "";
+    const g = mp.galhos || {};
+    const lis = (x) => (Array.isArray(x) ? x : [x]).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+    const f = mp.fruto || {};
+    return `<section class="box mapa"><h3><span>🗺️ Mapa de caminhos</span><span class="src">skill mapeador-caminhos</span></h3>
+      ${mp.alerta ? `<p class="alerta">⚡ ${esc(mp.alerta)}</p>` : ""}
+      <div class="passo"><span class="ic">🌳</span><div><b>Tronco</b> · ${esc(mp.tronco || "")}</div></div>
+      <div class="passo"><span class="ic">🌿</span><div><b>Galhos</b><div class="gal">
+        ${g.A ? `<span><b>A</b> · confirma: ${esc(g.A)}</span>` : ""}${g.B ? `<span><b>B</b> · desgaste: ${esc(g.B)}</span>` : ""}${g.C ? `<span><b>C</b> · necessidade: ${esc(g.C)}</span>` : ""}</div></div></div>
+      <div class="passo"><span class="ic">🪱</span><div><b>Raízes</b><ul class="lst">${lis(mp.raizes)}</ul></div></div>
+      <div class="passo"><span class="ic">🍎</span><div><b>Fruto</b><div class="fruto"><span class="cob">${esc(f.cobertura || "")}</span>${f.prioridade ? `<span class="pri">prioridade de cobertura ${f.prioridade}/14</span>` : ""}</div><p class="ln">${esc(f.porque || "")}</p></div></div>
+      <p class="src">Roteiro do João aplicado por um agente sobre os dados da ficha. É análise (estimativa e opinião), não muda as probabilidades. A estrutura do cartão é decidida junto, perto do fechamento.</p>
+    </section>`;
+  }
+
   function box(titulo, corpo, src, extra = "") {
     return `<section class="box ${extra}"><h3><span>${titulo}</span>${src ? `<span class="src">${esc(src)}</span>` : ""}</h3>${corpo}</section>`;
   }
@@ -517,6 +543,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     return `<div class="ficha" id="ficha-${j.n}">
       <div class="ficha-head"><h2>${esc(j.mandante)} x ${esc(j.visitante)}</h2><span class="when">${esc(j.competicao || "")} · ${esc(j.quando || "")}${j.local ? " · " + esc(j.local) : ""}</span></div>
       ${j.pos || j.fase ? `<p class="ln" style="margin:0;font-size:14px">${j.pos ? `<b>${esc(j.mandante)}</b> ${esc(j.pos.mandante)} e <b>${esc(j.visitante)}</b> ${esc(j.pos.visitante)} no ${esc(j.pos.liga)}` : ""}${j.fase ? ` · ${esc(j.fase)}` : ""}<br><span class="meter">Classificação: ${esc(j.pos?.fonte || "")}</span></p>` : ""}
+      ${mapaBox(j.mapa)}
       ${j.logica ? box("Lógica do jogo", `<p>${esc(j.logica)}</p>`, j.classificacao, "logica") : ""}
       <div class="grid">
         ${box("Probabilidade por fonte", fontesBox(j) ?? oddsBody, j.fontes ? `${j.fontes.length} fontes` : [o.fonte, o.hora].filter(Boolean).join(" · "))}
