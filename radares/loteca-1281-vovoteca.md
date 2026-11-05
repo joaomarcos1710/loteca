@@ -214,3 +214,19 @@ Batem com o que foi calculado a partir do football-data.
 - **O Globo, 04/11 06h38 (fato):** Rodri saiu no intervalo contra o Aston Villa; foi titular em 11 dos 14 jogos oficiais. https://oglobo.globo.com/esportes/noticia/2026/11/04/desfalque-de-peso-rodri-vira-duvida-no-barcelona-para-classico-contra-o-atletico-de-madrid-apos-sentir-problema-muscular.ghtml
 - **Goal, 05/11 (fato e opinião):** o Atlético perdeu de 0x2 para o Bayern em casa na terça. Nos últimos 5 jogos, o Atlético teve 0 com mais de 2,5 gols e o Barça teve 5. A escalação provável do Goal ainda traz Rodri: está desatualizada. https://www.goal.com/br/not%C3%ADcias/atletico-de-madrid-x-barcelona-previa-da-la-liga-com-o-poder-de-fogo-do-barca-invadindo-o-metropolitano-contra-colchoneros-feridos/blt90378dd9e8bdabdb
 - **Efeito no modelo: nenhum (AJ = 0).** A lesão foi confirmada em 04/11 às 09h. Todas as odds das 5 fontes são de 05/11, então **já incluem** a baixa de Rodri. Ajustar de novo seria contar a mesma notícia duas vezes.
+
+## Notícias enviadas pelo João (05/11, noite): jogos 3 e 9
+**Jogo 9, Vasco x Palmeiras**
+- **Itatiaia, 05/11 16h49 (fato):** Saldivia está **suspenso** (foi expulso na ida). A tendência é a dupla Gabriel + Robert Renan, saindo do esquema de três zagueiros. https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-carioca/vasco/pedro-emanuel-elogia-zagueiro-do-vasco-e-projeta-duelo-com-palmeiras/
+  - Regulamento: o Vasco se classifica vencendo por 2 gols ou mais; vitória por 1 gol leva aos pênaltis. Na Loteca vale o placar dos 90 minutos.
+  - Pedro Emanuel (declaração): "nem todos os jogadores estão prontos para jogar de três em três dias". Sinal de desgaste.
+- **NETVASCO, 05/11 13h35 (fato):** ingressos esgotados. A vistoria de quinta às 14h pode ampliar a capacidade para 24.155 já neste jogo; o resultado da vistoria ainda não foi confirmado. Árbitro: Bráulio da Silva Machado; VAR: Wagner Reway. https://www.netvasco.com.br/n/395788/sao-januario-pode-ter-capacidade-ampliada-para-24155-torcedores-ja-contra-o-palmeiras-vistoria-sera-nesta-5-feira
+
+**Jogo 3, Crystal Palace x Liverpool**
+- **Evening Standard, 05/11 15h56 UTC (fato):** Liverpool sem Gravenberch, Leoni, Frimpong, Ekitike e Bradley; Szoboszlai está recuperado. Na escalação provável voltam Kerkez, Araujo e Isak, que foram reservas na Turquia: o rodízio foi na quarta. https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-crystal-palace-confirmed-team-news-predicted-lineup-injury-latest-2026-premier-league-b1303721.html
+- **Goal (fato):** Fenerbahçe 3x2 Liverpool, com gols de Nyoni e Isak. https://www.goal.com/br/not%C3%ADcias/joia-do-liverpool-trey-nyoni-faz-alerta-ao-crystal-palace-apos-marcar-seu-primeiro-gol-como-profissional-na-derrota-para-o-fenerbahce-em-noite-de-sabor-agridoce/bltf78199fd2e021b44
+- **OneFootball (dúvida):** fala na volta de 2 jogadores do Palace, mas o texto é confuso e mistura assuntos. Confirmar na coletiva.
+- **Sem leitura:**
+  - TNT Sports: a página bloqueia acesso automatizado.
+  - X (post do @LFC e busca por "chelsea"): exige login. Não contornado; pedir print ao João.
+- **Efeito no modelo:** nenhum ajuste. Todas as notícias saíram antes da última coleta de odds (Kalshi, 05/11 22h21 BRT).
