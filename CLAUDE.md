@@ -25,16 +25,11 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 
 ## Orçamento (regra do projeto — não alterar sem autorização dele)
 
-Alternativas, **não cumulativas**:
-
-| Estratégia | Estrutura | Combinações | Custo ref. |
-|---|---|---|---|
-| A | 6 duplos | 64 | R$ 128 |
-| B | 5 triplos | 243 | R$ 486 |
-
-- Se ele não disser qual estratégia, **apresente as duas e pergunte**.
-- Nunca recomende combinação acima do teto sem autorização expressa.
-- **Pendente de decisão dele:** nos concursos 1279 e 1280 ele apostou **2 triplos + 4 duplos (144 comb., R$ 288)**. Foi sugerido oficializar como "Estratégia C". Ainda **não autorizado** — pergunte antes de tratar como regra.
+**Desde 05/11/2026 (autorizado pelo João):** vale **qualquer estrutura de duplos e triplos com custo até R$ 486** (teto = 5 triplos, 243 comb.). A escolha é feita **junto com ele, perto do fechamento**, olhando a fronteira `python3 scripts/fronteira.py <N>`.
+- Nunca recomendar estrutura **dominada** (existe outra mais barata com P(14) maior). No 1281, por exemplo, 6 duplos (R$ 128) é dominada por 1 duplo + 3 triplos (R$ 108).
+- P(14) por real **cai** conforme o custo sobe. Gastar mais compra chance absoluta, não eficiência. O valor esperado é negativo em todas as estruturas.
+- Nunca passar de R$ 486 sem autorização expressa.
+- Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
 ## Regras oficiais (confirmar a cada concurso)
 
@@ -127,7 +122,7 @@ Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
 2. Coletar odds (com horário e fonte) e notícias de desfalques/rotação.
 3. Copiar o último `scripts/loteca_<N>.py`, atualizar `JOGOS`, `ODDS`, `AJ`, `TAGS` e rodar com `--registrar` (grava em `dados/jogos.csv`).
 4. Escrever `relatorios/loteca-<N>-relatorio.md` no formato A–H.
-5. Perguntar a estratégia (A, B ou, se autorizada, C).
+5. Perto do fechamento: rodar `scripts/fronteira.py <N>` e escolher a estrutura junto com ele (teto R$ 486, sem estruturas dominadas).
 6. Após a aposta: `cartoes/loteca-<N>-cartao-apostado.md` com P(14), P(≥13) e E[#13].
 7. Após os jogos: `banco.registrar_resultados(N, {...})`, `banco.registrar_cartao(...)` com acertos/prêmio, rodar `python3 scripts/banco.py` e escrever `apuracoes/loteca-<N>-apuracao.md`.
 8. Commit por etapa, com mensagem clara (ex.: `relatorio 1281`, `cartao apostado 1281`, `apuracao 1281`).
