@@ -513,7 +513,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         <h3><span>Sua leitura (caneta)</span>${s.em ? `<span class="src">salvo ${esc(new Date(s.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</span>` : ""}</h3>
         <div class="pick" role="group" aria-label="Resultado que você sente">
           <span class="lbl">Sinto:</span>
-          ${["1", "X", "2", "1X", "X2", "12"].map((r) => `<button type="button" data-lean="${r}" aria-pressed="${s.lean === r}">${r}</button>`).join("")}
+          ${["1", "X", "2", "1X", "X2", "12", "1X2"].map((r) => `<button type="button" data-lean="${r}" aria-pressed="${s.lean === r}">${r}</button>`).join("")}
         </div>
         <div class="pick" role="group" aria-label="Confiança">
           <span class="lbl">Confiança:</span>
