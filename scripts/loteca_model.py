@@ -277,8 +277,8 @@ def classificar(p):
     return "jogo equilibrado"
 
 
-def pct(x):
-    return f"{100 * x:5.1f}%"
+def pct(x, d=1):
+    return f"{100 * x:5.{d}f}%"
 
 
 def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=("A", "B", "C")):
@@ -327,14 +327,14 @@ def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=(
         for i, (j, cv) in enumerate(zip(jogos, covs), 1):
             print(f"{i:>2}  {j:<34} {rotulo(cv):<4} cobre {pct(m['cov'][i - 1])}")
         print(f"\nCombinações: {comb}  |  custo: R$ {comb * PRECO:.2f}")
-        print(f"P(14) base: {pct(m['P14'])}  (1 em {1 / m['P14']:,.0f})  |  P(13 exato): {pct(m['P13'])}"
+        print(f"P(14) base: {pct(m['P14'], 3)}  (1 em {1 / m['P14']:,.0f})  |  P(13 exato): {pct(m['P13'])}"
               f"  |  P(>=13): {pct(m['P>=13'])}  |  E[#13]: {m['E13']:.3f}")
         print(f"P(14) por real: {m['P14'] / (comb * PRECO) * 1e4:.3f} por 10 mil")
-        print("P(14) por cenário: " + " | ".join(f"{k}: {pct(v)}" for k, v in best.p14_por_cenario.items()))
-        print(f"Pior cenário (maximin): {pct(best.pior)}")
+        print("P(14) por cenário: " + " | ".join(f"{k}: {pct(v, 3)}" for k, v in best.p14_por_cenario.items()))
+        print(f"Pior cenário (maximin): {pct(best.pior, 3)}")
         print("Alternativas próximas (top 5 por maximin):")
         for r in top:
             mult = [f"{i + 1}{t}" for i, t in enumerate(r.tipos) if t != "S"]
-            print(f"   pior {pct(r.pior)} | base {pct(r.base)} | {' '.join(mult)}")
+            print(f"   pior {pct(r.pior, 3)} | base {pct(r.base, 3)} | {' '.join(mult)}")
         saidas[e] = {"tipos": best.tipos, "coberturas": covs, "metricas": m, "comb": comb}
     return cens, saidas

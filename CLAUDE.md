@@ -101,7 +101,8 @@ cartoes/        cartões efetivamente apostados (print do app → tabela)
 apuracoes/      resultados, comparação entre cartões, calibração, aprendizados
 radares/        notícias e adendos entre o relatório e o prazo
 metodologia/    loteca-metodologia-v2.md (protocolo completo)
-scripts/        modelo em Python (Shin, cenários, otimizador, métricas)
+scripts/        loteca_model.py (modelo), banco.py (banco + avaliação), loteca_<N>.py
+dados/          jogos.csv e cartoes.csv — banco de dados de todos os concursos
 volante/        volante interativo em HTML do último concurso
 ```
 
@@ -111,12 +112,20 @@ Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
 
 1. Identificar o concurso, os 14 jogos, datas, horários e prazo (Vovoteca, BNLData, Caixa).
 2. Coletar odds (com horário e fonte) e notícias de desfalques/rotação.
-3. Copiar `scripts/loteca_1280.py` → `loteca_<N>.py`, atualizar `ODDS`, `AJ` e rodar.
+3. Copiar o último `scripts/loteca_<N>.py`, atualizar `JOGOS`, `ODDS`, `AJ`, `TAGS` e rodar com `--registrar` (grava em `dados/jogos.csv`).
 4. Escrever `relatorios/loteca-<N>-relatorio.md` no formato A–H.
 5. Perguntar a estratégia (A, B ou, se autorizada, C).
 6. Após a aposta: `cartoes/loteca-<N>-cartao-apostado.md` com P(14), P(≥13) e E[#13].
-7. Após os jogos: `apuracoes/loteca-<N>-apuracao.md` com placares, comparação dos cartões, log loss/Brier e aprendizados.
+7. Após os jogos: `banco.registrar_resultados(N, {...})`, `banco.registrar_cartao(...)` com acertos/prêmio, rodar `python3 scripts/banco.py` e escrever `apuracoes/loteca-<N>-apuracao.md`.
 8. Commit por etapa, com mensagem clara (ex.: `relatorio 1281`, `cartao apostado 1281`, `apuracao 1281`).
+
+## Contrato anti-tilt (pedido do João em 05/11/2026: "eu tenho emoções, você não")
+
+Regras definidas **antes** dos resultados, para o Claude cobrar quando a emoção pesar:
+- Depois de concurso ruim (ou bom), **não** aumentar orçamento, **não** trocar de estratégia no mesmo dia e **não** "ir na zebra" sem os critérios de evidência.
+- Mudança de método só numa **revisão programada a cada 10 concursos**, com dados do `dados/` e `python3 scripts/banco.py`. Nunca por um concurso isolado.
+- Se o João pedir para quebrar uma regra, o Claude mostra o número que a regra protege (custo, P(14) por real, histórico) e pergunta de novo. A decisão final é dele, mas registrada no relatório.
+- O próprio Claude também tem vieses: tende a concordar, a construir narrativas e a errar contas. Toda conclusão precisa de dado no banco, não de história.
 
 ## Proibições
 
