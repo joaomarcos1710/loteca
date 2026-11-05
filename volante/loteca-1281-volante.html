@@ -133,9 +133,15 @@ table.bolsa td.mu.top { color: var(--pen); font-weight: 600; }
 table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-weight: 700; }
 table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
-.cell.lean::after {
-  content: ""; position: absolute; inset: 3px; border: 2.5px solid var(--pen); border-radius: 50%; transform: rotate(-4deg);
+.cell.lean { outline: 3px solid var(--pen); outline-offset: 2px; }
+.cell.lean::before {
+  content: "✓"; position: absolute; top: -9px; left: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pen); color: var(--sheet); font: 700 11px/18px var(--f-body); text-align: center; z-index: 2;
 }
+.cell { overflow: visible !important; }
+.cell .fill { border-radius: 0 0 3px 3px; }
+.row.has-lean { box-shadow: inset 5px 0 0 var(--pen); }
+.chip.pen { background: var(--pen) !important; color: var(--sheet) !important; border: 0 !important; font-size: 12px; order: -1; }
 .cell .zb { position: absolute; top: -1px; right: 1px; font-size: 13px; line-height: 1; }
 .chip.zebra { background: var(--b-su-bg); color: var(--b-su); }
 .cellwrap { display: grid; gap: 3px; min-width: 0; }
@@ -266,7 +272,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <span>🦓 = zebra pela regra do Vovoteca: resultado com 0% a 12% no mercado</span>
     <span>👥↓ = pouco apostado: a multidão marca 10 p.p. ou mais abaixo do mercado (se sair, pouca gente divide o prêmio). Não é zebra.</span>
     <span>Botão "Bolsa": mercado × 👥 multidão lado a lado (azul = coluna mais marcada pela multidão; ↓ = pouco apostado)</span>
-    <span><i class="sw pen"></i>círculo azul = o resultado que você marcou em "Sua leitura" (abra o jogo para marcar)</span>
+    <span><i class="sw pen"></i>contorno azul com ✓ e faixa azul na lateral = a sua leitura (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
 
@@ -560,12 +566,13 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       const exp = aberto === j.n;
       const zb = zebras(j);
       const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" ${zb.includes(i) ? 'data-zebra="1"' : ""} data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span>${zb.includes(i) ? '<i class="zb" title="Zebra (regra do Vovoteca): 0% a 12%">🦓</i>' : ""}</div>`).join("");
-      return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
+      const conf = sent[idOf(j.n)]?.conf;
+      return `<div class="row${lean ? " has-lean" : ""}" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
         <span class="team home">${esc(j.mandante)}${posTag(j.pos?.mandante)}</span>
         <div class="cellwrap"><div class="cells">${cells}</div></div>
         <span class="team away">${esc(j.visitante)}${posTag(j.pos?.visitante)}</span>
-        <span class="tags"><span class="meta-s">${esc((j.pos?.liga || j.competicao || "").replace("Premier League", "Premier"))} · ${esc(curto(j.quando))}</span>${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
+        <span class="tags"><span class="meta-s">${esc((j.pos?.liga || j.competicao || "").replace("Premier League", "Premier"))} · ${esc(curto(j.quando))}</span>${lean ? `<span class="chip pen" title="Sua leitura">✎ você: ${esc(lean)}${conf ? ` · ${conf}/5` : ""}</span>` : ""}${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span></span>
       </div>${exp ? ficha(j) : ""}`;
     }).join("");
     $("#rows").innerHTML = html || '<div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">Nenhum jogo neste filtro.</span></div>';
