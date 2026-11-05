@@ -1,0 +1,325 @@
+<title>Volante Loteca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: volante em grade, uma linha por jogo, três caixas marcáveis (1 X 2); totais ao vivo no topo. */
+:root{
+  --paper:#eef1f5; --card:#fbfcfd; --ink:#101a2e; --muted:#566177; --line:#cfd6e0;
+  --mark:#1d4ed8; --markfg:#ffffff; --soft:#dbe6ff;
+  --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1424; --card:#141d31; --ink:#e7ecf5; --muted:#9aa6bd; --line:#2a3652;
+    --mark:#6b9bff; --markfg:#0b1226; --soft:#1c2a4d;
+    --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1424; --card:#141d31; --ink:#e7ecf5; --muted:#9aa6bd; --line:#2a3652;
+  --mark:#6b9bff; --markfg:#0b1226; --soft:#1c2a4d;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.45;
+  padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:22px;min-width:0}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(34px,6vw,52px);line-height:1;font-weight:700;text-transform:uppercase}
+h2{font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.eyebrow{font-family:var(--f-data);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sub{color:var(--muted);margin:6px 0 0;max-width:65ch}
+.mono{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+a{color:var(--mark)}
+
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tot{background:var(--card);padding:12px 14px;min-width:0}
+.tot .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tot .v{font-family:var(--f-display);font-size:32px;font-weight:600;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.tot .s{font-size:12px;color:var(--muted)}
+.status{display:inline-block;padding:2px 8px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.preset{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.preset:hover{border-color:var(--mark)}
+.preset:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.preset[aria-pressed="true"]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--soft)}
+.preset b{font-family:var(--f-display);font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.preset span{font-size:13px;color:var(--muted)}
+.preset .mono{font-size:12px;color:var(--ink)}
+.preset .pick{color:var(--ok);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.preset .pick.alt{color:var(--warn)}
+
+.cardline{background:var(--card);border:1px solid var(--line);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cardline code{font-family:var(--f-data);font-size:13px;min-width:0;overflow-wrap:anywhere}
+.copy{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--markfg);background:var(--mark);padding:6px 12px}
+.copy:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+.slip{border:1px solid var(--line);background:var(--card);min-width:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1.25fr) auto minmax(0,1.6fr);gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.n{font-family:var(--f-display);font-size:30px;font-weight:700;line-height:1;color:var(--muted)}
+.row.cov2 .n,.row.cov3 .n{color:var(--ink)}
+.match{min-width:0}
+.match b{display:block;font-weight:600}
+.match span{font-size:12px;color:var(--muted)}
+.boxes{display:flex;gap:6px}
+.bx{all:unset;box-sizing:border-box;cursor:pointer;width:64px;border:1.5px solid var(--line);padding:5px 0 4px;text-align:center;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:0}
+.bx .t{font-family:var(--f-display);font-size:22px;font-weight:700;line-height:1;color:var(--ink)}
+.bx .p{font-family:var(--f-data);font-size:11px;color:var(--muted)}
+.bx:hover{border-color:var(--mark)}
+.bx:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bx[aria-pressed="true"]{background:var(--mark);border-color:var(--mark)}
+.bx[aria-pressed="true"] .t{color:var(--markfg)}
+.bx[aria-pressed="true"] .p{color:var(--markfg);opacity:.85}
+.note{font-size:13px;color:var(--muted);min-width:0}
+.note .c{font-family:var(--f-data);font-size:12px;color:var(--ink);display:block;margin-bottom:2px}
+.tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:0 6px;margin-left:6px;border:1px solid var(--line);color:var(--muted);vertical-align:1px}
+.tag.watch{color:var(--warn);border-color:var(--warn)}
+@media (max-width:640px){
+  .row{grid-template-columns:36px minmax(0,1fr) auto;gap:8px 10px}
+  .note{grid-column:1 / -1}
+  .bx{width:54px}
+}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0;font-weight:600}
+td.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+th.hl,td.hl{background:var(--soft)}
+.watchlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.watchlist li{background:var(--card);border:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px}
+.watchlist .d{font-family:var(--f-data);font-size:12px;color:var(--muted);padding-top:2px}
+@media (max-width:520px){.watchlist li{grid-template-columns:1fr}}
+.limits{font-size:13px;color:var(--muted);display:grid;gap:6px;max-width:75ch}
+.limits p{margin:0}
+.sources{font-size:13px;color:var(--muted);margin:0;padding-left:18px;display:grid;gap:4px;overflow-wrap:anywhere}
+.reset{all:unset;cursor:pointer;font-size:13px;color:var(--mark);text-decoration:underline;text-underline-offset:3px}
+.reset:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CONCURSO 1280 · LOTECA EM DOBRO · APOSTAS ATÉ QUA 04/11, 16H · APURAÇÃO QUI 05/11 · PRÊMIO ESTIMADO R$ 1 MILHÃO</div>
+    <h1>Volante Loteca 1280</h1>
+    <p class="sub">Estrutura ainda não escolhida. O volante abre na Estrutura A recomendada (6 duplos, R$ 128). Toque nas caixas para cobrir ou tirar um resultado e veja custo, combinações e probabilidade mudarem. % = mercado sem a margem (cotas de 02/11, atualizadas com odds e modelos de 04/11), com ajustes por notícia nos jogos 3, 6, 9, 10 e 14.</p>
+  </header>
+
+  <section aria-label="Totais">
+    <div class="totals" id="totals"></div>
+  </section>
+
+  <section aria-label="Cartão em texto">
+    <div class="cardline"><code id="cardtxt"></code><button class="copy" id="copy" type="button">Copiar cartão</button></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Estruturas</h2><button class="reset" id="reset" type="button">Voltar à Estrutura A recomendada</button></div>
+    <div class="presets" id="presets" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Os 14 jogos</h2><span class="eyebrow">% = probabilidade estimada · 04/11 manhã</span></div>
+    <div class="slip" id="slip" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2>Comparação das estruturas</h2>
+    <div class="scroll" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Estrutura</th><th>Triplos / duplos</th><th>Combinações</th><th>Custo</th><th>P(14)</th><th>P(13 ou mais)</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+    <p class="eyebrow" style="margin:10px 0 0">Seu volante aparece na última linha quando não for exatamente uma das estruturas acima.</p>
+  </section>
+
+  <section>
+    <h2>Sensibilidade (P(14) por cenário)</h2>
+    <div class="scroll" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Cenário</th><th class="hl">A recomendada</th><th>A com 1X em 11 e 12</th><th>A da pesquisa</th><th>B: 5 triplos</th></tr></thead>
+        <tbody>
+          <tr><td>Atualizado 04/11 (base)</td><td class="num hl">1 em 203</td><td class="num">1 em 214</td><td class="num">1 em 395</td><td class="num">1 em 71</td></tr>
+          <tr><td>Cotas de 02/11 com ajustes</td><td class="num hl">1 em 209</td><td class="num">1 em 218</td><td class="num">1 em 429</td><td class="num">1 em 74</td></tr>
+          <tr><td>Empate × 1,15</td><td class="num hl">1 em 303</td><td class="num">1 em 292</td><td class="num">1 em 481</td><td class="num">1 em 93</td></tr>
+          <tr><td>Probabilidades encolhidas 20%</td><td class="num hl">1 em 394</td><td class="num">1 em 418</td><td class="num">1 em 758</td><td class="num">1 em 138</td></tr>
+          <tr><td>Custo</td><td class="num hl">R$ 128</td><td class="num">R$ 128</td><td class="num">R$ 128</td><td class="num">R$ 486</td></tr>
+          <tr><td>P(14) por R$ 100 apostados</td><td class="num hl">0,38 p.p.</td><td class="num">0,36 p.p.</td><td class="num">0,20 p.p.</td><td class="num">0,29 p.p.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="eyebrow" style="margin:10px 0 0">A da pesquisa segue os analistas (empates em 7, 9, 10, 11 e 12) e tem metade da chance da A recomendada em todos os cenários. Os palpites de empate vêm de sites de afiliados que se copiam; o mercado e a Opta não confirmam.</p>
+  </section>
+
+  <section>
+    <h2>Pendências até o prazo</h2>
+    <ul class="watchlist" style="margin-top:10px">
+      <li><span class="d">QUA 16H</span><span>Prazo de apostas (BNLData e Vovoteca). Aposta mínima R$ 4,00 com 1 duplo, ou R$ 2,00 por combinação (página da Caixa). Confirmar no app.</span></li>
+      <li><span class="d">QUA 17H</span><span>Os 5 jogos da Champions começam 1 hora depois do prazo. As escalações oficiais saem depois do fechamento.</span></li>
+      <li><span class="d">JOGO 9</span><span>Atlético-MG relacionou reservas e garotos da base; titulares ficaram em BH (O Tempo, 365Scores, Rede 98). Não achei odd posterior à notícia. Se o Botafogo já estiver abaixo de 1,80, a notícia está no preço.</span></li>
+      <li><span class="d">JOGO 6</span><span>Porto encurtou de 2,16 para cerca de 1,97; Opta dá 48/25/27. Napoli com Di Lorenzo e Olivera fora e De Bruyne no banco (Gazzetta).</span></li>
+      <li><span class="d">JOGO 7</span><span>Maior divergência da grade: mercado e Opta dão cerca de 60% ao City; RotoWire, Goal e Football Whispers preveem empate. Leipzig venceu os 5 jogos em casa.</span></li>
+      <li><span class="d">JOGO 1</span><span>Clássico na Vila Belmiro (gramado do Morumbis desgastado). Seedorf só revela o time 1 hora antes.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Fontes e data de consulta</h2>
+    <ul class="sources" style="margin-top:4px">
+      <li>Vovoteca, grade, bolsa e desempenho 1280 (02–03/11): <a href="https://vovoteca.com/2026/11/02/1280-ms-bolsa-loteca-analises-da-bolsa-planilha-desempenho-boloes-oficiais/" target="_blank" rel="noopener">link</a></li>
+      <li>BNLData, programação 1280 (02/11): <a href="https://bnldata.com.br/en/confira-a-programacao-do-concurso-1280-da-loteca/" target="_blank" rel="noopener">link</a></li>
+      <li>Caixa, Loteca e comunicados (04/11): <a href="https://loterias.caixa.gov.br/Paginas/Loteca.aspx" target="_blank" rel="noopener">Loteca</a> · <a href="https://www.caixa.gov.br/loterias/comunicados-importantes/Paginas/default.aspx" target="_blank" rel="noopener">comunicados</a></li>
+      <li>UEFA, escalações prováveis da 4ª rodada (03/11): <a href="https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-starting-and-predicted-line-ups-matchday-4-/" target="_blank" rel="noopener">link</a></li>
+      <li>Opta / The Analyst, probabilidades da Champions: <a href="https://theanalyst.com/competition/uefa-champions-league" target="_blank" rel="noopener">link</a></li>
+      <li>O Tempo, Atlético com time alternativo (04/11): <a href="https://www.otempo.com.br/sports/atletico/2026/11/4/focado-no-gremio-atletico-vai-de-time-alternativo-para-encarar-o-botafogo-e-virar-a-mare" target="_blank" rel="noopener">link</a></li>
+      <li>Gazeta Esportiva, São Paulo x Corinthians (04/11): <a href="https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/sao-paulo-x-corinthians-campeonato-brasileiro-04-11-2026/" target="_blank" rel="noopener">link</a></li>
+      <li>CartaCapital, Flamengo x Grêmio (04/11): <a href="https://www.cartacapital.com.br/esporte/flamengo-x-gremio-provaveis-escalacoes-como-chegam-onde-assistir-arbitragem-e-palpite/" target="_blank" rel="noopener">link</a></li>
+      <li>RotoWire, Leipzig x City: <a href="https://www.rotowire.com/soccer/article/rb-leipzig-vs-manchester-city-prediction-predicted-lineups-team-news-145049" target="_blank" rel="noopener">link</a> · Sports Mole, Milan x Ferencváros: <a href="https://www.sportsmole.co.uk/football/ac-milan/europa-league/preview/ac-milan-vs-ferencvaros-prediction-team-news-lineups_608327.html" target="_blank" rel="noopener">link</a></li>
+      <li>Relatório completo, com todas as fontes: projeto Loteca, arquivo loteca-1280-relatorio.md.</li>
+    </ul>
+  </section>
+
+  <section class="limits">
+    <h2>Como ler estes números</h2>
+    <p>As probabilidades vêm do mercado sem margem, com ajustes pequenos por notícia (jogos 3, 6, 9, 10 e 14) e odds atualizadas em 2, 6, 7, 8, 12, 13 e 14. Os ajustes são julgamento, sem calibração histórica. Não achei odd atual para os jogos 1, 3, 9 e 10.</p>
+    <p>A P(14) assume jogos independentes. O nível absoluto deve estar otimista: nos concursos já registrados houve menos acertadores do que o modelo previa.</p>
+    <p>No cartão A, o empate fica fora de 12 dos 14 jogos. A chance de sair pelo menos um empate nesses jogos é de 96%. Pelas cotas, cobrir o empate não compensa, a não ser que os empates estejam subestimados em uns 15%.</p>
+    <p>Probabilidade de 14 acertos não é lucro. O prêmio depende da arrecadação, do acumulado e do número de ganhadores. Este é um concurso de favoritos (soma das cotas 1.936), e os cartões acertam justamente quando os favoritos vencem, o que tende a dividir o prêmio. Não há retorno esperado positivo demonstrado.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var G=[
+    {n:1,m:"São Paulo x Corinthians",w:"qua 21h30 · Vila Belmiro",p:[43,31,26],note:"SP sem Marcos Antônio e Sabino, sem objetivo na tabela e fora do Morumbis. Corinthians no Z4, sem Matheuzinho, Gabriel Paulista e Lingard, 5 derrotas seguidas fora.",watch:1,cls:"Equilibrado"},
+    {n:2,m:"Athletico-PR x Vasco",w:"qua 19h30 · Arena da Baixada",p:[46,27,27],note:"Vasco quase com força máxima apesar da semi da Copa do Brasil; Hinestroza fora. Athletico venceu 1 dos últimos 5. X e 2 empatados.",cls:"Equilibrado"},
+    {n:3,m:"Flamengo x Grêmio",w:"qua 19h30 · Maracanã",p:[83,12,5],note:"Grêmio sem Weverton e Carlos Vinícius (forçaram o 3º amarelo, segundo Renato) e foco na semi da Copa do Brasil. Fla sem Plata. Seco no 1.",cls:"Favorito forte"},
+    {n:4,m:"Dortmund x Betis",w:"qua 17h · Champions",p:[56,23,21],note:"Betis tem 9 pontos em 9; Dortmund invicto há 5 jogos. 5 de 7 prognósticos no 1. Odds estáveis.",cls:"Favorito vulnerável"},
+    {n:5,m:"Lens x Como",w:"qua 17h · Champions",p:[32,24,44],note:"Como sem Kean, Diao e Addai; Lens sem Édouard e Sima, 2 jogos sem marcar na Champions. Maioria dos analistas no 2.",cls:"Equilibrado"},
+    {n:6,m:"Porto x Napoli",w:"qua 17h · Champions",p:[47,25,28],note:"Porto encurtou de 2,16 para 1,97; Opta 48/25/27. Napoli sem Di Lorenzo e Olivera, De Bruyne deve começar no banco.",watch:1,cls:"Equilibrado"},
+    {n:7,m:"RB Leipzig x Man City",w:"qua 17h · Champions",p:[19,21,60],note:"Leipzig 5 de 5 em casa; City 3 jogos sem vencer no tempo normal. Mercado e Opta no City, vários analistas no empate. Seco no 2.",watch:1,cls:"Favorito vulnerável"},
+    {n:8,m:"Slavia x Arsenal",w:"qua 17h · Champions",p:[9,17,74],note:"Arsenal sem Saka e com Eze em dúvida, mas Slavia tem 18 jogos sem vencer na UEFA. Arsenal encurtou para 1,27. Seco no 2.",cls:"Favorito forte"},
+    {n:9,m:"Botafogo x Atlético-MG",w:"qua 21h30 · Nilton Santos",p:[57,23,20],note:"Galo com reservas e base, titulares em BH. Ajuste de +8 p.p. no 1. Risco: Botafogo venceu 2 dos últimos 11 e tem a 2ª pior defesa.",watch:1,cls:"Favorito vulnerável"},
+    {n:10,m:"Milan x Ferencváros",w:"qui 14h45 · Liga Europa",p:[70,18,12],note:"Milan sem Maignan (suspenso), Tomori e Gabbia, deve poupar Modric e Pulisic. Ferencváros com 9 pontos em 9. Ajuste de −3 p.p. no 1.",watch:1,cls:"Favorito vulnerável"},
+    {n:11,m:"Anderlecht x Salzburg",w:"qui 14h45 · Liga Europa",p:[51,24,25],note:"Salzburg invicto fora na temporada. Três sites preveem 2-2; mercado dá 24% ao empate. X e 2 a 1 p.p.: par 12 ou 1X é moeda.",cls:"Equilibrado"},
+    {n:12,m:"Crystal Palace x Hoffenheim",w:"qui 14h45 · Liga Europa",p:[49,24,27],note:"Palace em crise doméstica (1 gol em 3 jogos); Hoffenheim com 6 fora e 5 derrotas em 6 jogos fora. Maioria no 1.",cls:"Equilibrado"},
+    {n:13,m:"Real Sociedad x Lyon",w:"qui 14h45 · Liga Europa",p:[53,24,23],note:"Lyon perdeu os 3 últimos fora (1 a 7 no saldo) e tem 5 baixas. Real encurtou para 1,80. Seco no 1.",cls:"Favorito vulnerável"},
+    {n:14,m:"Sparta x Bournemouth",w:"qui 14h45 · Liga Europa",p:[15,22,63],note:"Bournemouth com 6 vitórias seguidas sem sofrer gol, deve rodar o time. Sparta alongou de 5,50 para 6,50. Seco no 2.",cls:"Favorito vulnerável"}
+  ];
+  var OUT=["1","X","2"];
+  function base(){return [[0],[0],[0],[0],[2],[0],[2],[2],[0],[0],[0],[0],[0],[2]];}
+  function mk(dup,trip){var s=base();Object.keys(dup||{}).forEach(function(k){s[k-1]=dup[k].slice();});(trip||[]).forEach(function(k){s[k-1]=[0,1,2];});return s;}
+  var A=mk({1:[0,1],2:[0,2],5:[0,2],6:[0,2],11:[0,2],12:[0,2]});
+  var A2=mk({1:[0,1],2:[0,2],5:[0,2],6:[0,2],11:[0,1],12:[0,1]});
+  var AP=mk({1:[0,1],7:[1,2],9:[0,1],10:[0,1],11:[0,1],12:[0,1]});
+  var B=mk({},[1,2,5,6,12]);
+  var PRESETS=[
+    {id:"A",name:"A recomendada",desc:"6 duplos: 1 (1X), 2, 5, 6, 11 e 12 (12).",sel:A,pick:"Recomendada"},
+    {id:"A2",name:"A com empates",desc:"Igual à A, mas 11 e 12 com 1X. Menos coincidência com a multidão.",sel:A2,pick:"Alternativa",alt:1},
+    {id:"AP",name:"A da pesquisa",desc:"Duplos que os analistas sugerem: 1, 7 (X2), 9, 10, 11 e 12 (1X).",sel:AP},
+    {id:"B",name:"Estrutura B",desc:"5 triplos: 1, 2, 5, 6 e 12.",sel:B}
+  ];
+  var KEY="loteca1280.v1";
+  var sel=clone(A);
+  try{var s=localStorage.getItem(KEY);if(s){var a=JSON.parse(s);if(valid(a))sel=a;}}catch(e){}
+
+  function clone(a){return a.map(function(r){return r.slice();});}
+  function valid(a){return Array.isArray(a)&&a.length===14&&a.every(function(r){return Array.isArray(r)&&r.length>0&&r.every(function(x){return x===0||x===1||x===2;});});}
+  function calc(S){
+    var c=[],k=[],i;
+    for(i=0;i<14;i++){c.push(S[i].reduce(function(t,j){return t+G[i].p[j]/100;},0));k.push(S[i].length);}
+    var p14=c.reduce(function(a,b){return a*b;},1);
+    var q=c.reduce(function(a,x){return a+(1-x)/x;},0);
+    var combos=k.reduce(function(a,b){return a*b;},1);
+    var d=k.filter(function(x){return x===2;}).length, t=k.filter(function(x){return x===3;}).length;
+    return {c:c,p14:p14,p13:p14*(1+q),combos:combos,cost:combos*2,d:d,t:t};
+  }
+  function structure(r){
+    if(r.t===0&&r.d===6)return "A";
+    if(r.t===5&&r.d===0)return "B";
+    return null;
+  }
+  function pct(x,dg){return (x*100).toFixed(dg).replace(".",",")+"%";}
+  function oneIn(x){return "1 em "+Math.round(1/x).toLocaleString("pt-BR");}
+  function brl(x){return "R$ "+x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function cardText(){return sel.map(function(r,i){return (i+1)+": "+r.map(function(j){return OUT[j];}).join("/");}).join(" · ");}
+  function tot(k,v,s){return '<div class="tot"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
+
+  function render(){
+    var r=calc(sel), st=structure(r), over=r.cost>486;
+    var label=st?"ESTRUTURA "+st:(over?"ACIMA DO TETO":"FORA DE A E B");
+    var sub=st?"dentro do orçamento":(over?"passa de R$ 486":"não é 6 duplos nem 5 triplos");
+    document.getElementById("totals").innerHTML=
+      tot("Custo",brl(r.cost),r.combos+" combinações a R$ 2,00")+
+      tot("Estrutura",r.t+" triplo"+(r.t===1?"":"s")+" + "+r.d+" duplo"+(r.d===1?"":"s"),"")+
+      tot("P(14 acertos)",pct(r.p14,2),oneIn(r.p14))+
+      tot("P(13 ou mais)",pct(r.p13,1),"estimativa do modelo")+
+      '<div class="tot"><div class="k">Orçamento</div><div class="v"><span class="status '+(st?"ok":"bad")+'">'+label+'</span></div><div class="s">'+sub+'</div></div>';
+    document.getElementById("cardtxt").textContent=cardText();
+
+    var h="";
+    G.forEach(function(g,i){
+      var cov=sel[i].length;
+      var boxes=[0,1,2].map(function(j){
+        var on=sel[i].indexOf(j)>-1;
+        return '<button type="button" class="bx" data-g="'+i+'" data-o="'+j+'" aria-pressed="'+on+'" aria-label="Jogo '+g.n+' resultado '+OUT[j]+', '+g.p[j]+'%"><span class="t">'+OUT[j]+'</span><span class="p">'+g.p[j]+'%</span></button>';
+      }).join("");
+      h+='<div class="row cov'+cov+'"><div class="n">'+g.n+'</div><div class="match"><b>'+g.m+(g.watch?'<span class="tag watch">monitorar</span>':'')+'</b><span>'+g.w+' · '+g.cls+'</span></div><div class="boxes">'+boxes+'</div><div class="note"><span class="c">cobre '+pct(r.c[i],0)+' · '+(cov===1?"seco":cov===2?"duplo":"triplo")+'</span>'+g.note+'</div></div>';
+    });
+    document.getElementById("slip").innerHTML=h;
+
+    var ph="";
+    PRESETS.forEach(function(p){
+      var pr=calc(p.sel);
+      ph+='<button type="button" class="preset" data-p="'+p.id+'" aria-pressed="'+same(sel,p.sel)+'">'+(p.pick?'<span class="pick'+(p.alt?' alt':'')+'">'+p.pick+'</span>':'')+'<b>'+p.name+'</b><span>'+p.desc+'</span><span class="mono">'+brl(pr.cost)+' · '+oneIn(pr.p14)+'</span></button>';
+    });
+    document.getElementById("presets").innerHTML=ph;
+
+    var ch="";
+    PRESETS.forEach(function(p){
+      var pr=calc(p.sel);
+      ch+='<tr><td>'+p.name+'</td><td class="num">'+pr.t+" / "+pr.d+'</td><td class="num">'+pr.combos+'</td><td class="num">'+brl(pr.cost)+'</td><td class="num">'+pct(pr.p14,2)+" ("+oneIn(pr.p14)+')</td><td class="num">'+pct(pr.p13,1)+'</td></tr>';
+    });
+    if(!PRESETS.some(function(p){return same(sel,p.sel);})){
+      ch+='<tr><td>Seu volante</td><td class="num">'+r.t+" / "+r.d+'</td><td class="num">'+r.combos+'</td><td class="num">'+brl(r.cost)+'</td><td class="num">'+pct(r.p14,2)+" ("+oneIn(r.p14)+')</td><td class="num">'+pct(r.p13,1)+'</td></tr>';
+    }
+    document.getElementById("cmp").innerHTML=ch;
+    try{localStorage.setItem(KEY,JSON.stringify(sel));}catch(e){}
+  }
+
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button");
+    if(!b)return;
+    if(b.classList.contains("bx")){
+      var i=+b.getAttribute("data-g"), o=+b.getAttribute("data-o"), a=sel[i], at=a.indexOf(o);
+      if(at>-1){if(a.length>1)a.splice(at,1);}else{a.push(o);a.sort();}
+      render();
+    }else if(b.classList.contains("preset")){
+      var id=b.getAttribute("data-p");
+      PRESETS.forEach(function(p){if(p.id===id)sel=clone(p.sel);});
+      render();
+    }else if(b.id==="reset"){sel=clone(A);render();}
+    else if(b.id==="copy"){
+      var t=cardText(), done=function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar cartão";},1500);};
+      try{navigator.clipboard.writeText(t).then(done,function(){selectText();});}catch(err){selectText();}
+    }
+  });
+  function selectText(){
+    var el=document.getElementById("cardtxt"), rg=document.createRange();
+    rg.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(rg);
+  }
+  render();
+})();
+</script>

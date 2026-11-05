@@ -72,9 +72,9 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 
 | Concurso | Cartão próprio | Acertos | Observação |
 |---|---|---|---|
-| 1275 | ver `cartoes/` e `apuracoes/` | — | primeiro com metodologia v2 |
-| 1277 | ver `cartoes/` e `apuracoes/` | — | |
-| 1278 | 4 triplos (R$ 162) + bolão | — | |
+| 1275 | ver `cartoes/` | 9 | primeiro com metodologia v2 |
+| 1277 | 6 duplos (R$ 128) | 7 | 5 empates; 14 acumulou |
+| 1278 | 4 triplos (R$ 162) + bolão | sem apuração registrada | |
 | 1279 | 2T + 4D (R$ 288) | 8 | sem relatório prévio |
 | 1280 | 2T + 4D (R$ 288) | **12** | 9/9 na quarta; caiu em Milan (0x2) e R. Sociedad (1x1) |
 

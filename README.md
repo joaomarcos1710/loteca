@@ -28,6 +28,9 @@ Para um novo concurso: copie o script do último concurso para `loteca_<N>.py`, 
 
 | Concurso | Estrutura apostada | Acertos |
 |---|---|---|
+| 1275 | — | 9 |
+| 1277 | 6 duplos (R$ 128) | 7 |
+| 1278 | 4 triplos (R$ 162) | sem apuração |
 | 1279 | 2 triplos + 4 duplos (R$ 288) | 8 |
 | 1280 | 2 triplos + 4 duplos (R$ 288) | 12 |
 
