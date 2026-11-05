@@ -128,6 +128,9 @@ table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { colo
 .cell.lean::after {
   content: ""; position: absolute; inset: 3px; border: 2.5px solid var(--pen); border-radius: 50%; transform: rotate(-4deg);
 }
+.cellwrap { display: grid; gap: 3px; min-width: 0; }
+.crowd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font: 10.5px var(--f-data); text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crowd .hi { color: var(--pen); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 .chip { font: 600 11px var(--f-data); padding: 2px 6px; border-radius: 3px; background: var(--print-soft); color: var(--print); white-space: nowrap; }
 .chip.warn { background: var(--warn-soft); color: var(--warn); }
@@ -163,6 +166,18 @@ table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { colo
 .q { font-size: 12px; color: var(--muted); }
 .num { font-family: var(--f-data); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
 .fx b.lb { font-weight: 700; }
+.h2h-sum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.h2h-sum .pill { font: 600 12.5px var(--f-data); padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.pill.v { background: var(--b-sf-bg); color: var(--b-sf); } .pill.e { background: var(--b-nr-bg); color: var(--b-nr); } .pill.d { background: var(--b-zb-bg); color: var(--b-zb); }
+.h2h-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.h2h-stats div { background: var(--paper); border-radius: 4px; padding: 6px 8px; font-size: 12px; color: var(--muted); }
+.h2h-stats b { display: block; font: 600 15px var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; }
+table.h2h { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.h2h td { padding: 4px 4px; border-top: 1px solid var(--rule); vertical-align: middle; }
+table.h2h td.dt { font: 12px var(--f-data); color: var(--muted); white-space: nowrap; }
+table.h2h td.hm { text-align: right; } table.h2h td.sc { text-align: center; font: 700 13.5px var(--f-data); white-space: nowrap; }
+table.h2h td.cp { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.h2h-wrap { overflow-x: auto; }
 .src { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; border-top: 1px dashed var(--rule); padding-top: 5px; }
 .st { font: 600 10px var(--f-data); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
 .st.fora, .st.suspenso { background: var(--bad-soft); color: var(--bad); }
@@ -208,7 +223,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   .row .n { grid-area: n; align-self: start; font-size: 20px; }
   .row .home { grid-area: home; text-align: left; }
   .row .away { grid-area: away; text-align: right; }
-  .row .cells { grid-area: cells; }
+  .row .cellwrap { grid-area: cells; }
   .row .tags { grid-area: tags; justify-content: flex-start; }
   .team { font-size: 17px; }
 }
@@ -238,6 +253,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="summary" id="summary"><span>Odd total dos favoritos: <b>–</b></span></div>
   <div class="legend">
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
+    <span>👥 = % da multidão (enquete) em cada coluna; azul = a coluna mais marcada</span>
     <span><i class="sw pen"></i>círculo azul = o resultado que você marcou em "Sua leitura" (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
@@ -404,6 +420,25 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   }
   const txt = (x) => (Array.isArray(x) ? x.map(fmt).join("") : fmt(x));
 
+  function h2hBox(h, j) {
+    if (!h || typeof h !== "object" || !h.jogos) return null;
+    const c = h.casa || [0, 0, 0];
+    const rows = h.jogos.map((g) => `<tr><td class="dt">${esc(g.data)}</td><td class="hm">${esc(g.casa)}</td><td class="sc">${g.gc} x ${g.gf}</td><td>${esc(g.fora)}</td><td class="cp">${esc(g.comp)}</td><td><span class="r ${g.r.toLowerCase()}">${g.r}</span></td></tr>`).join("");
+    return `<div class="fx">
+      <div class="h2h-sum"><span class="lbl" style="font-size:13px">Últimos ${h.n} confrontos de liga, na visão do ${esc(h.mandante)}:</span>
+        <span class="pill v">${h.v} vitórias</span><span class="pill e">${h.e} empates</span><span class="pill d">${h.d} derrotas</span></div>
+      <div class="h2h-stats">
+        <div>Jogando em casa<b>${c[0]}V ${c[1]}E ${c[2]}D</b></div>
+        <div>Média de gols<b>${h.media_gols ?? "–"}</b></div>
+        <div>Mais de 2,5 gols<b>${h.over25}/${h.n}</b></div>
+        <div>Ambos marcam<b>${h.btts}/${h.n}</b></div>
+      </div>
+      <div class="h2h-wrap"><table class="h2h">${rows}</table></div>
+      ${h.obs ? `<p class="ln"><b class="lb">Observação:</b> ${esc(h.obs)}</p>` : ""}
+      <p class="src">Fonte: ${esc(h.fonte || "")}. V/E/D = resultado para o ${esc(h.mandante)}, que é o mandante neste concurso.</p>
+    </div>`;
+  }
+
   function box(titulo, corpo, src, extra = "") {
     return `<section class="box ${extra}"><h3><span>${titulo}</span>${src ? `<span class="src">${esc(src)}</span>` : ""}</h3>${corpo}</section>`;
   }
@@ -431,10 +466,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${box("Elenco / time misto", porLado(j.elenco, j, txt))}
         ${box("Forma casa / fora", porLado(j.forma, j, txt))}
         ${box("Defesa (gols sofridos)", porLado(j.defesa, j, txt))}
-        ${box("Tabu / confronto direto", porLado(j.h2h, j, txt))}
+        ${box("Confronto direto (H2H)", h2hBox(j.h2h, j) ?? porLado(j.h2h, j, txt))}
         ${box("Clima no estádio", porLado(j.clima, j, txt))}
         ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
-        ${box("Termômetro da multidão", porLado(j.multidao, j, txt), "Vovoteca")}
+        ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
+        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr><tr><th>enquete</th>${j.multidao_pct.map((x) => `<td>${x.toFixed(1).replace(".", ",")}%</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
+        ${j.analistas ? box("Analistas (opinião)", txt(j.analistas), "só pesa se trouxer fato novo") : ""}
       </div>
       ${box("Notícias", news)}
       <section class="box mine" aria-label="Sua leitura">
@@ -473,7 +510,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       return `<div class="row" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
         <span class="n">${j.n}</span>
         <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
-        <div class="cells">${cells}</div>
+        <div class="cellwrap"><div class="cells">${cells}</div>${j.multidao_pct ? `<div class="crowd" title="Multidão: ${esc(j.multidao_fonte || "")}">${j.multidao_pct.map((x) => `<span class="${x === Math.max(...j.multidao_pct) ? "hi" : ""}">👥 ${Math.round(x)}%</span>`).join("")}</div>` : ""}</div>
         <span class="team away">${esc(j.visitante)}<small>${esc(j.quando || "")}</small></span>
         <span class="tags">${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
       </div>${exp ? ficha(j) : ""}`;

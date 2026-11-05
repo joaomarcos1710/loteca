@@ -75,6 +75,16 @@ TAGS = {
     8: "champions-meio-semana", 9: "copa;mata-mata;classico", 10: "desfalque-confirmado",
     11: "rotacao", 12: "serieB-reta-final", 13: "serieB-reta-final", 14: "rotacao;classico;tabu",
 }
+# Multidão: enquete do Guia da Loteria (n=156, voto seco, autosselecionada), lida em 05/11 ~19h35.
+# Serve para RATEIO e par-moeda; não é probabilidade. Atualizar no sábado 22h e domingo 08h30.
+MULTIDAO = {
+    1: (19.0, 20.3, 60.8), 2: (61.5, 24.3, 14.2), 3: (17.6, 16.9, 65.5), 4: (11.4, 12.8, 75.8),
+    5: (14.9, 18.2, 66.9), 6: (16.9, 31.8, 51.4), 7: (83.7, 10.9, 5.4), 8: (60.1, 18.9, 20.9),
+    9: (19.6, 33.8, 46.6), 10: (46.6, 21.6, 31.8), 11: (15.5, 27.0, 57.4), 12: (81.9, 12.1, 6.0),
+    13: (92.6, 4.1, 3.4), 14: (20.3, 31.8, 48.0),
+}
+MULTIDAO_FONTE = "Guia da Loteria, enquete n=156, 05/11 19h35"
+
 COMP = {1: "LaLiga", 2: "Premier", 3: "Premier", 4: "Premier", 5: "Serie A", 6: "Serie A",
         7: "LaLiga", 8: "Premier", 9: "Copa do Brasil", 10: "Serie A", 11: "Ligue 1",
         12: "Série B", 13: "Série B", 14: "Serie A"}
@@ -95,6 +105,8 @@ if __name__ == "__main__":
     if "--registrar" in sys.argv:
         info = {i: {"data": "2026-11-08", "competicao": COMP[i], "tags": TAGS[i],
                     "fonte_odds": "SportyTrader média" if i <= 7 else "SportPesa",
-                    "hora_odds": "2026-11-05"} for i in range(1, 15)}
+                    "hora_odds": "2026-11-05",
+                    "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
+                for i in range(1, 15)}
         banco.registrar_previsoes(N, JOGOS, ODDS, cens, AJ, MOTIVOS_AJ, info)
         print(f"\nPrevisões do {N} gravadas em dados/jogos.csv")
