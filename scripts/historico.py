@@ -1,0 +1,134 @@
+"""
+scripts/historico.py — baixa o histórico da Loteca da API oficial
+da Caixa para dados/historico_loteca.csv (1 linha por jogo; campos do
+concurso repetidos nas 14 linhas). Só biblioteca padrão.
+
+Fonte: API pública do portal de loterias da Caixa (endpoint achado via humbhenri/cx_loteria, MIT).
+Sem contornar bloqueio: User-Agent honesto, 1,5 s entre pedidos, para em 403/429.
+
+Uso:
+  python3 scripts/historico.py                 # incremental: do último salvo até o atual
+  python3 scripts/historico.py --de 1200 --ate 1279
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+API = "https://servicebus2.caixa.gov.br/portaldeloterias/api/loteca"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARQ = os.path.join(RAIZ, "dados", "historico_loteca.csv")
+PAUSA = 1.5  # segundos entre requisições (educado; não há limite documentado)
+UA = "loteca-analise/1.0 (uso pessoal; historico)"
+
+COLS = [
+    "concurso", "data_apuracao", "jogo", "data_jogo", "dia_semana",
+    "mandante", "uf_pais_mandante", "visitante", "uf_pais_visitante",
+    "gols_mandante", "gols_visitante", "placar", "resultado", "ic_sorteio",
+    "ganhadores_14", "rateio_14", "ganhadores_13", "rateio_13",
+    "ganhadores_12", "rateio_12",
+    "arrecadacao", "acumulado", "acumulado_proximo", "acumulado_final_0_5",
+    "acumulado_especial", "estimativa_proximo", "proximo_concurso",
+    "data_proximo", "observacao",
+]
+
+
+def baixar(concurso: int | None, tentativas: int = 3) -> dict | None:
+    """JSON do concurso, ou None se ainda não publicado (Caixa devolve 500/404)."""
+    url = API if concurso is None else f"{API}/{concurso}"
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
+    for t in range(tentativas):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 500):          # concurso inexistente / não apurado
+                return None
+            if e.code in (403, 429):          # bloqueio/limite: parar, não insistir
+                sys.exit(f"Caixa respondeu {e.code} no concurso {concurso}; parando.")
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(PAUSA * 2 ** (t + 1))      # backoff 3 s, 6 s, 12 s
+    raise RuntimeError(f"falha ao baixar concurso {concurso}")
+
+
+def resultado(g1: int, g2: int) -> str:
+    return "1" if g1 > g2 else ("2" if g2 > g1 else "X")
+
+
+def linhas(d: dict) -> list[dict]:
+    faixa = {r["faixa"]: r for r in d.get("listaRateioPremio") or []}
+    f = lambda n, k: (faixa.get(n) or {}).get(k, "")  # noqa: E731
+    base = {
+        "concurso": d["numero"], "data_apuracao": d["dataApuracao"],
+        "ganhadores_14": f(1, "numeroDeGanhadores"), "rateio_14": f(1, "valorPremio"),
+        "ganhadores_13": f(2, "numeroDeGanhadores"), "rateio_13": f(2, "valorPremio"),
+        "ganhadores_12": f(3, "numeroDeGanhadores"), "rateio_12": f(3, "valorPremio"),
+        "arrecadacao": d.get("valorArrecadado"), "acumulado": int(bool(d.get("acumulado"))),
+        "acumulado_proximo": d.get("valorAcumuladoProximoConcurso"),
+        "acumulado_final_0_5": d.get("valorAcumuladoConcurso_0_5"),
+        "acumulado_especial": d.get("valorAcumuladoConcursoEspecial"),
+        "estimativa_proximo": d.get("valorEstimadoProximoConcurso"),
+        "proximo_concurso": d.get("numeroConcursoProximo"),
+        "data_proximo": d.get("dataProximoConcurso"),
+        "observacao": (d.get("observacao") or "").strip(),
+    }
+    out = []
+    for j in sorted(d.get("listaResultadoEquipeEsportiva") or [], key=lambda x: x["nuSequencial"]):
+        g1, g2 = j["nuGolEquipeUm"], j["nuGolEquipeDois"]
+        out.append({**base,
+            "jogo": j["nuSequencial"], "data_jogo": j["dtJogo"], "dia_semana": j["diaSemana"],
+            "mandante": j["nomeEquipeUm"].strip(),
+            "uf_pais_mandante": j.get("siglaUFUm") or j.get("siglaPaisUm"),
+            "visitante": j["nomeEquipeDois"].strip(),
+            "uf_pais_visitante": j.get("siglaUFDois") or j.get("siglaPaisDois"),
+            "gols_mandante": g1, "gols_visitante": g2, "placar": f"{g1}x{g2}",
+            # ATENÇÃO: jogo cancelado/adiado tem resultado por sorteio da Caixa;
+            # ainda não vimos um caso real — conferir campos 'icSorteioResultado'/'resultado'.
+            "resultado": j.get("resultado") or resultado(g1, g2),
+            "ic_sorteio": j.get("icSorteioResultado"),
+        })
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--de", type=int)
+    ap.add_argument("--ate", type=int)
+    a = ap.parse_args()
+
+    feitos = set()
+    if os.path.exists(ARQ):
+        with open(ARQ, newline="", encoding="utf-8") as fh:
+            feitos = {int(r["concurso"]) for r in csv.DictReader(fh)}
+
+    ultimo = a.ate or baixar(None)["numero"]
+    inicio = a.de or (max(feitos) + 1 if feitos else 1)
+    novo = not os.path.exists(ARQ)
+    os.makedirs(os.path.dirname(ARQ), exist_ok=True)
+    with open(ARQ, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS)
+        if novo:
+            w.writeheader()
+        for c in range(inicio, ultimo + 1):
+            if c in feitos:
+                continue
+            d = baixar(c)
+            if d is None:
+                print(f"{c}: não publicado"); continue
+            ls = linhas(d)
+            if len(ls) != 14:
+                print(f"{c}: aviso — {len(ls)} jogos")
+            w.writerows(ls); fh.flush()
+            print(f"{c}: ok ({d['dataApuracao']})")
+            time.sleep(PAUSA)
+
+
+if __name__ == "__main__":
+    main()
