@@ -3,9 +3,9 @@ name: mapeador-caminhos
 description: Roteiro estruturado de análise jogo a jogo e construção de fronteira de cartões (até R$ 600) cruzando eficiência de mercado (odds limpas), comportamento da multidão (enquetes), fatores fundamentais pós-odds e catalogação de variáveis qualitativas (Raízes e Arbitragem) para o banco de dados.
 ---
 
-# 🎭 O Professor — Mapeador de Caminhos (/mapeador-caminhos) — v2 (João Marcos, 05/11/2026)
+# 🤓 O Professor — Mapeador de Caminhos (/mapeador-caminhos) — v2 (João Marcos, 05/11/2026)
 
-No volante, o resultado desta skill aparece no bloco **"🎭 O Professor"** de cada ficha.
+No volante, o resultado desta skill aparece no bloco **"🤓 O Professor"** de cada ficha.
 
 Execute este roteiro rigorosamente para analisar os 14 jogos do concurso e desenhar a estrutura final de apostas. Nunca invente fatos, odds ou escalações; se um dado não estiver disponível na coleta, sinalize como `[PENDENTE NA COLETA]`. Regras gerais do projeto: `CLAUDE.md`.
 
