@@ -210,8 +210,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       <span>Jogos: <b>dom 08/11/2026</b></span>
       <span>Prazo: <b>10h de domingo</b></span>
       <span id="countdown"></span>
-      <span>Fichas completas: <b id="filled">–</b></span>
-      <span>Sua leitura: <b id="leans">–</b></span>
+      <span>Fichas com os 9 blocos preenchidos: <b id="filled">–</b></span>
+      <span>Jogos com a sua leitura marcada: <b id="leans">–</b></span>
     </div>
     <div class="status" id="status" role="status">Carregando as fichas…</div>
   </header>
@@ -222,8 +222,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="summary" id="summary"><span>Odd total dos favoritos: <b>–</b></span></div>
   <div class="legend">
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
-    <span><i class="sw pen"></i>caneta = sua leitura</span>
-    <span>Ficha: 9 blocos (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
+    <span><i class="sw pen"></i>círculo azul = o resultado que você marcou em "Sua leitura" (abra o jogo para marcar)</span>
+    <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
 
   <div class="views" role="group" aria-label="Modo de visualização">
@@ -402,7 +402,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         <span class="team home">${esc(j.mandante)}<small>${esc(j.competicao || "")}</small></span>
         <div class="cells">${cells}</div>
         <span class="team away">${esc(j.visitante)}<small>${esc(j.quando || "")}</small></span>
-        <span class="tags">${chips(j)}<span class="meter">${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
+        <span class="tags">${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span>${lean ? `<span class="chip pen">${esc(lean)}</span>` : ""}</span>
       </div>${exp ? ficha(j) : ""}`;
     }).join("");
     $("#rows").innerHTML = html || '<div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">Nenhum jogo neste filtro.</span></div>';
