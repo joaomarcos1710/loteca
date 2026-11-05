@@ -208,3 +208,9 @@ Destaques:
 - América-MG tem 15% fora.
 - Ponte Preta tem 6% fora (1V-0E-17D).
 Batem com o que foi calculado a partir do football-data.
+
+## Notícias do jogo 1 enviadas pelo João (05/11, noite)
+- **ge, 04/11 09h05 (fato, oficial):** o Barcelona confirma lesão de **Rodri** no bíceps femoral da coxa direita, sem prazo de volta. **Ele está fora** contra o Atlético. Alternativas citadas: Marc Bernal, De Jong e Gavi. https://ge.globo.com/futebol/futebol-internacional/futebol-espanhol/noticia/2026/11/04/barcelona-confirma-lesao-de-rodri-que-desfalca-equipe-contra-atletico-de-madrid.ghtml
+- **O Globo, 04/11 06h38 (fato):** Rodri saiu no intervalo contra o Aston Villa; foi titular em 11 dos 14 jogos oficiais. https://oglobo.globo.com/esportes/noticia/2026/11/04/desfalque-de-peso-rodri-vira-duvida-no-barcelona-para-classico-contra-o-atletico-de-madrid-apos-sentir-problema-muscular.ghtml
+- **Goal, 05/11 (fato e opinião):** o Atlético perdeu de 0x2 para o Bayern em casa na terça. Nos últimos 5 jogos, o Atlético teve 0 com mais de 2,5 gols e o Barça teve 5. A escalação provável do Goal ainda traz Rodri: está desatualizada. https://www.goal.com/br/not%C3%ADcias/atletico-de-madrid-x-barcelona-previa-da-la-liga-com-o-poder-de-fogo-do-barca-invadindo-o-metropolitano-contra-colchoneros-feridos/blt90378dd9e8bdabdb
+- **Efeito no modelo: nenhum (AJ = 0).** A lesão foi confirmada em 04/11 às 09h. Todas as odds das 5 fontes são de 05/11, então **já incluem** a baixa de Rodri. Ajustar de novo seria contar a mesma notícia duas vezes.
