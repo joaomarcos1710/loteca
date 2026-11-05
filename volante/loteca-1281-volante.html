@@ -280,7 +280,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="legend">
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
     <span>🦓 = zebra pela regra do Vovoteca: resultado com 0% a 12% no mercado</span>
-    <span>👥↓ = pouco apostado: a multidão marca 10 p.p. ou mais abaixo do mercado (se sair, pouca gente divide o prêmio). Não é zebra.</span>
+    <span>👥↓ = valor escondido: mercado ≥ 15% e alavancagem (mercado ÷ multidão) ≥ 1,25 ou 8+ p.p. acima da multidão · ⚠️ inflado = multidão 10+ p.p. acima do mercado. Não são zebra.</span>
     <span>Botão "Bolsa": mercado × 👥 multidão lado a lado (azul = coluna mais marcada pela multidão; ↓ = pouco apostado)</span>
     <span><i class="sw pen"></i>contorno azul com ✓ e faixa azul na lateral = a sua leitura (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
@@ -298,7 +298,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <button type="button" data-f="faltam" aria-pressed="false">Faltam dados</button>
     <button type="button" data-f="sem-leitura" aria-pressed="false">Sem sua leitura</button>
     <button type="button" data-f="zebras" aria-pressed="false">🦓 Zebras</button>
-    <button type="button" data-f="sub" aria-pressed="false">👥↓ Pouco apostados</button>
+    <button type="button" data-f="sub" aria-pressed="false">👥↓ Valor escondido</button>
   </div>
 
   <div class="bolsa-wrap" id="bolsa" hidden></div>
@@ -354,12 +354,19 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   let modo = "volante";
   // 🦓 ZEBRA = regra do Vovoteca: resultado com probabilidade de mercado entre 0% e 12%.
   const zebras = (j) => (j.prob || []).map((x, i) => [x, i]).filter(([x]) => x != null && x <= 0.12).map(([, i]) => i);
-  // 👥↓ POUCO APOSTADO: a multidão marca ≥ 10 p.p. abaixo do mercado (dado de rateio; não é zebra).
-  const SUB_PP = 10;
+  // Skill v2 (João, 05/11): 👥↓ VALOR ESCONDIDO = P_mercado ≥ 15% e (Lev ≥ 1,25 ou Δ ≥ 8 p.p.)
+  //                          ⚠️ PÚBLICO INFLADO = P_multidão > P_mercado + 10 p.p.
+  const SUB_PP = 8;
+  const lev = (j, i) => (j.multidao_pct && j.multidao_pct[i] > 0 ? (100 * j.prob[i]) / j.multidao_pct[i] : null);
   const subapostados = (j) => {
     const p = j.prob || [], c = j.multidao_pct;
     if (!c) return [];
-    return [0, 1, 2].filter((i) => p[i] != null && 100 * p[i] - c[i] >= SUB_PP && i !== ordem(p)[0]);
+    return [0, 1, 2].filter((i) => p[i] != null && p[i] >= 0.15 && ((lev(j, i) ?? 0) >= 1.25 || 100 * p[i] - c[i] >= SUB_PP));
+  };
+  const inflados = (j) => {
+    const p = j.prob || [], c = j.multidao_pct;
+    if (!c) return [];
+    return [0, 1, 2].filter((i) => p[i] != null && c[i] - 100 * p[i] > 10);
   };
   const moeda = (p) => { const o = ordem(p); return Math.abs(p[o[1]] - p[o[2]]) < 0.02; };
 
@@ -394,7 +401,9 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const zb = zebras(j);
     if (zb.length) out.push(`<span class="chip bad" title="Zebra (regra do Vovoteca): probabilidade de mercado de 0% a 12%">🦓 ${zb.map((i) => R[i]).join("·")}</span>`);
     const sb = subapostados(j);
-    if (sb.length) out.push(`<span class="chip zebra" title="Pouco apostado: a multidão marca ≥ ${SUB_PP} p.p. abaixo do mercado (${sb.map((i) => R[i]).join(", ")}). Se sair, pouca gente divide o prêmio. Não é zebra.">👥↓ ${sb.map((i) => R[i]).join("·")}</span>`);
+    if (sb.length) out.push(`<span class="chip zebra" title="Valor escondido: mercado ≥ 15% e alavancagem ≥ 1,25 ou ${SUB_PP}+ p.p. acima da multidão (${sb.map((i) => `${R[i]}: Lev ${lev(j, i).toFixed(2).replace(".", ",")}`).join("; ")}). Se sair, pouca gente divide o prêmio. Não é zebra.">👥↓ ${sb.map((i) => R[i]).join("·")}</span>`);
+    const inf = inflados(j);
+    if (inf.length) out.push(`<span class="chip warn" title="Público inflado: a multidão marca mais de 10 p.p. acima do mercado">⚠️ inflado ${inf.map((i) => R[i]).join("·")}</span>`);
     const NOME_TAG = { rotacao: "rotação", classico: "clássico", "desfalques-multiplos": "desfalques", "desfalque-confirmado": "desfalque", "champions-meio-semana": "Champions na semana", "serieB-reta-final": "reta final", "mata-mata": "mata-mata", copa: "copa", tabu: "tabu" };
     (j.tags || []).forEach((t) => {
       const cls = /adiamento/.test(t) ? "bad" : /rotac|meio-semana|mata/.test(t) ? "warn" : "";
@@ -555,7 +564,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${box("Clima no estádio", porLado(j.clima, j, txt))}
         ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
         ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
-        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${e.n} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}<tr style="border-top:2px solid var(--pen)"><th><b>Multidão (média ponderada)</b></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Pouco apostado pela multidão:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
+        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${e.n} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}<tr style="border-top:2px solid var(--pen)"><th><b>Multidão (média ponderada)</b></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>Alavancagem (mercado ÷ multidão)</th>${[0, 1, 2].map((i) => `<td>${lev(j, i) != null ? lev(j, i).toFixed(2).replace(".", ",") : "–"}</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Valor escondido:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
         ${j.analistas ? box("Analistas (opinião)", txt(j.analistas), "só pesa se trouxer fato novo") : ""}
       </div>
       ${box("Notícias", news)}
