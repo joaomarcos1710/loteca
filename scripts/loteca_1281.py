@@ -70,10 +70,10 @@ MOTIVOS_AJ = {}
 PAR = {}
 
 TAGS = {
-    1: "classico;risco-adiamento", 2: "rotacao", 3: "rotacao;desfalque-confirmado",
-    4: "", 5: "rotacao", 6: "desfalques-multiplos", 7: "rotacao;risco-adiamento",
+    1: "classico;tabu", 2: "rotacao", 3: "rotacao;desfalque-confirmado",
+    4: "rotacao", 5: "rotacao", 6: "desfalques-multiplos;tabu", 7: "rotacao;tabu",
     8: "champions-meio-semana", 9: "copa;mata-mata;classico", 10: "desfalque-confirmado",
-    11: "rotacao", 12: "serieB-reta-final", 13: "serieB-reta-final", 14: "rotacao;classico",
+    11: "rotacao", 12: "serieB-reta-final", 13: "serieB-reta-final", 14: "rotacao;classico;tabu",
 }
 COMP = {1: "LaLiga", 2: "Premier", 3: "Premier", 4: "Premier", 5: "Serie A", 6: "Serie A",
         7: "LaLiga", 8: "Premier", 9: "Copa do Brasil", 10: "Serie A", 11: "Ligue 1",
