@@ -63,6 +63,16 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 5. **Par do duplo:** os dois resultados mais prováveis, **exceto** quando 2º e 3º estão a < 2 p.p. — aí decidir por evidência ou pela menor concentração com a multidão (passo 6 da metodologia). ⚠️ No 1280 essa regra **não foi aplicada** nos jogos 11 e 12 e custou um acerto no cartão A.
 6. **Registro e avaliação:** log loss e Brier por concurso, comparando com mercado puro, taxas-base 45/26/29 e "sempre o favorito". Mínimo de **30 concursos** antes de qualquer conclusão.
 
+## Dados históricos e estudos (05/11/2026)
+
+- `scripts/historico.py`: histórico oficial da Loteca (API da Caixa `servicebus2.caixa.gov.br/portaldeloterias/api/loteca/<n>`), gravado em `dados/historico_loteca.csv`. `scripts/analise_historico.py` resume esse histórico.
+- `scripts/dados_fd.py`: resultados e odds de football-data.co.uk, gravados em `dados/fd/` (fora do git).
+- `scripts/calibrar_mercado.py`: com 10.877 jogos, **Shin ≈ potência ≈ proporcional**. O empate ×1,15 superestima o X e serve só como estresse.
+- `scripts/modelo_dc.py`: Dixon-Coles **perde para o mercado** (skill −10%) e **não serve** como critério de zebra.
+- Detalhes em `metodologia/estudos-2026-11-05.md`.
+- Preço histórico: R$ 2,00 desde 09/07/2025; ≈ R$ 1,50 antes (reajuste de 33,4%).
+- Repositórios externos avaliados (12): úteis só o endpoint da Caixa (cx_loteria, MIT) e ideias de métricas. Descartados: smartbetsAPI (contorna bloqueio, inseguro) e os demais (mortos ou irrelevantes).
+
 ## Fontes que funcionaram
 
 - **Vovoteca** (grade, cotas médias "Bolsa", desempenho casa/fora, "analisando a bolsa"): vovoteca.com — imagens em `wp-content/uploads/AAAA/MM/<concurso>-*.png`.
