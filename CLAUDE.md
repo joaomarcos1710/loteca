@@ -25,10 +25,11 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 
 ## Orçamento (regra do projeto — não alterar sem autorização dele)
 
-**Desde 05/11/2026 (autorizado pelo João):** vale **qualquer estrutura de duplos e triplos com custo até R$ 486** (teto = 5 triplos, 243 comb.). A escolha é feita **junto com ele, perto do fechamento**, olhando a fronteira `python3 scripts/fronteira.py <N>`.
+**Desde 05/11/2026 (autorizado pelo João):** vale **qualquer estrutura de duplos e triplos com custo até R$ 600 por concurso**. A escolha é feita **junto com ele, perto do fechamento**, olhando a fronteira `python3 scripts/fronteira.py <N>`.
 - Nunca recomendar estrutura **dominada** (existe outra mais barata com P(14) maior). No 1281, por exemplo, 6 duplos (R$ 128) é dominada por 1 duplo + 3 triplos (R$ 108).
 - P(14) por real **cai** conforme o custo sobe. Gastar mais compra chance absoluta, não eficiência. O valor esperado é negativo em todas as estruturas.
-- Nunca passar de R$ 486 sem autorização expressa.
+- Nunca passar de **R$ 600 por concurso** sem autorização expressa.
+- No volante simples, nada entre R$ 486 e R$ 600 vale a pena: 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor custa R$ 972. Gastar acima de R$ 486 só faz sentido com **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
 ## Regras oficiais (confirmar a cada concurso)

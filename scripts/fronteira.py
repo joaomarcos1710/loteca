@@ -66,7 +66,7 @@ def estruturas(teto):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("concurso", type=int)
-    ap.add_argument("--teto", type=float, default=486)
+    ap.add_argument("--teto", type=float, default=600)
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
     cens = m.cenarios(L.ODDS, L.AJ)
