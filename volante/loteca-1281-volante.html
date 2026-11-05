@@ -460,6 +460,17 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     </div>`;
   }
 
+  function fontesBox(j) {
+    if (!j.fontes || !j.fontes.length) return null;
+    const d = j.dispersao || [0, 0, 0];
+    const lin = j.fontes.map((f) => `<tr><th>${esc(f.nome)} <span class="q">${esc(f.hora || "")}</span></th>${f.p.map((x) => `<td>${pct(x)}</td>`).join("")}</tr>`).join("");
+    const maxd = Math.max(...d);
+    return `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${lin}
+      <tr style="border-top:2px solid var(--print)"><th><b>Média (base do modelo)</b></th>${(j.prob || []).map((x) => `<td><b>${pct(x)}</b></td>`).join("")}</tr>
+      <tr><th>Dispersão (máx − mín)</th>${d.map((x) => `<td>${(100 * x).toFixed(1).replace(".", ",")}</td>`).join("")}</tr></table>
+      <p class="meter">${maxd >= 0.03 ? "⚠️ As fontes discordam 3 p.p. ou mais: sinal de notícia ou mercado pouco líquido." : "As fontes concordam (diferença menor que 3 p.p.)."} Odds sem margem (Shin); Kalshi já vem em %. As fontes não são totalmente independentes: casas copiam umas às outras.</p>`;
+  }
+
   function box(titulo, corpo, src, extra = "") {
     return `<section class="box ${extra}"><h3><span>${titulo}</span>${src ? `<span class="src">${esc(src)}</span>` : ""}</h3>${corpo}</section>`;
   }
@@ -482,7 +493,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       <div class="ficha-head"><h2>${esc(j.mandante)} x ${esc(j.visitante)}</h2><span class="when">${esc(j.competicao || "")} · ${esc(j.quando || "")}${j.local ? " · " + esc(j.local) : ""}</span></div>
       ${j.logica ? box("Lógica do jogo", `<p>${esc(j.logica)}</p>`, j.classificacao, "logica") : ""}
       <div class="grid">
-        ${box("Odds e probabilidade", oddsBody, [o.fonte, o.hora].filter(Boolean).join(" · "))}
+        ${box("Probabilidade por fonte", fontesBox(j) ?? oddsBody, j.fontes ? `${j.fontes.length} fontes` : [o.fonte, o.hora].filter(Boolean).join(" · "))}
         ${box("Desfalques", porLado(j.desfalques, j, lista))}
         ${box("Elenco / time misto", porLado(j.elenco, j, txt))}
         ${box("Forma casa / fora", porLado(j.forma, j, txt))}

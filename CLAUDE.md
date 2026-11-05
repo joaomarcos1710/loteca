@@ -52,7 +52,7 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 
 ## Método (resumo — detalhes em `metodologia/loteca-metodologia-v2.md`)
 
-1. **Probabilidades:** odds médias → remover margem (Shin como base; proporcional e potência como sensibilidade).
+1. **Probabilidades:** **média de várias fontes de mercado**, cada uma registrada separadamente em `FONTES` no `loteca_<N>.py`: Kalshi, média de casas (SportyTrader), casa única (SportPesa / bet365 via Arena do AZ) e Bolsa Vovoteca. Odds viram probabilidade removendo a margem (Shin como base; proporcional e potência como sensibilidade). Mostrar a **dispersão** entre as fontes; se for ≥ 3 p.p., é sinal de notícia ou de mercado pouco líquido.
 2. **Ajustes por notícia** só com critérios registrados (fonte, data, p.p. e motivo). Zebra candidata exige ≥ 2 de: divergência ≥ 3 p.p. vs mercado; notícia confirmada que enfraquece o favorito; contexto estrutural medido; movimento de odds.
 3. **Otimização:** enumerar estruturas dentro do teto; P(14) = Π(soma das probabilidades cobertas por jogo), jogos independentes (declarar a premissa).
 4. **Cenários:** base, Shin puro, proporcional, potência, empate ×1,15, encolhido 20% para 45/26/29. Escolher por **maximin**; desempatar por P(14) por real.

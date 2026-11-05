@@ -281,9 +281,9 @@ def pct(x, d=1):
     return f"{100 * x:5.{d}f}%"
 
 
-def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=("A", "B", "C")):
+def relatorio(jogos, odds, aj, motivos_aj=None, par_override=None, estrategias=("A", "B", "C"), cens=None):
     motivos_aj = motivos_aj or {}
-    cens = cenarios(odds, aj)
+    cens = cens or cenarios(odds, aj)
     base = cens["base (Shin+AJ)"]
 
     print("=" * 96)
@@ -360,3 +360,48 @@ def previsao_rateio(pct_multidao_no_resultado, combinacoes_totais):
     p13 = sum(p14 / w[i] * (1 - w[i]) for i in range(len(w)))
     return {"P14_aposta": p14, "P13_aposta": p13,
             "E14": combinacoes_totais * p14, "E13": combinacoes_totais * p13}
+
+
+# ---------------------------------------------------------------------------
+# 9. Consenso entre fontes de mercado
+# ---------------------------------------------------------------------------
+# Cada fonte é {"nome", "hora", "tipo": "odds" | "prob", "dados": {jogo: (a, b, c)}}.
+#   "odds": odds decimais → margem removida pelo método escolhido;
+#   "prob": probabilidades já sem margem (ex.: Kalshi normalizado, em %).
+# O consenso é a média simples das fontes disponíveis no jogo. A dispersão
+# (máx − mín por resultado) mostra quanto as fontes discordam.
+
+def probs_fonte(fonte, jogo, metodo="shin"):
+    v = fonte["dados"].get(jogo)
+    if not v:
+        return None
+    if fonte["tipo"] == "odds":
+        return METODOS[metodo](list(v))
+    s = sum(v)
+    return [x / s for x in v]
+
+
+def consenso(fontes, n_jogos=14, metodo="shin"):
+    """Devolve [(média[3], dispersão[3], [(nome, p[3])...]) por jogo]."""
+    out = []
+    for j in range(1, n_jogos + 1):
+        ps = [(f["nome"], probs_fonte(f, j, metodo)) for f in fontes]
+        ps = [(nm, p) for nm, p in ps if p]
+        media = [sum(p[k] for _, p in ps) / len(ps) for k in range(3)]
+        disp = [max(p[k] for _, p in ps) - min(p[k] for _, p in ps) for k in range(3)]
+        out.append((media, disp, ps))
+    return out
+
+
+def cenarios_consenso(fontes, aj_por_jogo, n_jogos=14):
+    """Mesmos cenários de `cenarios`, mas com a base = consenso das fontes."""
+    por = {mt: [c[0] for c in consenso(fontes, n_jogos, mt)] for mt in METODOS}
+    base = [aplicar_aj(p, aj_por_jogo.get(i)) for i, p in enumerate(por["shin"], 1)]
+    return {
+        "base (Shin+AJ)": base,
+        "Shin puro": por["shin"],
+        "proporcional+AJ": [aplicar_aj(p, aj_por_jogo.get(i)) for i, p in enumerate(por["proporcional"], 1)],
+        "potencia+AJ": [aplicar_aj(p, aj_por_jogo.get(i)) for i, p in enumerate(por["potencia"], 1)],
+        "empate x1,15": [empate_x(p) for p in base],
+        "encolhido 20%": [encolher(p) for p in base],
+    }

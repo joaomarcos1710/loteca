@@ -59,6 +59,39 @@ KALSHI = {
     7: (56.9, 22.5, 20.6),
 }
 
+# ---------------------------------------------------------------------------
+# FONTES DE MERCADO (cada uma separada; a base do modelo é a MÉDIA delas).
+# Atenção: não são 100% independentes (casas copiam umas às outras; a Bolsa do
+# Vovoteca é média de casas). A média reduz o ruído de uma fonte isolada.
+# ---------------------------------------------------------------------------
+FONTES = [
+    {"nome": "Kalshi", "hora": "05/11 22h21", "tipo": "prob", "dados": {
+        1: (25.4, 21.4, 53.2), 2: (49.7, 24.6, 25.6), 3: (16.4, 22.4, 61.2), 4: (25.9, 25.9, 48.2),
+        5: (19.6, 26.6, 53.8), 6: (29.0, 24.5, 46.5), 7: (57.2, 22.4, 20.4), 8: (44.7, 24.6, 30.7),
+        9: (36.2, 28.6, 35.2), 10: (51.2, 22.4, 26.4), 11: (34.0, 27.5, 38.5), 12: (58.1, 23.7, 18.2),
+        13: (87.5, 8.5, 4.0), 14: (26.9, 26.9, 46.2)}},
+    {"nome": "SportyTrader (média 13 casas)", "hora": "05/11", "tipo": "odds",
+     "dados": {i: tuple(ODDS[i - 1]) for i in range(1, 8)}},
+    {"nome": "SportPesa", "hora": "05/11 ~13h", "tipo": "odds",
+     "dados": {i: tuple(ODDS[i - 1]) for i in range(8, 15)}},
+    {"nome": "bet365 (via Arena do AZ)", "hora": "05/11 19h", "tipo": "odds", "dados": {
+        1: (3.70, 4.33, 1.83), 2: (1.90, 3.80, 3.70), 3: (5.25, 4.33, 1.60), 4: (3.75, 3.60, 1.95),
+        5: (4.50, 3.60, 1.80), 6: (3.50, 3.60, 2.05), 7: (1.65, 4.20, 4.75), 8: (2.15, 3.60, 3.20),
+        9: (2.50, 3.40, 2.65), 10: (1.91, 4.20, 3.40), 11: (2.80, 3.50, 2.45), 12: (1.61, 3.60, 4.75),
+        13: (1.10, 8.00, 21.00), 14: (3.50, 3.60, 2.05)}},
+    {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "05/11", "tipo": "odds", "dados": {
+        1: (3.90, 4.41, 1.90), 2: (1.98, 4.05, 3.80), 3: (5.40, 4.57, 1.66), 4: (3.80, 3.82, 2.06),
+        5: (4.83, 3.73, 1.85), 6: (3.50, 4.01, 2.10), 7: (1.72, 4.33, 4.92), 8: (2.23, 3.94, 3.20),
+        9: (2.45, 3.25, 2.66), 10: (1.91, 4.32, 3.94), 11: (2.92, 3.67, 2.50), 12: (1.62, 3.50, 5.00),
+        13: (1.10, 7.50, 18.00), 14: (3.72, 3.70, 2.10)}},
+]
+
+
+def cenarios():
+    """Cenários com base no CONSENSO das fontes (padrão desde 05/11/2026)."""
+    return m.cenarios_consenso(FONTES, AJ)
+
+
 # Ajustes por notícia (p.p.). Critério: só notícia CONFIRMADA e POSTERIOR às cotas.
 # Em 05/11 nenhuma notícia cumpre os dois critérios (Mateta suspenso desde 01/11 e
 # Lautaro fora já estavam precificados; rotações de quinta são antecipadas pelo mercado).
@@ -100,7 +133,11 @@ def checar_kalshi(cens):
 
 
 if __name__ == "__main__":
-    cens, saidas = m.relatorio(JOGOS, ODDS, AJ, MOTIVOS_AJ, PAR)
+    cens, saidas = m.relatorio(JOGOS, ODDS, AJ, MOTIVOS_AJ, PAR, cens=cenarios())
+    print("\nFontes por jogo (Shin), média e dispersão (máx − mín):")
+    for j, (med, disp, ps) in enumerate(m.consenso(FONTES), 1):
+        alerta = "  <-- fontes discordam ≥ 3 p.p." if max(disp) >= 0.03 else ""
+        print(f"  {j:>2} média {' / '.join(f'{100 * x:4.1f}' for x in med)} | dispersão {' / '.join(f'{100 * x:3.1f}' for x in disp)} | n={len(ps)}{alerta}")
     checar_kalshi(cens)
     if "--registrar" in sys.argv:
         info = {i: {"data": "2026-11-08", "competicao": COMP[i], "tags": TAGS[i],

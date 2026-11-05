@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--teto", type=float, default=600)
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
-    cens = m.cenarios(L.ODDS, L.AJ)
+    cens = L.cenarios() if hasattr(L, "cenarios") else m.cenarios(L.ODDS, L.AJ)
     base = cens["base (Shin+AJ)"]
     par = getattr(L, "PAR", {})
     linhas = []
