@@ -101,7 +101,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--de", type=int)
     ap.add_argument("--ate", type=int)
+    ap.add_argument("--saida", help="CSV de saída (padrão: dados/historico_loteca.csv)")
     a = ap.parse_args()
+    global ARQ
+    if a.saida:
+        ARQ = os.path.abspath(a.saida)
 
     feitos = set()
     if os.path.exists(ARQ):
