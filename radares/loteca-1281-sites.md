@@ -233,3 +233,20 @@ Palpites 1281 (primeiros, 5 duplos; ✱ = diverge do favorito do modelo):
 | 14 | 20 | 35 | 45 | −7 / +8 / −1 |
 
 **Leitura (estimativa/opinião, não fato):** as duas fontes concordam no sinal dos desvios em 13–14 jogos. Concentração da multidão acima do mercado (≥ +10 p.p. no favorito): **J4 Chelsea, J5 Milan, J7 R. Sociedad, J8 United, J12 Ceará, J2 Brighton, J11 Lyon**. Multidão **contra o favorito do modelo**: **J9** (galera Palmeiras 47 × modelo Vasco 37 — e o empate interessa ao Palmeiras na Copa do Brasil). Resultados sub-marcados pela multidão (≤ 14% na enquete e ≥ 20% no mercado): J4 1 e X, J7 X e 2, J12 X e 2, J5 1, J2 2, J8 (2 a 20,9%, X a 18,9%). Isso é informação de **rateio** (quem acerta zebra divide com menos gente), não de probabilidade — não justifica zebra sozinho pela regra do projeto.
+
+## LotequeirosBR (https://lotequeirosbr.blogspot.com/) — lido em 06/11/2026 ~01h BRT
+- **O que é:** blog parceiro do Vovoteca. Usa a **mesma VovoEnquete** (lotecaenquete.com.br), o mesmo simulador e o mesmo "placar ao vivo" (placar.lotecaenquete.com.br). Por isso **não é fonte independente** da multidão: os votos da enquete são os mesmos.
+- **Conteúdo por jogo:** um texto narrativo, genérico, com cara de gerado automaticamente, mais "PALPITE: COLUNA x" e "PALPITE DUPLO". Isso é **opinião**: não traz odds, probabilidade nem notícia com fonte.
+- **1281:** ainda **sem posts** jogo a jogo. O último é do 1279 (29/10) e o "placar ao vivo" do 1280. A grade do 1281 já aparece na enquete embutida, mas sem percentuais (só aparecem para quem vota, e não votamos).
+- **Acerto medido nos posts da home (amostra pequena):**
+
+| Concursos | Jogos | Acerto do seco | Acerto do duplo |
+|---|---|---|---|
+| 1279 | 14 | 7 de 14 (50%) | 9 de 14 (64%) |
+| 1277 (jogos 1–8) | 8 | 5 de 8 | 5 de 8 |
+| **Total** | **22** | **12 de 22 (55%)** | **14 de 22 (64%)** |
+
+  - No 1279, os três secos no **X** erraram (jogos 7, 8 e 9).
+  - Ainda não comparei com "sempre o favorito do mercado" nesses mesmos jogos (faltam as odds do 1277 e do 1279).
+  - Com 22 jogos, **não dá para concluir nada**.
+- **Uso:** registrar os palpites do 1281 quando saírem, como opinião. O placar ao vivo deles pode servir de conferência no domingo para a aba Ao vivo.
