@@ -244,3 +244,37 @@ Fonte: https://vovoteca.com/2026/11/05/loteca-1281-fs-show-de-planilhas-estatist
 **Desmentido.** Um leitor citou o site oficial da LaLiga, e RTVE e Antena 3 confirmam (05/11): RFEF, LaLiga e Liga F farão uma homenagem a Jesús de Miguel (CD Tenerife), com cerimônia antes do jogo e **pausa no minuto 9**. **Não há adiamento.** Os jogos 1 e 7 seguem normais.
 Fonte: https://www.rtve.es/deportes/20261105/rfef-laliga-liga-f-paron-minuto-9-partidos-jornada-homenaje-jesus-demiguel/17302051.shtml
 - Outro comentário diz que a aposta vencedora do 1280 saiu numa lotérica do Gama (DF). Não tem relevância para a análise.
+
+## YouTube Vovoteca: "A Bancada da Loteca #20" (1281), transcrito em 06/11/2026
+Fonte: https://www.youtube.com/watch?v=mMNIAwvDuoY. Transcrição automática do YouTube (faixa ASR; lida na íntegra, 734 trechos). Apresentadores: Paulinho e Mateus. Tudo aqui é **opinião**; o canal também vende cotas de bolão.
+
+**Bolão deles:** 6 duplos + 2 triplos, em 15 cotas. Pela tabela de preços, isso dá 576 combinações (R$ 1.152). Coberturas citadas:
+- triplo no jogo 6 (Monza x Atalanta);
+- busca de empate nos jogos 1 (Atlético x Barça) e 5 (Genoa x Milan);
+- "não ir seco" na Inter (jogo 10, Como forte);
+- dupla chance no jogo 8 (United);
+- X2 no jogo 11 (Brest x Lyon).
+
+**Leituras por jogo (resumo):**
+
+| Jogo | Opinião do vídeo |
+|---|---|
+| 1 | Clássico equilibrado. Barça "levemente favorito"; Atlético 5 jogos invicto e 2ª melhor defesa |
+| 2 | Brentford "visitante indigesto": só 1 derrota e invicto fora |
+| 3 | Palace cansado pela Europa League; Liverpool "ainda se encontrando" |
+| 4 | Chelsea "tem que ganhar"; citam a ausência de João Pedro (lesão) e o técnico Xabi Alonso (**não conferido**) |
+| 5 | "Nem vejo o Milan favorito"; Genoa forte em casa |
+| 6 | Atalanta mal, com desfalques: "nem favorita" (os desfalques foram conferidos por nós em 05/11) |
+| 7 | R. Sociedad "uma das firmezas do concurso" |
+| 8 | United muito pressionado, técnico perto da demissão; Villa "indigesto" |
+| 9 | Palmeiras "no mínimo empata", porque joga pelo empate após 1x0 na ida |
+| 10 | Como "um dos times mais capazes de zebra"; "não vá seco na Inter" |
+| 11 | "Brest empata demais com o Lyon em casa: 5 empates seguidos" → X2 |
+| 12 | Ceará precisa de 1 ponto; América rebaixado, joga sem pressão |
+| 13 | Goiás "a maior firmeza do concurso": precisa vencer para a zona do acesso; Ponte rebaixada |
+| 14 | Juve fraca fora; Fiorentina precisa da vitória |
+
+**Checagem com dados:**
+- **Jogo 11, "5 empates seguidos do Brest em casa contra o Lyon": FALSO** para o período recente (`tabela.py`, football-data). Nos últimos 5 jogos do Brest em casa contra o Lyon: 2x1, 2x4, 1x0, 2x1, 0x0, ou seja, **1 empate em 5**. No H2H geral dos últimos 10: Brest 3V, 3E, Lyon 4V. A justificativa do X2 deles não se sustenta.
+- **Jogo 4, João Pedro lesionado / técnico Xabi Alonso:** não conferido. Conferir na rodada de notícias de sexta 18h.
+- O restante é opinião e contexto já precificado (tabela, forma, mata-mata).
