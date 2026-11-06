@@ -188,6 +188,8 @@ button.lk.enc { background: var(--print); color: var(--paper); border-color: var
 table.sug-t tr.bs td { background: color-mix(in srgb, var(--pen) 8%, var(--sheet)); }
 table.sug-t tr.ruim td { color: var(--muted); }
 .dc { margin: 6px 0; font-size: 12px; } .err { color: var(--b-zb); font-weight: 600; }
+.hb { display: inline-block; width: 120px; height: 10px; background: var(--rule); border-radius: 5px; vertical-align: middle; overflow: hidden; }
+.hb i { display: block; height: 100%; background: var(--print); }
 .meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
 .vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
 .vmarks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -376,6 +378,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <button type="button" data-v="meu" aria-pressed="false">📝 Meu volante</button>
     <button type="button" data-v="sug" aria-pressed="false">🤖 Volante do Claude</button>
     <button type="button" data-v="volante" aria-pressed="true">Jogos</button>
+    <button type="button" data-v="hist" aria-pressed="false">📈 Histórico</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
     <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
   </div>
@@ -395,6 +398,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <section class="meu" id="meu" hidden aria-label="Meu volante"></section>
   <section class="meu" id="vivo" hidden aria-label="Ao vivo"></section>
   <section class="meu" id="sug" hidden aria-label="Volante do Claude"></section>
+  <section class="meu" id="hist" hidden aria-label="Histórico de acertos"></section>
   <section class="volante" id="volante" aria-label="Os 14 jogos">
     <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
     <div id="rows">
@@ -713,12 +717,14 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!jogos.length) return;
     resumo(ord);
     $("#bolsa").hidden = modo !== "bolsa";
-    $("#volante").hidden = ["bolsa", "radar", "meu", "vivo", "sug"].includes(modo);
+    $("#volante").hidden = ["bolsa", "radar", "meu", "vivo", "sug", "hist"].includes(modo);
+    $("#hist").hidden = modo !== "hist";
     $("#sug").hidden = modo !== "sug";
     $("#meu").hidden = modo !== "meu";
     $("#vivo").hidden = modo !== "vivo";
     $("#radar").hidden = modo !== "radar" || !radarPronto;
-    document.querySelector(".filters").hidden = ["radar", "meu", "vivo", "sug"].includes(modo);
+    document.querySelector(".filters").hidden = ["radar", "meu", "vivo", "sug", "hist"].includes(modo);
+    if (modo === "hist") { historico(); return; }
     if (modo === "sug") { sugestao(ord); return; }
     if (modo === "vivo") { aoVivo(ord); return; }
     if (modo === "radar") return;
@@ -887,18 +893,39 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const linhas = L.map((l, k) => `<tr class="${l.base ? "bs" : ""}${l.dominada || l.acima_teto ? " ruim" : ""}">
         <td class="t" style="font-size:14px">${esc(l.estrutura)}</td><td>${l.cartelas}</td><td>${brl(l.custo)}</td>
         <td><b>${fP(l.p14)}</b><br><span class="q">1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}</span></td>
+        <td class="q">1 em ${Math.round(3 ** 14 / l.comb).toLocaleString("pt-BR")}</td>
         <td>${fP(l.p13)}</td><td>${l.retorno != null ? Math.round(100 * l.retorno) + "%" : "–"}</td>
         <td style="text-align:left">${chips(l)}</td>
         <td><button type="button" class="lk" data-sug="${k}">${sugAberta === k ? "fechar" : "ver"}</button></td></tr>
-        ${sugAberta === k ? `<tr><td colspan="8" style="text-align:left">${l.tipo === "cartao" ? `${grade(l.marcas)}<p><button type="button" class="lk enc" data-copia="${k}">Copiar para o Meu volante</button> <span class="q">substitui as suas marcações nos 14 jogos</span></p>` :
+        ${sugAberta === k ? `<tr><td colspan="9" style="text-align:left">${l.tipo === "cartao" ? `${grade(l.marcas)}<p><button type="button" class="lk enc" data-copia="${k}">Copiar para o Meu volante</button> <span class="q">substitui as suas marcações nos 14 jogos</span></p>` :
           `<p class="q">Jogos desdobrados: ${(l.jogos?.desdobrados || []).join(", ")}${l.jogos?.triplo_fixo?.length ? " · triplo fixo: " + l.jogos.triplo_fixo.join(", ") : ""}${l.jogos?.duplo_fixo?.length ? " · duplo fixo: " + l.jogos.duplo_fixo.join(", ") : ""}. São ${l.cartelas} cartelas:</p>${(l.cartoes || []).map((c, i) => `<div class="dc"><b>Cartela ${i + 1}</b>${grade(c)}</div>`).join("")}`}${l.dominada_por ? `<p class="q">Dominada por ${esc(l.dominada_por)}.</p>` : ""}</td></tr>` : ""}`).join("");
     const b = L.filter((l) => l.base);
     el.innerHTML = `<div class="meu-top"><div><b>Jogos-base:</b> ${b.map((l) => `${esc(l.estrutura)} (${brl(l.custo)}, chance de 14 ${fP(l.p14)})`).join(" e ")}</div>
       <div class="q">Calculado em ${new Date(sugest.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${esc(sugest.premissas || "")}. Atualiza no sábado, depois da leitura final de odds e notícias.</div></div>
       ${b.map((l) => `<div class="vcard"><b>★ ${esc(l.estrutura)}</b> · ${brl(l.custo)} · chance de 14 <b>${fP(l.p14)}</b> (1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}) · 13 ou 14: ${fP(l.p13)}${l.dominada ? ` · <span class="err">⚠️ dominada por ${esc(l.dominada_por || "")}</span>` : ""}${grade(l.marcas || {})}</div>`).join("")}
       <h3 class="vc">Todas as opções combinadas (ordem de custo)</h3>
-      <table class="meu-t sug-t"><thead><tr><th style="text-align:left">Estrutura</th><th>Cartelas</th><th>Custo</th><th>Chance de 14</th><th>13 ou 14</th><th title="prêmio esperado ÷ custo, com a multidão da Loteca (estimativa grosseira)">Retorno</th><th></th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <table class="meu-t sug-t"><thead><tr><th style="text-align:left">Estrutura</th><th>Cartelas</th><th>Custo</th><th>Chance de 14</th><th title="Tabela da Caixa: chance de 14 no chute (1/3 para cada resultado)">Caixa (chute)</th><th>13 ou 14</th><th title="prêmio esperado ÷ custo, com a multidão da Loteca (estimativa grosseira)">Retorno</th><th></th><th></th></tr></thead><tbody>${linhas}</tbody></table>
       <p class="meter">"Dominada" = existe opção que custa igual ou menos e tem chance de 14 maior. Os desdobres usam códigos de Hamming (garantem 13 se os secos e fixos baterem), mas no 1281 perdem para o cartão único do mesmo preço nas duas contas. Retorno abaixo de 100% = valor esperado negativo, em todas.</p>`;
+  }
+  // ---------- Histórico de acertos (coleção "historico", 1 doc por concurso) ----------
+  let hist = [];
+  function historico() {
+    const el = $("#hist");
+    const brl = (x) => (x == null ? "–" : x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }));
+    const L = [...hist].sort((a, b) => b.concurso - a.concurso);
+    const reg = L.filter((h) => h.acertos != null);
+    const gasto = reg.reduce((a, h) => a + (h.custo || 0), 0), premio = reg.reduce((a, h) => a + (h.premio || 0), 0);
+    const melhor = reg.length ? Math.max(...reg.map((h) => h.acertos)) : null;
+    const media = reg.length ? reg.reduce((a, h) => a + h.acertos, 0) / reg.length : null;
+    const barra = (n) => (n == null ? '<span class="q">não registrado</span>' : `<span class="hb"><i style="width:${(100 * n) / 14}%"></i></span> <b>${n}</b>/14`);
+    el.innerHTML = `<div class="meu-top">
+        <div><b>${reg.length}</b> concurso(s) com acertos registrados · melhor: <b>${melhor ?? "–"}</b> · média: <b>${media != null ? media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–"}</b> · 14: <b>${reg.filter((h) => h.acertos === 14).length}</b> · 13: <b>${reg.filter((h) => h.acertos === 13).length}</b></div>
+        <div>Gasto registrado: <b>${brl(gasto)}</b> · prêmios: <b>${brl(premio)}</b> · saldo: <b>${brl(premio - gasto)}</b></div>
+        <div class="q">Mínimo de 30 concursos antes de qualquer conclusão sobre o método. Até lá, isto é registro, não prova.</div></div>
+      <table class="meu-t"><thead><tr><th>Concurso</th><th style="text-align:left">Cartão</th><th>Custo</th><th style="text-align:left">Acertos</th><th>Chance de 14 prevista</th><th>Prêmio</th><th style="text-align:left">Observação</th></tr></thead><tbody>
+      ${L.map((h) => `<tr><td class="jn">${h.concurso}</td><td style="text-align:left">${esc(h.cartao || "–")}</td><td>${brl(h.custo)}</td><td style="text-align:left">${barra(h.acertos)}</td><td>${h.p14 != null ? (100 * h.p14).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%" : "–"}</td><td>${brl(h.premio)}</td><td style="text-align:left" class="q">${esc(h.obs || "")}</td></tr>`).join("") || '<tr><td colspan="7" class="empty">Sem registros ainda.</td></tr>'}
+      </tbody></table>
+      <p class="meter">Fonte: CLAUDE.md e apurações do repositório. Os concursos 1275–1278 foram jogados, mas os cartões e acertos não estão no repositório: aparecem como "não registrado" em vez de um número inventado. O 1281 entra depois da apuração.</p>`;
   }
   let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
   const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
@@ -943,6 +970,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         <div><b>${D}</b> duplo(s) · <b>${T}</b> triplo(s) · <b>${comb.toLocaleString("pt-BR")}</b> combinações · custo <b>${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b> <span class="q">(R$ 2,00 cada · teto R$ 600)</span></div>
         <div class="lim ${custo <= 600 ? "dentro" : "fora"}">${custo <= 600 ? `✓ Dentro do teto · sobram <b>${(600 - custo).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>` : `✗ Fora do teto: passou <b>${(custo - 600).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>`}</div>
         <div>Chance de fazer 14 com este cartão: <b>${falta ? "– (marque os 14 jogos)" : fmtP(P)}</b>${falta ? "" : ` · ou seja, 1 em ${Math.round(1 / P).toLocaleString("pt-BR")} <span class="q">— a chance de TODOS os resultados que você marcou acontecerem (multiplica a parte coberta de cada jogo, pelo mercado)</span>`}</div>
+        ${comb >= 2 ? `<div>Tabela da Caixa (no chute, 1/3 para cada resultado): 14 → <b>1 em ${Math.round(3 ** 14 / comb).toLocaleString("pt-BR")}</b> · 13 → <b>1 em ${Math.round(3 ** 14 / (28 * comb)).toLocaleString("pt-BR")}</b> <span class="q">— pelo mercado, a chance de 14 deste cartão é ${falta ? "–" : "1 em " + Math.round(1 / P).toLocaleString("pt-BR")}</span></div>` : ""}
         ${best ? `<div>Melhor cartão com a <b>mesma estrutura</b>: <b>${fmtP(best)}</b> · o seu tem <b>${Math.round(100 * efic)}%</b> dessa chance${efic < 0.999 ? ' <span class="q">— a diferença está em escolher secos/duplos fora dos resultados mais prováveis (pode ser de propósito, por rateio; registre o motivo)</span>' : ""}</div>` : ""}
         ${erros.length ? `<div class="err">⚠️ ${erros.join(" · ")}</div>` : '<div class="ok">✓ Estrutura válida e dentro do teto. Confira na fronteira (scripts/fronteira.py) se ela não é dominada.</div>'}
       </div>
@@ -1079,6 +1107,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       radarPronto = true;
       el.hidden = modo !== "radar";
     }, () => {});
+    db.collection("historico").onSnapshot((snap) => { hist = snap.docs.map((d) => d.data()); if (modo === "hist") render(); }, () => {});
     db.collection("resultados").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
       resultados = {}; snap.docs.forEach((d) => (resultados[d.id] = d.data())); if (modo === "vivo") render();
     });
