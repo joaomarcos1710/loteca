@@ -230,3 +230,12 @@ Batem com o que foi calculado a partir do football-data.
   - TNT Sports: a página bloqueia acesso automatizado.
   - X (post do @LFC e busca por "chelsea"): exige login. Não contornado; pedir print ao João.
 - **Efeito no modelo:** nenhum ajuste. Todas as notícias saíram antes da última coleta de odds (Kalshi, 05/11 22h21 BRT).
+
+## Comentários do post do 1281 (colados pelo João, 06/11/2026)
+Fonte: https://vovoteca.com/2026/11/05/loteca-1281-fs-show-de-planilhas-estatisticas-informativas-boloes-oficiais/ (9 comentários de 05/11, 19h32 a 20h56). Resumo sem identificar leitores.
+
+- **Fato (rateio oficial do 1280, transcrito pelo Vovô e conferido na API da Caixa em 06/11):** 1 aposta com 14 (R$ 842.308,32), 54 com 13 (R$ 1.661,87), arrecadação de R$ 1.631.656,00, ou **815.858 combinações**. A Caixa estima R$ 500 mil para o 1281 (`valorEstimadoProximoConcurso`). O Vovô escreveu "1282", provavelmente por engano.
+- **Boato a verificar:** um leitor diz que os dois jogos de LaLiga (1 e 7) podem ser adiados pela morte de um jogador da segunda divisão, na terça. Ainda não está confirmado em fonte primária; checar o comunicado da LaLiga ou da RFEF na leitura de sábado. Se houver adiamento, o resultado do jogo sai por sorteio da Caixa.
+- **Opinião de leitor:** "ganhador único é estranho". Citam os concursos 1272, 1278 e 1280, cada um com 1 ganhador e cartões de 16 a 24 palpites. **Não há evidência.** No 1280, o nosso modelo calibrado previa cerca de 1 ganhador de 14; com média perto de 1, sair exatamente 1 acontece em cerca de 37% dos concursos.
+- **Opinião de leitor:** Palmeiras goleou o Remo por 5x1 (jogo 9 é Vasco x Palmeiras). É forma recente, já precificada pelo mercado.
+- **Termômetro:** sem palpites jogo a jogo nesses comentários (n = 9).
