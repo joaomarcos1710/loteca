@@ -150,6 +150,33 @@ table.bolsa th.sub2.mu { background: color-mix(in srgb, var(--pen) 7%, var(--she
 table.bolsa th.sub2.sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
 table.bolsa th .q2 { display: block; font: 400 9.5px var(--f-data); text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
 table.bolsa td.t .sf { font: 400 10.5px var(--f-data); color: var(--muted); margin-top: 2px; white-space: nowrap; }
+table.bolsa.st { min-width: 520px; }
+table.bolsa.st tbody.jogo { border-top: 3px solid var(--print); }
+table.bolsa.st tr.gh td { background: var(--paper); border-top: 0; text-align: left; }
+table.bolsa.st td.jn { font: 700 15px var(--f-data); vertical-align: top; padding-top: 10px; width: 36px; }
+table.bolsa.st td.gt { font-family: var(--f-display); font-size: 17px; padding: 8px 6px 6px; }
+table.bolsa.st td.gt .x { color: var(--muted); font-weight: 400; }
+table.bolsa.st td.gt .qd { font: 400 11px var(--f-data); color: var(--muted); margin-left: 8px; }
+table.bolsa.st td.gt .sf { white-space: normal; }
+table.bolsa.st tr.src th { text-align: left; font: 600 12px var(--f-data); text-transform: none; letter-spacing: 0; color: var(--ink); padding: 6px; border-top: 1px solid var(--rule); border-bottom: 0; width: 34%; }
+table.bolsa.st tr.src td { width: 18%; }
+.meu { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; overflow-x: auto; }
+.meu-top { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
+.meu-top .q { color: var(--muted); font-size: 12px; }
+.meu-top .err { color: var(--b-zb); font-weight: 600; } .meu-top .ok { color: var(--print); font-weight: 600; }
+table.meu-t { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.meu-t th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px; border-bottom: 2px solid var(--print); }
+table.meu-t td { padding: 5px 4px; border-top: 1px solid var(--rule); text-align: center; }
+table.meu-t td.t { font-family: var(--f-display); font-size: 16px; font-weight: 600; text-align: left; } table.meu-t td.t.h { text-align: right; }
+table.meu-t td.jn { font-family: var(--f-data); font-weight: 700; }
+table.meu-t td.tp { font: 600 12px var(--f-data); } table.meu-t td.tp.falta { color: var(--b-zb); }
+table.meu-t td.cb { font: 12px var(--f-data); color: var(--muted); }
+button.mv { width: 54px; height: 44px; border-radius: 6px; border: 1px solid var(--rule); font: 700 16px var(--f-data); cursor: pointer; display: grid; place-items: center; line-height: 1.05; opacity: .55; }
+button.mv small { font: 400 10px var(--f-data); }
+button.mv[data-b="sf"] { background: var(--b-sf-bg); color: var(--b-sf); } button.mv[data-b="fv"] { background: var(--b-fv-bg); color: var(--b-fv); }
+button.mv[data-b="nr"] { background: var(--b-nr-bg); color: var(--b-nr); } button.mv[data-b="su"] { background: var(--b-su-bg); color: var(--b-su); }
+button.mv[data-b="zb"] { background: var(--b-zb-bg); color: var(--b-zb); }
+button.mv.on { opacity: 1; outline: 3px solid var(--pen); outline-offset: 1px; box-shadow: inset 0 0 0 30px color-mix(in srgb, var(--pen) 14%, transparent); }
 table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
 .cell.lean { outline: 3px solid var(--pen); outline-offset: 2px; }
@@ -290,7 +317,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">Loteca · análise jogo a jogo</div>
-    <h1>Volante <span class="num">1281</span></h1>
+    <h1>Loteca <span class="num">1281</span></h1>
     <div class="meta">
       <span>Jogos: <b>dom 08/11/2026</b></span>
       <span>Prazo: <b>10h de domingo</b></span>
@@ -315,7 +342,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   </div>
 
   <div class="views" role="group" aria-label="Modo de visualização">
-    <button type="button" data-v="volante" aria-pressed="true">Volante</button>
+    <button type="button" data-v="meu" aria-pressed="false">📝 Meu volante</button>
+    <button type="button" data-v="volante" aria-pressed="true">Jogos</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
     <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
   </div>
@@ -332,6 +360,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
 
   <section class="radar" id="radar" hidden></section>
   <div class="bolsa-wrap" id="bolsa" hidden></div>
+  <section class="meu" id="meu" hidden aria-label="Meu volante"></section>
   <section class="volante" id="volante" aria-label="Os 14 jogos">
     <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
     <div id="rows">
@@ -650,10 +679,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!jogos.length) return;
     resumo(ord);
     $("#bolsa").hidden = modo !== "bolsa";
-    $("#volante").hidden = modo === "bolsa" || modo === "radar";
+    $("#volante").hidden = modo === "bolsa" || modo === "radar" || modo === "meu";
+    $("#meu").hidden = modo !== "meu";
     $("#radar").hidden = modo !== "radar" || !radarPronto;
-    document.querySelector(".filters").hidden = modo === "radar";
+    document.querySelector(".filters").hidden = modo === "radar" || modo === "meu";
     if (modo === "radar") return;
+    if (modo === "meu") { meuVolante(ord); return; }
     if (modo === "bolsa") { bolsa(ord.filter(visivel)); return; }
     const html = ord.filter(visivel).map((j) => {
       const p = j.prob || [0, 0, 0];
@@ -686,19 +717,85 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       <span>Favoritos por faixa: <b>${cont.sf}</b> super · <b>${cont.fv}</b> favorito · <b>${cont.nr}</b> normal</span>`;
   }
 
+  // Bolsa: por jogo, uma fonte embaixo da outra (o que cada fonte diz sobre 1, X e 2).
   function bolsa(lista) {
-    const linhas = lista.map((j) => {
-      const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0];
-      const c = j.multidao_pct, sb = subapostados(j);
-      return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}${j.sofascore?.mandante ? `<div class="sf">${sofaTime(j.sofascore.mandante)}</div>` : ""}</td>
-        ${p.map((x, i) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%${zebras(j).includes(i) ? " 🦓" : ""}</td>`).join("")}
-        <td class="t">${esc(j.visitante)}${j.sofascore?.visitante ? `<div class="sf">${sofaTime(j.sofascore.visitante)}</div>` : ""}${j.sofascore?.obs ? `<div class="sf">${esc(j.sofascore.obs)}</div>` : ""}</td>
-        ${c ? c.map((x, i) => `<td class="p g-mu${i === 0 ? " gs" : ""}${sb.includes(i) ? " vx" : ""}" data-b="${faixa(x / 100)}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-mu gs">–</td>'}
-        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="p g-sf${i === 0 ? " gs" : ""}${subSofa(j).includes(i) ? " vx" : ""}" data-b="${faixa(x / 100)}">${Math.round(x)}%${subSofa(j).includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-sf gs">–</td>'}
-        ${v.map((x, i) => `<td class="o g-od${i === 0 ? " gs" : ""} ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
-        <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
+    const lin = (rot, sub, cels) => `<tr class="src"><th>${rot}${sub ? `<span class="q2">${sub}</span>` : ""}</th>${cels}</tr>`;
+    const pc = (x, cls, extra = "") => `<td class="p${cls}" data-b="${faixa(x)}">${Math.round(100 * x)}%${extra}</td>`;
+    const corpo = lista.map((j) => {
+      const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0], zb = zebras(j);
+      const c = j.multidao_pct, sb = subapostados(j), so = j.sofascore, ss = subSofa(j);
+      const linhas = [
+        lin("📊 Mercado", "chance real, sem margem", p.map((x, i) => pc(x, i === f ? " fav" : "", zb.includes(i) ? " 🦓" : "")).join("")),
+        lin("👥 Apostador da Loteca", "Vovo + Guia", c ? c.map((x, i) => pc(x / 100, sb.includes(i) ? " vx" : "", sb.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
+        lin("🌍 Torcida Sofascore", so ? `${esc(so.votos)} votos · global` : "", so ? so.p.map((x, i) => pc(x / 100, ss.includes(i) ? " vx" : "", ss.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
+        lin("Odds ref.", "com margem", v.length ? v.map((x, i) => `<td class="o${i === f ? " fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("") : '<td colspan="3" class="mu">–</td>'),
+      ].join("");
+      const sm = so?.mandante ? sofaTime(so.mandante) : "", sv = so?.visitante ? sofaTime(so.visitante) : "";
+      return `<tbody class="jogo"><tr class="gh click" data-n="${j.n}"><td class="jn" rowspan="5">${String(j.n).padStart(2, "0")}</td>
+        <td colspan="4" class="gt"><b>${esc(j.mandante)}</b> <span class="x">x</span> <b>${esc(j.visitante)}</b> <span class="qd">${esc(j.quando || "")}</span>
+        ${sm || sv || so?.obs ? `<div class="sf">${sm ? `${esc(j.mandante)}: ${sm}` : ""}${sm && sv ? " &nbsp;|&nbsp; " : ""}${sv ? `${esc(j.visitante)}: ${sv}` : ""}${so?.obs ? esc(so.obs) : ""}</div>` : ""}</td></tr>${linhas}</tbody>`;
     }).join("");
-    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th rowspan="2">Jg</th><th rowspan="2" style="text-align:right">Mandante</th><th colspan="3" class="grp mk">📊 Mercado<span class="q2">chance real, sem margem</span></th><th rowspan="2" style="text-align:left">Visitante</th><th colspan="3" class="grp mu gs" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Apostador da Loteca<span class="q2">Vovo + Guia · roxo ↓ = valor escondido</span></th><th colspan="3" class="grp sf gs" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">🌍 Torcida Sofascore<span class="q2">global · roxo ↓ = mesma regra</span></th><th colspan="3" class="grp od gs" title="Odds de uma fonte de referência">Odds ref.<span class="q2">com margem</span></th><th rowspan="2">Quando</th></tr><tr><th class="sub2">1</th><th class="sub2">X</th><th class="sub2">2</th><th class="sub2 mu gs">1</th><th class="sub2 mu">X</th><th class="sub2 mu">2</th><th class="sub2 sf gs">1</th><th class="sub2 sf">X</th><th class="sub2 sf">2</th><th class="sub2 gs">1</th><th class="sub2">X</th><th class="sub2">2</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("#bolsa").innerHTML = `<table class="bolsa st"><thead><tr><th>Jg</th><th style="text-align:left">Fonte</th><th>1<span class="q2">casa</span></th><th>X<span class="q2">empate</span></th><th>2<span class="q2">fora</span></th></tr></thead>${corpo}</table>`;
+  }
+
+  // Meu volante: o cartão que vou apostar. Marca a coluna clicando; salva como a sua leitura.
+  const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
+  const leanDe = (n) => { const id = idOf(n); return (drafts[id]?.lean ?? sent[id]?.lean) || ""; };
+  function melhorMesmaEstrutura(ord, D, T) {
+    // DP: escolhe onde pôr D duplos e T triplos para maximizar P(14) (jogos independentes).
+    let dp = { "0,0": 0 };
+    for (const j of ord) {
+      const q = [...(j.prob || [1 / 3, 1 / 3, 1 / 3])].sort((a, b) => b - a), nx = {};
+      for (const [k, v] of Object.entries(dp)) {
+        const [d, t] = k.split(",").map(Number);
+        const op = [[d, t, Math.log(q[0])], [d + 1, t, Math.log(q[0] + q[1])], [d, t + 1, 0]];
+        for (const [d2, t2, g] of op) if (d2 <= D && t2 <= T) { const kk = d2 + "," + t2; nx[kk] = Math.max(nx[kk] ?? -Infinity, v + g); }
+      }
+      dp = nx;
+    }
+    return Math.exp(dp[D + "," + T] ?? -Infinity);
+  }
+  function meuVolante(ord) {
+    let D = 0, T = 0, falta = 0, P = 1;
+    const fmtP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const linhas = ord.map((j) => {
+      const l = leanDe(j.n), p = j.prob || [0, 0, 0], k = l.length;
+      if (k === 2) D++; else if (k === 3) T++; else if (k === 0) falta++;
+      const cob = R.reduce((a, r, i) => a + (l.includes(r) ? p[i] : 0), 0);
+      if (k) P *= cob;
+      const tipo = ["—", "seco", "duplo", "triplo"][k];
+      return `<tr><td class="jn">${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}</td>
+        ${R.map((r, i) => `<td><button type="button" class="mv${l.includes(r) ? " on" : ""}" data-mv="${j.n}:${r}" data-b="${faixa(p[i])}" aria-pressed="${l.includes(r)}" title="${r}: ${pct(p[i])} no mercado">${r}<small>${Math.round(100 * p[i])}%</small></button></td>`).join("")}
+        <td class="t">${esc(j.visitante)}</td><td class="tp ${k ? "" : "falta"}">${tipo}</td><td class="cb">${k ? pct(cob) : "–"}</td></tr>`;
+    }).join("");
+    const comb = 2 ** D * 3 ** T, custo = 2 * comb;
+    const erros = [];
+    if (falta) erros.push(`faltam ${falta} jogo(s) sem marcação`);
+    if (T > 6) erros.push("máximo de 6 triplos");
+    else if (D > MAX_DUPLOS[T]) erros.push(`com ${T} triplo(s) o máximo é ${MAX_DUPLOS[T]} duplo(s)`);
+    if (comb < 2) erros.push("aposta mínima: 1 duplo (R$ 4,00)");
+    if (custo > 600) erros.push(`passa do teto de R$ 600 (custo ${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })})`);
+    const best = !falta && T <= 6 ? melhorMesmaEstrutura(ord, D, T) : null;
+    const efic = best ? P / best : null;
+    $("#meu").innerHTML = `<div class="meu-top">
+        <div><b>${D}</b> duplo(s) · <b>${T}</b> triplo(s) · <b>${comb.toLocaleString("pt-BR")}</b> combinações · custo <b>${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b> <span class="q">(R$ 2,00 cada · teto R$ 600)</span></div>
+        <div>Chance de 14 (mercado, jogos independentes): <b>${falta ? "–" : fmtP(P)}</b>${falta ? "" : ` (1 em ${Math.round(1 / P).toLocaleString("pt-BR")})`}</div>
+        ${best ? `<div>Melhor cartão com a <b>mesma estrutura</b>: <b>${fmtP(best)}</b> · o seu tem <b>${Math.round(100 * efic)}%</b> dessa chance${efic < 0.999 ? ' <span class="q">— a diferença está em escolher secos/duplos fora dos resultados mais prováveis (pode ser de propósito, por rateio; registre o motivo)</span>' : ""}</div>` : ""}
+        ${erros.length ? `<div class="err">⚠️ ${erros.join(" · ")}</div>` : '<div class="ok">✓ Estrutura válida e dentro do teto. Confira na fronteira (scripts/fronteira.py) se ela não é dominada.</div>'}
+      </div>
+      <table class="meu-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Tipo</th><th>Cobre</th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">Clique em 1, X ou 2 para marcar ou desmarcar. Salva na hora como a sua leitura do jogo (a mesma da ficha). As cores são a faixa do mercado.</p>`;
+  }
+  async function salvarLean(n, lean) {
+    const id = idOf(n), base = { ...(sent[id] || {}), ...(drafts[id] || {}) };
+    drafts[id] = { ...base, lean };
+    render();
+    if (!db || !podeEscrever) return;
+    try {
+      const body = { concurso: CONCURSO, n, lean, conf: base.conf ?? null, nota: (base.nota || "").trim(), em: new Date().toISOString() };
+      await db.collection("sentimentos").doc(id).set(body);
+      sent[id] = body; delete drafts[id]; render();
+    } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
   }
 
   // Interação
@@ -711,6 +808,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }
     const v = e.target.closest(".views button");
     if (v) { modo = v.dataset.v; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b === v)); render(); return; }
+    const mv = e.target.closest("button.mv");
+    if (mv) {
+      const [n, r] = mv.dataset.mv.split(":"), atual = leanDe(+n);
+      const novo = R.filter((x) => (x === r ? !atual.includes(x) : atual.includes(x))).join("");
+      salvarLean(+n, novo); return;
+    }
     const tr = e.target.closest("tr.click");
     if (tr) { aberto = +tr.dataset.n; modo = "volante"; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "volante")); render(); document.getElementById("ficha-" + aberto)?.scrollIntoView({ block: "start" }); return; }
     const row = e.target.closest(".row[data-n]");
