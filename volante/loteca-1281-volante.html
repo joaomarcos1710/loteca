@@ -163,6 +163,13 @@ table.bolsa.st tr.src td { width: 18%; }
 .meu { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; overflow-x: auto; }
 .meu-top { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
 .meu-top .q { color: var(--muted); font-size: 12px; }
+.meu-top .lim { font-weight: 700; padding: 6px 10px; border-radius: 6px; width: fit-content; }
+.meu-top .lim.dentro { background: var(--b-fv-bg); color: var(--b-fv); } .meu-top .lim.fora { background: var(--b-zb-bg); color: var(--b-zb); }
+.meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
+.vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+.vmarks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.vmarks span { font: 700 13px var(--f-data); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+.vmarks i { font-style: normal; font-weight: 400; color: var(--muted); margin-right: 4px; font-size: 11px; }
 .meu-top .err { color: var(--b-zb); font-weight: 600; } .meu-top .ok { color: var(--print); font-weight: 600; }
 table.meu-t { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table.meu-t th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px; border-bottom: 2px solid var(--print); }
@@ -739,6 +746,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   }
 
   // Meu volante: o cartão que vou apostar. Marca a coluna clicando; salva como a sua leitura.
+  let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
   const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
   const leanDe = (n) => { const id = idOf(n); return (drafts[id]?.lean ?? sent[id]?.lean) || ""; };
   function melhorMesmaEstrutura(ord, D, T) {
@@ -779,11 +787,15 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const efic = best ? P / best : null;
     $("#meu").innerHTML = `<div class="meu-top">
         <div><b>${D}</b> duplo(s) · <b>${T}</b> triplo(s) · <b>${comb.toLocaleString("pt-BR")}</b> combinações · custo <b>${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b> <span class="q">(R$ 2,00 cada · teto R$ 600)</span></div>
-        <div>Chance de 14 (mercado, jogos independentes): <b>${falta ? "–" : fmtP(P)}</b>${falta ? "" : ` (1 em ${Math.round(1 / P).toLocaleString("pt-BR")})`}</div>
+        <div class="lim ${custo <= 600 ? "dentro" : "fora"}">${custo <= 600 ? `✓ Dentro do teto · sobram <b>${(600 - custo).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>` : `✗ Fora do teto: passou <b>${(custo - 600).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>`}</div>
+        <div>Chance de fazer 14 com este cartão: <b>${falta ? "– (marque os 14 jogos)" : fmtP(P)}</b>${falta ? "" : ` · ou seja, 1 em ${Math.round(1 / P).toLocaleString("pt-BR")} <span class="q">— a chance de TODOS os resultados que você marcou acontecerem (multiplica a parte coberta de cada jogo, pelo mercado)</span>`}</div>
         ${best ? `<div>Melhor cartão com a <b>mesma estrutura</b>: <b>${fmtP(best)}</b> · o seu tem <b>${Math.round(100 * efic)}%</b> dessa chance${efic < 0.999 ? ' <span class="q">— a diferença está em escolher secos/duplos fora dos resultados mais prováveis (pode ser de propósito, por rateio; registre o motivo)</span>' : ""}</div>` : ""}
         ${erros.length ? `<div class="err">⚠️ ${erros.join(" · ")}</div>` : '<div class="ok">✓ Estrutura válida e dentro do teto. Confira na fronteira (scripts/fronteira.py) se ela não é dominada.</div>'}
       </div>
       <table class="meu-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Tipo</th><th>Cobre</th></tr></thead><tbody>${linhas}</tbody></table>
+      <h3 class="vc">🤖 Volantes do Claude</h3>
+      ${volClaude?.length ? volClaude.map((v) => `<div class="vcard"><b>${esc(v.nome || "")}</b> · ${esc(v.estrutura || "")} · ${esc(v.custo || "")} · chance de 14 ${esc(v.p14 || "")}
+        <div class="vmarks">${ord.map((j) => `<span><i>${j.n}</i>${esc(v.marcas?.[j.n] || "–")}</span>`).join("")}</div>${v.porque ? `<p class="meter">${esc(v.porque)}</p>` : ""}</div>`).join("") : '<p class="empty">Pendente: saem na véspera (sábado 07/11), depois da leitura final de odds, notícias e enquetes, e da fronteira de estruturas até R$ 600.</p>'}
       <p class="meter">Clique em 1, X ou 2 para marcar ou desmarcar. Salva na hora como a sua leitura do jogo (a mesma da ficha). As cores são a faixa do mercado.</p>`;
   }
   async function salvarLean(n, lean) {
@@ -874,6 +886,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       render();
     }, () => { clearTimeout(timer); status("A conexão com o banco caiu. Recarregue a página para tentar de novo.", true); });
     db.collection("concurso").doc(String(CONCURSO)).onSnapshot((snap) => {
+      volClaude = snap.exists ? snap.data().volantes || null : null;
+      if (modo === "meu") render();
       const r = snap.exists ? snap.data().radar : null, el = $("#radar");
       if (!r) { el.hidden = true; return; }
       const jn = (n) => { const j = jogos.find((x) => x.n === n); return j ? `${n}. ${esc(j.mandante)} x ${esc(j.visitante)}` : `Jogo ${n}`; };
