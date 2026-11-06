@@ -239,3 +239,8 @@ Fonte: https://vovoteca.com/2026/11/05/loteca-1281-fs-show-de-planilhas-estatist
 - **Opinião de leitor:** "ganhador único é estranho". Citam os concursos 1272, 1278 e 1280, cada um com 1 ganhador e cartões de 16 a 24 palpites. **Não há evidência.** No 1280, o nosso modelo calibrado previa cerca de 1 ganhador de 14; com média perto de 1, sair exatamente 1 acontece em cerca de 37% dos concursos.
 - **Opinião de leitor:** Palmeiras goleou o Remo por 5x1 (jogo 9 é Vasco x Palmeiras). É forma recente, já precificada pelo mercado.
 - **Termômetro:** sem palpites jogo a jogo nesses comentários (n = 9).
+
+### Atualização: boato de adiamento LaLiga (jogos 1 e 7), 06/11/2026
+**Desmentido.** Um leitor citou o site oficial da LaLiga, e RTVE e Antena 3 confirmam (05/11): RFEF, LaLiga e Liga F farão uma homenagem a Jesús de Miguel (CD Tenerife), com cerimônia antes do jogo e **pausa no minuto 9**. **Não há adiamento.** Os jogos 1 e 7 seguem normais.
+Fonte: https://www.rtve.es/deportes/20261105/rfef-laliga-liga-f-paron-minuto-9-partidos-jornada-homenaje-jesus-demiguel/17302051.shtml
+- Outro comentário diz que a aposta vencedora do 1280 saiu numa lotérica do Gama (DF). Não tem relevância para a análise.
