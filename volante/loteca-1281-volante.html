@@ -183,6 +183,9 @@ b.gl { font: 700 20px var(--f-data); min-width: 20px; display: inline-block; tex
 .xx { color: var(--muted); margin: 0 8px; }
 table.vivo-t button.rv { width: 40px; height: 40px; }
 button.lk.enc { background: var(--print); color: var(--paper); border-color: var(--print); }
+table.sug-t tr.bs td { background: color-mix(in srgb, var(--pen) 8%, var(--sheet)); }
+table.sug-t tr.ruim td { color: var(--muted); }
+.dc { margin: 6px 0; font-size: 12px; } .err { color: var(--b-zb); font-weight: 600; }
 .meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
 .vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
 .vmarks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -367,10 +370,11 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   </div>
 
   <div class="views" role="group" aria-label="Modo de visualização">
+    <button type="button" data-v="vivo" aria-pressed="false">🔴 Ao vivo</button>
     <button type="button" data-v="meu" aria-pressed="false">📝 Meu volante</button>
+    <button type="button" data-v="sug" aria-pressed="false">🤖 Volante do Claude</button>
     <button type="button" data-v="volante" aria-pressed="true">Jogos</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
-    <button type="button" data-v="vivo" aria-pressed="false">🔴 Ao vivo</button>
     <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
   </div>
   <div class="filters" role="group" aria-label="Filtrar jogos">
@@ -388,6 +392,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <div class="bolsa-wrap" id="bolsa" hidden></div>
   <section class="meu" id="meu" hidden aria-label="Meu volante"></section>
   <section class="meu" id="vivo" hidden aria-label="Ao vivo"></section>
+  <section class="meu" id="sug" hidden aria-label="Volante do Claude"></section>
   <section class="volante" id="volante" aria-label="Os 14 jogos">
     <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
     <div id="rows">
@@ -706,11 +711,13 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!jogos.length) return;
     resumo(ord);
     $("#bolsa").hidden = modo !== "bolsa";
-    $("#volante").hidden = modo === "bolsa" || modo === "radar" || modo === "meu" || modo === "vivo";
+    $("#volante").hidden = ["bolsa", "radar", "meu", "vivo", "sug"].includes(modo);
+    $("#sug").hidden = modo !== "sug";
     $("#meu").hidden = modo !== "meu";
     $("#vivo").hidden = modo !== "vivo";
     $("#radar").hidden = modo !== "radar" || !radarPronto;
-    document.querySelector(".filters").hidden = modo === "radar" || modo === "meu" || modo === "vivo";
+    document.querySelector(".filters").hidden = ["radar", "meu", "vivo", "sug"].includes(modo);
+    if (modo === "sug") { sugestao(ord); return; }
     if (modo === "vivo") { aoVivo(ord); return; }
     if (modo === "radar") return;
     if (modo === "meu") { meuVolante(ord); return; }
@@ -860,6 +867,34 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!db || !podeEscrever) return;
     try { await db.collection("resultados").doc(id).set(body); } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
   }
+  // ---------- Volante do Claude (sugestões) ----------
+  let sugest = null, sugAberta = null;
+  function sugestao(ord) {
+    const el = $("#sug");
+    if (!sugest?.linhas?.length) { el.innerHTML = '<p class="empty">As sugestões ainda não foram lançadas.</p>'; return; }
+    const fP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const brl = (x) => x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const L = sugest.linhas;
+    const grade = (mk) => `<div class="vmarks">${ord.map((j) => `<span title="${esc(j.mandante)} x ${esc(j.visitante)}"><i>${j.n}</i>${esc(mk[j.n] || "–")}</span>`).join("")}</div>`;
+    const chips = (l) => [l.base ? '<span class="chip pen">★ jogo-base</span>' : "", l.tipo === "desdobre" ? '<span class="chip">desdobre</span>' : "",
+      l.dominada ? `<span class="chip warn" title="${esc(l.dominada_por || "existe opção mais barata com P(14) maior")}">dominada</span>` : "",
+      l.acima_teto ? '<span class="chip warn">acima do teto R$ 600</span>' : ""].join(" ");
+    const linhas = L.map((l, k) => `<tr class="${l.base ? "bs" : ""}${l.dominada || l.acima_teto ? " ruim" : ""}">
+        <td class="t" style="font-size:14px">${esc(l.estrutura)}</td><td>${l.cartelas}</td><td>${brl(l.custo)}</td>
+        <td><b>${fP(l.p14)}</b><br><span class="q">1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}</span></td>
+        <td>${fP(l.p13)}</td><td>${l.retorno != null ? Math.round(100 * l.retorno) + "%" : "–"}</td>
+        <td style="text-align:left">${chips(l)}</td>
+        <td><button type="button" class="lk" data-sug="${k}">${sugAberta === k ? "fechar" : "ver"}</button></td></tr>
+        ${sugAberta === k ? `<tr><td colspan="8" style="text-align:left">${l.tipo === "cartao" ? `${grade(l.marcas)}<p><button type="button" class="lk enc" data-copia="${k}">Copiar para o Meu volante</button> <span class="q">substitui as suas marcações nos 14 jogos</span></p>` :
+          `<p class="q">Jogos desdobrados: ${(l.jogos?.desdobrados || []).join(", ")}${l.jogos?.triplo_fixo?.length ? " · triplo fixo: " + l.jogos.triplo_fixo.join(", ") : ""}${l.jogos?.duplo_fixo?.length ? " · duplo fixo: " + l.jogos.duplo_fixo.join(", ") : ""}. São ${l.cartelas} cartelas:</p>${(l.cartoes || []).map((c, i) => `<div class="dc"><b>Cartela ${i + 1}</b>${grade(c)}</div>`).join("")}`}${l.dominada_por ? `<p class="q">Dominada por ${esc(l.dominada_por)}.</p>` : ""}</td></tr>` : ""}`).join("");
+    const b = L.filter((l) => l.base);
+    el.innerHTML = `<div class="meu-top"><div><b>Jogos-base:</b> ${b.map((l) => `${esc(l.estrutura)} (${brl(l.custo)}, chance de 14 ${fP(l.p14)})`).join(" e ")}</div>
+      <div class="q">Calculado em ${new Date(sugest.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${esc(sugest.premissas || "")}. Atualiza no sábado, depois da leitura final de odds e notícias.</div></div>
+      ${b.map((l) => `<div class="vcard"><b>★ ${esc(l.estrutura)}</b> · ${brl(l.custo)} · chance de 14 <b>${fP(l.p14)}</b> (1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}) · 13 ou 14: ${fP(l.p13)}${l.dominada ? ` · <span class="err">⚠️ dominada por ${esc(l.dominada_por || "")}</span>` : ""}${grade(l.marcas || {})}</div>`).join("")}
+      <h3 class="vc">Todas as opções combinadas (ordem de custo)</h3>
+      <table class="meu-t sug-t"><thead><tr><th style="text-align:left">Estrutura</th><th>Cartelas</th><th>Custo</th><th>Chance de 14</th><th>13 ou 14</th><th title="prêmio esperado ÷ custo, com a multidão da Loteca (estimativa grosseira)">Retorno</th><th></th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">"Dominada" = existe opção que custa igual ou menos e tem chance de 14 maior. Os desdobres usam códigos de Hamming (garantem 13 se os secos e fixos baterem), mas no 1281 perdem para o cartão único do mesmo preço nas duas contas. Retorno abaixo de 100% = valor esperado negativo, em todas.</p>`;
+  }
   let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
   const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
   const leanDe = (n) => { const id = idOf(n); return (drafts[id]?.lean ?? sent[id]?.lean) || ""; };
@@ -908,6 +943,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       </div>
       <table class="meu-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Tipo</th><th>Cobre</th></tr></thead><tbody>${linhas}</tbody></table>
       <h3 class="vc">🤖 Volantes do Claude</h3>
+      <p class="q">As sugestões completas (estruturas, desdobres e chances) estão na aba <b>🤖 Volante do Claude</b>; dá para copiar uma delas para cá.</p>
       ${volClaude?.length ? volClaude.map((v) => `<div class="vcard"><b>${esc(v.nome || "")}</b> · ${esc(v.estrutura || "")} · ${esc(v.custo || "")} · chance de 14 ${esc(v.p14 || "")}
         <div class="vmarks">${ord.map((j) => `<span><i>${j.n}</i>${esc(v.marcas?.[j.n] || "–")}</span>`).join("")}</div>${v.porque ? `<p class="meter">${esc(v.porque)}</p>` : ""}</div>`).join("") : '<p class="empty">Pendente: saem na véspera (sábado 07/11), depois da leitura final de odds, notícias e enquetes, e da fronteira de estruturas até R$ 600.</p>'}
       <p class="meter">Clique em 1, X ou 2 para marcar ou desmarcar. Salva na hora como a sua leitura do jogo (a mesma da ficha). As cores são a faixa do mercado.</p>`;
@@ -948,6 +984,16 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (enc) { const n = +enc.dataset.enc; editando.delete(n); gravarResultado(n, { encerrado: true }); return; }
     const ed = e.target.closest("button[data-ed]");
     if (ed) { const n = +ed.dataset.ed; if (confirm("Reabrir o jogo " + n + " para corrigir o resultado?")) { editando.add(n); gravarResultado(n, { encerrado: false }); } return; }
+    const sb = e.target.closest("button[data-sug]");
+    if (sb) { const k = +sb.dataset.sug; sugAberta = sugAberta === k ? null : k; render(); return; }
+    const cp = e.target.closest("button[data-copia]");
+    if (cp) {
+      const l = sugest.linhas[+cp.dataset.copia];
+      if (confirm(`Copiar o cartão ${l.estrutura} (${l.custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}) para o Meu volante? Suas marcações atuais nos 14 jogos serão substituídas.`)) {
+        (async () => { for (let n = 1; n <= 14; n++) await salvarLean(n, l.marcas[n] || ""); modo = "meu"; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "meu")); render(); })();
+      }
+      return;
+    }
     const mv = e.target.closest("button.mv");
     if (mv) {
       const [n, r] = mv.dataset.mv.split(":"), atual = leanDe(+n);
@@ -1015,7 +1061,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }, () => { clearTimeout(timer); status("A conexão com o banco caiu. Recarregue a página para tentar de novo.", true); });
     db.collection("concurso").doc(String(CONCURSO)).onSnapshot((snap) => {
       volClaude = snap.exists ? snap.data().volantes || null : null;
-      if (modo === "meu") render();
+      sugest = snap.exists ? snap.data().sugestoes || null : null;
+      if (modo === "meu" || modo === "sug") render();
       const r = snap.exists ? snap.data().radar : null, el = $("#radar");
       if (!r) { el.hidden = true; return; }
       const jn = (n) => { const j = jogos.find((x) => x.n === n); return j ? `${n}. ${esc(j.mandante)} x ${esc(j.visitante)}` : `Jogo ${n}`; };
