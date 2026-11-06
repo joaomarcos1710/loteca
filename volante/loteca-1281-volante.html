@@ -132,8 +132,21 @@ table.bolsa td.o.fav { font-weight: 600; color: var(--print); }
 table.bolsa td.mu { color: var(--muted); font-size: 12.5px; }
 table.bolsa td.mu.top { color: var(--pen); font-weight: 600; }
 table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-weight: 700; }
+/* Blocos da Bolsa: cada grupo com fundo próprio e separador forte à esquerda */
+table.bolsa td.g-mu { background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa td.g-sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa td.g-od { background: var(--sheet); }
+table.bolsa .gs { border-left: 3px solid var(--paper); }
+table.bolsa th.grp { font-size: 11.5px; padding: 8px 6px 4px; border-bottom: 0; }
+table.bolsa th.grp.mk { color: var(--print); box-shadow: inset 0 3px 0 var(--print); }
+table.bolsa th.grp.mu { color: var(--pen); box-shadow: inset 0 3px 0 var(--pen); background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa th.grp.sf { color: var(--ink); box-shadow: inset 0 3px 0 var(--muted); background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa th.grp.od { color: var(--muted); box-shadow: inset 0 3px 0 var(--rule); }
+table.bolsa th.sub2 { font-size: 10px; padding: 2px 6px 6px; }
+table.bolsa th.sub2.mu { background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa th.sub2.sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa th .q2 { display: block; font: 400 9.5px var(--f-data); text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
 table.bolsa td.t .sf { font: 400 10.5px var(--f-data); color: var(--muted); margin-top: 2px; white-space: nowrap; }
-table.bolsa td.sfp { border-left: 1px dashed var(--rule); }
 table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
 .cell.lean { outline: 3px solid var(--pen); outline-offset: 2px; }
@@ -671,12 +684,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}${j.sofascore?.mandante ? `<div class="sf">${sofaTime(j.sofascore.mandante)}</div>` : ""}</td>
         ${p.map((x, i) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%${zebras(j).includes(i) ? " 🦓" : ""}</td>`).join("")}
         <td class="t">${esc(j.visitante)}${j.sofascore?.visitante ? `<div class="sf">${sofaTime(j.sofascore.visitante)}</div>` : ""}${j.sofascore?.obs ? `<div class="sf">${esc(j.sofascore.obs)}</div>` : ""}</td>
-        ${c ? c.map((x, i) => `<td class="mu${sb.includes(i) ? " sub" : ""}${x === Math.max(...c) ? " top" : ""}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu">–</td>'}
-        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="mu${i === 0 ? " sfp" : ""}${x === Math.max(...j.sofascore.p) ? " top" : ""}">${Math.round(x)}%</td>`).join("") : '<td colspan="3" class="mu">–</td>'}
-        ${v.map((x, i) => `<td class="o ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
+        ${c ? c.map((x, i) => `<td class="mu g-mu${i === 0 ? " gs" : ""}${sb.includes(i) ? " sub" : ""}${x === Math.max(...c) ? " top" : ""}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-mu gs">–</td>'}
+        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="mu g-sf${i === 0 ? " gs" : ""}${x === Math.max(...j.sofascore.p) ? " top" : ""}">${Math.round(x)}%</td>`).join("") : '<td colspan="3" class="mu g-sf gs">–</td>'}
+        ${v.map((x, i) => `<td class="o g-od${i === 0 ? " gs" : ""} ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
         <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
     }).join("");
-    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3" style="color:var(--pen)" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Multidão Loteca (1 · X · 2)</th><th colspan="3" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">Sofascore (1 · X · 2)</th><th colspan="3" title="Odds de uma fonte de referência; as % ao lado são a média das fontes de mercado (4 por jogo)">Odds ref. (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th rowspan="2">Jg</th><th rowspan="2" style="text-align:right">Mandante</th><th colspan="3" class="grp mk">📊 Mercado<span class="q2">chance real, sem margem</span></th><th rowspan="2" style="text-align:left">Visitante</th><th colspan="3" class="grp mu gs" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Apostador da Loteca<span class="q2">Vovo + Guia · amarelo ↓ = valor escondido</span></th><th colspan="3" class="grp sf gs" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">🌍 Torcida Sofascore<span class="q2">global · quase ignora o empate</span></th><th colspan="3" class="grp od gs" title="Odds de uma fonte de referência">Odds ref.<span class="q2">com margem</span></th><th rowspan="2">Quando</th></tr><tr><th class="sub2">1</th><th class="sub2">X</th><th class="sub2">2</th><th class="sub2 mu gs">1</th><th class="sub2 mu">X</th><th class="sub2 mu">2</th><th class="sub2 sf gs">1</th><th class="sub2 sf">X</th><th class="sub2 sf">2</th><th class="sub2 gs">1</th><th class="sub2">X</th><th class="sub2">2</th></tr></thead><tbody>${linhas}</tbody></table>`;
   }
 
   // Interação
