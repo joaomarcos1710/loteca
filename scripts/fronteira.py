@@ -118,7 +118,7 @@ def main():
     print("Premissas: jogos independentes; P(14) estimada pelo mercado (Shin + AJ).")
     if any(l[-1] for l in linhas):
         print(f"E[prêmio]: Monte Carlo com a multidão (enquete) como apostas concorrentes, arrecadação R$ {a.arrecadacao:,.0f}, "
-              f"acumulado R$ {a.acumulado:,.0f}, regra 'sem 14 os 13 levam'. Retorno = E[prêmio] / custo (100% = empata).")
+              f"acumulado R$ {a.acumulado:,.0f}, concurso regular (sem 14 = acumula), prêmios líquidos de IR 30%. Retorno = E[prêmio] / custo (100% = empata).")
         melhor = max(linhas, key=lambda l: l[-1]["retorno_por_real"] if l[-1] else -1)
         print(f"Maior retorno por real: {melhor[0]}D{melhor[1]}T ({100 * melhor[-1]['retorno_por_real']:.0f}%). Estimativa grosseira: a multidão real é desconhecida.")
 

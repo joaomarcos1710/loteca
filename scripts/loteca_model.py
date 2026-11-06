@@ -438,7 +438,12 @@ def comparar_fontes(fontes, n_jogos=14, metodo="shin", limite=0.03):
 # Regras da Caixa usadas (regulamento colado pelo João, 05/11/2026):
 #   fundo 14 = 55% × 70% × arrecadação (+ acumulado da 1ª faixa, se houver)
 #   fundo 13 = 55% × 10% × arrecadação
-#   se NINGUÉM fizer 14, o fundo 14 é rateado entre os de 13.
+#   CONCURSO REGULAR: se ninguém fizer 14, o fundo 14 ACUMULA (histórico 1000–1279:
+#   em 152 de 153 concursos sem 14, os de 13 levaram só o fundo deles).
+#   Só em concurso de distribuição obrigatória (ex.: 1265, final 5) os de 13 levam o fundo 14
+#   → parâmetro `distribui_sem_14`.
+#   IR: rateio publicado sai líquido de 30% quando o prêmio individual passa da isenção
+#   (~R$ 2.259,20; histórico: 14 paga 27,0% de R com J = 0 = 0,7 × 38,5%). Verificar a lei vigente.
 #   Prêmios por combinação (quantas "apostas simples" do cartão acertam 13/14):
 #   acertando 14, cada duplo gera 1 combinação de 13 e cada triplo 2;
 #   errando exatamente 1 jogo, gera 1 se o erro foi num seco e 2 se num duplo.
@@ -450,7 +455,8 @@ def comparar_fontes(fontes, n_jogos=14, metodo="shin", limite=0.03):
 # Q14(y) = Π q_i(y_i) e Q13(y) = Q14(y)·Σ (1 − q_i(y_i)) / q_i(y_i).
 
 def premio_esperado(probs, multidao, coberturas, arrecadacao, acumulado14=0.0,
-                    n_sims=200_000, seed=1, preco=PRECO):
+                    n_sims=200_000, seed=1, preco=PRECO, distribui_sem_14=False,
+                    ir=0.30, isencao_ir=2259.20):
     import numpy as np
 
     rng = np.random.default_rng(seed)
@@ -490,8 +496,15 @@ def premio_esperado(probs, multidao, coberturas, arrecadacao, acumulado14=0.0,
     # 13 (aproximação pela média): nossa fração = c13 / (c13 + λ13)
     frac13 = np.where(c13 > 0, c13 / (c13 + lam13), 0.0)
     g13 = f13 * frac13
-    # Regra "sem 14, os 13 levam": quando nós não fazemos 14 e ninguém faz (prob. e^-λ14)
-    g13_extra = np.where(c14 == 0, f14 * np.exp(-lam14) * frac13, 0.0)
+    # Só em concurso de distribuição obrigatória: sem nenhum 14, os 13 levam o fundo 14
+    g13_extra = np.where(c14 == 0, f14 * np.exp(-lam14) * frac13, 0.0) if distribui_sem_14 else 0.0
+    # IR de 30% (aprox.): sobre o 14 sempre (prêmio grande); sobre o 13 quando o prêmio
+    # por combinação (fundo / (c13 + λ13)) passa da isenção.
+    g14 = g14 * (1 - ir)
+    por13 = np.where(c13 > 0, f13 / np.maximum(c13 + lam13, 1e-9), 0.0)
+    g13 = np.where(por13 > isencao_ir, g13 * (1 - ir), g13)
+    if distribui_sem_14:
+        g13_extra = g13_extra * (1 - ir)
     total = g14 + g13 + g13_extra
     custo = math.prod(len(c) for c in coberturas) * preco
     return {"E_premio": float(total.mean()), "custo": custo,
