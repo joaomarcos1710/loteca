@@ -165,6 +165,16 @@ table.bolsa.st tr.src td { width: 18%; }
 .meu-top .q { color: var(--muted); font-size: 12px; }
 .meu-top .lim { font-weight: 700; padding: 6px 10px; border-radius: 6px; width: fit-content; }
 .meu-top .lim.dentro { background: var(--b-fv-bg); color: var(--b-fv); } .meu-top .lim.fora { background: var(--b-zb-bg); color: var(--b-zb); }
+.meu-top .lim.meio { background: var(--b-su-bg); color: var(--b-su); }
+button.rv { width: 54px; height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 700 16px var(--f-data); cursor: pointer; display: grid; place-items: center; line-height: 1.05; }
+button.rv small { font: 400 9.5px var(--f-data); color: var(--pen); }
+button.rv.meu { border: 2px dashed var(--pen); }
+button.rv.on { background: var(--ink); color: var(--paper); } button.rv.on small { color: var(--paper); }
+button.rv:disabled { cursor: default; opacity: .85; }
+table.vivo-t tr.hit td { background: var(--b-fv-bg); } table.vivo-t tr.miss td { background: var(--b-zb-bg); }
+table.vivo-t td.st .ok { color: var(--b-fv); font-weight: 700; font-size: 18px; } table.vivo-t td.st .no { color: var(--b-zb); font-weight: 700; font-size: 18px; }
+button.lk { font: 600 12px var(--f-data); border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+button.lk.enc { background: var(--print); color: var(--paper); border-color: var(--print); }
 .meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
 .vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
 .vmarks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -352,6 +362,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <button type="button" data-v="meu" aria-pressed="false">📝 Meu volante</button>
     <button type="button" data-v="volante" aria-pressed="true">Jogos</button>
     <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
+    <button type="button" data-v="vivo" aria-pressed="false">🔴 Ao vivo</button>
     <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
   </div>
   <div class="filters" role="group" aria-label="Filtrar jogos">
@@ -368,6 +379,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   <section class="radar" id="radar" hidden></section>
   <div class="bolsa-wrap" id="bolsa" hidden></div>
   <section class="meu" id="meu" hidden aria-label="Meu volante"></section>
+  <section class="meu" id="vivo" hidden aria-label="Ao vivo"></section>
   <section class="volante" id="volante" aria-label="Os 14 jogos">
     <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
     <div id="rows">
@@ -686,10 +698,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     if (!jogos.length) return;
     resumo(ord);
     $("#bolsa").hidden = modo !== "bolsa";
-    $("#volante").hidden = modo === "bolsa" || modo === "radar" || modo === "meu";
+    $("#volante").hidden = modo === "bolsa" || modo === "radar" || modo === "meu" || modo === "vivo";
     $("#meu").hidden = modo !== "meu";
+    $("#vivo").hidden = modo !== "vivo";
     $("#radar").hidden = modo !== "radar" || !radarPronto;
-    document.querySelector(".filters").hidden = modo === "radar" || modo === "meu";
+    document.querySelector(".filters").hidden = modo === "radar" || modo === "meu" || modo === "vivo";
+    if (modo === "vivo") { aoVivo(ord); return; }
     if (modo === "radar") return;
     if (modo === "meu") { meuVolante(ord); return; }
     if (modo === "bolsa") { bolsa(ord.filter(visivel)); return; }
@@ -746,6 +760,83 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   }
 
   // Meu volante: o cartão que vou apostar. Marca a coluna clicando; salva como a sua leitura.
+  // ---------- Ao vivo ----------
+  let resultados = {};       // coleção "resultados": doc <N>-NN = {res, encerrado}
+  const editando = new Set(); // jogos encerrados reabertos pelo botão Editar (só nesta tela)
+  const ARREC = 500000 / 0.2695, COMB = ARREC / 2, CALIB = 6;   // prêmio estimado Caixa → arrecadação; fator do 1280
+  let simCache = { key: "", out: null };
+  function simular(ord, res) {
+    // Monte Carlo (jogos independentes): resultados que faltam sorteados pelo mercado; multidão = enquetes da Loteca.
+    const key = JSON.stringify(res);
+    if (simCache.key === key) return simCache.out;
+    const N = 20000, W = ord.map((j) => (j.multidao_pct || [33.3, 33.3, 33.3]).map((x) => Math.max(x / 100, 0.001)));
+    let vivo = 1; const wk = [];
+    ord.forEach((j, i) => { const r = res[j.n]; if (r) { const w = W[i][R.indexOf(r)]; vivo *= w; wk.push(w); } });
+    const falta = ord.map((j, i) => i).filter((i) => !res[ord[i].n]);
+    const e14 = new Float64Array(N), e13 = new Float64Array(N);
+    let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const baseK = wk.reduce((a, w) => a + (1 - w) / w, 0);
+    for (let s = 0; s < N; s++) {
+      let p = vivo, q = baseK;
+      for (const i of falta) {
+        const pr = ord[i].prob || [1 / 3, 1 / 3, 1 / 3], u = rnd(), k = u < pr[0] ? 0 : u < pr[0] + pr[1] ? 1 : 2, w = W[i][k];
+        p *= w; q += (1 - w) / w;
+      }
+      e14[s] = COMB * p; e13[s] = COMB * p * q;
+    }
+    const med = (a) => { const b = Float64Array.from(a).sort(); return b[Math.floor(b.length / 2)]; };
+    const acum = (k) => e14.reduce((a, x) => a + Math.exp(-k * x), 0) / N;
+    const out = { vivas: COMB * vivo, frac: vivo, e14: med(e14), e13: med(e13), acum1: acum(1), acumK: acum(CALIB) };
+    simCache = { key, out };
+    return out;
+  }
+  function aoVivo(ord) {
+    const res = {}; ord.forEach((j) => { const r = resultados[idOf(j.n)]; if (r?.res) res[j.n] = r.res; });
+    const nRes = Object.keys(res).length, nEnc = ord.filter((j) => resultados[idOf(j.n)]?.encerrado).length;
+    // Meu cartão
+    let erros = 0, acertos = 0, marcados = 0, pResto14 = 1;
+    const pend = [];
+    ord.forEach((j) => {
+      const l = leanDe(j.n); if (l) marcados++;
+      const r = res[j.n];
+      if (r) { if (l.includes(r)) acertos++; else erros++; }
+      else { const c = R.reduce((a, x, i) => a + (l.includes(x) ? (j.prob || [])[i] || 0 : 0), 0); pResto14 *= c; pend.push(c); }
+    });
+    // P(≥13) a partir daqui: no máximo 1 erro no total
+    let p0 = pResto14, p1 = 0;
+    pend.forEach((c) => { if (c > 0) p1 += (pResto14 / c) * (1 - c); });
+    const p13plus = erros === 0 ? p0 + p1 : erros === 1 ? p0 : 0;
+    const est = erros === 0 ? (nRes === 14 ? "🏆 FEZ 14!" : "🟢 Vivo para 14") : erros === 1 ? (nRes === 14 ? "🥈 Fez 13" : "🟡 Vivo para 13 (1 erro)") : "🔴 Fora do prêmio (2+ erros)";
+    const sim = simular(ord, res), fmtP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const brl = (x) => x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const n0 = (x) => Math.round(x).toLocaleString("pt-BR");
+    const linhas = ord.map((j) => {
+      const id = idOf(j.n), r = resultados[id] || {}, l = leanDe(j.n), trav = r.encerrado && !editando.has(j.n);
+      const st = !r.res ? "" : l.includes(r.res) ? '<span class="ok">✓</span>' : l ? '<span class="no">✗</span>' : "";
+      return `<tr class="${r.res ? (l.includes(r.res) ? "hit" : l ? "miss" : "") : ""}"><td class="jn">${String(j.n).padStart(2, "0")}</td>
+        <td class="t h">${esc(j.mandante)}</td>
+        ${R.map((x, i) => `<td><button type="button" class="rv${r.res === x ? " on" : ""}${l.includes(x) ? " meu" : ""}" data-rv="${j.n}:${x}" ${trav ? "disabled" : ""} title="${l.includes(x) ? "você marcou " + x : ""}">${x}${l.includes(x) ? "<small>seu</small>" : "<small>&nbsp;</small>"}</button></td>`).join("")}
+        <td class="t">${esc(j.visitante)}</td>
+        <td class="st">${st}</td>
+        <td class="ac">${trav ? `🔒 <button type="button" class="lk" data-ed="${j.n}">✎ editar</button>` : r.res ? `<button type="button" class="lk enc" data-enc="${j.n}">Encerrar</button>` : '<span class="q">aguardando</span>'}</td></tr>`;
+    }).join("");
+    $("#vivo").innerHTML = `<div class="meu-top">
+        <div class="lim ${erros === 0 ? "dentro" : erros === 1 ? "meio" : "fora"}">${est} · <b>${acertos}</b> acerto(s), <b>${erros}</b> erro(s) em ${nRes} jogo(s) com resultado${marcados < 14 ? ` · ⚠️ seu volante tem ${marcados} de 14 jogos marcados` : ""}</div>
+        ${marcados === 14 && nRes < 14 ? `<div>Chance de fechar <b>14</b> daqui: <b>${erros ? "0%" : fmtP(pResto14)}</b> · de fechar <b>13 ou 14</b>: <b>${fmtP(p13plus)}</b></div>` : ""}
+        <div>Combinações ainda vivas na Loteca: <b>${n0(sim.vivas)}</b> de ${n0(COMB)} (${fmtP(sim.frac)}) · ganhadores de 14 esperados: <b>${sim.e14.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> a <b>${(CALIB * sim.e14).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> · de 13: <b>${n0(sim.e13)}</b> a <b>${n0(CALIB * sim.e13)}</b></div>
+        <div>Chance de ACUMULAR (ninguém fazer 14): <b>${Math.round(100 * sim.acumK)}%</b> a <b>${Math.round(100 * sim.acum1)}%</b> · prêmio de 14 por ganhador (mediana): <b>${brl(0.2695 * ARREC / Math.max(CALIB * sim.e14, 1))}</b> a <b>${brl(0.2695 * ARREC / Math.max(sim.e14, 1))}</b></div>
+        <div class="q">Faixas: modelo bruto (jogos independentes) e calibrado pelo 1280 (×6, um só concurso). Arrecadação estimada pelo prêmio estimado da Caixa (R$ 500 mil → ~${brl(ARREC)}). Ordem de grandeza, não promessa. ${nEnc} de 14 jogos encerrados.</div>
+      </div>
+      <table class="meu-t vivo-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Seu</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">Toque no resultado (1, X ou 2) assim que souber; pode ser o placar parcial. Quando o jogo terminar, toque em <b>Encerrar</b>: ele trava. Para corrigir, <b>✎ editar</b> destrava. Os botões com "seu" são as suas marcações do Meu volante.</p>`;
+  }
+  async function gravarResultado(n, dados) {
+    const id = idOf(n), atual = resultados[id] || {};
+    const body = { concurso: CONCURSO, n, res: atual.res || "", encerrado: !!atual.encerrado, ...dados, em: new Date().toISOString() };
+    resultados[id] = body; render();
+    if (!db || !podeEscrever) return;
+    try { await db.collection("resultados").doc(id).set(body); } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
+  }
   let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
   const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
   const leanDe = (n) => { const id = idOf(n); return (drafts[id]?.lean ?? sent[id]?.lean) || ""; };
@@ -820,6 +911,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }
     const v = e.target.closest(".views button");
     if (v) { modo = v.dataset.v; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b === v)); render(); return; }
+    const rv = e.target.closest("button.rv");
+    if (rv && !rv.disabled) { const [n, r] = rv.dataset.rv.split(":"); const at = resultados[idOf(+n)]?.res; gravarResultado(+n, { res: at === r ? "" : r, encerrado: false }); return; }
+    const enc = e.target.closest("button[data-enc]");
+    if (enc) { const n = +enc.dataset.enc; editando.delete(n); gravarResultado(n, { encerrado: true }); return; }
+    const ed = e.target.closest("button[data-ed]");
+    if (ed) { const n = +ed.dataset.ed; if (confirm("Reabrir o jogo " + n + " para corrigir o resultado?")) { editando.add(n); gravarResultado(n, { encerrado: false }); } return; }
     const mv = e.target.closest("button.mv");
     if (mv) {
       const [n, r] = mv.dataset.mv.split(":"), atual = leanDe(+n);
@@ -899,6 +996,9 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       radarPronto = true;
       el.hidden = modo !== "radar";
     }, () => {});
+    db.collection("resultados").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
+      resultados = {}; snap.docs.forEach((d) => (resultados[d.id] = d.data())); if (modo === "vivo") render();
+    });
     db.collection("sentimentos").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
       sent = {}; snap.docs.forEach((d) => (sent[d.id] = d.data())); render();
     }, () => {});
