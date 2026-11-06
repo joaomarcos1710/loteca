@@ -127,6 +127,17 @@ ENQUETES = [
 ]
 
 
+# Sofascore "Quem vencerá?" (prints do João, 05/11 ~21h). NÃO entra na MULTIDAO:
+# (1) é torcida global, não apostador da Loteca; (2) a pergunta induz a esquecer o empate
+# (X de 7–14% contra 22–27% no mercado); (3) com 1k–42k votos dominaria a média ponderada.
+# Uso: só como checagem de DIREÇÃO do viés da multidão (onde o favorito está inflado).
+SOFASCORE = {"hora": "05/11 ~21h BRT (prints do João)", "dados": {
+    1: (19, 8, 73, 42000), 2: (83, 10, 7, 7200), 3: (8, 7, 85, 9200), 4: (7, 7, 86, 12000),
+    5: (9, 8, 83, 5500), 6: (13, 11, 76, 3200), 7: (83, 10, 7, 3400), 8: (45, 9, 46, 16000),
+    9: (38, 8, 54, 6100), 10: (53, 12, 35, 11000), 11: (10, 14, 76, 2700), 12: (80, 8, 12, 939),
+    13: (87, 7, 6, 974), 14: (15, 10, 75, 5000)}}  # (1, X, 2, votos; "42k" etc. arredondado pelo site)
+
+
 def _multidao():
     # Trava: cada enquete precisa ter os 14 jogos e cada linha somar ~100%.
     for e in ENQUETES:
