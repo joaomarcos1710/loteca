@@ -2,7 +2,7 @@
 Sugestões de volante do Claude para um concurso: as estruturas combinadas com o
 João (06/11/2026) e os desdobres do Vovoteca no mesmo custo, para comparar.
 
-Estruturas: 4D, 5D, 6D, 1D+3T, 3T, 4T, 5T, 2D+3T, 4D+3T.
+Estruturas: 4D, 5D, 6D, 1D+3T, 3T, 4T, 5T, 2D+3T (4D+3T saiu: acima do teto, decisão do João em 06/11).
 Jogos-base: 1D+3T (R$ 108) e 5T (R$ 486). 6D fica só para comparação (dominada no 1281).
 Desdobres (códigos de Hamming perfeitos, ver metodologia/estudos §9):
   - 7 duplos desdobrados + 1 duplo fixo: 16 cartelas, R$ 64  (compara com 5D)
@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import loteca_model as m  # noqa: E402
 
 R_ = "1X2"
-ESTRUTURAS = [(4, 0), (5, 0), (6, 0), (1, 3), (0, 3), (0, 4), (0, 5), (2, 3), (4, 3)]
+ESTRUTURAS = [(4, 0), (5, 0), (6, 0), (1, 3), (0, 3), (0, 4), (0, 5), (2, 3)]  # 4D+3T (R$ 864) fora: acima do teto, João não autorizou (06/11/2026)
 # Jogos-base: 1D+3T e 5T. O João trocou 6D por 1D+3T em 06/11/2026 (6D era dominada: R$ 128 e 0,196% x R$ 108 e 0,204%).
 BASE = {(1, 3), (0, 5)}
 TETO = 600.0
