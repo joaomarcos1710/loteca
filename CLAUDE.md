@@ -31,6 +31,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 - Nunca passar de **R$ 600 por concurso** sem autorização expressa.
 - No 1281, entre R$ 486 e R$ 600 as estruturas 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor que 5T é **2D+4T (R$ 648)**, acima do teto. Isso **depende das probabilidades de cada concurso**: rodar `fronteira.py` sempre. Outra opção acima de R$ 486 são **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
 - **Volante do Claude (06/11/2026, combinado com o João):** comparar 4D, 5D, 6D, 1D+3T, 3T, 4T, 5T e 2D+3T, mais os desdobres de Hamming no mesmo custo (`python3 scripts/sugestoes.py <N> --json ...` → aba "🤖 Volante do Claude"). **Jogos-base: 1D+3T e 5T.** O 6D foi trocado pelo João por 1D+3T, porque o 6D era dominado. 4D+3T (R$ 864) **ficou fora** por decisão do João (acima do teto).
+- **Disputa João × Claude (06/11/2026):** a cada concurso o Claude registra **uma aposta principal** (dentro do teto, não dominada, escolhida na véspera e gravada antes dos jogos). Na apuração, a aba "📈 Histórico" do volante compara os acertos com o cartão do João (coleção "historico": campos joao e claude). Comparar também custo e P(14) prevista, não só acertos.
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
 ## Regras oficiais (confirmar a cada concurso)

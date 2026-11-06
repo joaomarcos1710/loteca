@@ -188,6 +188,8 @@ button.lk.enc { background: var(--print); color: var(--paper); border-color: var
 table.sug-t tr.bs td { background: color-mix(in srgb, var(--pen) 8%, var(--sheet)); }
 table.sug-t tr.ruim td { color: var(--muted); }
 .dc { margin: 6px 0; font-size: 12px; } .err { color: var(--b-zb); font-weight: 600; }
+.placar { font: 700 20px var(--f-data); } .vcard.pr { border: 2px solid var(--print); }
+table.meu-t tr.h1 td { border-top: 2px solid var(--print); }
 .hb { display: inline-block; width: 120px; height: 10px; background: var(--rule); border-radius: 5px; vertical-align: middle; overflow: hidden; }
 .hb i { display: block; height: 100%; background: var(--print); }
 .meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
@@ -900,7 +902,8 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${sugAberta === k ? `<tr><td colspan="9" style="text-align:left">${l.tipo === "cartao" ? `${grade(l.marcas)}<p><button type="button" class="lk enc" data-copia="${k}">Copiar para o Meu volante</button> <span class="q">substitui as suas marcações nos 14 jogos</span></p>` :
           `<p class="q">Jogos desdobrados: ${(l.jogos?.desdobrados || []).join(", ")}${l.jogos?.triplo_fixo?.length ? " · triplo fixo: " + l.jogos.triplo_fixo.join(", ") : ""}${l.jogos?.duplo_fixo?.length ? " · duplo fixo: " + l.jogos.duplo_fixo.join(", ") : ""}. São ${l.cartelas} cartelas:</p>${(l.cartoes || []).map((c, i) => `<div class="dc"><b>Cartela ${i + 1}</b>${grade(c)}</div>`).join("")}`}${l.dominada_por ? `<p class="q">Dominada por ${esc(l.dominada_por)}.</p>` : ""}</td></tr>` : ""}`).join("");
     const b = L.filter((l) => l.base);
-    el.innerHTML = `<div class="meu-top"><div><b>Jogos-base:</b> ${b.map((l) => `${esc(l.estrutura)} (${brl(l.custo)}, chance de 14 ${fP(l.p14)})`).join(" e ")}</div>
+    const pr = sugest.principal;
+    el.innerHTML = `${pr ? `<div class="vcard pr"><b>🏆 Aposta principal do Claude: ${esc(pr.estrutura)}</b> · ${(pr.custo || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · chance de 14 <b>${fP(pr.p14)}</b>${pr.provisoria ? ' · <span class="err">provisória: confirmo no sábado, depois da leitura final</span>' : ""}<br><span class="q">${esc(pr.porque || "")}</span>${grade(pr.marcas || {})}</div>` : ""}<div class="meu-top"><div><b>Jogos-base:</b> ${b.map((l) => `${esc(l.estrutura)} (${brl(l.custo)}, chance de 14 ${fP(l.p14)})`).join(" e ")}</div>
       <div class="q">Calculado em ${new Date(sugest.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${esc(sugest.premissas || "")}. Atualiza no sábado, depois da leitura final de odds e notícias.</div></div>
       ${b.map((l) => `<div class="vcard"><b>★ ${esc(l.estrutura)}</b> · ${brl(l.custo)} · chance de 14 <b>${fP(l.p14)}</b> (1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}) · 13 ou 14: ${fP(l.p13)}${l.dominada ? ` · <span class="err">⚠️ dominada por ${esc(l.dominada_por || "")}</span>` : ""}${grade(l.marcas || {})}</div>`).join("")}
       <h3 class="vc">Todas as opções combinadas (ordem de custo)</h3>
@@ -912,20 +915,31 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   function historico() {
     const el = $("#hist");
     const brl = (x) => (x == null ? "–" : x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }));
-    const L = [...hist].sort((a, b) => b.concurso - a.concurso);
-    const reg = L.filter((h) => h.acertos != null);
-    const gasto = reg.reduce((a, h) => a + (h.custo || 0), 0), premio = reg.reduce((a, h) => a + (h.premio || 0), 0);
-    const melhor = reg.length ? Math.max(...reg.map((h) => h.acertos)) : null;
-    const media = reg.length ? reg.reduce((a, h) => a + h.acertos, 0) / reg.length : null;
+    const pct = (x) => (x != null ? (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%" : "–");
+    // compatibilidade: docs antigos têm os campos do João na raiz
+    const L = [...hist].sort((a, b) => b.concurso - a.concurso).map((h) => ({ concurso: h.concurso,
+      joao: h.joao || { cartao: h.cartao, custo: h.custo, acertos: h.acertos, premio: h.premio, p14: h.p14, obs: h.obs }, claude: h.claude || null }));
+    const resumo = (quem) => {
+      const r = L.map((h) => h[quem]).filter((x) => x && x.acertos != null);
+      const g = r.reduce((a, x) => a + (x.custo || 0), 0), p = r.reduce((a, x) => a + (x.premio || 0), 0);
+      return { n: r.length, melhor: r.length ? Math.max(...r.map((x) => x.acertos)) : null,
+        media: r.length ? r.reduce((a, x) => a + x.acertos, 0) / r.length : null, c14: r.filter((x) => x.acertos === 14).length,
+        c13: r.filter((x) => x.acertos === 13).length, g, p };
+    };
+    const J = resumo("joao"), C = resumo("claude");
+    let vj = 0, vc = 0, emp = 0;
+    L.forEach((h) => { const a = h.joao?.acertos, b = h.claude?.acertos; if (a == null || b == null) return; a > b ? vj++ : b > a ? vc++ : emp++; });
     const barra = (n) => (n == null ? '<span class="q">não registrado</span>' : `<span class="hb"><i style="width:${(100 * n) / 14}%"></i></span> <b>${n}</b>/14`);
-    el.innerHTML = `<div class="meu-top">
-        <div><b>${reg.length}</b> concurso(s) com acertos registrados · melhor: <b>${melhor ?? "–"}</b> · média: <b>${media != null ? media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–"}</b> · 14: <b>${reg.filter((h) => h.acertos === 14).length}</b> · 13: <b>${reg.filter((h) => h.acertos === 13).length}</b></div>
-        <div>Gasto registrado: <b>${brl(gasto)}</b> · prêmios: <b>${brl(premio)}</b> · saldo: <b>${brl(premio - gasto)}</b></div>
-        <div class="q">Mínimo de 30 concursos antes de qualquer conclusão sobre o método. Até lá, isto é registro, não prova.</div></div>
-      <table class="meu-t"><thead><tr><th>Concurso</th><th style="text-align:left">Cartão</th><th>Custo</th><th style="text-align:left">Acertos</th><th>Chance de 14 prevista</th><th>Prêmio</th><th style="text-align:left">Observação</th></tr></thead><tbody>
-      ${L.map((h) => `<tr><td class="jn">${h.concurso}</td><td style="text-align:left">${esc(h.cartao || "–")}</td><td>${brl(h.custo)}</td><td style="text-align:left">${barra(h.acertos)}</td><td>${h.p14 != null ? (100 * h.p14).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%" : "–"}</td><td>${brl(h.premio)}</td><td style="text-align:left" class="q">${esc(h.obs || "")}</td></tr>`).join("") || '<tr><td colspan="7" class="empty">Sem registros ainda.</td></tr>'}
+    const linha = (rot, x, vence) => `<td style="text-align:left">${rot}${vence ? " 🏆" : ""}</td><td style="text-align:left">${esc(x?.cartao || "–")}</td><td>${brl(x?.custo)}</td><td style="text-align:left">${barra(x?.acertos)}</td><td>${pct(x?.p14)}</td><td>${brl(x?.premio)}</td><td style="text-align:left" class="q">${esc(x?.obs || "")}</td>`;
+    const card = (rot, r) => `<div class="vcard"><b>${rot}</b> · ${r.n} concurso(s) · melhor <b>${r.melhor ?? "–"}</b> · média <b>${r.media != null ? r.media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–"}</b> · 14: <b>${r.c14}</b> · 13: <b>${r.c13}</b> · gasto ${brl(r.g)} · prêmios ${brl(r.p)} · saldo <b>${brl(r.p - r.g)}</b></div>`;
+    el.innerHTML = `<div class="meu-top"><div class="placar">👤 João <b>${vj}</b> × <b>${vc}</b> Claude 🤖 <span class="q">${emp} empate(s) · vence quem fizer mais acertos no concurso</span></div></div>
+      ${card("👤 Sua aposta", J)}${card("🤖 Aposta principal do Claude", C)}
+      <p class="q">⚠️ Acerto depende do custo: um cartão mais caro tende a acertar mais. Compare também a chance de 14 prevista e o saldo. Mínimo de 30 concursos antes de concluir qualquer coisa.</p>
+      <table class="meu-t"><thead><tr><th>Concurso</th><th style="text-align:left">Quem</th><th style="text-align:left">Cartão</th><th>Custo</th><th style="text-align:left">Acertos</th><th>Chance de 14 prevista</th><th>Prêmio</th><th style="text-align:left">Observação</th></tr></thead><tbody>
+      ${L.map((h) => { const a = h.joao?.acertos, b = h.claude?.acertos, ok = a != null && b != null;
+        return `<tr class="h1"><td class="jn" rowspan="2">${h.concurso}</td>${linha("👤 João", h.joao, ok && a > b)}</tr><tr>${linha("🤖 Claude", h.claude || { obs: h.concurso < 1281 ? "não havia aposta principal do Claude" : "" }, ok && b > a)}</tr>`; }).join("") || '<tr><td colspan="8" class="empty">Sem registros ainda.</td></tr>'}
       </tbody></table>
-      <p class="meter">Fonte: CLAUDE.md e apurações do repositório. Os concursos 1275–1278 foram jogados, mas os cartões e acertos não estão no repositório: aparecem como "não registrado" em vez de um número inventado. O 1281 entra depois da apuração.</p>`;
+      <p class="meter">Fonte: CLAUDE.md e apurações do repositório. Os cartões de 1275 a 1278 não estão no repositório (aparecem como "não registrado"). A disputa começa no 1281: a aposta principal do Claude é escolhida na véspera, depois da leitura final, e fica registrada antes dos jogos.</p>`;
   }
   let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
   const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
