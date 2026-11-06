@@ -44,7 +44,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 - **EV do apostador médio (histórico, líquido):** 0,28 por real (concursos 1000–1279). Mesmo com acumulado/arrecadação entre 1 e 2, a média é 0,60. Não existe janela ex ante com EV ≥ 1 para o apostador médio. Ver `metodologia/estudos-2026-11-05.md` §8.
 - Combinações de 13 por aposta (tabela da Caixa): acertando 14, cada duplo gera 1 e cada triplo gera 2; errando 1 jogo, gera 1 se o erro foi num seco e 2 se foi num duplo. Já implementado em `scripts/loteca_model.py`.
 - Limites de estrutura (tabela de preços): máx. de duplos por nº de triplos = 0T:9 · 1T:8 · 2T:6 · 3T:5 · 4T:3 · 5T:1 · 6T:0.
-- Prazo varia por concurso (1281: até **10h de domingo 08/11/2026**) (meio de semana: quarta 16h no 1280). Sempre confirmar.
+- Prazo varia por concurso (1281: até **10h de domingo 08/11/2026**, confirmado pelo João no app Loterias CAIXA em 06/11) (meio de semana: quarta 16h no 1280). Sempre confirmar.
 
 ## Formato obrigatório do relatório semanal
 
