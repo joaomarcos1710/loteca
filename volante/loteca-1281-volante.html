@@ -153,6 +153,8 @@ table.bolsa td.t .sf { font: 400 10.5px var(--f-data); color: var(--muted); marg
 table.bolsa.st { min-width: 520px; }
 table.bolsa.st tbody.jogo { border-top: 3px solid var(--print); }
 table.bolsa.st tr.gh td { background: var(--paper); border-top: 0; text-align: left; }
+table.bolsa td.aaz { box-shadow: inset 0 0 0 2px var(--ink); }
+table.bolsa .tg { font: 600 9px var(--f-data); text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
 table.bolsa.st td.jn { font: 700 15px var(--f-data); vertical-align: top; padding-top: 10px; width: 36px; }
 table.bolsa.st td.gt { font-family: var(--f-display); font-size: 17px; padding: 8px 6px 6px; }
 table.bolsa.st td.gt .x { color: var(--muted); font-weight: 400; }
@@ -760,14 +762,17 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const corpo = lista.map((j) => {
       const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0], zb = zebras(j);
       const c = j.multidao_pct, sb = subapostados(j), so = j.sofascore, ss = subSofa(j);
+      const az = (j.fontes || []).find((x) => /Arena/i.test(x.nome || ""));
+      const azPal = sugest?.linhas?.find((l) => /^Arena/.test(l.estrutura))?.marcas?.[j.n] || "";
       const linhas = [
-        lin("📊 Mercado", "chance real, sem margem", p.map((x, i) => pc(x, i === f ? " fav" : "", zb.includes(i) ? " 🦓" : "")).join("")),
+        lin("📊 Mercado (média)", `${(j.fontes || []).length || 4} fontes, sem margem · inclui o Arena do AZ`, p.map((x, i) => pc(x, i === f ? " fav" : "", zb.includes(i) ? " 🦓" : "")).join("")),
+        lin("🏟️ Arena do AZ", `bet365 ${esc(az?.hora || "")}${azPal ? ` · palpite deles: <b>${esc(azPal)}</b>` : ""}`, az ? az.p.map((x, i) => pc(x, azPal.includes(R[i]) ? " aaz" : "", azPal.includes(R[i]) ? ' <span class="tg">palpite</span>' : "")).join("") : '<td colspan="3" class="mu">–</td>'),
         lin("👥 Apostador da Loteca", "Vovo + Guia", c ? c.map((x, i) => pc(x / 100, sb.includes(i) ? " vx" : "", sb.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
         lin("🌍 Torcida Sofascore", so ? `${esc(so.votos)} votos · global` : "", so ? so.p.map((x, i) => pc(x / 100, ss.includes(i) ? " vx" : "", ss.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
         lin("Odds ref.", "com margem", v.length ? v.map((x, i) => `<td class="o${i === f ? " fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("") : '<td colspan="3" class="mu">–</td>'),
       ].join("");
       const sm = so?.mandante ? sofaTime(so.mandante) : "", sv = so?.visitante ? sofaTime(so.visitante) : "";
-      return `<tbody class="jogo"><tr class="gh click" data-n="${j.n}"><td class="jn" rowspan="5">${String(j.n).padStart(2, "0")}</td>
+      return `<tbody class="jogo"><tr class="gh click" data-n="${j.n}"><td class="jn" rowspan="6">${String(j.n).padStart(2, "0")}</td>
         <td colspan="4" class="gt"><b>${esc(j.mandante)}</b> <span class="x">x</span> <b>${esc(j.visitante)}</b> <span class="qd">${esc(j.quando || "")}</span>
         ${sm || sv || so?.obs ? `<div class="sf">${sm ? `${esc(j.mandante)}: ${sm}` : ""}${sm && sv ? " &nbsp;|&nbsp; " : ""}${sv ? `${esc(j.visitante)}: ${sv}` : ""}${so?.obs ? esc(so.obs) : ""}</div>` : ""}</td></tr>${linhas}</tbody>`;
     }).join("");
