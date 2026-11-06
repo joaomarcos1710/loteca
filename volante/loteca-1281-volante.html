@@ -165,6 +165,7 @@ table.bolsa.st tr.src td { width: 18%; }
 .meu-top .q { color: var(--muted); font-size: 12px; }
 .meu-top .lim { font-weight: 700; padding: 6px 10px; border-radius: 6px; width: fit-content; }
 .meu-top .lim.dentro { background: var(--b-fv-bg); color: var(--b-fv); } .meu-top .lim.fora { background: var(--b-zb-bg); color: var(--b-zb); }
+.meu-top .cen { border-left: 4px solid var(--warn); padding: 6px 10px; background: var(--warn-soft, transparent); border-radius: 4px; }
 .meu-top .lim.meio { background: var(--b-su-bg); color: var(--b-su); }
 button.rv { width: 54px; height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 700 16px var(--f-data); cursor: pointer; display: grid; place-items: center; line-height: 1.05; }
 button.rv small { font: 400 9.5px var(--f-data); color: var(--pen); }
@@ -793,7 +794,10 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }
     const med = (a) => { const b = Float64Array.from(a).sort(); return b[Math.floor(b.length / 2)]; };
     const acum = (k) => e14.reduce((a, x) => a + Math.exp(-k * x), 0) / N;
-    const out = { vivas: COMB * vivo, frac: vivo, e14: med(e14), e13: med(e13), acum1: acum(1), acumK: acum(CALIB) };
+    // Cenário "Vovô": os favoritos do mercado vencem todos os jogos que faltam.
+    let pf = vivo, qf = baseK;
+    for (const i of falta) { const pr = ord[i].prob || [1 / 3, 1 / 3, 1 / 3], k = pr.indexOf(Math.max(...pr)), w = W[i][k]; pf *= w; qf += (1 - w) / w; }
+    const out = { fav14: COMB * pf, fav13: COMB * pf * qf, nFalta: falta.length, vivas: COMB * vivo, frac: vivo, e14: med(e14), e13: med(e13), acum1: acum(1), acumK: acum(CALIB) };
     simCache = { key, out };
     return out;
   }
@@ -834,6 +838,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${marcados === 14 && nRes < 14 ? `<div>Chance de fechar <b>14</b> daqui: <b>${erros ? "0%" : fmtP(pResto14)}</b> · de fechar <b>13 ou 14</b>: <b>${fmtP(p13plus)}</b></div>` : ""}
         <div>Combinações ainda vivas na Loteca: <b>${n0(sim.vivas)}</b> de ${n0(COMB)} (${fmtP(sim.frac)}) · ganhadores de 14 esperados: <b>${sim.e14.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> a <b>${(CALIB * sim.e14).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> · de 13: <b>${n0(sim.e13)}</b> a <b>${n0(CALIB * sim.e13)}</b></div>
         <div>Chance de ACUMULAR (ninguém fazer 14): <b>${Math.round(100 * sim.acumK)}%</b> a <b>${Math.round(100 * sim.acum1)}%</b> · prêmio de 14 por ganhador (mediana): <b>${brl(0.2695 * ARREC / Math.max(CALIB * sim.e14, 1))}</b> a <b>${brl(0.2695 * ARREC / Math.max(sim.e14, 1))}</b></div>
+        ${sim.nFalta ? `<div class="cen">🧓 <b>Conta do Vovô</b> (se os favoritos do mercado vencerem os ${sim.nFalta} jogo(s) que faltam): ganhadores de 14 <b>${n0(sim.fav14)}</b> a <b>${n0(CALIB * sim.fav14)}</b> (prêmio ~${brl(0.2695 * ARREC / Math.max(CALIB * sim.fav14, 1))} a ${brl(0.2695 * ARREC / Math.max(sim.fav14, 1))}) · de 13: <b>${n0(sim.fav13)}</b> a <b>${n0(CALIB * sim.fav13)}</b> (prêmio ~${brl(liq13(0.055 * ARREC / Math.max(CALIB * sim.fav13, 1)))} a ${brl(liq13(0.055 * ARREC / Math.max(sim.fav13, 1)))})<br><span class="q">É o cenário com mais gente acertando, não o esperado: se UM favorito tropeçar, esses números despencam. A mediana acima já considera os tropeços.</span></div>` : ""}
         <div>Prêmio de 13 por ganhador (mediana): <b>${brl(liq13(0.055 * ARREC / Math.max(CALIB * sim.e13, 1)))}</b> a <b>${brl(liq13(0.055 * ARREC / Math.max(sim.e13, 1)))}</b> <span class="q">(5,5% da arrecadação; 30% de IR acima de R$ 2.259,20. Se ninguém fizer 14, os de 13 continuam levando só esse valor: o 14 acumula)</span></div>
         <div class="q">Faixas: o 1º número é o modelo bruto (jogos independentes), que bate com o histórico dos últimos 100 concursos (acumulou em 50%, mediana de 0,5 ganhador de 14 e 25 a 34 de 13); o 2º é ×6, o que aconteceu no 1280 (um concurso só, lado pessimista: muita gente acertando). Arrecadação estimada pelo prêmio estimado da Caixa (R$ 500 mil → ~${brl(ARREC)}). Ordem de grandeza, não promessa. ${nEnc} de 14 jogos encerrados.</div>
       </div>
