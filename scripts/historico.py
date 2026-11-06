@@ -37,7 +37,8 @@ COLS = [
     "ganhadores_12", "rateio_12",
     "arrecadacao", "acumulado", "acumulado_proximo", "acumulado_final_0_5",
     "acumulado_especial", "estimativa_proximo", "proximo_concurso",
-    "data_proximo", "indicador_especial", "numero_final_0_5", "observacao",
+    "data_proximo", "indicador_especial", "numero_final_0_5", "arrecadacao_ausente",
+    "resultado_fonte", "observacao",
 ]
 
 
@@ -77,6 +78,39 @@ def resultado(g1: int, g2: int) -> str:
     return "1" if g1 > g2 else ("2" if g2 > g1 else "X")
 
 
+SORTEIO_SINTETICO = {(1, 0): "1", (0, 0): "X", (0, 1): "2"}   # codificação da Caixa para jogo sorteado
+
+
+def _flags_ignorados() -> set[int]:
+    """Concursos com icSorteioResultado comprovadamente errado (config/anomalias_api.csv)."""
+    arq = os.path.join(RAIZ, "config", "anomalias_api.csv")
+    if not os.path.exists(arq):
+        return set()
+    with open(arq, newline="", encoding="utf-8") as fh:
+        return {int(r["concurso"]) for r in csv.DictReader(fh)
+                if r["campo"] == "icSorteioResultado" and r["acao"] == "ignorar_flag"}
+
+
+FLAGS_IGNORADOS = _flags_ignorados()
+
+
+def resultado_oficial(concurso: int, j: dict) -> tuple[str, str]:
+    """(resultado, fonte). Checa icSorteioResultado ANTES de usar o placar.
+    fonte: api | placar | sorteio | placar_flag_ignorado | sorteio_ambiguo (resultado vazio)."""
+    if j.get("resultado") in ("1", "X", "2"):
+        return j["resultado"], "api"
+    g1, g2 = j.get("nuGolEquipeUm"), j.get("nuGolEquipeDois")
+    if g1 is None or g2 is None:
+        return "", "sem_placar"
+    if str(j.get("icSorteioResultado")) in ("1", "True", "true"):
+        if concurso in FLAGS_IGNORADOS:
+            return resultado(g1, g2), "placar_flag_ignorado"
+        if (g1, g2) in SORTEIO_SINTETICO:
+            return SORTEIO_SINTETICO[(g1, g2)], "sorteio"
+        return "", "sorteio_ambiguo"     # flag=1 com placar não sintético: não adivinhar
+    return resultado(g1, g2), "placar"
+
+
 def linhas(d: dict) -> list[dict]:
     faixa = {r["faixa"]: r for r in d.get("listaRateioPremio") or []}
     f = lambda n, k: (faixa.get(n) or {}).get(k, "")  # noqa: E731
@@ -85,7 +119,10 @@ def linhas(d: dict) -> list[dict]:
         "ganhadores_14": f(1, "numeroDeGanhadores"), "rateio_14": f(1, "valorPremio"),
         "ganhadores_13": f(2, "numeroDeGanhadores"), "rateio_13": f(2, "valorPremio"),
         "ganhadores_12": f(3, "numeroDeGanhadores"), "rateio_12": f(3, "valorPremio"),
-        "arrecadacao": d.get("valorArrecadado"), "acumulado": int(bool(d.get("acumulado"))),
+        # Arrecadação ausente (a API devolve 0/None nos concursos antigos): NULL + flag, nunca estimar.
+        "arrecadacao": d.get("valorArrecadado") or "",
+        "arrecadacao_ausente": int(not d.get("valorArrecadado")),
+        "acumulado": int(bool(d.get("acumulado"))),
         "acumulado_proximo": d.get("valorAcumuladoProximoConcurso"),
         "acumulado_final_0_5": d.get("valorAcumuladoConcurso_0_5"),
         "acumulado_especial": d.get("valorAcumuladoConcursoEspecial"),
@@ -99,6 +136,7 @@ def linhas(d: dict) -> list[dict]:
     out = []
     for j in sorted(d.get("listaResultadoEquipeEsportiva") or [], key=lambda x: x["nuSequencial"]):
         g1, g2 = j["nuGolEquipeUm"], j["nuGolEquipeDois"]
+        res, fonte = resultado_oficial(int(d["numero"]), j)
         out.append({**base,
             "jogo": j["nuSequencial"], "data_jogo": j["dtJogo"], "dia_semana": j["diaSemana"],
             "mandante": j["nomeEquipeUm"].strip(),
@@ -111,7 +149,7 @@ def linhas(d: dict) -> list[dict]:
             # (1x0 = coluna 1, 0x0 = X, 0x1 = coluna 2), então a coluna derivada do placar
             # é o resultado oficial, mas os gols não são reais: filtrar por ic_sorteio em
             # qualquer estatística de gols.
-            "resultado": j.get("resultado") or resultado(g1, g2),
+            "resultado": res, "resultado_fonte": fonte,
             "ic_sorteio": j.get("icSorteioResultado"),
         })
     return out

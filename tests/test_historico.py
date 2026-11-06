@@ -107,3 +107,41 @@ class TestPrecos(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import historico as hc  # noqa: E402
+
+
+def _jogo(seq, g1, g2, ic=0, res=None):
+    return {"nuSequencial": seq, "dtJogo": "01/01/2020", "diaSemana": "Domingo",
+            "nomeEquipeUm": "A", "nomeEquipeDois": "B", "siglaUFUm": "RJ", "siglaUFDois": "SP",
+            "nuGolEquipeUm": g1, "nuGolEquipeDois": g2, "icSorteioResultado": ic, "resultado": res}
+
+
+class TestParser(unittest.TestCase):
+    """Parser com JSON de exemplo (sem rede)."""
+
+    def _d(self, numero, jogos, arrec=1000.0):
+        return {"numero": numero, "dataApuracao": "01/01/2020", "valorArrecadado": arrec,
+                "listaRateioPremio": [], "listaResultadoEquipeEsportiva": jogos,
+                "indicadorConcursoEspecial": 1, "numeroConcursoFinal_0_5": 1280}
+
+    def test_flag_sorteio_e_checado_antes_do_placar(self):
+        ls = hc.linhas(self._d(999, [_jogo(1, 2, 1), _jogo(2, 0, 1, ic=1), _jogo(3, 2, 1, ic=1), _jogo(4, 0, 0, res="1")]))
+        self.assertEqual([(r["resultado"], r["resultado_fonte"]) for r in ls],
+                         [("1", "placar"), ("2", "sorteio"), ("", "sorteio_ambiguo"), ("1", "api")])
+
+    def test_concurso_com_flag_errado_usa_placar(self):
+        ls = hc.linhas(self._d(870, [_jogo(1, 2, 1, ic=1)]))
+        self.assertEqual((ls[0]["resultado"], ls[0]["resultado_fonte"]), ("1", "placar_flag_ignorado"))
+
+    def test_arrecadacao_zero_vira_null_com_flag(self):
+        r = hc.linhas(self._d(1, [_jogo(1, 1, 0)], arrec=0.0))[0]
+        self.assertEqual((r["arrecadacao"], r["arrecadacao_ausente"]), ("", 1))
+        r = hc.linhas(self._d(2, [_jogo(1, 1, 0)], arrec=None))[0]
+        self.assertEqual((r["arrecadacao"], r["arrecadacao_ausente"]), ("", 1))
+
+    def test_campos_especiais_gravados(self):
+        r = hc.linhas(self._d(1279, [_jogo(1, 1, 0)]))[0]
+        self.assertEqual((r["indicador_especial"], r["numero_final_0_5"]), (1, 1280))
+        self.assertEqual(set(r), set(hc.COLS))
