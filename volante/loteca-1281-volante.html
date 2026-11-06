@@ -12,6 +12,7 @@
   --rule: #cfd8cd;
   --print: #2f6b4f;        /* tinta do volante: probabilidades */
   --print-soft: #dcebe1;
+  --vx: #8a2be2;            /* valor escondido (roxo) */
   --pen: #1f46c9;          /* caneta azul: leitura do João */
   --warn: #a15c00;
   --warn-soft: #f6e7cc;
@@ -31,7 +32,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
-    --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --warn: #e3a64a; --warn-soft: #3a2d17;
+    --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
     --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
     --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
     --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
@@ -39,7 +40,7 @@
 }
 :root[data-theme="dark"] {
   --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
-  --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --warn: #e3a64a; --warn-soft: #3a2d17;
+  --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
   --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
     --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
     --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
@@ -136,7 +137,9 @@ table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-wei
 table.bolsa td.g-mu { background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
 table.bolsa td.g-sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
 table.bolsa td.g-od { background: var(--sheet); }
-table.bolsa .gs { border-left: 3px solid var(--paper); }
+table.bolsa .gs { border-left: 4px solid var(--paper); }
+/* valor escondido: contorno roxo + seta, para não confundir com a cor da faixa */
+table.bolsa td.vx { box-shadow: inset 0 0 0 2px var(--vx); }
 table.bolsa th.grp { font-size: 11.5px; padding: 8px 6px 4px; border-bottom: 0; }
 table.bolsa th.grp.mk { color: var(--print); box-shadow: inset 0 3px 0 var(--print); }
 table.bolsa th.grp.mu { color: var(--pen); box-shadow: inset 0 3px 0 var(--pen); background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
@@ -306,7 +309,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
     <span>🦓 = zebra pela regra do Vovoteca: resultado com 0% a 12% no mercado</span>
     <span>👥↓ = valor escondido: mercado ≥ 15% e alavancagem (mercado ÷ multidão) ≥ 1,25 ou 8+ p.p. acima da multidão · ⚠️ inflado = multidão 10+ p.p. acima do mercado. Não são zebra.</span>
-    <span>Botão "Bolsa", cores: <b>📊 Mercado</b> = cor da faixa (verde escuro super favorito · verde favorito · azul normal · amarelo surpresa · vermelho 🦓 zebra) · <b>👥 Apostador da Loteca</b> (fundo azulado): número azul = resultado mais votado, <b>amarelo com ↓</b> = valor escondido (a multidão aposta bem menos que o mercado indica) · <b>🌍 Sofascore</b> (fundo cinza): mesmas cores do Apostador (azul = mais votado, amarelo ↓ = votado bem abaixo do mercado). O X sai amarelo em quase todo jogo porque a enquete "quem vencerá?" quase ignora o empate · <b>Odds</b>: verde = favorito</span>
+    <span>Botão "Bolsa", cores: <b>📊 Mercado</b> = cor da faixa (verde escuro super favorito · verde favorito · azul normal · amarelo surpresa · vermelho 🦓 zebra) · <b>👥 Apostador da Loteca</b> e <b>🌍 Sofascore</b>: mesmas cores de faixa, aplicadas à % de votos · <b>contorno roxo com ↓</b> = valor escondido (votado bem abaixo do que o mercado indica). No Sofascore o X sai roxo em quase todo jogo porque a enquete "quem vencerá?" quase ignora o empate · <b>Odds</b>: verde = favorito</span>
     <span><i class="sw pen"></i>contorno azul com ✓ e faixa azul na lateral = a sua leitura (abra o jogo para marcar)</span>
     <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
   </div>
@@ -690,12 +693,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}${j.sofascore?.mandante ? `<div class="sf">${sofaTime(j.sofascore.mandante)}</div>` : ""}</td>
         ${p.map((x, i) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%${zebras(j).includes(i) ? " 🦓" : ""}</td>`).join("")}
         <td class="t">${esc(j.visitante)}${j.sofascore?.visitante ? `<div class="sf">${sofaTime(j.sofascore.visitante)}</div>` : ""}${j.sofascore?.obs ? `<div class="sf">${esc(j.sofascore.obs)}</div>` : ""}</td>
-        ${c ? c.map((x, i) => `<td class="mu g-mu${i === 0 ? " gs" : ""}${sb.includes(i) ? " sub" : ""}${x === Math.max(...c) ? " top" : ""}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-mu gs">–</td>'}
-        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="mu g-sf${i === 0 ? " gs" : ""}${subSofa(j).includes(i) ? " sub" : ""}${x === Math.max(...j.sofascore.p) ? " top" : ""}">${Math.round(x)}%${subSofa(j).includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-sf gs">–</td>'}
+        ${c ? c.map((x, i) => `<td class="p g-mu${i === 0 ? " gs" : ""}${sb.includes(i) ? " vx" : ""}" data-b="${faixa(x / 100)}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-mu gs">–</td>'}
+        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="p g-sf${i === 0 ? " gs" : ""}${subSofa(j).includes(i) ? " vx" : ""}" data-b="${faixa(x / 100)}">${Math.round(x)}%${subSofa(j).includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu g-sf gs">–</td>'}
         ${v.map((x, i) => `<td class="o g-od${i === 0 ? " gs" : ""} ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
         <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
     }).join("");
-    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th rowspan="2">Jg</th><th rowspan="2" style="text-align:right">Mandante</th><th colspan="3" class="grp mk">📊 Mercado<span class="q2">chance real, sem margem</span></th><th rowspan="2" style="text-align:left">Visitante</th><th colspan="3" class="grp mu gs" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Apostador da Loteca<span class="q2">Vovo + Guia · amarelo ↓ = valor escondido</span></th><th colspan="3" class="grp sf gs" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">🌍 Torcida Sofascore<span class="q2">global · amarelo ↓ = mesma regra</span></th><th colspan="3" class="grp od gs" title="Odds de uma fonte de referência">Odds ref.<span class="q2">com margem</span></th><th rowspan="2">Quando</th></tr><tr><th class="sub2">1</th><th class="sub2">X</th><th class="sub2">2</th><th class="sub2 mu gs">1</th><th class="sub2 mu">X</th><th class="sub2 mu">2</th><th class="sub2 sf gs">1</th><th class="sub2 sf">X</th><th class="sub2 sf">2</th><th class="sub2 gs">1</th><th class="sub2">X</th><th class="sub2">2</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th rowspan="2">Jg</th><th rowspan="2" style="text-align:right">Mandante</th><th colspan="3" class="grp mk">📊 Mercado<span class="q2">chance real, sem margem</span></th><th rowspan="2" style="text-align:left">Visitante</th><th colspan="3" class="grp mu gs" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Apostador da Loteca<span class="q2">Vovo + Guia · roxo ↓ = valor escondido</span></th><th colspan="3" class="grp sf gs" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">🌍 Torcida Sofascore<span class="q2">global · roxo ↓ = mesma regra</span></th><th colspan="3" class="grp od gs" title="Odds de uma fonte de referência">Odds ref.<span class="q2">com margem</span></th><th rowspan="2">Quando</th></tr><tr><th class="sub2">1</th><th class="sub2">X</th><th class="sub2">2</th><th class="sub2 mu gs">1</th><th class="sub2 mu">X</th><th class="sub2 mu">2</th><th class="sub2 sf gs">1</th><th class="sub2 sf">X</th><th class="sub2 sf">2</th><th class="sub2 gs">1</th><th class="sub2">X</th><th class="sub2">2</th></tr></thead><tbody>${linhas}</tbody></table>`;
   }
 
   // Interação
