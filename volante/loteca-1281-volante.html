@@ -119,7 +119,7 @@ button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px 
 .summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; }
 .summary b { color: var(--ink); font-family: var(--f-data); font-variant-numeric: tabular-nums; }
 .bolsa-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
-table.bolsa { width: 100%; min-width: 820px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.bolsa { width: 100%; min-width: 1040px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table.bolsa th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 6px; border-bottom: 2px solid var(--print); text-align: center; }
 table.bolsa td { padding: 6px; border-top: 1px solid var(--rule); text-align: center; font-family: var(--f-data); font-size: 13px; }
 table.bolsa td.t { font-family: var(--f-display); font-size: 17px; font-weight: 600; text-align: left; }
@@ -132,6 +132,8 @@ table.bolsa td.o.fav { font-weight: 600; color: var(--print); }
 table.bolsa td.mu { color: var(--muted); font-size: 12.5px; }
 table.bolsa td.mu.top { color: var(--pen); font-weight: 600; }
 table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-weight: 700; }
+table.bolsa td.t .sf { font: 400 10.5px var(--f-data); color: var(--muted); margin-top: 2px; white-space: nowrap; }
+table.bolsa td.sfp { border-left: 1px dashed var(--rule); }
 table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
 .cell span { position: relative; font-weight: 600; }
 .cell.lean { outline: 3px solid var(--pen); outline-offset: 2px; }
@@ -323,7 +325,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
 
   <footer class="foot">
     <span>Probabilidades: odds sem a margem (método de Shin). Estimativa, não promessa. Fato, dúvida e opinião aparecem separados nas notícias.</span>
-    <span>Regulamento: sem acertador de 14, a 1ª faixa é rateada entre os de 13. Jogo adiado tem resultado definido por sorteio.</span>
+    <span>Regulamento: em concurso regular, sem acertador de 14 o prêmio ACUMULA (os de 13 só levam o deles); o fundo do 14 vai para os de 13 só em concurso de distribuição obrigatória. Rateios publicados já saem líquidos de 30% de IR. Jogo adiado tem resultado definido por sorteio.</span>
   </footer>
 </div>
 
@@ -370,6 +372,12 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
   // Skill v2 (João, 05/11): 👥↓ VALOR ESCONDIDO = P_mercado ≥ 15% e (Lev ≥ 1,25 ou Δ ≥ 8 p.p.)
   //                          ⚠️ PÚBLICO INFLADO = P_multidão > P_mercado + 10 p.p.
   const SUB_PP = 8;
+  // Média simples das enquetes (cada enquete = 1 fonte, como nas fontes de mercado).
+  const mediaEnq = (j) => {
+    const ps = [...(j.multidao_enquetes || []).map((e) => e.p), ...(j.sofascore ? [j.sofascore.p] : [])];
+    return [0, 1, 2].map((i) => ps.reduce((a, p) => a + Number(p[i]), 0) / ps.length);
+  };
+  const sofaTime = (t) => (t ? `${t.pos}º · ${t.pts} pts · ${esc(t.forma)} · nota ${Number(t.nota).toFixed(2).replace(".", ",")}` : "");
   const lev = (j, i) => (j.multidao_pct && j.multidao_pct[i] > 0 ? (100 * j.prob[i]) / j.multidao_pct[i] : null);
   const subapostados = (j) => {
     const p = j.prob || [], c = j.multidao_pct;
@@ -591,7 +599,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${box("🟨 Arbitragem", j.arbitro ? txt(j.arbitro) : '<p class="empty">[PENDENTE NA COLETA]</p>', "coleta de sábado")}
         ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
         ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
-        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${esc(e.n)} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}<tr style="border-top:2px solid var(--pen)"><th><b>Multidão (média ponderada)</b></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>Alavancagem (mercado ÷ multidão)</th>${[0, 1, 2].map((i) => `<td>${lev(j, i) != null ? lev(j, i).toFixed(2).replace(".", ",") : "–"}</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Valor escondido:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
+        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${esc(e.n)} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}${j.sofascore ? `<tr><th>Sofascore <span class="q">${esc(j.sofascore.votos)} votos · torcida global</span></th>${j.sofascore.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr><tr style="border-top:2px solid var(--pen)"><th><b>Média das 3 enquetes</b> <span class="q">peso igual, regra das fontes</span></th>${mediaEnq(j).map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr>` : ""}<tr${j.sofascore ? "" : ' style="border-top:2px solid var(--pen)"'}><th><b>Multidão Loteca</b> <span class="q">Vovo + Guia, ponderada · usada no rateio e no 👥↓</span></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>Alavancagem (mercado ÷ multidão)</th>${[0, 1, 2].map((i) => `<td>${lev(j, i) != null ? lev(j, i).toFixed(2).replace(".", ",") : "–"}</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}${j.sofascore ? `; Sofascore: ${esc(j.sofascore.fonte)}. O Sofascore entra só na média simples: é torcida global, a pergunta "quem vencerá?" quase apaga o empate e, ponderado por votos, engoliria as enquetes da Loteca` : ""}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Valor escondido:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
         ${j.analistas ? box("Analistas (opinião)", txt(j.analistas), "só pesa se trouxer fato novo") : ""}
       </div>
       ${box("Notícias", news)}
@@ -660,14 +668,15 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     const linhas = lista.map((j) => {
       const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0];
       const c = j.multidao_pct, sb = subapostados(j);
-      return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}</td>
+      return `<tr class="click" data-n="${j.n}"><td>${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}${j.sofascore?.mandante ? `<div class="sf">${sofaTime(j.sofascore.mandante)}</div>` : ""}</td>
         ${p.map((x, i) => `<td class="p" data-b="${faixa(x)}">${Math.round(100 * x)}%${zebras(j).includes(i) ? " 🦓" : ""}</td>`).join("")}
-        <td class="t">${esc(j.visitante)}</td>
+        <td class="t">${esc(j.visitante)}${j.sofascore?.visitante ? `<div class="sf">${sofaTime(j.sofascore.visitante)}</div>` : ""}${j.sofascore?.obs ? `<div class="sf">${esc(j.sofascore.obs)}</div>` : ""}</td>
         ${c ? c.map((x, i) => `<td class="mu${sb.includes(i) ? " sub" : ""}${x === Math.max(...c) ? " top" : ""}">${Math.round(x)}%${sb.includes(i) ? " ↓" : ""}</td>`).join("") : '<td colspan="3" class="mu">–</td>'}
+        ${j.sofascore ? j.sofascore.p.map((x, i) => `<td class="mu${i === 0 ? " sfp" : ""}${x === Math.max(...j.sofascore.p) ? " top" : ""}">${Math.round(x)}%</td>`).join("") : '<td colspan="3" class="mu">–</td>'}
         ${v.map((x, i) => `<td class="o ${i === f ? "fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("")}
         <td style="font-size:11px;color:var(--muted)">${esc(j.quando || "")}</td></tr>`;
     }).join("");
-    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3" style="color:var(--pen)">👥 Multidão (1 · X · 2)</th><th colspan="3" title="Odds de uma fonte de referência; as % ao lado são a média das fontes de mercado (4 por jogo)">Odds ref. (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("#bolsa").innerHTML = `<table class="bolsa"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th colspan="3" style="color:var(--pen)" title="VovoEnquete + Guia da Loteria, ponderada pelos votos (usada no rateio)">👥 Multidão Loteca (1 · X · 2)</th><th colspan="3" title="Enquete 'Quem vencerá?' do Sofascore, 05/11 ~21h: torcida global, empate subestimado">Sofascore (1 · X · 2)</th><th colspan="3" title="Odds de uma fonte de referência; as % ao lado são a média das fontes de mercado (4 por jogo)">Odds ref. (1 · X · 2)</th><th>Quando</th></tr></thead><tbody>${linhas}</tbody></table>`;
   }
 
   // Interação
