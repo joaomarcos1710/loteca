@@ -291,3 +291,13 @@ Fonte: https://jornalheiros.blogspot.com/2026/11/loteca-palpites-do-concurso-128
 
   Três fontes de multidão (VovoEnquete, Guia e Jornalheiros) concordam: o público infla Chelsea, R. Sociedad, United, Lyon e Ceará em relação ao mercado.
 - **Afirmação a verificar:** o post diz que, se um jogo for interrompido e não for retomado, "vale o resultado do momento da interrupção". Isso **não bate** com a nossa regra de jogo cancelado, que tem resultado por sorteio da Caixa. Conferir no regulamento oficial antes de usar.
+
+## Relatório do ChatGPT (06/11/2026 09h12, trazido pelo João): triagem
+**Bate com o que temos:** API da Caixa (R$ 500 mil; 1280 com 1 ganhador de 14 e 54 de 13), grade, horários e regras 55% / 70-10-10-10. Isak Hien em tratamento (Atalanta, 04/11), coerente com os desfalques que já conferimos.
+
+**Erros e pontos fracos:**
+- **Prazo:** o relatório trata "sábado 14h" como o mais seguro, mas esse horário vem do texto genérico e desatualizado da página da Caixa. Várias fontes do 1281 dizem domingo 10h: Arena do AZ, Jornalheiros, Guia, Vovoteca e BNLData; a API dá o sorteio em 08/11. **Ação:** o João confere no app Loterias CAIXA ainda na sexta. Se der sábado 14h, o fechamento do cartão passa para sábado de manhã.
+- **Rateio 1279 x 1280:** o relatório atribui o prêmio maior do 1280 ao menor número de ganhadores. Isso é só metade da história: R$ 402.577 vieram da reserva do final 0, que entrou inteira (0,2695 × R + J = R$ 842.308,32 ao centavo). Também ignora o IR: o 14 publicado é 26,95% da arrecadação, não 38,5%.
+- **Lista de "jogos europeus na semana":** inclui o Sunderland (sem confirmação) e omite o Como (Champions: 9x1 no Lens), o Lyon (1x1 com a R. Sociedad) e a Juventus (AZ, quinta). Precisa ser conferida antes de usar.
+- **Odds do Guia da Loteria (05/11 08h28):** batem com as nossas em 13 jogos. **No jogo 9 há divergência:** o Guia dá 33/28/38 (Palmeiras favorito), e as nossas 4 fontes, todas posteriores (19h–19h21), dão 36–38 / 27–29 / 34–35 (Vasco levemente à frente). Pode ser movimento a favor do Vasco ao longo de 05/11 (cerca de +4 p.p.). **Testar no sábado** com o `kalshi.py`: se continuar subindo, é sinal de movimento (o 4º critério). Não entra como 5ª fonte, porque não diz de onde vêm as odds e é anterior às outras.
+- A "enquete do Guia" que ele considera inutilizável é a mesma que já usamos (n = 156, ponderada com a VovoEnquete).
