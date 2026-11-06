@@ -145,3 +145,52 @@ class TestParser(unittest.TestCase):
         r = hc.linhas(self._d(1279, [_jogo(1, 1, 0)]))[0]
         self.assertEqual((r["indicador_especial"], r["numero_final_0_5"]), (1, 1280))
         self.assertEqual(set(r), set(hc.COLS))
+
+
+class TestRegrasCaixa(unittest.TestCase):
+    """Tabela "Quantidade de prêmios a receber" da Caixa (colada pelo João em 06/11/2026)."""
+
+    @staticmethod
+    def premios(tipos, erro_em=None):
+        """Conta por força bruta as combinações de 14 e 13 de um cartão.
+        tipos: lista de 'S'/'D'/'T'; erro_em: índice do jogo errado (None = acertou os 14)."""
+        import itertools
+        cols = {"S": 1, "D": 2, "T": 3}
+        # resultado real = coluna 0 em todos os jogos; no jogo errado, o real fica fora das colunas marcadas
+        marc = [list(range(cols[t])) for t in tipos]
+        real = [0] * len(tipos)
+        if erro_em is not None:
+            real[erro_em] = 9
+        c14 = c13 = 0
+        for comb in itertools.product(*marc):
+            ac = sum(a == b for a, b in zip(comb, real))
+            c14 += ac == len(tipos); c13 += ac == len(tipos) - 1
+        return c14, c13
+
+    def test_acertando_14(self):
+        # (triplos, duplos) -> nº de prêmios de 13 junto com o de 14
+        for t, d, q13 in [(0, 1, 1), (0, 4, 4), (1, 0, 2), (2, 2, 6), (3, 3, 9), (4, 1, 9)]:
+            tipos = ["T"] * t + ["D"] * d + ["S"] * (14 - t - d)
+            self.assertEqual(self.premios(tipos), (1, q13), (t, d))
+
+    def test_acertando_13(self):
+        # erro num duplo -> 2 prêmios de 13; erro num seco -> 1
+        tipos = ["T"] * 2 + ["D"] * 1 + ["S"] * 11
+        self.assertEqual(self.premios(tipos, erro_em=2), (0, 2))   # errou o duplo
+        self.assertEqual(self.premios(tipos, erro_em=5), (0, 1))   # errou um seco
+        tipos = ["T"] * 3 + ["D"] * 2 + ["S"] * 9
+        self.assertEqual(self.premios(tipos, erro_em=3), (0, 2))
+
+
+@unittest.skipUnless(os.path.exists(ARQ), "rode scripts/historico.py antes")
+class TestAcumulado1280(unittest.TestCase):
+    def test_1280_premio_14_igual_a_fundo_mais_acumulado(self):
+        """1280 (final 0): prêmio = 0,2695 × R + acumulado_proximo do 1279, ao centavo."""
+        with open(ARQ, newline="", encoding="utf-8") as fh:
+            c = {}
+            for r in csv.DictReader(fh):
+                c.setdefault(int(r["concurso"]), r)
+        if 1280 not in c:
+            self.skipTest("1280 ainda não baixado")
+        R, J = f(c[1280]["arrecadacao"]), f(c[1279]["acumulado_proximo"])
+        self.assertAlmostEqual(int(c[1280]["ganhadores_14"]) * f(c[1280]["rateio_14"]), 0.2695 * R + J, delta=1.0)
