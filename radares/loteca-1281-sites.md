@@ -274,3 +274,20 @@ Avaliação com o nosso mercado base:
 O Arena do AZ põe triplo onde o favorito está entre 51% e 54% (jogos 5 e 10) e deixa seco o que está mais aberto (8: United com 44%; 11: Lyon com 39%). No mesmo preço, o cartão deles tem **44% menos chance de fazer 14**.
 
 **Texto desatualizado na página deles:** diz "aposta mínima de R$ 3,00". Pela tabela de preços, o mínimo é R$ 4,00 com 1 duplo.
+
+## Jornalheiros: "porcentuais estimados de apostas" do 1281 (trazido pelo João via Perplexity; conferido em 06/11/2026)
+Fonte: https://jornalheiros.blogspot.com/2026/11/loteca-palpites-do-concurso-1281.html (05/11/2026). Os números do Perplexity batem com o post.
+
+- **O que é:** uma **estimativa do autor** de como o público aposta. Não é enquete (não informa número de votos) e não é probabilidade de resultado. Os números são todos múltiplos de 5, ou seja, chute arredondado. Por isso **não entra** na `MULTIDAO`, que é ponderada pelos votos.
+- **Serve como checagem:** a estimativa bate com a nossa multidão Loteca (VovoEnquete + Guia) em quase todos os jogos.
+
+| Jogo | Jornalheiros 1/X/2 | Multidão Loteca | Mercado |
+|---|---|---|---|
+| 4 Sunderland x Chelsea | 15/20/65 | 13/17/70 | 26/26/48 |
+| 7 R. Sociedad x Rayo | 75/15/10 | 76/19/6 | 58/22/20 |
+| 8 United x Villa | 55/25/20 | 56/25/19 | 44/25/30 |
+| 11 Brest x Lyon | 20/30/50 | 19/31/50 | 34/27/39 |
+| 12 Ceará x América | 75/15/10 | 74/19/8 | 58/24/18 |
+
+  Três fontes de multidão (VovoEnquete, Guia e Jornalheiros) concordam: o público infla Chelsea, R. Sociedad, United, Lyon e Ceará em relação ao mercado.
+- **Afirmação a verificar:** o post diz que, se um jogo for interrompido e não for retomado, "vale o resultado do momento da interrupção". Isso **não bate** com a nossa regra de jogo cancelado, que tem resultado por sorteio da Caixa. Conferir no regulamento oficial antes de usar.
