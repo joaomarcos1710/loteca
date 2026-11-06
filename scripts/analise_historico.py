@@ -46,7 +46,25 @@ UFS = {"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "
        "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"}
 
 
+def _flags_ignorados():
+    """Concursos em que o icSorteioResultado da API está comprovadamente errado (config/anomalias_api.csv)."""
+    arq = os.path.join(RAIZ, "config", "anomalias_api.csv")
+    if not os.path.exists(arq):
+        return set()
+    with open(arq, newline="", encoding="utf-8") as f:
+        return {r["concurso"] for r in csv.DictReader(f)
+                if r["campo"] == "icSorteioResultado" and r["acao"] == "ignorar_flag"}
+
+
+FLAGS_IGNORADOS = _flags_ignorados()
+PLACARES_SORTEIO = {"1x0", "0x0", "0x1"}   # codificação sintética da Caixa: coluna 1, X, 2
+
+
 def sorteado(j):
+    """Resultado por sorteio (jogo não disputado). Respeita icSorteioResultado, exceto
+    nos concursos com flag comprovadamente errado (config/anomalias_api.csv)."""
+    if str(j.get("concurso")) in FLAGS_IGNORADOS:
+        return False
     return str(j.get("ic_sorteio", "")).strip() in ("1", "True", "true")
 
 

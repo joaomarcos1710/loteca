@@ -24,6 +24,8 @@ import urllib.request
 API = "https://servicebus2.caixa.gov.br/portaldeloterias/api/loteca"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARQ = os.path.join(RAIZ, "dados", "historico_loteca.csv")
+RAW = os.path.join(RAIZ, "dados", "raw", "loteca")      # JSON bruto por concurso (fora do git)
+FALHAS = os.path.join(RAIZ, "dados", "raw", "falhas_historico.txt")
 PAUSA = 1.5  # segundos entre requisições (educado; não há limite documentado)
 UA = "loteca-analise/1.0 (uso pessoal; historico)"
 
@@ -35,18 +37,31 @@ COLS = [
     "ganhadores_12", "rateio_12",
     "arrecadacao", "acumulado", "acumulado_proximo", "acumulado_final_0_5",
     "acumulado_especial", "estimativa_proximo", "proximo_concurso",
-    "data_proximo", "observacao",
+    "data_proximo", "indicador_especial", "numero_final_0_5", "observacao",
 ]
 
 
 def baixar(concurso: int | None, tentativas: int = 3) -> dict | None:
-    """JSON do concurso, ou None se ainda não publicado (Caixa devolve 500/404)."""
+    """JSON do concurso, ou None se ainda não publicado (Caixa devolve 500/404).
+    O bruto é salvo em dados/raw/loteca/<N>.json ANTES de qualquer tratamento;
+    se já existir no cache, é lido de lá (não baixa de novo)."""
+    if concurso is not None:
+        cache = os.path.join(RAW, f"{concurso}.json")
+        if os.path.exists(cache):
+            with open(cache, encoding="utf-8") as fh:
+                return json.load(fh)
     url = API if concurso is None else f"{API}/{concurso}"
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
     for t in range(tentativas):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                bruto = r.read()
+            d = json.loads(bruto)
+            if concurso is not None or d.get("numero"):
+                os.makedirs(RAW, exist_ok=True)
+                with open(os.path.join(RAW, f"{concurso or d['numero']}.json"), "wb") as fh:
+                    fh.write(bruto)
+            return d
         except urllib.error.HTTPError as e:
             if e.code in (404, 500):          # concurso inexistente / não apurado
                 return None
@@ -77,6 +92,8 @@ def linhas(d: dict) -> list[dict]:
         "estimativa_proximo": d.get("valorEstimadoProximoConcurso"),
         "proximo_concurso": d.get("numeroConcursoProximo"),
         "data_proximo": d.get("dataProximoConcurso"),
+        "indicador_especial": d.get("indicadorConcursoEspecial"),
+        "numero_final_0_5": d.get("numeroConcursoFinal_0_5"),
         "observacao": (d.get("observacao") or "").strip(),
     }
     out = []
@@ -90,7 +107,10 @@ def linhas(d: dict) -> list[dict]:
             "uf_pais_visitante": j.get("siglaUFDois") or j.get("siglaPaisDois"),
             "gols_mandante": g1, "gols_visitante": g2, "placar": f"{g1}x{g2}",
             # Jogo cancelado/adiado tem resultado por SORTEIO da Caixa: icSorteioResultado=1
-            # (119 casos no histórico até o 1279; o placar desses jogos é sintético).
+            # (119 casos até o 1279). A Caixa grava o sorteio como placar SINTÉTICO
+            # (1x0 = coluna 1, 0x0 = X, 0x1 = coluna 2), então a coluna derivada do placar
+            # é o resultado oficial, mas os gols não são reais: filtrar por ic_sorteio em
+            # qualquer estatística de gols.
             "resultado": j.get("resultado") or resultado(g1, g2),
             "ic_sorteio": j.get("icSorteioResultado"),
         })
@@ -123,7 +143,13 @@ def main() -> None:
         for c in range(inicio, ultimo + 1):
             if c in feitos:
                 continue
-            d = baixar(c)
+            try:
+                d = baixar(c)
+            except Exception as e:  # noqa: BLE001 — registra e segue
+                os.makedirs(os.path.dirname(FALHAS), exist_ok=True)
+                with open(FALHAS, "a", encoding="utf-8") as ff:
+                    ff.write(f"{c}\t{e}\n")
+                print(f"{c}: FALHA ({e})"); continue
             if d is None:
                 print(f"{c}: não publicado"); continue
             ls = linhas(d)
