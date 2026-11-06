@@ -59,6 +59,16 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 5. **Par do duplo:** os dois resultados mais prováveis, **exceto** quando 2º e 3º estão a < 2 p.p. — aí decidir por evidência ou pela menor concentração com a multidão (passo 6 da metodologia). ⚠️ No 1280 essa regra **não foi aplicada** nos jogos 11 e 12 e custou um acerto no cartão A.
 6. **Registro e avaliação:** log loss e Brier por concurso, comparando com mercado puro, taxas-base 45/26/29 e "sempre o favorito". Mínimo de **30 concursos** antes de qualquer conclusão.
 
+## Objetivo econômico (auditoria de 06/11/2026)
+- **Maximizar P(14) ≠ maximizar o prêmio esperado.** O `fronteira.py` mostra as duas coisas: P(14), cartão por maximin, **E[prêmio] e retorno por real** (`loteca_model.premio_esperado`, multidão = enquetes, regra "sem 14, os 13 levam").
+- No 1281: 5 triplos tem o maior P(14) (0,61%), mas retorno de ~23%. Estruturas com **triplo no jogo 4** (multidão inflada no Chelsea) rendem ~70–90%. A estimativa é grosseira, porque a multidão real é desconhecida. Ver estudos §7.
+- **Próximos passos da auditoria (prioridade):**
+  1. snapshots datados de tudo (odds, enquetes, notícias) antes do fechamento;
+  2. modelo de popularidade ajustado nos ganhadores e na arrecadação dos 1.279 concursos;
+  3. otimizador que maximize E[prêmio] diretamente;
+  4. agentes só mantidos se provarem ganho fora da amostra.
+- **Football-data.co.uk:** o uso gratuito é para projeto pessoal e pesquisa. Não treinar modelos de IA com os dados nem coletar em massa; os arquivos ficam fora do git (`dados/fd/`).
+
 ## Dados históricos e estudos (05/11/2026)
 
 - `scripts/historico.py`: histórico oficial da Loteca (API da Caixa `servicebus2.caixa.gov.br/portaldeloterias/api/loteca/<n>`), gravado em `dados/historico_loteca.csv`. `scripts/analise_historico.py` resume esse histórico.

@@ -427,3 +427,74 @@ def comparar_fontes(fontes, n_jogos=14, metodo="shin", limite=0.03):
             if max(abs(x) for x in d) >= limite:
                 alertas.append((j, nm, d))
     return alertas
+
+
+# ---------------------------------------------------------------------------
+# 10. Prêmio esperado com rateio (otimizador econômico, versão 1)
+# ---------------------------------------------------------------------------
+# Auditoria de 06/11/2026: maximizar P(14) não é maximizar o prêmio esperado.
+# Esta função estima E[prêmio] de um cartão por Monte Carlo sobre os resultados.
+#
+# Regras da Caixa usadas (regulamento colado pelo João, 05/11/2026):
+#   fundo 14 = 55% × 70% × arrecadação (+ acumulado da 1ª faixa, se houver)
+#   fundo 13 = 55% × 10% × arrecadação
+#   se NINGUÉM fizer 14, o fundo 14 é rateado entre os de 13.
+#   Prêmios por combinação (quantas "apostas simples" do cartão acertam 13/14):
+#   acertando 14, cada duplo gera 1 combinação de 13 e cada triplo 2;
+#   errando exatamente 1 jogo, gera 1 se o erro foi num seco e 2 se num duplo.
+#
+# Concorrentes: M = arrecadação / R$ 2 apostas simples, escolhendo cada coluna
+# com as frequências da enquete (q), INDEPENDENTES entre jogos. Simplificação
+# forte: bolões e desdobramentos criam correlação que este modelo ignora.
+# W14 ~ Poisson(M·Q14(y)) e W13 ~ Poisson(M·Q13(y)), em que
+# Q14(y) = Π q_i(y_i) e Q13(y) = Q14(y)·Σ (1 − q_i(y_i)) / q_i(y_i).
+
+def premio_esperado(probs, multidao, coberturas, arrecadacao, acumulado14=0.0,
+                    n_sims=200_000, seed=1, preco=PRECO):
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    P = np.array(probs, float)
+    Q = np.clip(np.array(multidao, float), 1e-4, None)
+    Q = Q / Q.sum(axis=1, keepdims=True)
+    n = len(P)
+    cum = P.cumsum(axis=1)
+    u = rng.random((n_sims, n))
+    Y = (u[:, :, None] > cum[None, :, :]).sum(axis=2)          # resultado sorteado (0,1,2) por jogo
+    Y = np.minimum(Y, 2)
+
+    cov = np.zeros((n, 3), bool)
+    k = np.array([len(c) for c in coberturas])
+    for i, c in enumerate(coberturas):
+        cov[i, list(c)] = True
+    acerta = cov[np.arange(n)[None, :], Y]                       # (sims, n)
+    erros = (~acerta).sum(axis=1)
+    c14 = (erros == 0).astype(float)
+    c13 = np.where(erros == 0, (k - 1).sum(), 0.0)
+    um = erros == 1
+    if um.any():
+        j_err = np.argmax(~acerta[um], axis=1)
+        c13[um] = k[j_err]
+
+    M = arrecadacao / preco
+    qy = Q[np.arange(n)[None, :], Y]                              # fração da multidão no resultado
+    Q14 = np.exp(np.log(qy).sum(axis=1))
+    Q13 = Q14 * ((1 - qy) / qy).sum(axis=1)
+    lam14, lam13 = M * Q14, M * Q13
+    f14 = 0.55 * 0.70 * arrecadacao + acumulado14
+    f13 = 0.55 * 0.10 * arrecadacao
+
+    # 14: dividimos o fundo com W14 ~ Poisson(lam14): E[1/(1+W)] = (1 - e^-λ)/λ
+    e_inv = np.where(lam14 > 1e-9, -np.expm1(-lam14) / np.maximum(lam14, 1e-12), 1.0)
+    g14 = c14 * f14 * e_inv
+    # 13 (aproximação pela média): nossa fração = c13 / (c13 + λ13)
+    frac13 = np.where(c13 > 0, c13 / (c13 + lam13), 0.0)
+    g13 = f13 * frac13
+    # Regra "sem 14, os 13 levam": quando nós não fazemos 14 e ninguém faz (prob. e^-λ14)
+    g13_extra = np.where(c14 == 0, f14 * np.exp(-lam14) * frac13, 0.0)
+    total = g14 + g13 + g13_extra
+    custo = math.prod(len(c) for c in coberturas) * preco
+    return {"E_premio": float(total.mean()), "custo": custo,
+            "retorno_por_real": float(total.mean() / custo),
+            "E_14": float(g14.mean()), "E_13": float((g13 + g13_extra).mean()),
+            "P14": float(c14.mean())}

@@ -69,6 +69,8 @@ def main():
     ap.add_argument("concurso", type=int)
     ap.add_argument("--teto", type=float, default=600)
     ap.add_argument("--base", action="store_true", help="cartão ótimo só no cenário base (DP), em vez de maximin")
+    ap.add_argument("--arrecadacao", type=float, default=2_000_000, help="arrecadação estimada do concurso (R$)")
+    ap.add_argument("--acumulado", type=float, default=0.0, help="acumulado somado ao fundo de 14 (R$)")
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
     cens = L.cenarios() if hasattr(L, "cenarios") else m.cenarios(L.ODDS, L.AJ)
@@ -86,20 +88,26 @@ def main():
         pior = min(math.prod(sum(p[k] for k in cv) for p, cv in zip(ps, covs)) for ps in cens.values())
         custo = comb * m.PRECO
         cart = " ".join(f"{i + 1}{t}" for i, t in enumerate(tipos) if t != "S")
-        linhas.append((D, T, comb, custo, mt["P14"], pior, mt["P>=13"], mt["E13"], cart))
+        ev = None
+        mult = getattr(L, "MULTIDAO", None)
+        if mult:
+            mu = [[x / 100 for x in mult[i + 1]] for i in range(len(base))]
+            ev = m.premio_esperado(base, mu, covs, a.arrecadacao, a.acumulado, n_sims=120_000)
+        linhas.append((D, T, comb, custo, mt["P14"], pior, mt["P>=13"], mt["E13"], cart, ev))
 
     crit = "cartão ótimo no cenário base" if a.base else "cartão por maximin entre cenários"
     print(f"Concurso {a.concurso} — todas as estruturas até R$ {a.teto:.0f} ({crit})\n")
     print(f"{'D':>2} {'T':>2} {'comb':>5} {'custo':>8} {'P(14)':>8} {'1 em':>7} {'pior':>7} {'P(>=13)':>8} "
-          f"{'P14/R$100':>10} {'R$ por +0,1pp':>13}  cartão")
+          f"{'P14/R$100':>10} {'R$ por +0,1pp':>13} {'E[prêmio]':>10} {'retorno':>8}  cartão")
     dom_set = {(l[0], l[1]) for l in linhas if any(o[3] <= l[3] and o[4] > l[4] for o in linhas if o is not l)}
     ant = None  # última estrutura NÃO dominada (para o custo marginal)
-    for D, T, comb, custo, p14, pior, pge, e13, cart in linhas:
+    for D, T, comb, custo, p14, pior, pge, e13, cart, ev in linhas:
         marg = ""
         if ant and p14 > ant[1] and (D, T) not in dom_set:
             marg = f"{(custo - ant[0]) / ((p14 - ant[1]) * 1000):13.0f}"
         print(f"{D:>2} {T:>2} {comb:>5} {custo:8.0f} {100 * p14:7.3f}% {1 / p14:7.0f} {100 * pior:6.3f}% "
-              f"{100 * pge:7.2f}% {100 * p14 / custo * 100:10.4f} {marg:>13}  {cart}")
+              f"{100 * pge:7.2f}% {100 * p14 / custo * 100:10.4f} {marg:>13} "
+              f"{('R$ %.0f' % ev['E_premio']) if ev else '-':>10} {('%.0f%%' % (100 * ev['retorno_por_real'])) if ev else '-':>8}  {cart}")
         if (D, T) not in dom_set:
             ant = (custo, p14)
 
@@ -107,7 +115,12 @@ def main():
     dom = [l for l in linhas if any(o[3] <= l[3] and o[4] > l[4] for o in linhas if o is not l)]
     print(f"\nDominadas (há opção mais barata com P(14) maior): "
           + (", ".join(f"{d}D{t}T" for d, t, *_ in dom) or "nenhuma"))
-    print("Premissas: jogos independentes; P(14) estimada pelo mercado (Shin + AJ). Valor esperado é negativo em todas.")
+    print("Premissas: jogos independentes; P(14) estimada pelo mercado (Shin + AJ).")
+    if any(l[-1] for l in linhas):
+        print(f"E[prêmio]: Monte Carlo com a multidão (enquete) como apostas concorrentes, arrecadação R$ {a.arrecadacao:,.0f}, "
+              f"acumulado R$ {a.acumulado:,.0f}, regra 'sem 14 os 13 levam'. Retorno = E[prêmio] / custo (100% = empata).")
+        melhor = max(linhas, key=lambda l: l[-1]["retorno_por_real"] if l[-1] else -1)
+        print(f"Maior retorno por real: {melhor[0]}D{melhor[1]}T ({100 * melhor[-1]['retorno_por_real']:.0f}%). Estimativa grosseira: a multidão real é desconhecida.")
 
 
 if __name__ == "__main__":
