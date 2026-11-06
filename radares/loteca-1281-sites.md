@@ -250,3 +250,27 @@ Palpites 1281 (primeiros, 5 duplos; ✱ = diverge do favorito do modelo):
   - Ainda não comparei com "sempre o favorito do mercado" nesses mesmos jogos (faltam as odds do 1277 e do 1279).
   - Com 22 jogos, **não dá para concluir nada**.
 - **Uso:** registrar os palpites do 1281 quando saírem, como opinião. O placar ao vivo deles pode servir de conferência no domingo para a aba Ao vivo.
+
+## Arena do AZ: palpites e cotações do 1281 (prints colados pelo João, 06/11/2026)
+**Fatos conferidos:**
+- Grade e horários do 1281: domingo 08/11, das 11h às 19h15. O jogo 9 é pela Copa do Brasil.
+- Prazo para apostar: até 10h de domingo.
+- Prêmio estimado: R$ 500 mil.
+- Acumulado do final 5: R$ 62.818,76. Acumulado do especial: R$ 1.302.181,04. Os dois valores batem com a API da Caixa.
+
+**Cotações:** são da bet365, de 05/11 às 19h. **São as mesmas que já usamos** como fonte "bet365 (via Arena do AZ)" em `FONTES`, então não trazem informação nova. A faixa de "zebra" deles vai de 0 a 15%; a nossa (regra do Vovoteca) vai de 0 a 12%.
+
+**Palpite (opinião) é um 5T de R$ 486:**
+- Triplos nos jogos 1, 5, 9, 10 e 14.
+- Secos: 2:1, 3:2, 4:2, 6:2, 7:1, 8:1, 11:2, 12:1, 13:1.
+
+Avaliação com o nosso mercado base:
+
+| Cartão | Custo | P(14) | P(≥13) | Retorno |
+|---|---|---|---|---|
+| Arena do AZ, 5T | R$ 486 | 0,345% (1 em 289) | 3,20% | 8% |
+| Nosso 5T | R$ 486 | **0,613%** (1 em 163) | **4,94%** | 16% |
+
+O Arena do AZ põe triplo onde o favorito está entre 51% e 54% (jogos 5 e 10) e deixa seco o que está mais aberto (8: United com 44%; 11: Lyon com 39%). No mesmo preço, o cartão deles tem **44% menos chance de fazer 14**.
+
+**Texto desatualizado na página deles:** diz "aposta mínima de R$ 3,00". Pela tabela de preços, o mínimo é R$ 4,00 com 1 duplo.
