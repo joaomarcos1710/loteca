@@ -174,6 +174,13 @@ button.rv:disabled { cursor: default; opacity: .85; }
 table.vivo-t tr.hit td { background: var(--b-fv-bg); } table.vivo-t tr.miss td { background: var(--b-zb-bg); }
 table.vivo-t td.st .ok { color: var(--b-fv); font-weight: 700; font-size: 18px; } table.vivo-t td.st .no { color: var(--b-zb); font-weight: 700; font-size: 18px; }
 button.lk { font: 600 12px var(--f-data); border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+table.vivo-t td.pl { white-space: nowrap; text-align: center; }
+.stp { display: inline-flex; align-items: center; gap: 4px; }
+button.gb { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 16px var(--f-data); cursor: pointer; }
+button.gb:disabled { opacity: .35; cursor: default; }
+b.gl { font: 700 20px var(--f-data); min-width: 20px; display: inline-block; text-align: center; }
+.xx { color: var(--muted); margin: 0 8px; }
+table.vivo-t button.rv { width: 40px; height: 40px; }
 button.lk.enc { background: var(--print); color: var(--paper); border-color: var(--print); }
 .meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
 .vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
@@ -790,6 +797,7 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     simCache = { key, out };
     return out;
   }
+  const liq13 = (x) => (x > 2259.2 ? 0.7 * x : x);
   function aoVivo(ord) {
     const res = {}; ord.forEach((j) => { const r = resultados[idOf(j.n)]; if (r?.res) res[j.n] = r.res; });
     const nRes = Object.keys(res).length, nEnc = ord.filter((j) => resultados[idOf(j.n)]?.encerrado).length;
@@ -815,8 +823,9 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
       const st = !r.res ? "" : l.includes(r.res) ? '<span class="ok">✓</span>' : l ? '<span class="no">✗</span>' : "";
       return `<tr class="${r.res ? (l.includes(r.res) ? "hit" : l ? "miss" : "") : ""}"><td class="jn">${String(j.n).padStart(2, "0")}</td>
         <td class="t h">${esc(j.mandante)}</td>
-        ${R.map((x, i) => `<td><button type="button" class="rv${r.res === x ? " on" : ""}${l.includes(x) ? " meu" : ""}" data-rv="${j.n}:${x}" ${trav ? "disabled" : ""} title="${l.includes(x) ? "você marcou " + x : ""}">${x}${l.includes(x) ? "<small>seu</small>" : "<small>&nbsp;</small>"}</button></td>`).join("")}
+        <td class="pl">${placar(j.n, r, trav)}</td>
         <td class="t">${esc(j.visitante)}</td>
+        ${R.map((x, i) => `<td><button type="button" class="rv${r.res === x ? " on" : ""}${l.includes(x) ? " meu" : ""}" data-rv="${j.n}:${x}" ${trav ? "disabled" : ""} title="${l.includes(x) ? "você marcou " + x : ""}">${x}${l.includes(x) ? "<small>seu</small>" : "<small>&nbsp;</small>"}</button></td>`).join("")}
         <td class="st">${st}</td>
         <td class="ac">${trav ? `🔒 <button type="button" class="lk" data-ed="${j.n}">✎ editar</button>` : r.res ? `<button type="button" class="lk enc" data-enc="${j.n}">Encerrar</button>` : '<span class="q">aguardando</span>'}</td></tr>`;
     }).join("");
@@ -825,14 +834,22 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
         ${marcados === 14 && nRes < 14 ? `<div>Chance de fechar <b>14</b> daqui: <b>${erros ? "0%" : fmtP(pResto14)}</b> · de fechar <b>13 ou 14</b>: <b>${fmtP(p13plus)}</b></div>` : ""}
         <div>Combinações ainda vivas na Loteca: <b>${n0(sim.vivas)}</b> de ${n0(COMB)} (${fmtP(sim.frac)}) · ganhadores de 14 esperados: <b>${sim.e14.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> a <b>${(CALIB * sim.e14).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> · de 13: <b>${n0(sim.e13)}</b> a <b>${n0(CALIB * sim.e13)}</b></div>
         <div>Chance de ACUMULAR (ninguém fazer 14): <b>${Math.round(100 * sim.acumK)}%</b> a <b>${Math.round(100 * sim.acum1)}%</b> · prêmio de 14 por ganhador (mediana): <b>${brl(0.2695 * ARREC / Math.max(CALIB * sim.e14, 1))}</b> a <b>${brl(0.2695 * ARREC / Math.max(sim.e14, 1))}</b></div>
+        <div>Prêmio de 13 por ganhador (mediana): <b>${brl(liq13(0.055 * ARREC / Math.max(CALIB * sim.e13, 1)))}</b> a <b>${brl(liq13(0.055 * ARREC / Math.max(sim.e13, 1)))}</b> <span class="q">(5,5% da arrecadação; 30% de IR acima de R$ 2.259,20. Se ninguém fizer 14, os de 13 continuam levando só esse valor: o 14 acumula)</span></div>
         <div class="q">Faixas: modelo bruto (jogos independentes) e calibrado pelo 1280 (×6, um só concurso). Arrecadação estimada pelo prêmio estimado da Caixa (R$ 500 mil → ~${brl(ARREC)}). Ordem de grandeza, não promessa. ${nEnc} de 14 jogos encerrados.</div>
       </div>
-      <table class="meu-t vivo-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Seu</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
-      <p class="meter">Toque no resultado (1, X ou 2) assim que souber; pode ser o placar parcial. Quando o jogo terminar, toque em <b>Encerrar</b>: ele trava. Para corrigir, <b>✎ editar</b> destrava. Os botões com "seu" são as suas marcações do Meu volante.</p>`;
+      <table class="meu-t vivo-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>Placar</th><th style="text-align:left">Visitante</th><th>1</th><th>X</th><th>2</th><th>Seu</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">Toque em <b>⚽ começou</b> e use <b>+</b> / <b>−</b> a cada gol: o 1, X ou 2 aparece sozinho. Se souber só o resultado, toque direto em 1, X ou 2. Quando o jogo terminar, toque em <b>Encerrar</b>: ele trava. Para corrigir, <b>✎ editar</b> destrava. Os botões com "seu" são as suas marcações do Meu volante.</p>`;
+  }
+  const resDoPlacar = (gm, gv) => (gm > gv ? "1" : gm < gv ? "2" : "X");
+  function placar(n, r, trav) {
+    const tem = r.gm != null && r.gv != null;
+    if (!tem) return trav ? "–" : `<button type="button" class="lk" data-ini="${n}">⚽ começou (0 x 0)</button>`;
+    const lado = (k, v) => trav ? `<b class="gl">${v}</b>` : `<span class="stp"><button type="button" class="gb" data-gol="${n}:${k}:-1" ${v ? "" : "disabled"} aria-label="tirar gol">−</button><b class="gl">${v}</b><button type="button" class="gb" data-gol="${n}:${k}:1" aria-label="gol">+</button></span>`;
+    return `${lado("gm", r.gm)}<span class="xx">x</span>${lado("gv", r.gv)}`;
   }
   async function gravarResultado(n, dados) {
     const id = idOf(n), atual = resultados[id] || {};
-    const body = { concurso: CONCURSO, n, res: atual.res || "", encerrado: !!atual.encerrado, ...dados, em: new Date().toISOString() };
+    const body = { concurso: CONCURSO, n, res: atual.res || "", gm: atual.gm ?? null, gv: atual.gv ?? null, encerrado: !!atual.encerrado, ...dados, em: new Date().toISOString() };
     resultados[id] = body; render();
     if (!db || !podeEscrever) return;
     try { await db.collection("resultados").doc(id).set(body); } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
@@ -911,8 +928,16 @@ table.odds td { text-align: right; padding: 3px 0 3px 6px; }
     }
     const v = e.target.closest(".views button");
     if (v) { modo = v.dataset.v; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b === v)); render(); return; }
+    const ini = e.target.closest("button[data-ini]");
+    if (ini) { gravarResultado(+ini.dataset.ini, { gm: 0, gv: 0, res: "X", encerrado: false }); return; }
+    const gb = e.target.closest("button[data-gol]");
+    if (gb && !gb.disabled) {
+      const [n, k, d] = gb.dataset.gol.split(":"), r = resultados[idOf(+n)] || {};
+      const g = { gm: r.gm ?? 0, gv: r.gv ?? 0 }; g[k] = Math.max(0, g[k] + Number(d));
+      gravarResultado(+n, { ...g, res: resDoPlacar(g.gm, g.gv) }); return;
+    }
     const rv = e.target.closest("button.rv");
-    if (rv && !rv.disabled) { const [n, r] = rv.dataset.rv.split(":"); const at = resultados[idOf(+n)]?.res; gravarResultado(+n, { res: at === r ? "" : r, encerrado: false }); return; }
+    if (rv && !rv.disabled) { const [n, r] = rv.dataset.rv.split(":"); const at = resultados[idOf(+n)]?.res; gravarResultado(+n, { res: at === r ? "" : r, gm: null, gv: null, encerrado: false }); return; }
     const enc = e.target.closest("button[data-enc]");
     if (enc) { const n = +enc.dataset.enc; editando.delete(n); gravarResultado(n, { encerrado: true }); return; }
     const ed = e.target.closest("button[data-ed]");
