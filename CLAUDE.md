@@ -99,7 +99,7 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 - **🦓 Zebra (volante) = regra do Vovoteca:** resultado com probabilidade de mercado **de 0% a 12%** (faixas: super favorito 70–100, favorito 45–69, normal 26–44, surpresa 13–25, zebra 0–12). Definida pelo João em 05/11/2026.
 - **👥↓ Valor escondido** (skill v2, definido pelo João em 05/11/2026): coluna com P_mercado ≥ 15% e (Lev = P_mercado / P_multidão ≥ 1,25 **ou** Δ = P_mercado − P_multidão ≥ 8 p.p.). **⚠️ Público inflado:** P_multidão > P_mercado + 10 p.p. São dados de rateio e par-moeda, **não são zebra**. "Zebra com evidência" continua exigindo 2 dos 4 sinais.
 - **Ajuste por notícia pós-odds:** limite de **±7 p.p.** por resultado, redistribuídos proporcionalmente (skill v2, 05/11/2026).
-- **Roteiro de análise:** skill `/mapeador-caminhos` (`.claude/skills/mapeador-caminhos/SKILL.md`): tronco, galhos, raízes e arbitragem com dicionário fechado de tags, e fruto.
+- **Agentes de LLM (Professor / Advogado do Azarão) desligados em 06/11/2026** pelo João, seguindo o brief (agentes fora da v1; só voltam se provarem ganho fora da amostra). Os textos do 1281 ficam em `radares/` como registro.
 - Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós: serve de checagem, não de fonte independente.
 
 ## Histórico e aprendizados
