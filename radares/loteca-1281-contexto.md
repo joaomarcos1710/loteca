@@ -257,3 +257,23 @@ Coleta em 05/11/2026, por volta das 19h (Brasília), feita por agentes.
 - Florença, bloco 15h-21h (Brasília): 5-9 °C, céu limpo, 0 mm, vento ~6 km/h. Frio à noite, sem chuva prevista. Previsão de ~3 dias: incerta, pode mudar. Modelo MET Norway rodada 05/11 19:17 UTC, consulta 05/11 ~18h55 (Brasília); blocos de 6h, sem % de chuva (MET Norway Locationforecast 2.0, api.met.no)
 
 **Faltou:** % de chuva; se a Juventus jogou a Liga Europa em 05/11 (rotação)
+
+## Pesquisa dos 28 times (Perplexity, trazida pelo João em 06/11/2026), triada por data em relação às odds de 05/11 (19h–19h21 BRT)
+**Regra:** notícia só pede ajuste se for confirmada e **posterior** às odds. Forma recente e tabela já estão no preço.
+
+| Jogo | Notícia | Data | Conferi? | Efeito no modelo |
+|---|---|---|---|---|
+| 6 Monza x Atalanta | Atalanta com 6 fora (Bellanova, Gaetano, Hien, Kossounou, Kristensen, Pompei) e 3 dúvidas; Monza com 3 fora | 05/11 07h02 | ✅ Monza-News | nenhum: é anterior às odds |
+| 13 Goiás x Ponte | Ponte perde titulares e troca o goleiro (suspensões) | 02/11 | ✅ Futebol Interior | nenhum: é anterior |
+| 8 United x Villa | 9 jogos sem vencer; derrota de 2x0 para o Chelsea | 01/11 | não | nenhum: o mercado já dá 44% ao United |
+| 12 Ceará x América | Ceará 1V em 5; empate garante a permanência; América rebaixado, mas com 3V seguidas | 05/11 | não | nenhum; registrar a tag "precisa só empatar" |
+| 10 Inter x Como | Lautaro e Luis Henrique fora; Kean e Diao fora do Como | 05/11 | não | Lautaro já estava na nossa lista de checagem |
+| 14 Fiorentina x Juve | Juve com problemas físicos e jogo europeu na quinta | 05/11 | não | checar os relacionados no sábado |
+| 1, 2, 3, 4, 7 | resultados da rodada de 31/10 a 02/11 | – | – | já precificado |
+| 5, 11 | sem notícia atual | – | – | – |
+
+**Erros da pesquisa:**
+- Diz que "não confirmou o placar da ida" de Vasco x Palmeiras. Nós temos: **Palmeiras 1x0** (Sofascore).
+- Volta a tratar a % de apostas como se fosse favoritismo. O mercado já não trata o United (44%) nem o Ceará (58%) como "favoritos tranquilos". Quem os trata assim é a multidão (56% e 74%).
+
+**Teste no sábado:** se essas notícias tiverem valor que o mercado ainda não absorveu, as odds vão se mexer até sábado. O `kalshi.py` mede esse movimento, que é o 4º critério de zebra.
