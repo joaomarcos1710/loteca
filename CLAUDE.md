@@ -31,7 +31,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 - Nunca passar de **R$ 600 por concurso** sem autorização expressa.
 - No 1281, entre R$ 486 e R$ 600 as estruturas 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor que 5T é **2D+4T (R$ 648)**, acima do teto. Isso **depende das probabilidades de cada concurso**: rodar `fronteira.py` sempre. Outra opção acima de R$ 486 são **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
 - **Volante do Claude (06/11/2026, combinado com o João):** comparar 4D, 5D, 6D, 1D+3T, 3T, 4T, 5T e 2D+3T, mais os desdobres de Hamming no mesmo custo (`python3 scripts/sugestoes.py <N> --json ...` → aba "🤖 Volante do Claude"). **Jogos-base: 1D+3T e 5T.** O 6D foi trocado pelo João por 1D+3T, porque o 6D era dominado. 4D+3T (R$ 864) **ficou fora** por decisão do João (acima do teto).
-- **Disputa João × Claude (06/11/2026):** a cada concurso o Claude registra **uma aposta principal** (dentro do teto, não dominada, escolhida na véspera e gravada antes dos jogos). Na apuração, a aba "📈 Histórico" do volante compara os acertos com o cartão do João (coleção "historico": campos joao e claude). Comparar também custo e P(14) prevista, não só acertos.
+- **Disputa João × Claude (06/11/2026):** a cada concurso o Claude registra **uma aposta principal** (dentro do teto, não dominada, escolhida na véspera e gravada antes dos jogos). Na apuração, a aba "Histórico" do volante compara os acertos com o cartão do João (coleção "cartoes": documentos `<N>-joao` e `<N>-claude`). Comparar também custo e P(14) prevista, não só acertos.
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
 ## Regras oficiais (confirmar a cada concurso)
@@ -136,8 +136,20 @@ radares/        notícias e adendos entre o relatório e o prazo
 metodologia/    loteca-metodologia-v2.md (protocolo completo)
 scripts/        loteca_model.py (modelo), banco.py (banco + avaliação), loteca_<N>.py
 dados/          jogos.csv e cartoes.csv — banco de dados de todos os concursos
-volante/        volante interativo (HTML publicado como artifact; dados no banco do artifact). 1281: https://claude.ai/artifact/U4b47XSpVuLCggZDkW62ni
+volante/        loteca-volante.html: o volante único de todos os concursos (artifact "Loteca Volante")
 ```
+
+## Volante único (desde 07/11/2026)
+
+- **Link:** https://claude.ai/artifact/84RVAJmgSc5LekDHmNAGyi. **Um só artefato para todos os concursos:** o seletor no topo troca o concurso. Não criar artefato novo por concurso (pedido do João).
+- **Código:** `volante/loteca-volante.html`. Para mudar a página, editar esse arquivo, republicar no mesmo link e commitar.
+- **Dados ficam no banco do artefato** (ArtifactData), não no HTML. Concurso novo = gravar documentos, não republicar a página:
+  - `concursos/<N>`: `numero`, `dataJogos`, `prazo`, `premioEstimado`, `status`; opcionais `radar` (ranking, blindados, sobrevivencia) e `sugestoes` (`principal`, `estruturas`).
+  - `jogos/<N>-<nn>`: `concurso`, `n`, `mandante`, `visitante`, `p1/px/p2` e `m1/mx/m2` **em %** (mercado e multidão), `resultado` (`"1"`/`"X"`/`"2"`/null), `tags`; ficha: `quando`, `competicao`, `classificacao`, `fontes[]`, `odds`, `enquetes[]`, `sofascore`, `desfalques{mandante,visitante}`, `tabela`, `forma`, `defesa`, `elenco`, `h2h`, `clima`, `contexto`, `noticias[]`, `video_vovo`.
+  - `cartoes/<N>-<autor>`: `autor` (`joao`/`claude`), `estrutura`, `custo`, `p14`, `p13` (fração), `marcas` (`{"1":"2","6":"1X2",...}`), `premio`. Os acertos são calculados pela página contra `resultado`.
+  - `historico/<N>`: concursos antigos sem jogo a jogo (1275–1280).
+- **Abas:** Volante (modelo da Caixa: cor = faixa do mercado, negrito e contorno = favorito), Volante do Claude, Histórico, Radar de zebras, Ao vivo (lançar 1/X/2) e Rateio (estimativa com a enquete; 14 = 26,95% da arrecadação, líquido).
+- **Volante antigo do 1281** (https://claude.ai/artifact/U4b47XSpVuLCggZDkW62ni): fichas já migradas. Ainda guarda a coleção **"sentimentos"** (leitura do João), que **não** foi migrada. Só apagar com o OK do João sobre esses dados.
 
 Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
 
@@ -149,7 +161,7 @@ Convenção de nomes: `loteca-<concurso>-<tipo>.md` e `loteca_<concurso>.py`.
 4. Escrever `relatorios/loteca-<N>-relatorio.md` no formato A–H.
 5. Perto do fechamento: rodar `scripts/fronteira.py <N>` e escolher a estrutura junto com ele (teto R$ 600, sem estruturas dominadas).
 6. Após a aposta: `cartoes/loteca-<N>-cartao-apostado.md` com P(14), P(≥13) e E[#13].
-7. Após os jogos: lançar o concurso na coleção "historico" do volante (aba 📈 Histórico: cartão, custo, acertos, prêmio, P(14) prevista); `banco.registrar_resultados(N, {...})`, `banco.registrar_cartao(...)` com acertos/prêmio, rodar `python3 scripts/banco.py` e escrever `apuracoes/loteca-<N>-apuracao.md`.
+7. Após os jogos: lançar os resultados no volante (aba Ao vivo grava `resultado` em `jogos/<N>-<nn>`; os acertos dos cartões saem sozinhos) e o prêmio em `cartoes/<N>-<autor>`; `banco.registrar_resultados(N, {...})`, `banco.registrar_cartao(...)` com acertos/prêmio, rodar `python3 scripts/banco.py` e escrever `apuracoes/loteca-<N>-apuracao.md`.
 8. Commit por etapa, com mensagem clara (ex.: `relatorio 1281`, `cartao apostado 1281`, `apuracao 1281`).
 
 ## Contrato anti-tilt (pedido do João em 05/11/2026: "eu tenho emoções, você não")
