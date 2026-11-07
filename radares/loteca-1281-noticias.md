@@ -59,3 +59,23 @@
 
 ## Efeito no cartão
 **Nenhum ajuste.** Nenhuma notícia confirmada e posterior às odds mudou a probabilidade de um resultado acima do limite de ±7 p.p., nem chegou ao critério de zebra. Não foi alterado `AJ`, o cartão nem as probabilidades. Sobram as dúvidas acima, que vão para a checagem de sábado.
+
+## Rodada sábado 13h BRT (07/11/2026), checagem final
+**Corte:** odds de 05/11, 19h BRT. Notícia posterior ao corte e confirmada pelo clube ou pela liga pode virar ajuste. Fonte secundária não basta.
+
+| Jogo | Achado | Fonte | Data | Anterior/posterior | Confirmada? | Efeito |
+|---|---|---|---|---|---|---|
+| 3 Palace x Liverpool | Gravenberch ainda em dúvida (dor no calcanhar). Iraola fala em "dia a dia". Lista de lesionados sem mudança (Frimpong, Bradley, Ekitiké, Leoni) | Standard; Fox Sports; Yahoo | 06–07/11 | posterior | não (dúvida) | nenhum ajuste. Se ele ficar fora, o impacto no meio é pequeno |
+| 7 R. Sociedad x Rayo | Rayo: Óscar Valentín, Kumbulla e Álvaro García fora. O clube diz que Valentín e Kumbulla **não têm lesão grave** | Unión Rayo (clube, via X e Facebook) | 06/11 | posterior | **sim**, pelo clube | efeito pequeno: o Rayo, visitante em 20%, perde três jogadores. **Fica abaixo de um ajuste que mude o cartão.** Decisão sua |
+| 8 Man Utd x Villa | Wan-Bissaka com teste de condição física de última hora (Emery) | Yahoo Sports; Villa | 06/11 | posterior | não (dúvida) | nenhum |
+| 10 Inter x Como | **Conflito resolvido:** o Como tem **Diao** fora (dúvida para o jogo), e não Addai. Fox Sports, citando a Sky Itália, diz que Diao tenta voltar contra a Inter. tips.gg foi o único a citar Addai | Fox Sports (Sky Itália); Fabregas | 06–07/11 | posterior | parcial | nenhum |
+| 12 Ceará x América-MG | Avaí x São Bernardo é às **16h**, depois da leitura das 14h13. Resultado ainda não existe. Um perfil de torcida sugere que o Ceará depende de o Avaí não vencer. **Não confirmado** em fonte oficial | ESPN; TVBV; perfil de torcida | 07/11 | sem resultado | não | depende do jogo das 16h. Decidir a cobertura sem esse dado |
+
+## Para a leitura das 14h13
+- **Jogo 3:** Gravenberch segue duvidoso. O cartão não muda sem confirmação.
+- **Jogo 7:** a notícia do Rayo é confirmada pelo clube e posterior às odds. **Fica como sinal para o João decidir**, sem ajuste automático. O efeito estimado é pequeno.
+- **Jogo 12:** o resultado do Avaí sai depois da leitura. Pedir ao João a decisão de cobertura sem essa informação.
+- **Odds:** rodar `scripts/kalshi.py` para medir o movimento desde 05/11.
+
+## Efeito no cartão
+**Nenhum ajuste automático.** A única notícia confirmada e posterior às odds (Rayo, jogo 7) tem efeito pequeno, abaixo do que mudaria o cartão. Não alterei `AJ`, o cartão nem as probabilidades. Fica para a decisão do João às 14h13.
