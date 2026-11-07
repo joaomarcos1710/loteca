@@ -184,6 +184,19 @@ td.jogo { font: 600 16px var(--f-display); }
 }
 .resbtns button[aria-pressed="true"] { background: var(--caixa); color: var(--caixa-ink); }
 .resbtns button:disabled { opacity: .5; cursor: default; }
+.mk { min-width: 62px; padding: 6px 4px; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); cursor: pointer; display: grid; gap: 1px; justify-items: center; }
+.mk b { font: 700 16px var(--f-data); }
+.mk small { font: 500 11px var(--f-data); color: var(--muted); }
+.mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.mk[aria-pressed="true"] small { color: var(--sheet); opacity: .85; }
+.barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.primario, .sec { padding: 9px 16px; border-radius: 6px; font: 600 14px var(--f-body); cursor: pointer; border: 1.5px solid var(--caixa); }
+.primario { background: var(--caixa); color: var(--caixa-ink); }
+.primario:disabled { opacity: .45; cursor: default; }
+.sec { background: transparent; color: var(--caixa); }
+.aviso { border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 14px; }
+.aviso.ok { border-color: var(--b-fv); background: var(--b-fv-bg); }
+.aviso.ruim { border-color: var(--b-zb); background: var(--b-zb-bg); }
 .empty { background: var(--sheet); border: 1px dashed var(--rule); border-radius: 6px; padding: 24px; display: grid; gap: 8px; }
 .empty h2 { font: 700 22px var(--f-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); }
@@ -208,6 +221,7 @@ td.jogo { font: 600 16px var(--f-display); }
 
   <nav class="tabs" role="tablist" aria-label="Telas">
     <button role="tab" data-tab="volante" aria-selected="true">Volante</button>
+    <button role="tab" data-tab="meu" aria-selected="false">Meu volante</button>
     <button role="tab" data-tab="claude" aria-selected="false">Volante do Claude</button>
     <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
     <button role="tab" data-tab="radar" aria-selected="false">Radar de zebras</button>
@@ -245,6 +259,25 @@ td.jogo { font: 600 16px var(--f-display); }
           </thead>
           <tbody id="linhas"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- MEU VOLANTE -->
+    <section class="panel" data-view="meu" hidden>
+      <h2>Meu volante</h2>
+      <p class="lead">Marque 1, X ou 2 em cada jogo (dois resultados = duplo, três = triplo). Aqui você <b>registra e confere</b> a aposta. A aposta valendo é feita no app Loterias CAIXA.</p>
+      <div class="compare" id="meuResumo"></div>
+      <div id="meuAvisos"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Jogo</th><th>Confronto</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th>Tipo</th></tr></thead>
+          <tbody id="meuLinhas"></tbody>
+        </table>
+      </div>
+      <div class="barra">
+        <button type="button" id="meuSalvar" class="primario">Salvar minha aposta</button>
+        <button type="button" id="meuDesfazer" class="sec">Desfazer alterações</button>
+        <span class="muted" id="meuEstado"></span>
       </div>
     </section>
 
@@ -645,6 +678,106 @@ td.jogo { font: 600 16px var(--f-display); }
     }).join("") || '<tr><td colspan="3">Nenhum jogo neste concurso.</td></tr>';
   }
 
+  // Meu volante ---------------------------------------------------------------
+  // Máximo de duplos por número de triplos (tabela de preços da Caixa); mínimo R$ 4 (1 duplo).
+  const MAX_DUPLOS = { 0: 9, 1: 8, 2: 6, 3: 5, 4: 3, 5: 1, 6: 0 };
+  const TETO = 600, PRECO = 2;
+  const meu = { concurso: null, marcas: {}, base: "" }; // marcas: {jogo: "1X"}
+
+  const marcasTexto = (mk) => JSON.stringify(Object.keys(mk).sort((a, b) => a - b).map((k) => [k, mk[k]]));
+  const ordenar = (s) => RES.filter((r) => s.includes(r)).join("");
+
+  function carregarMeu() {
+    const c = cartoesDoSel().find((x) => x.autor === "joao");
+    const salvo = marcasDe(c) || {};
+    if (meu.concurso !== S.sel) {
+      meu.concurso = S.sel; meu.marcas = { ...salvo }; meu.base = marcasTexto(salvo);
+    } else if (meu.aguardando) {
+      // acabei de gravar: mantém as marcas locais até o banco devolver o mesmo conteúdo
+      if (marcasTexto(salvo) === meu.base) meu.aguardando = false;
+    } else if (marcasTexto(meu.marcas) === meu.base) {
+      // sem alteração pendente: acompanha o banco
+      meu.marcas = { ...salvo }; meu.base = marcasTexto(salvo);
+    }
+  }
+
+  function analiseMeu(jogos) {
+    const contagem = jogos.map((j) => (meu.marcas[String(j.n)] || "").length);
+    const vazios = jogos.filter((j) => !(meu.marcas[String(j.n)] || "")).map((j) => j.n);
+    const D = contagem.filter((x) => x === 2).length, T = contagem.filter((x) => x === 3).length;
+    const comb = contagem.reduce((a, x) => a * Math.max(x, 1), 1);
+    const custo = comb * PRECO;
+    const probs = jogos.map((j) => [j.p1, j.px, j.p2]);
+    const temProb = probs.every((p) => p.every((x) => x != null));
+    let p14 = null, p13 = null;
+    if (temProb && !vazios.length) {
+      const cob = jogos.map((j, i) => [...(meu.marcas[String(j.n)] || "")].reduce((a, r) => a + probs[i][RES.indexOf(r)], 0) / 100);
+      p14 = cob.reduce((a, x) => a * x, 1);
+      p13 = p14 * (1 + cob.reduce((a, x) => a + (1 - x) / x, 0)); // P(≥13), jogos independentes
+    }
+    const erros = [];
+    if (vazios.length) erros.push(`Faltam marcações nos jogos: ${vazios.join(", ")}.`);
+    if (T > 6 || D > (MAX_DUPLOS[T] ?? -1)) erros.push(`Estrutura fora da tabela da Caixa: ${D} duplo(s) e ${T} triplo(s). Máximo de duplos com ${T} triplo(s): ${MAX_DUPLOS[T] ?? 0}.`);
+    if (!vazios.length && comb < 2) erros.push("A aposta mínima é R$ 4,00, com pelo menos 1 duplo.");
+    return { D, T, comb, custo, p14, p13, vazios, erros, temProb };
+  }
+
+  function renderMeu() {
+    const jogos = jogosDoSel();
+    if (!jogos.length) { $("#meuLinhas").innerHTML = '<tr><td colspan="6">Nenhum jogo neste concurso.</td></tr>'; $("#meuResumo").innerHTML = ""; $("#meuAvisos").innerHTML = ""; return; }
+    carregarMeu();
+    $("#meuLinhas").innerHTML = jogos.map((j) => {
+      const mk = meu.marcas[String(j.n)] || "";
+      const btns = RES.map((r, i) => {
+        const p = [j.p1, j.px, j.p2][i];
+        return `<td class="c"><button type="button" class="mk" data-n="${esc(j.n)}" data-r="${r}" aria-pressed="${mk.includes(r)}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></button></td>`;
+      }).join("");
+      const tipo = mk.length === 3 ? "triplo" : mk.length === 2 ? "duplo" : mk.length === 1 ? "seco" : '<span class="alerta">falta marcar</span>';
+      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}</td>${btns}<td>${tipo}</td></tr>`;
+    }).join("");
+
+    const a = analiseMeu(jogos);
+    const claude = cartoesDoSel().find((x) => x.autor === "claude");
+    const dentro = a.custo <= TETO;
+    const porReal = a.p14 != null && a.custo ? a.p14 / a.custo : null;
+    $("#meuResumo").innerHTML = `
+      <div class="stat"><span>Estrutura</span><b>${a.D}D + ${a.T}T</b><span>${a.comb.toLocaleString("pt-BR")} combinações</span></div>
+      <div class="stat"><span>Custo</span><b>${reais(a.custo)}</b><span>${dentro ? "dentro do teto de R$ 600" : "ACIMA do teto de R$ 600"}</span></div>
+      <div class="stat"><span>P(14)</span><b>${a.p14 != null ? pctFrac(a.p14) : "—"}</b><span>${a.p14 != null ? "1 em " + Math.round(1 / a.p14).toLocaleString("pt-BR") + " · P(≥13) " + pctFrac(a.p13) : a.temProb ? "complete as marcações" : "sem probabilidades do mercado"}</span></div>
+      <div class="stat"><span>P(14) por real</span><b>${porReal != null ? (porReal * 100000).toFixed(2).replace(".", ",") : "—"}</b><span>em 1 por 100 mil de real${claude && claude.p14 ? " · Claude: " + (claude.p14 / claude.custo * 100000).toFixed(2).replace(".", ",") : ""}</span></div>`;
+    const avisos = a.erros.map((e) => `<div class="aviso ruim">${esc(e)}</div>`);
+    if (!dentro && !a.erros.length) avisos.push(`<div class="aviso">O custo passa do teto do projeto (R$ 600 por concurso). A decisão é sua, mas o teto só sobe com a sua autorização expressa.</div>`);
+    if (!a.erros.length && dentro) avisos.push('<div class="aviso ok">Estrutura válida e dentro do teto.</div>');
+    if (claude && claude.p14 != null && a.p14 != null && a.custo <= claude.custo && a.p14 < claude.p14)
+      avisos.push(`<div class="aviso">Com custo igual ou menor, o cartão do Claude (${esc(claude.estrutura || "")}, ${reais(claude.custo)}) tem P(14) maior: ${pctFrac(claude.p14)} contra ${pctFrac(a.p14)}.</div>`);
+    $("#meuAvisos").innerHTML = avisos.join("");
+
+    const sujo = marcasTexto(meu.marcas) !== meu.base;
+    $("#meuSalvar").disabled = !sujo || a.erros.length > 0 || !!S.ocupado.meu;
+    $("#meuDesfazer").disabled = !sujo;
+    $("#meuEstado").textContent = S.ocupado.meu ? "Salvando…" : sujo ? "Alterações não salvas." : meu.base !== "[]" ? "Salvo." : "";
+  }
+
+  async function salvarMeu() {
+    const jogos = jogosDoSel();
+    const a = analiseMeu(jogos);
+    if (a.erros.length || S.ocupado.meu) return;
+    S.ocupado.meu = true; renderMeu(); setStatus("Salvando a sua aposta…");
+    const atual = cartoesDoSel().find((x) => x.autor === "joao") || {};
+    const { id, ...resto } = atual; // o id não é campo do documento
+    const dados = { ...resto, concurso: S.sel, autor: "joao", estrutura: `${a.D} duplo(s), ${a.T} triplo(s)`, custo: a.custo,
+      p14: a.p14, p13: a.p13, marcas: { ...meu.marcas }, premio: atual.premio ?? null };
+    try {
+      await db.doc("cartoes/" + S.sel + "-joao").set(dados);
+      meu.base = marcasTexto(meu.marcas); meu.aguardando = true;
+      setStatus("Aposta salva.");
+    } catch (e) {
+      setStatus("Não foi possível salvar: " + (e && e.message ? e.message : "erro desconhecido"), true);
+    } finally {
+      delete S.ocupado.meu; renderTudo();
+    }
+  }
+
   // Rateio ao vivo (mesma lógica de scripts/vivas.py) ------------------------
   // Cada combinação apostada marca, em cada jogo, um resultado com a frequência da enquete.
   // Vivas após k resultados = combinações × Π w(resultado). Jogos pendentes: média do mercado
@@ -769,6 +902,7 @@ td.jogo { font: 600 16px var(--f-display); }
 
     cabecalho();
     renderVolante();
+    renderMeu();
     renderClaude();
     renderHistorico();
     renderRadar();
@@ -829,6 +963,19 @@ td.jogo { font: 600 16px var(--f-display); }
       if (e.key !== "Enter" && e.key !== " ") return;
       const r = e.target.closest("tr.jogo[data-id]"); if (!r) return;
       e.preventDefault(); alternarFicha(r.dataset.id);
+    });
+    $("#meuLinhas").addEventListener("click", (e) => {
+      const b = e.target.closest(".mk"); if (!b) return;
+      const n = b.dataset.n, r = b.dataset.r;
+      const atual = meu.marcas[n] || "";
+      const novo = atual.includes(r) ? atual.replace(r, "") : ordenar(atual + r);
+      if (novo) meu.marcas[n] = novo; else delete meu.marcas[n];
+      renderMeu();
+    });
+    $("#meuSalvar").addEventListener("click", salvarMeu);
+    $("#meuDesfazer").addEventListener("click", () => {
+      const c = cartoesDoSel().find((x) => x.autor === "joao");
+      meu.marcas = { ...(marcasDe(c) || {}) }; meu.base = marcasTexto(meu.marcas); renderMeu();
     });
     $("#apuracaoLinhas").addEventListener("click", (e) => {
       const b = e.target.closest("[data-res]"); if (!b || b.disabled) return;
