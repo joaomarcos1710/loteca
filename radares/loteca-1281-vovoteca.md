@@ -278,3 +278,34 @@ Fonte: https://www.youtube.com/watch?v=mMNIAwvDuoY. Transcrição automática do
 - **Jogo 11, "5 empates seguidos do Brest em casa contra o Lyon": FALSO** para o período recente (`tabela.py`, football-data). Nos últimos 5 jogos do Brest em casa contra o Lyon: 2x1, 2x4, 1x0, 2x1, 0x0, ou seja, **1 empate em 5**. No H2H geral dos últimos 10: Brest 3V, 3E, Lyon 4V. A justificativa do X2 deles não se sustenta.
 - **Jogo 4, João Pedro lesionado / técnico Xabi Alonso:** não conferido. Conferir na rodada de notícias de sexta 18h.
 - O restante é opinião e contexto já precificado (tabela, forma, mata-mata).
+
+## Snapshot VovoEnquete 1281 FS em 07/11/2026 (print enviado pelo João, 2110 votos)
+Não votamos. Este é um **novo snapshot**; o de 05/11 (980 votos) fica como estava. Diferenças em p.p. (07/11 − 05/11):
+
+| Jogo | 1 | X | 2 | Leitura |
+|---|---|---|---|---|
+| 1 Atlético x Barça | −0,8 | +2,3 | +(−1,4) | empate ganha peso, Barça perde um pouco |
+| 2 Brighton x Brentford | +0,8 | −0,1 | −0,7 | estável |
+| 3 Palace x Liverpool | −1,1 | +0,4 | +0,7 | estável |
+| 4 Sunderland x Chelsea | −0,9 | +1,6 | −0,7 | Chelsea continua muito inflado |
+| 5 Genoa x Milan | +1,5 | +1,1 | −2,6 | Milan cai um pouco |
+| 6 Monza x Atalanta | +0,4 | +1,1 | −1,5 | estável |
+| 7 R. Sociedad x Rayo | −2,3 | +2,1 | +0,2 | estável |
+| 8 Man Utd x Villa | +0,9 | +0,6 | −1,6 | estável |
+| 9 Vasco x Palmeiras | −3,2 | **+4,8** | −1,5 | o maior movimento: o público migrou para o empate |
+| 10 Inter x Como | +2,7 | +1,0 | −3,7 | Inter mais forte entre o público |
+| 11 Brest x Lyon | −0,2 | −0,1 | +0,3 | estável |
+| 12 Ceará x América | −0,5 | +0,3 | +0,2 | estável |
+| 13 Goiás x Ponte | −1,7 | +0,9 | +0,8 | estável |
+| 14 Fiorentina x Juventus | −1,4 | +0,3 | +1,2 | estável |
+
+**Leitura:**
+- O movimento mais relevante é o **jogo 9**: o empate subiu de 29% para 34% no público. Não é fato confirmado; é o mesmo público, com mais votos. Isso reduz um pouco a vantagem de cobrir o empate no rateio do jogo 9, mas o efeito é pequeno.
+- As demais diferenças estão dentro do ruído de amostra.
+- Fonte: print de 07/11 enviado pelo João (VovoEnquete, 2110 votos). Não é o mesmo público do Guia da Loteria; os dois continuam sendo somados como antes.
+
+## Outros conteúdos do Vovoteca (07/11), resumo sem citações
+- Bolões de terceiros com cotas à venda: **não é recomendação nossa** e não entra na análise.
+- Sugestões de duplos do Vovô para o 1281: 2 → 1X; 5 → X2; 6, 9 e 10 → 1-2. Triplo sugerido no jogo 1 (Atlético x Barça). Zebra indicada: Rayo. **Nada disso é evidência nova**; é opinião de analista, e o cartão deles é diferente do nosso.
+- **Ponto a conferir:** o Vovô diz que, em concursos especiais, o acumulado **não vai para os 14** e passa para os 13. Isso bate com o caso do 1265 (final 5), mas nossa regra diz que só a distribuição obrigatória faz isso. **Conferir no regulamento oficial** antes de usar.
+- Concursos 1282 (registro de segunda a quinta, 13h, jogos de Liga das Nações) e 1284–1285 (especiais) estão anunciados. Não afetam o 1281.
