@@ -309,11 +309,13 @@ td.jogo { font: 600 16px var(--f-display); }
 
     <!-- RATEIO -->
     <section class="panel" data-view="rateio" hidden>
-      <h2>Rateio estimado</h2>
-      <p class="lead">Estimativa com a enquete da multidão: a chance de um apostador comum fazer a mesma leitura que o seu cartão, e quantos ganhadores de 14 isso sugere. Não é o rateio oficial da Caixa.</p>
+      <h2>Rateio ao vivo</h2>
+      <p class="lead">Quantas apostas ainda disputam o prêmio conforme os jogos terminam, e quantas pessoas devem dividir o 14 e o 13 no final. Estimativa com a enquete da multidão e o mercado; não é o rateio oficial da Caixa.</p>
       <label class="picker">Arrecadação estimada (R$)
         <input id="arrecadacao" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
       </label>
+      <div id="rateioVivo"></div>
+      <h3 class="sub">Seu cartão contra a multidão</h3>
       <div class="tablewrap">
         <table>
           <thead><tr><th>Autor</th><th>Estrutura</th><th class="num">Combinações</th><th class="num">Multidão cravaria</th><th class="num">Ganhadores de 14 esperados</th><th class="num">Prêmio se sair sozinho</th></tr></thead>
@@ -643,6 +645,83 @@ td.jogo { font: 600 16px var(--f-display); }
     }).join("") || '<tr><td colspan="3">Nenhum jogo neste concurso.</td></tr>';
   }
 
+  // Rateio ao vivo (mesma lógica de scripts/vivas.py) ------------------------
+  // Cada combinação apostada marca, em cada jogo, um resultado com a frequência da enquete.
+  // Vivas após k resultados = combinações × Π w(resultado). Jogos pendentes: média do mercado
+  // ponderando a enquete. Jogos tratados como independentes: subestima ganhadores (a multidão
+  // é correlacionada). No 1280 o bruto deu 0,17 ganhador de 14 e 8 de 13; saíram 1 e 54 (≈ ×6).
+  const CALIB = 6;           // fator do 1280: um único concurso, ordem de grandeza
+  const FRAC_14 = 0.2695;    // prêmio de 14 publicado ≈ 26,95% da arrecadação (líquido)
+  const FRAC_13 = 0.055;     // prêmio de 13 abaixo da isenção de IR ≈ 5,5% da arrecadação
+  const FRAC_13_IR = 0.0395; // prêmio de 13 acima da isenção (líquido de 30% de IR) ≈ 3,95%
+  const ISENCAO = 2259.2;    // isenção de IR por prêmio individual (verificar a lei vigente)
+  const fmtN = (x) => (x == null || !isFinite(x) ? "—" : x >= 100 ? Math.round(x).toLocaleString("pt-BR") : x.toLocaleString("pt-BR", { maximumFractionDigits: x < 1 ? 2 : 1 }));
+  const pctTxt = (x) => (100 * x).toLocaleString("pt-BR", { maximumSignificantDigits: 3 }) + "%";
+
+  function renderRateioVivo(A, jogos) {
+    const alvo = $("#rateioVivo");
+    if (!jogos.length || !jogos.every((j) => j.m1 != null && j.p1 != null)) {
+      alvo.innerHTML = '<p class="lead">Falta a enquete da multidão ou a probabilidade de mercado deste concurso. Sem elas não dá para estimar o rateio.</p>';
+      return;
+    }
+    if (!A) { alvo.innerHTML = '<p class="lead">Informe a arrecadação para estimar quantas apostas estão na disputa.</p>'; return; }
+    const C = A / 2;
+    const w = (j, r) => Math.max((r === "1" ? j.m1 : r === "X" ? j.mx : j.m2) / 100, 0.001);
+    const decididos = jogos.filter((j) => j.resultado)
+      .sort((a, b) => String(a.resultadoEm || "").localeCompare(String(b.resultadoEm || "")) || a.n - b.n);
+    const pendentes = jogos.filter((j) => !j.resultado);
+
+    let frac = 1;
+    const passos = decididos.map((j) => { const wr = w(j, j.resultado); frac *= wr; return { j, wr, vivas: C * frac }; });
+    // Jogos que faltam: sorteia os resultados pelo mercado (20 mil cenários, semente fixa para o
+    // número não pular a cada tela). A média engana: os cenários "todos os favoritos" geram milhares
+    // de ganhadores e puxam a média para cima; por isso mediana, faixa de 80% e chance de acumular.
+    let semente = 1281 + 17 * decididos.length;
+    const rng = () => { semente = (semente + 0x6d2b79f5) | 0; let t = Math.imul(semente ^ (semente >>> 15), 1 | semente); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const N = 20000;
+    const erroBase = decididos.reduce((s, j) => s + (1 - w(j, j.resultado)) / w(j, j.resultado), 0);
+    const g14 = new Float64Array(N), g13 = new Float64Array(N);
+    for (let s = 0; s < N; s++) {
+      let prod = 1, erro = erroBase;
+      for (const j of pendentes) {
+        const u = rng() * (j.p1 + j.px + j.p2);
+        const wk = Math.max((u < j.p1 ? j.m1 : u < j.p1 + j.px ? j.mx : j.m2) / 100, 0.001);
+        prod *= wk; erro += (1 - wk) / wk;
+      }
+      g14[s] = C * frac * prod; g13[s] = g14[s] * erro;
+    }
+    const q = (arr, p) => { const o = Float64Array.from(arr).sort(); return o[Math.min(o.length - 1, Math.floor(p * o.length))]; };
+    const acumula = (k) => g14.reduce((a, x) => a + Math.exp(-k * x), 0) / N;
+    const cen = [["bruto (independência)", 1], [`ajustado ×${CALIB} (1280)`, CALIB]];
+    // 13: 5,5% da arrecadação abaixo da isenção de IR; acima dela o líquido cai para 3,95% (histórico).
+    const premio13 = (ganh) => { const b = (FRAC_13 * A) / (1 + ganh); return b > ISENCAO ? (FRAC_13_IR * A) / (1 + ganh) : b; };
+
+    const stats = cen.map(([nome, k]) => {
+      const med14 = k * q(g14, 0.5), med13 = k * q(g13, 0.5);
+      return `
+      <div class="stat"><span>Ganhadores de 14 · ${nome}</span><b>${fmtN(med14)}</b>
+        <span>mediana · 1 em 10 cenários passa de ${fmtN(k * q(g14, 0.9))} · chance de acumular ${pctTxt(acumula(k))}</span>
+        <span>se você fizer 14 e sair a mediana: ~${reais(Math.round(FRAC_14 * A / (1 + med14)))}</span></div>
+      <div class="stat"><span>Ganhadores de 13 · ${nome}</span><b>${fmtN(med13)}</b>
+        <span>mediana · faixa de 80%: ${fmtN(k * q(g13, 0.1))} a ${fmtN(k * q(g13, 0.9))}</span>
+        <span>se você fizer 13 e sair a mediana: ~${reais(Math.round(premio13(med13)))}</span></div>`;
+    }).join("");
+
+    const linhas = passos.map((p, i) => `<tr><td class="c">${i + 1}º</td><td class="jogo">${esc(p.j.n)} · ${esc(p.j.mandante)} x ${esc(p.j.visitante)}</td><td class="c"><b>${esc(p.j.resultado)}</b></td><td class="num">${pctTxt(p.wr)}</td><td class="num">${fmtN(p.vivas)}</td><td class="num">${pctTxt(p.vivas / C)}</td></tr>`).join("");
+
+    alvo.innerHTML = `
+      <div class="compare">
+        <div class="stat"><span>Apostas na disputa</span><b>${fmtN(C)}</b><span>combinações de R$ 2 (arrecadação ÷ 2)</span></div>
+        <div class="stat"><span>Ainda vivas para os 14</span><b>${fmtN(C * frac)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado · ${pctTxt(frac)} do total</span></div>
+      </div>
+      <div class="compare">${stats}</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th class="c">Ordem</th><th>Jogo</th><th class="c">Deu</th><th class="num">Multidão nesse resultado</th><th class="num">Apostas vivas</th><th class="num">% vivas</th></tr></thead>
+        <tbody>${linhas || '<tr><td colspan="6">Nenhum resultado lançado ainda. Lance na aba Ao vivo e a conta anda sozinha.</td></tr>'}</tbody>
+      </table></div>
+      <p class="lead">Premissas: jogos que faltam sorteados pelo mercado (20 mil cenários; mostra a mediana, não a média). A fração de apostas em cada resultado vem da enquete (${esc((jogos[0].enquetes || []).map((e) => e.nome + " n=" + e.n).join(" + ") || "multidão registrada")}); jogos independentes, o que subestima ganhadores, porque quem crava favorito crava todos. O ajuste ×${CALIB} vem de um único concurso (1280): é ordem de grandeza, não medida. Concurso regular sem 14 acumula; os de 13 levam só o deles.</p>`;
+  }
+
   function renderRateio() {
     const c = S.concursos.find((x) => numeroDe(x) === S.sel);
     const input = $("#arrecadacao");
@@ -653,6 +732,7 @@ td.jogo { font: 600 16px var(--f-display); }
     // Valor inteiro em reais: "1.855.741" vira 1855741.
     const A = Number(String(input.value).replace(/\D/g, "")) || 0;
     const jogos = jogosDoSel();
+    renderRateioVivo(A, jogos);
     const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
     const linhas = cartoesDoSel().map((card) => {
       const nome = card.autor === "joao" ? "João" : "Claude";
@@ -709,7 +789,7 @@ td.jogo { font: 600 16px var(--f-display); }
     if (S.ocupado[id]) return;
     S.ocupado[id] = true; renderResultados(); setStatus("Gravando resultado…");
     try {
-      await db.doc("jogos/" + id).update({ resultado: valor });
+      await db.doc("jogos/" + id).update({ resultado: valor, resultadoEm: valor ? new Date().toISOString() : null });
       setStatus("Resultado gravado.");
     } catch (e) {
       setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true);
