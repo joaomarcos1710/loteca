@@ -309,3 +309,43 @@ Não votamos. Este é um **novo snapshot**; o de 05/11 (980 votos) fica como est
 - Sugestões de duplos do Vovô para o 1281: 2 → 1X; 5 → X2; 6, 9 e 10 → 1-2. Triplo sugerido no jogo 1 (Atlético x Barça). Zebra indicada: Rayo. **Nada disso é evidência nova**; é opinião de analista, e o cartão deles é diferente do nosso.
 - **Ponto a conferir:** o Vovô diz que, em concursos especiais, o acumulado **não vai para os 14** e passa para os 13. Isso bate com o caso do 1265 (final 5), mas nossa regra diz que só a distribuição obrigatória faz isso. **Conferir no regulamento oficial** antes de usar.
 - Concursos 1282 (registro de segunda a quinta, 13h, jogos de Liga das Nações) e 1284–1285 (especiais) estão anunciados. Não afetam o 1281.
+
+
+## Snapshot VovoEnquete 1281 FS em 08/11/2026 (print enviado pelo João, 2303 votos)
+Não votamos. É a **mesma enquete** dos snapshots de 05/11 (980 votos) e 07/11 (2110 votos): os votos antigos estão dentro deste. Por isso **substitui** o de 05/11 em `ENQUETES` (somar os dois contaria os mesmos votos duas vezes). O Guia da Loteria (n=156) é outro público e continua somado. Multidão ponderada: 2303 + 156 votos.
+
+| Jogo | Confronto | 1 | X | 2 |
+|---|---|---|---|---|
+| 1 | Atlético de Madrid x Barcelona | 18,63 | 25,40 | 55,97 |
+| 2 | Brighton x Brentford | 63,66 | 27,79 | 8,55 |
+| 3 | Crystal Palace x Liverpool | 16,46 | 20,97 | 62,57 |
+| 4 | Sunderland x Chelsea | 12,07 | 18,71 | 69,21 |
+| 5 | Genoa x Milan | 19,41 | 25,66 | 54,93 |
+| 6 | Monza x Atalanta | 20,06 | 32,61 | 47,33 |
+| 7 | Real Sociedad x Rayo Vallecano | 72,34 | 21,49 | 6,17 |
+| 8 | Manchester United x Aston Villa | 56,32 | 26,66 | 17,02 |
+| 9 | Vasco x Palmeiras | 25,10 | 33,78 | 41,12 |
+| 10 | Inter x Como | 50,93 | 27,79 | 21,28 |
+| 11 | Brest x Lyon | 19,45 | 31,05 | 49,50 |
+| 12 | Ceará x América-MG | 71,91 | 19,97 | 8,12 |
+| 13 | Goiás x Ponte Preta | 80,63 | 14,72 | 4,65 |
+| 14 | Fiorentina x Juventus | 20,32 | 33,04 | 46,63 |
+
+**Efeito (estimativa):** o maior deslocamento da multidão ponderada contra a média anterior (980+156) é de 4,1 p.p. (jogo 10, Inter: mais gente no 1, menos no 2). Nenhum sinal de valor escondido (👥↓) ou de público inflado mudou. P(14) não muda (vem do mercado); o cartão principal do Claude (5T, R$ 486) continua sendo o de maior P(14) dentro do teto e não dominado. A estimativa de retorno de `fronteira.py` mudou (5T 18%; 6D+1T 59%), e continua grosseira porque a multidão real é desconhecida.
+
+## Visita aos comentários do Vovoteca em 08/11/2026 (colados pelo João; 07/11 09h50 a 21h33)
+Termômetro da multidão. Comentário **não é evidência de probabilidade** e não entra como fonte independente. Resumo sem nomes. Amostra: cerca de 21 encadeamentos colados, de 32 comentários da página.
+
+**Por jogo (opinião de leitores, n pequeno):**
+- Um leitor aposta em zebras: Brentford (jogo 2), Monza (6) e Sunderland (4) vencem; empate em Inter x Como (10) e Ceará x América (12); Fiorentina vence (14). Um só leitor.
+- Um leitor lista duplos em todos os jogos e um desdobramento com triplos em 1, 2, 4, 8, 9, 11, 12 e 14. O texto tem cara de gerado por IA e repete o mercado: não conta.
+- Jogo 9 (Vasco x Palmeiras): só torcida e debate sobre o técnico. Sem informação nova.
+- Avisos genéricos ("cheio de casca de banana") e um leitor dizendo que acerta os 14 com R$ 8: ruído.
+
+**Aviso prático para a aposta (vale para o cartão do João):** vários leitores relatam que o volante físico **aceita qualquer marcação dentro do limite da tabela** e, depois de registrado, o jogo **não pode ser cancelado**. Marcar um duplo a mais dobra o custo. Antes de confirmar no app ou na lotérica, conferir o **valor total** contra o que a aba "Meu volante" mostra.
+
+**Boatos a verificar (não são fato):**
+- Um leitor afirma que o prêmio máximo pago na lotérica e por Pix seria **R$ 1.700,16** e que acima disso só a agência paga. O projeto usa a isenção de IR de ~R$ 2.259,20. Conferir na Caixa; só afeta o cálculo do prêmio do 13 na aba Rateio.
+- O Vovô comenta que a abertura de bolões com limites maiores deve aumentar a arrecadação (opinião dele, sem dado).
+- Um leitor deixou de apostar no 1281 por achar o prêmio estimado baixo e torce para acumular (opinião).
+- Notícia de lesão ou escalação do 1281 nesses comentários: **nenhuma**. Sem ajuste.

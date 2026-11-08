@@ -112,13 +112,14 @@ TAGS = {
 # Multidão (onde o público aposta). Serve para RATEIO e par-moeda; não é probabilidade.
 # Cada enquete separada; MULTIDAO = média ponderada pelo nº de votos.
 ENQUETES = [
-    {"nome": "VovoEnquete", "n": 980, "hora": "05/11 (print do João)", "dados": {
-        1: (19.18, 23.27, 57.55), 2: (62.14, 28.47, 9.39), 3: (17.35, 20.82, 61.84), 4: (12.96, 17.45, 69.59),
-        5: (17.65, 25.00, 57.35),  # print mostra 16,75 (João confirmou 06/11): soma 99,10; com 980 votos, 245 + 562 = 807 → 173 = 17,65%. Erro de digitação do site
-        6: (19.08, 32.04, 48.88), 7: (74.80, 19.69, 5.51), 8: (55.10, 26.33, 18.57),
-        9: (27.86, 29.18, 42.96),  # print mostra 29,32 (João confirmou 06/11): soma 100,14; 273 + 421 = 694 → 286 = 29,18%. Erro de digitação do site
-        10: (47.35, 27.55, 25.10), 11: (19.39, 31.73, 48.88), 12: (72.45, 19.80, 7.76),
-        13: (82.35, 13.78, 3.88), 14: (21.63, 33.27, 45.10)}},
+    # Snapshot de 08/11 (print do João, 2303 votos) SUBSTITUI o de 05/11 (980 votos): é a mesma enquete,
+    # os votos antigos já estão dentro dele. Somar os dois contaria os mesmos votos duas vezes.
+    # Os snapshots anteriores (05/11, 07/11) ficam em radares/loteca-1281-vovoteca.md e no histórico do git.
+    {"nome": "VovoEnquete", "n": 2303, "hora": "08/11 (print do João)", "dados": {
+        1: (18.63, 25.40, 55.97), 2: (63.66, 27.79, 8.55), 3: (16.46, 20.97, 62.57), 4: (12.07, 18.71, 69.21),
+        5: (19.41, 25.66, 54.93), 6: (20.06, 32.61, 47.33), 7: (72.34, 21.49, 6.17), 8: (56.32, 26.66, 17.02),
+        9: (25.10, 33.78, 41.12), 10: (50.93, 27.79, 21.28), 11: (19.45, 31.05, 49.50), 12: (71.91, 19.97, 8.12),
+        13: (80.63, 14.72, 4.65), 14: (20.32, 33.04, 46.63)}},
     {"nome": "Guia da Loteria", "n": 156, "hora": "05/11 19h35", "dados": {
         1: (19.0, 20.3, 60.8), 2: (61.5, 24.3, 14.2), 3: (17.6, 16.9, 65.5), 4: (11.4, 12.8, 75.8),
         5: (14.9, 18.2, 66.9), 6: (16.9, 31.8, 51.4), 7: (83.7, 10.9, 5.4), 8: (60.1, 18.9, 20.9),
