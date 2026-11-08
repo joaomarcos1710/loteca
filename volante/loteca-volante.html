@@ -790,7 +790,13 @@ td.jogo { font: 600 16px var(--f-display); }
   const FRAC_13_IR = 0.0395; // prêmio de 13 acima da isenção (líquido de 30% de IR) ≈ 3,95%
   const ISENCAO = 2259.2;    // isenção de IR por prêmio individual (verificar a lei vigente)
   const fmtN = (x) => (x == null || !isFinite(x) ? "—" : x >= 100 ? Math.round(x).toLocaleString("pt-BR") : x.toLocaleString("pt-BR", { maximumFractionDigits: x < 1 ? 2 : 1 }));
-  const pctTxt = (x) => (100 * x).toLocaleString("pt-BR", { maximumSignificantDigits: 3 }) + "%";
+  // Valores minúsculos viravam dezenas de zeros; abaixo de 0,01% mostramos "< 0,01%".
+  const pctTxt = (x) => {
+    const p = 100 * x;
+    if (p > 0 && p < 0.01) return "< 0,01%";
+    if (p < 0.005) return "0%";
+    return p.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }) + "%";
+  };
 
   // Quanto cada ganhador recebe: previsão da Caixa dividida pelo nº de ganhadores (como no Vovoteca).
   // Só depende da previsão: não precisa de enquete nem de simulação.
