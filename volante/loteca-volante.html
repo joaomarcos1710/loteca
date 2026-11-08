@@ -427,15 +427,15 @@ td.jogo { font: 600 16px var(--f-display); }
   // Acertos contra o resultado oficial. Jogos sem resultado contam como pendentes.
   function acertosDe(cartao, jogos) {
     const m = marcasDe(cartao);
-    if (!m) return { acertos: null, pendentes: null };
-    let acertos = 0, pendentes = 0;
+    if (!m || !jogos.length) return { acertos: null, pendentes: null, erros: null };  // sem marcas ou sem jogos: não apura
+    let acertos = 0, pendentes = 0, erros = 0;
     for (const j of jogos) {
       const marca = m[String(j.n)];
       if (!marca) continue;
       if (!j.resultado) { pendentes++; continue; }
-      if (String(marca).includes(j.resultado)) acertos++;
+      if (String(marca).includes(j.resultado)) acertos++; else erros++;
     }
-    return { acertos, pendentes };
+    return { acertos, pendentes, erros };
   }
 
   // Alertas do jogo: valor escondido (mercado alto, multidão baixa) e público inflado (multidão 10+ p.p. acima).
@@ -493,7 +493,7 @@ td.jogo { font: 600 16px var(--f-display); }
     if (!j.fontes || !j.fontes.length) return j.p1 != null ? `<p>${pct(j.p1)} · ${pct(j.px)} · ${pct(j.p2)}</p>` : "";
     const disp = [0, 1, 2].map((i) => { const v = j.fontes.map((f) => f.p[i]); return Math.max(...v) - Math.min(...v); });
     const linhas = j.fontes.map((f) => `<tr><td>${esc(f.nome)} <span class="muted">${esc(f.hora || "")}</span></td>${f.p.map((x) => `<td class="num">${pct(x)}</td>`).join("")}</tr>`).join("");
-    const odds = j.odds && j.odds.v ? `<p class="muted">Odds de referência (${esc(j.odds.fonte)}, ${esc(j.odds.hora)}): ${j.odds.v.map((x) => String(x).replace(".", ",")).join(" · ")}</p>` : "";
+    const odds = j.odds && j.odds.v ? `<p class="muted">Odds de referência (${esc(j.odds.fonte)}, ${esc(j.odds.hora)}): ${j.odds.v.map((x) => esc(String(x).replace(".", ","))).join(" · ")}</p>` : "";
     const nota = Math.max(...disp) >= 3
       ? '<p class="alerta">As fontes discordam 3 p.p. ou mais: sinal de notícia ou de mercado pouco líquido.</p>'
       : '<p class="muted">As fontes concordam (menos de 3 p.p.). Odds sem margem (Shin); casas copiam umas às outras, então não são fontes totalmente independentes.</p>';
@@ -506,7 +506,7 @@ td.jogo { font: 600 16px var(--f-display); }
     if (j.m1 == null) return "";
     let h = `<p>Média ponderada pelos votos: <b>${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}</b></p>`;
     if (j.enquetes && j.enquetes.length) h += "<ul>" + j.enquetes.map((e) => `<li>${esc(e.nome)} (n=${esc(e.n)}): ${e.p.map(pct).join(" · ")}</li>`).join("") + "</ul>";
-    if (j.sofascore && j.sofascore.p) h += `<p class="muted">Sofascore, torcida global (fora da média): ${j.sofascore.p.map((x) => x + "%").join(" · ")}${j.sofascore.votos ? ` · ${esc(j.sofascore.votos)} votos` : ""}</p>`;
+    if (j.sofascore && j.sofascore.p) h += `<p class="muted">Sofascore, torcida global (fora da média): ${j.sofascore.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.sofascore.votos ? ` · ${esc(j.sofascore.votos)} votos` : ""}</p>`;
     return h;
   }
 
@@ -620,7 +620,7 @@ td.jogo { font: 600 16px var(--f-display); }
     const principal = sug.principal || {};
     const linhas = sug.estruturas.map((e) => {
       const obs = e.estrutura === principal.estrutura ? "aposta principal" : e.dominada ? "dominada" : "";
-      return `<tr><td><b>${esc(e.estrutura)}</b></td><td class="num">${reais(e.custo)}</td><td class="num">${pctFrac(e.p14)}</td><td class="num">1 em ${Math.round(1 / e.p14).toLocaleString("pt-BR")}</td><td class="num">${pctFrac(e.p13)}</td><td>${obs}</td></tr>`;
+      return `<tr><td><b>${esc(e.estrutura)}</b></td><td class="num">${reais(e.custo)}</td><td class="num">${pctFrac(e.p14)}</td><td class="num">${e.p14 > 0 ? "1 em " + Math.round(1 / e.p14).toLocaleString("pt-BR") : "—"}</td><td class="num">${pctFrac(e.p13)}</td><td>${obs}</td></tr>`;
     }).join("");
     $("#claudeEstruturas").innerHTML = `
       ${principal.porque ? `<p class="lead"><b>Por que ${esc(principal.estrutura)}:</b> ${esc(principal.porque)}</p>` : ""}
@@ -732,6 +732,13 @@ td.jogo { font: 600 16px var(--f-display); }
   }
 
   function renderResultados() {
+    // Não recria a tabela enquanto você digita um placar (o valor sumiria no meio da digitação).
+    const foco = document.activeElement;
+    if (foco && foco.classList && foco.classList.contains("gol") && foco.closest("#apuracaoLinhas")) {
+      const j = S.jogos.find((x) => x.id === foco.dataset.id);
+      const salvo = j ? (foco.dataset.g === "m" ? j.golsM : j.golsV) : null;
+      if (String(foco.value) !== String(salvo ?? "")) return;
+    }
     $("#apuracaoLinhas").innerHTML = jogosDoSel().map((j) => {
       const busy = !!S.ocupado[j.id];
       const btns = RES.map((r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" ${busy ? "disabled" : ""}>${r}</button>`).join("");
@@ -873,7 +880,7 @@ td.jogo { font: 600 16px var(--f-display); }
 
   function renderRateioVivo(A, jogos) {
     const alvo = $("#rateioVivo");
-    if (!jogos.length || !jogos.every((j) => j.m1 != null && j.p1 != null)) {
+    if (!jogos.length || !jogos.every((j) => [j.m1, j.mx, j.m2, j.p1, j.px, j.p2].every((x) => x != null))) {
       alvo.innerHTML = '<p class="lead">Falta a enquete da multidão ou a probabilidade de mercado deste concurso. Sem elas não dá para estimar o rateio.</p>';
       return;
     }
@@ -917,14 +924,14 @@ td.jogo { font: 600 16px var(--f-display); }
       const joao = cartoesDoSel().find((c) => c.autor === "joao");
       const aj = joao ? acertosDe(joao, jogos) : null;
       // Erros do seu cartão até agora: 1 erro tira você do 14; 2 erros tiram você do 13.
-      const erros = aj && aj.acertos != null ? (jogos.length - aj.pendentes) - aj.acertos : 0;
+      const erros = aj && aj.acertos != null ? aj.erros : 0;
       const fora14 = erros >= 1, fora13 = erros >= 2;
       const dv = fora14 ? 0 : 1;   // o "+1" (você) só entra na divisão se você ainda está vivo
       const seu = !aj || aj.acertos == null ? "" : `<div class="stat"><span>Seu cartão (João)</span><b>${aj.acertos} acerto(s)</b><span>${aj.pendentes ? "faltam " + aj.pendentes + " jogo(s)" : aj.acertos >= 14 ? "14 acertos" : aj.acertos === 13 ? "13 acertos" : "fora da premiação"}</span></div>`;
       $("#rateioPagamento").innerHTML = `
         <div class="compare">
           <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
-          <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "0" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
+          <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "< 1" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
           <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção: se os jogos saírem como a multidão e o mercado indicam, ≈ " + fmtN(m14) + " apostas fariam os 14"}</span>`}</div>
           <div class="stat"><span>13 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span><b>${reais(Math.round(premio13(fora13 ? Math.max(m13, 1) - 1 : m13)))}</b><span>${decididos.length ? (fora13 ? "você já errou " + erros + " jogos e está fora do 13; ≈ " + fmtN(m13) + " devem acertar sem você" : "≈ " + fmtN(m13) + " devem acertar além de você") : "projeção: ≈ " + fmtN(m13) + " apostas com 13, nenhuma confirmada"}</span></div>
           ${seu}
@@ -937,7 +944,7 @@ td.jogo { font: 600 16px var(--f-display); }
       return `
       <div class="stat"><span>Ganhadores de 14 · ${nome}</span><b>${fmtN(med14)}</b>
         <span>mediana · 1 em 10 cenários passa de ${fmtN(k * q(g14, 0.9))} · chance de acumular ${pctTxt(acumula(k))}</span>
-        <span>se você fizer 14 e sair a mediana: ~${reais(Math.round(FRAC_14 * A / (1 + med14)))}</span></div>
+        <span>se você fizer 14 e sair a mediana: ~${reais(Math.round((PREV ? PREV.prev14 : FRAC_14 * A) / (1 + med14)))}</span></div>
       <div class="stat"><span>Ganhadores de 13 · ${nome}</span><b>${fmtN(med13)}</b>
         <span>mediana · faixa de 80%: ${fmtN(k * q(g13, 0.1))} a ${fmtN(k * q(g13, 0.9))}</span>
         <span>se você fizer 13 e sair a mediana: ~${reais(Math.round(premio13(med13)))}</span></div>`;
@@ -988,7 +995,7 @@ td.jogo { font: 600 16px var(--f-display); }
         cobertura *= soma / 100;
       }
       const esperados = (A / 2) * cobertura;
-      const premioPorGanhador = (0.2695 * A) / (1 + esperados);
+      const premioPorGanhador = (P > 0 ? P : 0.2695 * A) / (1 + esperados);
       return `<tr><td>${nome}</td><td>${esc(card.estrutura || "")}</td><td class="num">${comb}</td><td class="num">${(100 * cobertura).toLocaleString("pt-BR", { maximumSignificantDigits: 3 })}%</td><td class="num">${esperados.toFixed(2).replace(".", ",")}</td><td class="num">${reais(premioPorGanhador)}</td></tr>`;
     }).join("");
     $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
@@ -1142,7 +1149,7 @@ td.jogo { font: 600 16px var(--f-display); }
 
     const ouvir = (nome, chave) => db.collection(nome).onSnapshot(
       (snap) => {
-        S[chave] = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() }));
+        S[chave] = snap.docs.filter((d) => d.exists).map((d) => ({ ...d.data(), id: d.id }));
         if (!snap.metadata.fromCache) primeiro[chave] = false;
         if (!aindaCarregando()) { clearTimeout(aviso); setStatus(""); }
         renderTudo();
