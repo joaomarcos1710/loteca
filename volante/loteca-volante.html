@@ -186,12 +186,12 @@ td.jogo { font: 600 16px var(--f-display); }
 .stat span { color: var(--muted); font-size: 13px; }
 .resbtns { display: inline-flex; gap: 4px; }
 .resbtns button {
-  min-width: 40px; height: 34px; border-radius: 4px; border: 1.5px solid var(--caixa); background: transparent;
+  min-width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--caixa); background: transparent;
   color: var(--caixa); font: 700 14px var(--f-data); cursor: pointer;
 }
 .resbtns button[aria-pressed="true"] { background: var(--caixa); color: var(--caixa-ink); }
 .resbtns button:disabled { opacity: .5; cursor: default; }
-.gol { width: 52px; height: 34px; text-align: center; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 14px var(--f-data); }
+.gol { width: 56px; height: 44px; text-align: center; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 14px var(--f-data); }
 .gols { display: inline-flex; gap: 6px; align-items: center; }
 .mk { min-width: 62px; padding: 6px 4px; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); cursor: pointer; display: grid; gap: 1px; justify-items: center; }
 .mk b { font: 700 16px var(--f-data); }
@@ -741,8 +741,8 @@ td.jogo { font: 600 16px var(--f-display); }
     }
     $("#apuracaoLinhas").innerHTML = jogosDoSel().map((j) => {
       const busy = !!S.ocupado[j.id];
-      const btns = RES.map((r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" ${busy ? "disabled" : ""}>${r}</button>`).join("");
-      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}</td><td><span class="resbtns">${btns}</span></td><td><span class="gols"><input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="m" data-id="${esc(j.id)}" value="${j.golsM ?? ""}" aria-label="Gols do mandante" ${busy ? "disabled" : ""}> x <input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="v" data-id="${esc(j.id)}" value="${j.golsV ?? ""}" aria-label="Gols do visitante" ${busy ? "disabled" : ""}></span></td></tr>`;
+      const btns = RES.map((r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" aria-label="Jogo ${esc(j.n)}, ${esc(j.mandante)} x ${esc(j.visitante)}: resultado ${r}" ${busy ? "disabled" : ""}>${r}</button>`).join("");
+      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}<br><small class="muted">${esc(j.quando || "")}</small></td><td><span class="resbtns">${btns}</span></td><td><span class="gols"><input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="m" data-id="${esc(j.id)}" value="${j.golsM ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.mandante)}" ${busy ? "disabled" : ""}> x <input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="v" data-id="${esc(j.id)}" value="${j.golsV ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.visitante)}" ${busy ? "disabled" : ""}></span></td></tr>`;
     }).join("") || '<tr><td colspan="4">Nenhum jogo neste concurso.</td></tr>';
   }
 
@@ -1045,7 +1045,7 @@ td.jogo { font: 600 16px var(--f-display); }
         if (!atual || atual.resultado !== r || !atual.resultadoEm) dados.resultadoEm = new Date().toISOString();
         await db.doc("jogos/" + id).update(dados);
       }
-      setStatus("Placar gravado.");
+      setStatus("Jogo " + (atual ? atual.n : "") + " gravado: " + (gm == null ? "placar limpo" : gm + " x " + gv + " (resultado " + (gm > gv ? "1" : gm < gv ? "2" : "X") + ")") + ".");
     } catch (e) {
       setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true);
     } finally { delete S.ocupado[id]; renderTudo(); }
@@ -1057,7 +1057,7 @@ td.jogo { font: 600 16px var(--f-display); }
       const dados = { resultado: valor, resultadoEm: valor ? new Date().toISOString() : null };
       if (!valor) { dados.golsM = null; dados.golsV = null; }  // limpar o resultado limpa o placar também
       await db.doc("jogos/" + id).update(dados);
-      setStatus("Resultado gravado.");
+      setStatus("Jogo " + (S.jogos.find((x) => x.id === id) || {}).n + " gravado: " + (valor || "resultado limpo") + ".");
     } catch (e) {
       setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true);
     } finally {
@@ -1121,6 +1121,7 @@ td.jogo { font: 600 16px var(--f-display); }
       const [a, b] = par.map((x) => (x.value === "" ? null : Math.max(0, Math.min(30, parseInt(x.value, 10)))));
       if (a == null && b == null) gravarPlacar(inp.dataset.id, null, null);
       else if (a != null && b != null && !isNaN(a) && !isNaN(b)) gravarPlacar(inp.dataset.id, a, b);   // só grava com os dois lados
+      else setStatus("Preencha os gols dos dois times para gravar o placar.", true);
     });
     $("#apuracaoLinhas").addEventListener("click", (e) => {
       const b = e.target.closest("[data-res]"); if (!b || b.disabled) return;
