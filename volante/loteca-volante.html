@@ -192,6 +192,7 @@ td.jogo { font: 600 16px var(--f-display); }
 .resbtns button[aria-pressed="true"] { background: var(--caixa); color: var(--caixa-ink); }
 .resbtns button:disabled { opacity: .5; cursor: default; }
 .gol { width: 56px; height: 44px; text-align: center; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 14px var(--f-data); }
+.ofgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px; }
 .gols { display: inline-flex; gap: 6px; align-items: center; }
 .mk { min-width: 62px; padding: 6px 4px; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); cursor: pointer; display: grid; gap: 1px; justify-items: center; }
 .mk b { font: 700 16px var(--f-data); }
@@ -384,6 +385,18 @@ td.jogo { font: 600 16px var(--f-display); }
         </table>
       </div>
       <p class="lead">Prêmio de 14 = 26,95% da arrecadação (líquido de IR, como publicado pela Caixa). Ganhadores esperados = combinações da multidão × probabilidade de cravar as mesmas leituras. Enquete com dado incompleto mostra "—".</p>
+
+      <h3 class="sub">Rateio oficial da Caixa</h3>
+      <p class="lead">Quando a Caixa publicar o resultado, digite os números oficiais e grave. Eles ficam no banco do concurso e servem para calibrar a projeção (hoje o ajuste ×6 vem de um só concurso).</p>
+      <div class="ofgrid">
+        <label class="picker">Arrecadação real (R$)<input id="ofArr" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Ganhadores de 14<input id="ofG14" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 14 (R$)<input id="ofP14" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Ganhadores de 13<input id="ofG13" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 13 (R$)<input id="ofP13" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <p><button type="button" id="ofGravar" class="primario">Gravar rateio oficial</button></p>
+      <div id="rateioOficial"></div>
     </section>
   </div>
 
@@ -876,6 +889,7 @@ td.jogo { font: 600 16px var(--f-display); }
   // Uma linha só: quanto cada ganhador recebe, atualizada a cada resultado lançado.
   // renderRateioPagamento grava a base (previsão); renderRateioVivo completa com o nº estimado de ganhadores.
   let PREV = null;
+  let PROJ = null;   // última projeção de ganhadores (mediana ajustada), gravada junto do rateio oficial
   function renderRateioPagamento(A, c, P) {
     const alvo = $("#rateioPagamento");
     if (!A) { PREV = null; alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
@@ -925,6 +939,7 @@ td.jogo { font: 600 16px var(--f-display); }
     // Resumo do valor por ganhador: 3 cartões curtos, atualizados a cada resultado (cenário ajustado ×CALIB, mediana).
     if (PREV) {
       const m14 = CALIB * q(g14, 0.5), m13 = CALIB * q(g13, 0.5);
+      PROJ = { m14, m13, decididos: decididos.length, A };
       const fim = decididos.length === jogos.length;
       const acum = m14 < 1;
       const joao = cartoesDoSel().find((c) => c.autor === "joao");
@@ -970,6 +985,38 @@ td.jogo { font: 600 16px var(--f-display); }
       <p class="lead">Premissas: jogos que faltam sorteados pelo mercado (20 mil cenários; mostra a mediana, não a média). A fração de apostas em cada resultado vem da enquete (${esc((jogos[0].enquetes || []).map((e) => e.nome + " n=" + e.n).join(" + ") || "multidão registrada")}); jogos independentes, o que subestima ganhadores, porque quem crava favorito crava todos. O ajuste ×${CALIB} vem de um único concurso (1280): é ordem de grandeza, não medida. Concurso regular sem 14 acumula; os de 13 levam só o deles.</p>`;
   }
 
+  const numIn = (id) => { const v = String($(id).value).replace(/\D/g, ""); return v === "" ? null : Number(v); };
+  function renderOficial(c) {
+    const o = (c && c.oficial) || null;
+    const marca = o ? String(o.em) : "";
+    if ($("#ofArr").dataset.concurso !== String(S.sel) || $("#ofArr").dataset.em !== marca) {
+      ["ofArr", "ofG14", "ofP14", "ofG13", "ofP13"].forEach((id, i) => {
+        const k = ["arrecadacao", "g14", "p14", "g13", "p13"][i];
+        $("#" + id).value = o && o[k] != null ? fmtInput(o[k]) : "";
+        $("#" + id).dataset.concurso = String(S.sel); $("#" + id).dataset.em = marca;
+      });
+    }
+    if (!o) { $("#rateioOficial").innerHTML = '<p class="lead">Rateio oficial ainda não gravado para este concurso.</p>'; return; }
+    const cmp = (rotulo, real, proj, fmt) => `<div class="stat"><span>${rotulo}</span><b>${real == null ? "—" : fmt(real)}</b><span>${proj == null ? "sem projeção gravada" : "projeção: " + fmt(proj) + (real > 0 && proj > 0 ? " · real ÷ projeção = " + (real / proj).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×" : "")}</span></div>`;
+    $("#rateioOficial").innerHTML = `<div class="compare">
+      ${cmp("Ganhadores de 14 (oficial)", o.g14, o.proj14, (x) => fmtN(x))}
+      ${cmp("Ganhadores de 13 (oficial)", o.g13, o.proj13, (x) => fmtN(x))}
+      ${cmp("Prêmio de cada 14", o.p14, o.proj_p14, (x) => reais(Math.round(x)))}
+      ${cmp("Prêmio de cada 13", o.p13, null, (x) => reais(Math.round(x)))}
+      </div><p class="lead">Gravado em ${esc(new Date(o.em).toLocaleString("pt-BR"))}. A razão real ÷ projeção é o que calibra o ajuste ×${CALIB}: só vale a partir de vários concursos.</p>`;
+  }
+
+  async function gravarOficial() {
+    const c = concursoSel(); if (!c || !db) { setStatus("Sem banco conectado.", true); return; }
+    const dados = { arrecadacao: numIn("#ofArr"), g14: numIn("#ofG14"), p14: numIn("#ofP14"), g13: numIn("#ofG13"), p13: numIn("#ofP13"),
+      em: new Date().toISOString(), proj14: PROJ ? PROJ.m14 : null, proj13: PROJ ? PROJ.m13 : null,
+      proj_p14: PROJ && PREV ? PREV.prev14 / (1 + PROJ.m14) : null, proj_apuracao: PROJ ? PROJ.decididos : null };
+    if ([dados.arrecadacao, dados.g14, dados.p14, dados.g13, dados.p13].every((x) => x == null)) { setStatus("Preencha pelo menos um número oficial.", true); return; }
+    setStatus("Gravando rateio oficial…");
+    try { await db.doc("concursos/" + (c.id || S.sel)).update({ oficial: dados }); setStatus("Rateio oficial gravado."); }
+    catch (e) { setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true); }
+  }
+
   function renderRateio() {
     const c = S.concursos.find((x) => numeroDe(x) === S.sel);
     const input = $("#arrecadacao");
@@ -984,6 +1031,7 @@ td.jogo { font: 600 16px var(--f-display); }
     const P = Number(String($("#premio").value).replace(/\D/g, "")) || 0;
     renderRateioPagamento(A, c, P);
     renderRateioVivo(A, jogos);
+    renderOficial(c);
     const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
     const linhas = cartoesDoSel().map((card) => {
       const nome = NOMES[card.autor] || esc(card.autor);
@@ -1083,6 +1131,10 @@ td.jogo { font: 600 16px var(--f-display); }
       e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
       renderRateio();
     });
+    $("#ofGravar").addEventListener("click", gravarOficial);
+    document.querySelectorAll(".of").forEach((el) => el.addEventListener("input", (e) => {
+      const v = e.target.value.replace(/\D/g, ""); e.target.value = v ? fmtInput(Number(v)) : "";
+    }));
     $("#premio").addEventListener("input", (e) => {
       const inteiro = e.target.value.replace(/\D/g, "");
       e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
