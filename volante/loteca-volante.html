@@ -867,12 +867,24 @@ td.jogo { font: 600 16px var(--f-display); }
     // 13: 5,5% da arrecadação abaixo da isenção de IR; acima dela o líquido cai para 3,95% (histórico).
     const premio13 = (ganh) => { const b = (FRAC_13 * A) / (1 + ganh); return b > ISENCAO ? (FRAC_13_IR * A) / (1 + ganh) : b; };
 
-    // Linha única de "quanto cada um recebe": cenário ajustado (×CALIB), mediana dos ganhadores.
+    // Resumo do valor por ganhador: 3 cartões curtos, atualizados a cada resultado (cenário ajustado ×CALIB, mediana).
     if (PREV) {
       const m14 = CALIB * q(g14, 0.5), m13 = CALIB * q(g13, 0.5);
-      const a14 = m14 < 1 ? "tende a acumular (menos de 1 ganhador estimado)" : `se você fizer 14: ~${reais(Math.round(PREV.prev14 / (1 + m14)))} (≈ ${fmtN(m14)} ganhadores)`;
-      $("#rateioPagamento").innerHTML = `<p class="lead"><b>Previsão do prêmio de 14: ${reais(PREV.prev14)}</b> ${PREV.usaCaixa ? "(Caixa)" : "(26,95% da arrecadação)"} · ${decididos.length} de ${jogos.length} jogos com resultado · <b>${a14}</b> · se fizer 13: ~${reais(Math.round(premio13(m13)))} (≈ ${fmtN(m13)} ganhadores). Estimativa pela enquete; muda a cada resultado lançado.</p>`;
+      const fim = decididos.length === jogos.length;
+      const acum = m14 < 1;
+      const joao = cartoesDoSel().find((c) => c.autor === "joao");
+      const aj = joao ? acertosDe(joao, jogos) : null;
+      const seu = !aj || aj.acertos == null ? "" : `<div class="stat"><span>Seu cartão (João)</span><b>${aj.acertos} acerto(s)</b><span>${aj.pendentes ? "faltam " + aj.pendentes + " jogo(s)" : aj.acertos >= 14 ? "14 acertos" : aj.acertos === 13 ? "13 acertos" : "fora da premiação"}</span></div>`;
+      $("#rateioPagamento").innerHTML = `
+        <div class="compare">
+          <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
+          <div class="stat"><span>14 acertos · cada ganhador</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado</span>` : `<b>${reais(Math.round(PREV.prev14 / (1 + m14)))}</b><span>≈ ${fmtN(m14)} ganhador(es) além de você</span>`}</div>
+          <div class="stat"><span>13 acertos · cada ganhador</span><b>${reais(Math.round(premio13(m13)))}</b><span>≈ ${fmtN(m13)} ganhadores além de você</span></div>
+          ${seu}
+        </div>
+        <p class="lead">Estimativa pela enquete do Vovoteca (mediana, fator ×${CALIB} do 1280); muda a cada resultado lançado. Quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13. O valor final é o da Caixa.</p>`;
     }
+
     const stats = cen.map(([nome, k]) => {
       const med14 = k * q(g14, 0.5), med13 = k * q(g13, 0.5);
       return `
