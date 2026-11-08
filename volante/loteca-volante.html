@@ -319,6 +319,15 @@ td.jogo { font: 600 16px var(--f-display); }
           <tbody id="historicoLinhas"></tbody>
         </table>
       </div>
+      <h3 class="sub">Placar geral · acertos por concurso</h3>
+      <div class="compare" id="placarGeral"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th>Resultado</th><th class="num">Custo João / Claude</th></tr></thead>
+          <tbody id="placarLinhas"></tbody>
+        </table>
+      </div>
+      <p class="lead">Só entram concursos apurados (todos os jogos com resultado). Mais acertos não é lucro: compare também custo e P(14) prevista. Com poucos concursos o placar é ruído; o mínimo para concluir algo é 30.</p>
       <h3 class="sub">Concursos anteriores</h3>
       <div class="tablewrap">
         <table>
@@ -644,8 +653,36 @@ td.jogo { font: 600 16px var(--f-display); }
       <h3 class="sub">Resultados com até 12% no mercado</h3>`;
   }
 
+  // Placar geral João × Claude: acertos por concurso, só com concursos totalmente apurados.
+  function renderPlacarGeral() {
+    const nums = [...new Set(S.cartoes.map((c) => Number(c.concurso)))].sort((a, b) => b - a);
+    let vj = 0, vc = 0, emp = 0, n = 0, somaJ = 0, somaC = 0;
+    const linhas = nums.map((num) => {
+      const jogos = S.jogos.filter((j) => j.concurso === num);
+      const cj = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "joao");
+      const cc = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "claude");
+      const aj = cj ? acertosDe(cj, jogos) : null, ac = cc ? acertosDe(cc, jogos) : null;
+      const ok = (a) => a && a.acertos != null && !a.pendentes;
+      const cel = (a) => !a || a.acertos == null ? "—" : a.pendentes ? `${a.acertos} <small>(${a.pendentes} pend.)</small>` : `<b>${a.acertos}</b>`;
+      let res = "em andamento";
+      if (!cj || !cc) res = "falta um dos cartões";
+      else if (ok(aj) && ok(ac)) {
+        n++; somaJ += aj.acertos; somaC += ac.acertos;
+        if (aj.acertos > ac.acertos) { vj++; res = "João"; } else if (aj.acertos < ac.acertos) { vc++; res = "Claude"; } else { emp++; res = "empate"; }
+      }
+      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td>${res}</td><td class="num">${cj ? reais(cj.custo) : "—"} / ${cc ? reais(cc.custo) : "—"}</td></tr>`;
+    }).join("");
+    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="5">Nenhum cartão registrado.</td></tr>';
+    $("#placarGeral").innerHTML = `
+      <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${nums.length} com cartão</span></div>
+      <div class="stat"><span>Vitórias João</span><b>${vj}</b><span>${n ? "média " + (somaJ / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—"}</span></div>
+      <div class="stat"><span>Vitórias Claude</span><b>${vc}</b><span>${n ? "média " + (somaC / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—"}</span></div>
+      <div class="stat"><span>Empates</span><b>${emp}</b><span>mesmo número de acertos</span></div>`;
+  }
+
   function renderHistorico() {
     renderHistoricoAntigo();
+    renderPlacarGeral();
     const jogos = jogosDoSel();
     const cs = cartoesDoSel();
     const nomes = { joao: "João", claude: "Claude" };
