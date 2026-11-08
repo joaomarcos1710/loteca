@@ -883,7 +883,8 @@ td.jogo { font: 600 16px var(--f-display); }
       $("#rateioPagamento").innerHTML = `
         <div class="compare">
           <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
-          <div class="stat"><span>14 acertos · cada ganhador</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado</span>` : `<b>${reais(Math.round(PREV.prev14 / (1 + m14)))}</b><span>≈ ${fmtN(m14)} ganhador(es) além de você</span>`}</div>
+          <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "0" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
+          <div class="stat"><span>14 acertos · cada ganhador</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado</span>` : `<b>${reais(Math.round(PREV.prev14 / (1 + m14)))}</b><span>no fim, ≈ ${fmtN(m14)} acertam além de você${pendentes.length ? " (das vivas de hoje, poucas passam pelos " + pendentes.length + " jogos que faltam)" : ""}</span>`}</div>
           <div class="stat"><span>13 acertos · cada ganhador</span><b>${reais(Math.round(premio13(m13)))}</b><span>≈ ${fmtN(m13)} ganhadores além de você</span></div>
           ${seu}
         </div>
@@ -906,7 +907,6 @@ td.jogo { font: 600 16px var(--f-display); }
     alvo.innerHTML = `
       <div class="compare">
         <div class="stat"><span>Apostas na disputa</span><b>${fmtN(C)}</b><span>combinações de R$ 2 (arrecadação ÷ 2)</span></div>
-        <div class="stat"><span>Ainda vivas para os 14</span><b${C * frac < 1 ? ' style="color:var(--b-zb);text-transform:uppercase"' : ""}>${C * frac < 1 ? (decididos.length === jogos.length ? "Acumulou (estimado)" : "Tende a acumular") : fmtN(C * frac)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado · ${pctTxt(frac)} do total</span></div>
       </div>
       <div class="compare">${stats}</div>
       <div class="tablewrap"><table>
