@@ -897,7 +897,7 @@ td.jogo { font: 600 16px var(--f-display); }
     alvo.innerHTML = `
       <div class="compare">
         <div class="stat"><span>Apostas na disputa</span><b>${fmtN(C)}</b><span>combinações de R$ 2 (arrecadação ÷ 2)</span></div>
-        <div class="stat"><span>Ainda vivas para os 14</span><b>${fmtN(C * frac)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado · ${pctTxt(frac)} do total</span></div>
+        <div class="stat"><span>Ainda vivas para os 14</span><b${C * frac < 1 ? ' style="color:var(--b-zb);text-transform:uppercase"' : ""}>${C * frac < 1 ? (decididos.length === jogos.length ? "Acumulou (estimado)" : "Tende a acumular") : fmtN(C * frac)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado · ${pctTxt(frac)} do total</span></div>
       </div>
       <div class="compare">${stats}</div>
       <div class="tablewrap"><table>
