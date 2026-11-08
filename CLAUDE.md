@@ -139,6 +139,13 @@ dados/          jogos.csv e cartoes.csv — banco de dados de todos os concursos
 volante/        loteca-volante.html: o volante único de todos os concursos (artifact "Loteca Volante")
 ```
 
+## Skill da rotina semanal (desde 08/11/2026)
+
+- `.claude/skills/loteca-semanal/SKILL.md`: a ordem do trabalho (identificar, coletar, modelo, painel, estrutura, registrar, apurar). Pedido do João: um painel de agentes de personalidades diferentes.
+- **Painel em modo sombra:** 5 agentes independentes (notícias, motivação, contrário à multidão, cético, estatístico), sem conversar entre si. Cada um grava ajustes em p.p. (máx. ±7, motivo e fonte obrigatórios) com `python3 scripts/painel.py registrar <N> arquivo.json`, antes dos jogos. `agregar` mostra a média em log-odds contra o mercado; `avaliar` mede o Brier pareado depois.
+- **O painel não entra no cartão** até 30 concursos apurados, ganho de Brier positivo com |t| > 2, mantido em duas revisões. 2.000 agentes foram descartados: mesmo modelo, mesmos dados, erros que andam juntos, e conversa entre eles converge para o consenso.
+- Dados em `dados/painel.csv`. Testes em `tests/test_painel.py`.
+
 ## Volante único (desde 07/11/2026)
 
 - **Link:** https://claude.ai/artifact/84RVAJmgSc5LekDHmNAGyi. **Um só artefato para todos os concursos:** o seletor no topo troca o concurso. Não criar artefato novo por concurso (pedido do João).
