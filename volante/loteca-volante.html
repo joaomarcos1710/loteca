@@ -361,6 +361,10 @@ td.jogo { font: 600 16px var(--f-display); }
       <label class="picker">Arrecadação estimada (R$)
         <input id="arrecadacao" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
       </label>
+      <label class="picker">Prêmio estimado de 14 (R$)
+        <input id="premio" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </label>
+      <p class="lead">A arrecadação define quantas apostas disputam e o prêmio de 13. O prêmio estimado (previsão da Caixa, com acumulado) define o valor do 14. Mexa nos dois separadamente.</p>
       <div id="rateioPagamento"></div>
       <div id="rateioVivo"></div>
       <h3 class="sub">Seu cartão contra a multidão</h3>
@@ -822,12 +826,11 @@ td.jogo { font: 600 16px var(--f-display); }
   // Uma linha só: quanto cada ganhador recebe, atualizada a cada resultado lançado.
   // renderRateioPagamento grava a base (previsão); renderRateioVivo completa com o nº estimado de ganhadores.
   let PREV = null;
-  function renderRateioPagamento(A, c) {
+  function renderRateioPagamento(A, c, P) {
     const alvo = $("#rateioPagamento");
     if (!A) { PREV = null; alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
-    const padrao = c && c.premioEstimado ? Math.round(c.premioEstimado / FRAC_14) : null;
-    const usaCaixa = padrao != null && A === padrao;
-    PREV = { prev14: usaCaixa ? c.premioEstimado : Math.round(FRAC_14 * A), usaCaixa };
+    const usaCaixa = !!(c && c.premioEstimado && P === c.premioEstimado);
+    PREV = { prev14: P > 0 ? P : Math.round(FRAC_14 * A), usaCaixa, informado: P > 0 };
     alvo.innerHTML = `<p class="lead"><b>Previsão do prêmio de 14: ${reais(PREV.prev14)}</b> ${PREV.usaCaixa ? "(previsão da Caixa)" : "(26,95% da arrecadação informada)"}. O valor de cada ganhador é a previsão dividida pelo nº de ganhadores.</p>`;
   }
 
@@ -879,7 +882,7 @@ td.jogo { font: 600 16px var(--f-display); }
       const seu = !aj || aj.acertos == null ? "" : `<div class="stat"><span>Seu cartão (João)</span><b>${aj.acertos} acerto(s)</b><span>${aj.pendentes ? "faltam " + aj.pendentes + " jogo(s)" : aj.acertos >= 14 ? "14 acertos" : aj.acertos === 13 ? "13 acertos" : "fora da premiação"}</span></div>`;
       $("#rateioPagamento").innerHTML = `
         <div class="compare">
-          <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
+          <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
           <div class="stat"><span>14 acertos · cada ganhador</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado</span>` : `<b>${reais(Math.round(PREV.prev14 / (1 + m14)))}</b><span>≈ ${fmtN(m14)} ganhador(es) além de você</span>`}</div>
           <div class="stat"><span>13 acertos · cada ganhador</span><b>${reais(Math.round(premio13(m13)))}</b><span>≈ ${fmtN(m13)} ganhadores além de você</span></div>
           ${seu}
@@ -918,12 +921,14 @@ td.jogo { font: 600 16px var(--f-display); }
     const input = $("#arrecadacao");
     if (input.dataset.concurso !== String(S.sel)) {
       input.value = c && c.premioEstimado ? fmtInput(Math.round(c.premioEstimado / 0.2695)) : "";
+      $("#premio").value = c && c.premioEstimado ? fmtInput(c.premioEstimado) : "";
       input.dataset.concurso = String(S.sel);
     }
     // Valor inteiro em reais: "1.855.741" vira 1855741.
     const A = Number(String(input.value).replace(/\D/g, "")) || 0;
     const jogos = jogosDoSel();
-    renderRateioPagamento(A, c);
+    const P = Number(String($("#premio").value).replace(/\D/g, "")) || 0;
+    renderRateioPagamento(A, c, P);
     renderRateioVivo(A, jogos);
     const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
     const linhas = cartoesDoSel().map((card) => {
@@ -1020,6 +1025,11 @@ td.jogo { font: 600 16px var(--f-display); }
 
   function ligarEventos() {
     $("#arrecadacao").addEventListener("input", (e) => {
+      const inteiro = e.target.value.replace(/\D/g, "");
+      e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
+      renderRateio();
+    });
+    $("#premio").addEventListener("input", (e) => {
       const inteiro = e.target.value.replace(/\D/g, "");
       e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
       renderRateio();
