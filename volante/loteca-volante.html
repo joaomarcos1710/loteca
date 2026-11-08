@@ -347,6 +347,7 @@ td.jogo { font: 600 16px var(--f-display); }
       <label class="picker">Arrecadação estimada (R$)
         <input id="arrecadacao" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
       </label>
+      <div id="rateioPagamento"></div>
       <div id="rateioVivo"></div>
       <h3 class="sub">Seu cartão contra a multidão</h3>
       <div class="tablewrap">
@@ -791,6 +792,32 @@ td.jogo { font: 600 16px var(--f-display); }
   const fmtN = (x) => (x == null || !isFinite(x) ? "—" : x >= 100 ? Math.round(x).toLocaleString("pt-BR") : x.toLocaleString("pt-BR", { maximumFractionDigits: x < 1 ? 2 : 1 }));
   const pctTxt = (x) => (100 * x).toLocaleString("pt-BR", { maximumSignificantDigits: 3 }) + "%";
 
+  // Quanto cada ganhador recebe: previsão da Caixa dividida pelo nº de ganhadores (como no Vovoteca).
+  // Só depende da previsão: não precisa de enquete nem de simulação.
+  function renderRateioPagamento(A, c) {
+    const alvo = $("#rateioPagamento");
+    if (!A) { alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
+    const padrao = c && c.premioEstimado ? Math.round(c.premioEstimado / FRAC_14) : null;
+    const usaCaixa = padrao != null && A === padrao;
+    const prev14 = usaCaixa ? c.premioEstimado : Math.round(FRAC_14 * A);
+    const por13 = (n) => { const b = (FRAC_13 * A) / n; return b > ISENCAO ? (FRAC_13_IR * A) / n : b; };
+    const l14 = [1, 2, 3, 5, 10, 20].map((n) => `<tr><td class="num">${n}</td><td class="num"><b>${reais(Math.round(prev14 / n))}</b></td></tr>`).join("");
+    const l13 = [10, 20, 50, 100, 200, 400].map((n) => `<tr><td class="num">${n}</td><td class="num"><b>${reais(Math.round(por13(n)))}</b></td></tr>`).join("");
+    alvo.innerHTML = `
+      <p class="lead"><b>Previsão do prêmio de 14: ${reais(prev14)}</b> ${usaCaixa ? "(previsão da Caixa para o concurso " + esc(S.sel) + ")" : "(26,95% da arrecadação informada)"}. O valor de cada ganhador é essa previsão dividida pelo número de ganhadores de 14. Sem ganhador, o prêmio acumula para o próximo concurso.</p>
+      <div class="compare">
+        <div class="tablewrap"><table>
+          <thead><tr><th class="num">Ganhadores de 14</th><th class="num">Cada um recebe</th></tr></thead>
+          <tbody>${l14}</tbody>
+        </table></div>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="num">Ganhadores de 13</th><th class="num">Cada um recebe</th></tr></thead>
+          <tbody>${l13}</tbody>
+        </table></div>
+      </div>
+      <p class="lead">Valor aproximado: o definitivo depende da arrecadação e do acumulado. O prêmio de 13 é 5,5% da arrecadação (3,95% líquido de IR quando o prêmio individual passa de ${reais(ISENCAO)}); quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13 nas outras combinações.</p>`;
+  }
+
   function renderRateioVivo(A, jogos) {
     const alvo = $("#rateioVivo");
     if (!jogos.length || !jogos.every((j) => j.m1 != null && j.p1 != null)) {
@@ -865,6 +892,7 @@ td.jogo { font: 600 16px var(--f-display); }
     // Valor inteiro em reais: "1.855.741" vira 1855741.
     const A = Number(String(input.value).replace(/\D/g, "")) || 0;
     const jogos = jogosDoSel();
+    renderRateioPagamento(A, c);
     renderRateioVivo(A, jogos);
     const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
     const linhas = cartoesDoSel().map((card) => {
