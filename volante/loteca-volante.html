@@ -216,6 +216,56 @@ td.jogo { font: 600 16px var(--f-display); }
 .empty h2 { font: 700 22px var(--f-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); }
 .foot { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+
+/* Celular: o volante vira uma lista de cartões (um por jogo), sem arrastar a tabela para o lado. */
+@media (max-width: 640px) {
+  #conteudo, .panel, .tablewrap { min-width: 0; max-width: 100%; }
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .ofgrid { grid-template-columns: 1fr 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex: 0 0 auto; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+  .filters button { min-height: 40px; padding: 0 14px; }
+  input, select { font-size: 16px; }   /* evita o zoom automático do iPhone ao tocar no campo */
+  .picker input, .picker select { min-height: 44px; min-width: 0; width: 100%; box-sizing: border-box; }
+  .compare { grid-template-columns: 1fr 1fr; }
+  .compare > * { min-width: 0; }
+  .stat { overflow-wrap: anywhere; }
+  .tablewrap table { max-width: none; }
+  /* Ao vivo: cada jogo vira um bloco (número + confronto, depois resultado, depois placar). */
+  table:has(#apuracaoLinhas) thead { display: none; }
+  table:has(#apuracaoLinhas), #apuracaoLinhas { display: block; }
+  #apuracaoLinhas tr { display: grid; grid-template-columns: 34px 1fr; gap: 8px 6px; padding: 12px 8px; border-top: 1px solid var(--rule); }
+  #apuracaoLinhas td { display: block; padding: 0; border: 0; }
+  #apuracaoLinhas td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  #apuracaoLinhas td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  #apuracaoLinhas td:nth-child(3) { grid-column: 2; grid-row: 2; }
+  #apuracaoLinhas td:nth-child(4) { grid-column: 2; grid-row: 3; }
+  .gol { width: 64px; }
+  .stat b { font-size: 22px; }
+
+  table.caixa { min-width: 0; }
+  table.caixa thead { display: none; }
+  table.caixa, table.caixa tbody { display: block; }
+  table.caixa tr.jogo { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "jg jg jg" "m x v" "al al al"; gap: 6px 4px; padding: 10px 8px; border-top: 1px solid var(--rule); }
+  table.caixa tr.jogo td { display: block; padding: 0; border: 0; background: transparent !important; min-width: 0; width: auto; }
+  table.caixa tr.jogo td.jg { grid-area: jg; display: flex; align-items: baseline; gap: 8px; text-align: left; width: auto; }
+  table.caixa tr.jogo td.jg small { display: inline; }
+  table.caixa tr.jogo td:nth-child(2) { grid-area: m; }
+  table.caixa tr.jogo td.pickcell { grid-area: x; align-self: end; }
+  table.caixa tr.jogo td:nth-child(4) { grid-area: v; }
+  table.caixa tr.jogo td.alertas { grid-area: al; }
+  table.caixa tr.jogo td:nth-child(2) > div, table.caixa tr.jogo td:nth-child(4) > div { flex-direction: column !important; align-items: center !important; gap: 4px !important; }
+  table.caixa tr.jogo td:nth-child(2) > div { flex-direction: column-reverse !important; }
+  table.caixa .time { font: 600 14px/1.2 var(--f-display); text-align: center; overflow-wrap: anywhere; }
+  .pc { min-width: 0; width: 100%; padding: 8px 4px; font-size: 14px; }
+  table.caixa tr.jogo.par { background: var(--stripe); }
+  table.caixa tr.ficha, table.caixa tr.ficha td { display: block; }
+  table.caixa tr.ficha td { padding: 12px 10px 16px; }
+  tr.ficha dl { grid-template-columns: 1fr; }
+  .blocos { grid-template-columns: 1fr !important; }
+  .resbtns button { min-width: 48px; }
+  td.jogo { min-width: 120px; }
+}
 </style>
 </head>
 <body>
