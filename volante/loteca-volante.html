@@ -323,7 +323,7 @@ td.jogo { font: 600 16px var(--f-display); }
       <div class="compare" id="placarGeral"></div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th>Resultado</th><th class="num">Custo João / Claude</th></tr></thead>
+          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th class="num">Vovoteca secos</th><th class="num">Vovoteca sugestão</th><th>Disputa</th><th class="num">Custo João / Claude</th></tr></thead>
           <tbody id="placarLinhas"></tbody>
         </table>
       </div>
@@ -653,7 +653,10 @@ td.jogo { font: 600 16px var(--f-display); }
       <h3 class="sub">Resultados com até 12% no mercado</h3>`;
   }
 
-  // Placar geral João × Claude: acertos por concurso, só com concursos totalmente apurados.
+  // Nomes dos autores de cartões. Vovoteca = referência para comparar (não apostado por nós).
+  const NOMES = { joao: "João", claude: "Claude", vovoteca: "Vovoteca (secos)", vovoteca_sug: "Vovoteca (sugestão)" };
+
+  // Placar geral João × Claude (+ Vovoteca como referência): acertos por concurso, só com concursos totalmente apurados.
   function renderPlacarGeral() {
     const nums = [...new Set(S.cartoes.map((c) => Number(c.concurso)))].sort((a, b) => b - a);
     let vj = 0, vc = 0, emp = 0, n = 0, somaJ = 0, somaC = 0;
@@ -661,6 +664,9 @@ td.jogo { font: 600 16px var(--f-display); }
       const jogos = S.jogos.filter((j) => j.concurso === num);
       const cj = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "joao");
       const cc = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "claude");
+      const cv = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "vovoteca");
+      const cvs = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "vovoteca_sug");
+      const av = cv ? acertosDe(cv, jogos) : null, avs = cvs ? acertosDe(cvs, jogos) : null;
       const aj = cj ? acertosDe(cj, jogos) : null, ac = cc ? acertosDe(cc, jogos) : null;
       const ok = (a) => a && a.acertos != null && !a.pendentes;
       const cel = (a) => !a || a.acertos == null ? "—" : a.pendentes ? `${a.acertos} <small>(${a.pendentes} pend.)</small>` : `<b>${a.acertos}</b>`;
@@ -670,9 +676,9 @@ td.jogo { font: 600 16px var(--f-display); }
         n++; somaJ += aj.acertos; somaC += ac.acertos;
         if (aj.acertos > ac.acertos) { vj++; res = "João"; } else if (aj.acertos < ac.acertos) { vc++; res = "Claude"; } else { emp++; res = "empate"; }
       }
-      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td>${res}</td><td class="num">${cj ? reais(cj.custo) : "—"} / ${cc ? reais(cc.custo) : "—"}</td></tr>`;
+      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td class="num">${cel(av)}</td><td class="num">${cel(avs)}</td><td>${res}</td><td class="num">${cj ? reais(cj.custo) : "—"} / ${cc ? reais(cc.custo) : "—"}</td></tr>`;
     }).join("");
-    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="5">Nenhum cartão registrado.</td></tr>';
+    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="7">Nenhum cartão registrado.</td></tr>';
     $("#placarGeral").innerHTML = `
       <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${nums.length} com cartão</span></div>
       <div class="stat"><span>Vitórias João</span><b>${vj}</b><span>${n ? "média " + (somaJ / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—"}</span></div>
@@ -685,8 +691,8 @@ td.jogo { font: 600 16px var(--f-display); }
     renderPlacarGeral();
     const jogos = jogosDoSel();
     const cs = cartoesDoSel();
-    const nomes = { joao: "João", claude: "Claude" };
-    const ordem = ["joao", "claude"];
+    const nomes = NOMES;
+    const ordem = ["joao", "claude", "vovoteca", "vovoteca_sug"];
     $("#comparacao").innerHTML = ordem.map((a) => {
       const c = cs.find((x) => x.autor === a);
       if (!c) return `<div class="stat"><span>${nomes[a]}</span><b>—</b><span>sem cartão registrado</span></div>`;
@@ -718,8 +724,8 @@ td.jogo { font: 600 16px var(--f-display); }
   function renderVivo() {
     const jogos = jogosDoSel();
     const cs = cartoesDoSel();
-    $("#vivoStatus").innerHTML = ["joao", "claude"].map((a) => {
-      const nome = a === "joao" ? "João" : "Claude";
+    $("#vivoStatus").innerHTML = ["joao", "claude", "vovoteca", "vovoteca_sug"].map((a) => {
+      const nome = NOMES[a];
       const c = cs.find((x) => x.autor === a);
       if (!c) return `<div class="stat"><span>${nome}</span><b>—</b><span>sem cartão cadastrado</span></div>`;
       const m = marcasDe(c);
@@ -980,7 +986,7 @@ td.jogo { font: 600 16px var(--f-display); }
     renderRateioVivo(A, jogos);
     const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
     const linhas = cartoesDoSel().map((card) => {
-      const nome = card.autor === "joao" ? "João" : "Claude";
+      const nome = NOMES[card.autor] || esc(card.autor);
       const m = marcasDe(card);
       const comb = card.custo != null ? `${Math.round(card.custo / 2)}` : "—";
       const semDados = (msg) => `<tr><td>${nome}</td><td>${esc(card.estrutura || "")}</td><td class="num">${comb}</td><td colspan="3">${msg}</td></tr>`;

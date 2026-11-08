@@ -349,3 +349,13 @@ Termômetro da multidão. Comentário **não é evidência de probabilidade** e 
 - O Vovô comenta que a abertura de bolões com limites maiores deve aumentar a arrecadação (opinião dele, sem dado).
 - Um leitor deixou de apostar no 1281 por achar o prêmio estimado baixo e torce para acumular (opinião).
 - Notícia de lesão ou escalação do 1281 nesses comentários: **nenhuma**. Sem ajuste.
+
+## Matriz de secos e sugestões do Vovoteca (imagem "Loteca 1281", colada pelo João em 08/11/2026)
+
+Opinião do Vovoteca ("sem a mínima garantia"), **não é fonte independente** (usa o mesmo mercado europeu da Bolsa de 05/11) e **não foi apostada**. Guardada em `cartoes/1281-vovoteca` (secos) e `cartoes/1281-vovoteca-sug` (com duplos e triplo) para comparar acertos nos próximos concursos.
+
+- **14 secos:** 1: 2 · 2: X · 3: 2 · 4: 2 · 5: 2 · 6: 1 · 7: 1 · 8: 1 · 9: 2 · 10: 1 · 11: X · 12: 1 · 13: 1 · 14: 2.
+- **Duplos sugeridos:** jogo 2 (1X), jogo 5 (X2), jogos 6, 9 e 10 (1-2).
+- **Triplo sugerido:** jogo 1 (Atlético x Barcelona). **Zebra da rodada:** Rayo (jogo 7).
+- Estrutura equivalente: 1 triplo + 5 duplos = R$ 972 pela tabela de preços, acima do teto de R$ 600 do projeto.
+- P(14) pelo nosso consenso de mercado: secos 0,0016%; sugestão 0,117% (P≥13: 1,30%). Estimativa com jogos independentes.
