@@ -300,6 +300,7 @@ td.jogo { font: 600 16px var(--f-display); }
     <button role="tab" data-tab="radar" aria-selected="false">Radar de zebras</button>
     <button role="tab" data-tab="vivo" aria-selected="false">Ao vivo</button>
     <button role="tab" data-tab="rateio" aria-selected="false">Rateio</button>
+    <button role="tab" data-tab="avaliacao" aria-selected="false">Avaliação</button>
   </nav>
 
   <section class="empty" id="vazio" hidden>
@@ -364,6 +365,20 @@ td.jogo { font: 600 16px var(--f-display); }
         <button type="button" id="meuDesfazer" class="sec">Desfazer alterações</button>
         <span class="muted" id="meuEstado"></span>
       </div>
+    </section>
+
+    <!-- AVALIAÇÃO -->
+    <section class="panel" data-view="avaliacao" hidden>
+      <h2>Avaliação do método</h2>
+      <p class="lead">Mede se as probabilidades do mercado acertam mais do que o chute por taxa-base (45/26/29) e do que a multidão. Quanto menor o log loss e o Brier, melhor. Só entram concursos com os 14 resultados lançados.</p>
+      <div id="avalResumo"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Concurso</th><th class="num">Jogos</th><th class="num">Log loss · mercado</th><th class="num">Log loss · multidão</th><th class="num">Log loss · taxa-base</th><th class="num">Brier · mercado</th></tr></thead>
+          <tbody id="avalLinhas"></tbody>
+        </table>
+      </div>
+      <p class="lead muted">Estimativa com um ou poucos concursos é ruído. A regra do projeto: nenhuma conclusão antes de 30 concursos apurados. Os jogos sem probabilidade de multidão ficam fora da coluna da multidão.</p>
     </section>
 
     <!-- VOLANTE DO CLAUDE -->
@@ -1149,8 +1164,46 @@ td.jogo { font: 600 16px var(--f-display); }
     $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
   }
 
+  // Avaliação: log loss e Brier por concurso, do mercado, da multidão e da taxa-base (45/26/29).
+  function renderAvaliacao() {
+    const base = [0.45, 0.26, 0.29];
+    const idx = { "1": 0, "X": 1, "2": 2 };
+    const porConc = {};
+    S.jogos.forEach((j) => { (porConc[Number(j.concurso)] = porConc[Number(j.concurso)] || []).push(j); });
+    const ll = (p, r) => -Math.log(Math.max(p[idx[r]], 1e-6));
+    const brier = (p, r) => [0, 1, 2].reduce((s, k) => s + (p[k] - (k === idx[r] ? 1 : 0)) ** 2, 0);
+    const linhas = [], acumA = { mercado: [], multidao: [], base: [], brier: [] };
+    Object.keys(porConc).map(Number).sort((a, b) => b - a).forEach((c) => {
+      const js = porConc[c];
+      if (js.length < 14 || !js.every((j) => j.resultado && j.p1 != null)) return;
+      const soma = { mercado: 0, base: 0, brier: 0 }, somaM = { s: 0, n: 0 };
+      js.forEach((j) => {
+        const pm = [j.p1, j.px, j.p2].map((x) => x / 100);
+        soma.mercado += ll(pm, j.resultado); soma.base += ll(base, j.resultado); soma.brier += brier(pm, j.resultado);
+        if (j.m1 != null && j.mx != null && j.m2 != null) { somaM.s += ll([j.m1, j.mx, j.m2].map((x) => x / 100), j.resultado); somaM.n++; }
+      });
+      const n = js.length, mercado = soma.mercado / n, base14 = soma.base / n, bri = soma.brier / n;
+      const multidao = somaM.n === n ? somaM.s / n : null;
+      acumA.mercado.push(mercado); acumA.base.push(base14); acumA.brier.push(bri); if (multidao != null) acumA.multidao.push(multidao);
+      const f = (x) => (x == null ? "—" : x.toLocaleString("pt-BR", { maximumFractionDigits: 3 }));
+      linhas.push(`<tr><td class="c">${c}</td><td class="num">${n}</td><td class="num"><b>${f(mercado)}</b></td><td class="num">${f(multidao)}</td><td class="num">${f(base14)}</td><td class="num">${f(bri)}</td></tr>`);
+    });
+    $("#avalLinhas").innerHTML = linhas.join("") || '<tr><td colspan="6">Nenhum concurso com os 14 resultados lançados ainda.</td></tr>';
+    const media = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    const n = acumA.mercado.length, minimo = 30;
+    const mm = media(acumA.mercado), mb = media(acumA.base), mu = media(acumA.multidao);
+    const f = (x) => (x == null ? "—" : x.toLocaleString("pt-BR", { maximumFractionDigits: 3 }));
+    const veredito = n < minimo ? `Ainda ${n} concurso(s) de ${minimo} necessários: não concluir nada.`
+      : (mm < mb ? "Mercado melhor que a taxa-base, em média." : "Mercado não bate a taxa-base, em média.");
+    $("#avalResumo").innerHTML = `<div class="compare">
+      <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${minimo} para concluir</span></div>
+      <div class="stat"><span>Log loss médio · mercado</span><b>${f(mm)}</b><span>taxa-base ${f(mb)} · multidão ${f(mu)}</span></div></div>
+      <p class="lead"><b>${veredito}</b></p>`;
+  }
+
   function renderTudo() {
     renderSituacoes();
+    renderAvaliacao();
     const temConcurso = S.concursos.length > 0;
     $("#vazio").hidden = temConcurso;
     $("#conteudo").hidden = !temConcurso;
