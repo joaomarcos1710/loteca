@@ -307,6 +307,7 @@ td.jogo { font: 600 16px var(--f-display); }
           <span class="sf">super favorito 70%+</span><span class="fv">favorito 45–69%</span><span class="nr">normal 26–44%</span><span class="su">surpresa 13–25%</span><span class="zb">zebra até 12%</span>
         </span>
       </div>
+      <div id="volanteSituacao"></div>
       <div class="legend">
         <span>Negrito e contorno = favorito do mercado · 🦓 zebra (até 12%) · 👥↓ valor escondido · ⚠️ público inflado · contorno azul = cartão do Claude · clique numa linha para ver a ficha</span>
       </div>
@@ -331,6 +332,7 @@ td.jogo { font: 600 16px var(--f-display); }
     <section class="panel" data-view="meu" hidden>
       <h2>Meu volante</h2>
       <p class="lead">Marque 1, X ou 2 em cada jogo (dois resultados = duplo, três = triplo). Aqui você <b>registra e confere</b> a aposta. A aposta valendo é feita no app Loterias CAIXA.</p>
+      <div id="meuSituacao"></div>
       <div class="compare" id="meuResumo"></div>
       <div id="meuAvisos"></div>
       <div class="tablewrap">
@@ -350,6 +352,7 @@ td.jogo { font: 600 16px var(--f-display); }
     <section class="panel" data-view="claude" hidden>
       <h2>Volante do Claude</h2>
       <p class="lead" id="claudeLead"></p>
+      <div id="claudeSituacao"></div>
       <div id="claudeEstruturas"></div>
       <div class="tablewrap">
         <table>
@@ -661,6 +664,29 @@ td.jogo { font: 600 16px var(--f-display); }
     });
     if (!visiveis.length) { $("#linhas").innerHTML = '<tr><td colspan="5">Nenhum jogo com este filtro.</td></tr>'; return; }
     $("#linhas").innerHTML = visiveis.map((j, idx) => linhaJogo(j, claude ? claude[String(j.n)] : null, idx)).join("");
+  }
+
+  // Situação do cartão em uma frase, igual nas três abas (Volante, Meu volante, Volante do Claude).
+  function situacaoHTML(nome, c, jogos) {
+    if (!c) return `<div class="aviso"><b>${nome}:</b> sem cartão registrado neste concurso.</div>`;
+    const a = acertosDe(c, jogos);
+    if (a.acertos == null) return `<div class="aviso"><b>${nome}:</b> sem marcações registradas.</div>`;
+    const tot = jogos.filter((j) => j.resultado).length;
+    let txt, cls = "";
+    if (a.erros >= 2) { txt = `fora do 13 e do 14 (${a.erros} erros)`; cls = " ruim"; }
+    else if (a.erros === 1) { txt = `fora do 14 (1 erro) · ainda vivo para o 13`; cls = " ruim"; }
+    else if (a.pendentes) { txt = `vivo para o 14 · faltam ${a.pendentes} jogo(s)`; cls = " ok"; }
+    else { txt = `14 acertos`; cls = " ok"; }
+    return `<div class="aviso${cls}"><b>${nome}:</b> ${a.acertos} acerto(s) em ${tot} jogo(s) com resultado · ${txt}</div>`;
+  }
+
+  function renderSituacoes() {
+    const jogos = jogosDoSel();
+    const cs = cartoesDoSel();
+    const jo = cs.find((x) => x.autor === "joao"), cl = cs.find((x) => x.autor === "claude");
+    const v = $("#volanteSituacao"); if (v) v.innerHTML = situacaoHTML("João", jo, jogos) + situacaoHTML("Claude", cl, jogos);
+    const m = $("#meuSituacao"); if (m) m.innerHTML = situacaoHTML("João (seu cartão)", jo, jogos);
+    const c = $("#claudeSituacao"); if (c) c.innerHTML = situacaoHTML("Claude", cl, jogos);
   }
 
   function renderClaude() {
@@ -1106,6 +1132,7 @@ td.jogo { font: 600 16px var(--f-display); }
   }
 
   function renderTudo() {
+    renderSituacoes();
     const temConcurso = S.concursos.length > 0;
     $("#vazio").hidden = temConcurso;
     $("#conteudo").hidden = !temConcurso;
