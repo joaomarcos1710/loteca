@@ -138,6 +138,8 @@ table.caixa tr.jogo[aria-expanded="true"] td { background: color-mix(in srgb, va
 .pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: var(--b-zb); }
 /* 'sobra' (cobertura que não saiu) sem contorno: deixa a tela limpa. Só ✓ e ✗ aparecem. */
 .pc .z { margin-left: 4px; }
+.resfinal { display: block; color: var(--ink); font: 600 12px var(--f-data); margin-top: 3px; }
+.resfinal b { background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 5px; }
 .res { font: 700 11px var(--f-data); background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
 .chip { font: 600 11px var(--f-data); padding: 2px 6px; border-radius: 3px; background: var(--b-fv-bg); color: var(--b-fv); white-space: nowrap; display: inline-block; margin: 2px 3px 2px 0; }
 .chip.warn { background: var(--warn-soft); color: var(--warn); }
@@ -638,7 +640,7 @@ td.jogo { font: 600 16px var(--f-display); }
     const hora = String(j.quando || j.dia || "").replace(/^(\S+)\s+\d{2}\/\d{2}\s*·\s*/, "$1 ");
     const linha = `
       <tr class="jogo${idx % 2 ? " par" : ""}" data-id="${esc(j.id)}" tabindex="0" aria-expanded="${aberto}">
-        <td class="jg">${esc(j.n)}${hora ? `<small>${esc(hora)}</small>` : ""}</td>
+        <td class="jg">${esc(j.n)}${hora ? `<small>${esc(hora)}</small>` : ""}${j.resultado ? `<small class="resfinal"><b>Resultado: ${esc(j.resultado)}</b>${j.golsM != null && j.golsV != null ? ` (${esc(j.golsM)}x${esc(j.golsV)})` : ""}</small>` : ""}</td>
         <td><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pc(0)}<span class="time">${esc(j.mandante)}</span></div></td>
         <td class="pickcell">${pc(1)}</td>
         <td><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="time">${esc(j.visitante)}</span>${pc(2)}</div></td>
