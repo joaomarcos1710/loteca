@@ -136,7 +136,7 @@ table.caixa tr.jogo[aria-expanded="true"] td { background: color-mix(in srgb, va
 .pc.marcado.acertou::before { content: "✓ "; font-weight: 700; color: var(--b-fv); }
 .pc.marcado.errou { outline: 3px solid var(--b-zb); }
 .pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: var(--b-zb); }
-.pc.marcado.sobra { outline: 2px dashed var(--muted); }
+/* 'sobra' (cobertura que não saiu) sem contorno: deixa a tela limpa. Só ✓ e ✗ aparecem. */
 .pc .z { margin-left: 4px; }
 .res { font: 700 11px var(--f-data); background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
 .chip { font: 600 11px var(--f-data); padding: 2px 6px; border-radius: 3px; background: var(--b-fv-bg); color: var(--b-fv); white-space: nowrap; display: inline-block; margin: 2px 3px 2px 0; }
