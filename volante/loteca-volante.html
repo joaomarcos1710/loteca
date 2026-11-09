@@ -268,6 +268,12 @@ td.jogo { font: 600 16px var(--f-display); }
   .resbtns button { min-width: 48px; }
   td.jogo { min-width: 120px; }
 }
+.glossario { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; background: var(--sheet); font-size: 14px; }
+.glossario summary { cursor: pointer; font: 600 14px var(--f-body); }
+.glossario dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 10px 0; }
+.glossario dt { font: 600 13px var(--f-data); white-space: nowrap; }
+.glossario dd { margin: 0; }
+@media (max-width: 640px) { .glossario dl { grid-template-columns: 1fr; gap: 2px; } .glossario dd { margin-bottom: 8px; } }
 </style>
 </head>
 <body>
@@ -310,9 +316,19 @@ td.jogo { font: 600 16px var(--f-display); }
         </span>
       </div>
       <div id="volanteSituacao"></div>
-      <div class="legend">
-        <span>Negrito e contorno = favorito do mercado · 🦓 zebra (até 12%) · 👥↓ valor escondido · ⚠️ público inflado · contorno azul = cartão do Claude · clique numa linha para ver a ficha</span>
-      </div>
+      <details class="glossario">
+        <summary>Legenda dos alertas e marcações</summary>
+        <dl>
+          <dt>Negrito e contorno</dt><dd>favorito do mercado (a opção mais provável do jogo).</dd>
+          <dt>🦓 zebra</dt><dd>o mercado dá até 12% para algum resultado do jogo. Zebra só entra no cartão com dois sinais de evidência.</dd>
+          <dt>👥↓ valor escondido</dt><dd>a multidão aposta bem menos que o mercado num resultado com pelo menos 15%. Vale se o mercado for 1,25 vez a multidão ou 8 pontos acima dela. O número ao lado é o resultado (1, X ou 2).</dd>
+          <dt>⚠️ inflado</dt><dd>a multidão aposta mais de 10 pontos acima do mercado no resultado. Muita gente no mesmo lugar: é alerta de público, não de probabilidade.</dd>
+          <dt>par-moeda</dt><dd>os dois resultados mais prováveis estão a menos de 2 pontos um do outro.</dd>
+          <dt>✓ / ✗</dt><dd>depois do resultado: ✓ verde = sua marcação acertou; ✗ vermelho = o resultado saiu fora da sua marcação.</dd>
+          <dt>contorno azul</dt><dd>cartão do Claude (a cor da borda identifica a aposta na tabela).</dd>
+        </dl>
+        <p class="muted">Todos esses alertas são estimativas e sinais de público, não garantia. A regra do projeto: zebra e valor escondido precisam de evidência antes de entrar no cartão, e o registro só serve para medir depois de 30 concursos.</p>
+      </details>
       <div class="filters" role="group" aria-label="Filtrar jogos">
         <button type="button" data-f="todos" aria-pressed="true">Todos</button>
         <button type="button" data-f="moeda" aria-pressed="false">Par-moeda</button>
