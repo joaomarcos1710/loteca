@@ -103,7 +103,7 @@ Atenção: o app mostra mais concentração no favorito que a VovoEnquete em vá
 - Removidas as notas de alerta de data nas fichas dos jogos 8 a 10, já resolvidas.
 - Ainda pendente: odds de mercado (Kalshi sem a Liga das Nações nesta data) e enquete nova do VovoEnquete perto do fechamento (quinta, 13h).
 
-## Visita aos sites cadastrados (11/11/2026)
+## Visita aos sites cadastrados (10/11/2026)
 - **Arena do AZ** (https://arenadoaz.com/2026/11/08/loteca-1282-cotacoes-probabilidades-precos/): cotações bet365, atualização 10/11 07h. Odds 1/X/2: 1 4,50·4,00·1,73 · 2 3,70·4,00·1,90 · 3 1,83·3,40·4,50 · 4 1,27·6,50·9,00 · 5 11,00·7,50·1,22 · 6 1,30·5,50·9,00 · 7 2,30·3,25·3,20 · 8 2,63·3,00·2,88 · 9 4,33·3,60·1,80 · 10 2,15·3,10·3,50 · 11 1,50·4,50·6,00 · 12 10,00·6,50·1,25 · 13 1,17·7,00·15,00 · 14 5,50·3,60·1,65.
 - **Consenso de mercado gravado no volante (p1/px/p2):** média de Bolsa Vovoteca (08/11) e bet365 via Arena do AZ (10/11), margem removida por Shin. Maior dispersão: jogo 5 (3,7 p.p.) e jogo 1 (3,1 p.p.). As duas fontes usam o mesmo mercado europeu; não são independentes. Kalshi sem esta rodada.
 - **Movimento de 08/11 para 10/11:** França subiu (52,7% → 55,9%), Tchéquia subiu de 4,4% para 7,9% (Espanha 83,7% → 80,0%), Islândia e Alemanha subiram ~2,5 p.p.
@@ -112,7 +112,7 @@ Atenção: o app mostra mais concentração no favorito que a VovoEnquete em vá
 - **Grade 1283 (imagem do Vovoteca, a confirmar na Caixa):** 1 Singapura x Brasil (amistoso, terça 7h) · 2 Gibraltar x Malta · 3 Alemanha x Holanda · 4 Grécia x Sérvia · 5 Macedônia x Eslovênia · 6 Suíça x Escócia (segunda 16h45) · 7 Dinamarca x Noruega · 8 País de Gales x Portugal · 9 Bósnia x Romênia · 10 Hungria x Irlanda · 11 Israel x Áustria · 12 Polônia x Suécia · 13 Ucrânia x Geórgia (terça 16h45) · 14 Quênia x África do Sul (terça 13h). Registro: sexta 13/11 18h até segunda 15h.
 - **Sem dado novo:** sites-de-apostas.net (página só com palpites de setembro), LotequeirosBR (erro 503), buscas de notícias de Itália x França e Holanda x Grécia (só material de outubro).
 
-## Imprensa europeia (busca em 11/11/2026, nos idiomas locais)
+## Imprensa europeia (busca em 10/11/2026, nos idiomas locais)
 Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas páginas originais: conferir antes de usar como ajuste.
 - **1 Itália x França (Gazzetta via Napolimagazine, Sky Itália, 10/11):** Itália sem Kean, Di Lorenzo, Raspadori e G. Mancini; França recupera Mbappé e tem três defensores lesionados; empate classifica a França. Zaniolo com fontes divergentes. https://www.napolimagazine.com/in-evidenza/articolo/gazzetta-italia-francia-la-probabile-formazione-del-c-t-mancini-e-la-scelta-su-vergara-10-11-2026
 - **4 Inglaterra x Croácia (FA 06/11; Evening Standard):** Inglaterra sem Guéhi, Konsa e Lewis-Skelly (suspenso); Croácia sem Perisic (suspenso) e com cinco cortes (Sutalo, Pongracic, Kramaric, Ivanovic, Jakic). Inglaterra joga com a Espanha no domingo. https://www.englandfootball.com/articles/2026/Nov/06/england-senior-mens-squad-announcement-for-croatia-spain-games-20261106
@@ -120,3 +120,7 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 - **12 Sérvia x Alemanha (t-online):** Vlahović fora; jogo sem público em Belgrado; Alemanha com Füllkrug de volta. https://www.t-online.de/sport/fussball/international/id_101521058/vor-nations-league-spiel-gegen-deutschland-vlahovic-sagt-serbien-ab.html
 - **Sem resultado útil:** imprensa francesa (só material de outubro) e holandesa (resultados misturam datas e técnicos; não usado).
 - **Sem ajuste de probabilidade:** todas as notícias são anteriores ou da mesma data das odds de 10/11 07h.
+
+## Visita 2026-11-10 18:48 (BRT)
+- Rotina diária. O post de 09/11 já foi lido hoje à tarde (seções acima: cotações Arena do AZ, enquete de terça 13h, grade 1283). **Sem novidades** desde então.
+- Correção de data: as duas seções acima estavam rotuladas como 11/11; a consulta foi em 10/11.
