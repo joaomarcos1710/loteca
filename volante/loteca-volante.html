@@ -138,6 +138,7 @@ table.caixa tr.jogo[aria-expanded="true"] td { background: color-mix(in srgb, va
 .pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: var(--b-zb); }
 /* 'sobra' (cobertura que não saiu) sem contorno: deixa a tela limpa. Só ✓ e ✗ aparecem. */
 .pc .z { margin-left: 4px; }
+.pc small.bols { font: 600 12px var(--f-data); color: var(--muted); }
 .resfinal { display: block; color: var(--ink); font: 600 12px var(--f-data); margin-top: 3px; }
 .resfinal b { background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 5px; }
 .res { font: 700 11px var(--f-data); background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
@@ -561,10 +562,12 @@ td.jogo { font: 600 16px var(--f-display); }
   }
 
   // Uma célula de probabilidade: a escolha (favorito do mercado) vai em vermelho.
-  function celulaPick(valor, cls, marcado, resultado, letra) {
+  function celulaPick(valor, cls, marcado, resultado, letra, fallback) {
     const z = valor != null && valor <= 12 ? '<span class="z" title="zebra: até 12% no mercado">🦓</span>' : "";
     const r = resultado === letra ? `<span class="res">${letra}</span>` : "";
-    return `<span class="pc ${cls}${marcado ? " " + marcado : ""}">${pct(valor)}${z}${r}</span>`;
+    // Sem consenso de mercado ainda: mostra a probabilidade da bolsa Vovoteca como checagem (texto menor).
+    const txt = valor != null ? pct(valor) : fallback != null ? `<small class="bols" title="Bolsa Vovoteca (checagem, uma fonte)">bolsa ${fallback}%</small>` : pct(valor);
+    return `<span class="pc ${cls}${marcado ? " " + marcado : ""}">${txt}${z}${r}</span>`;
   }
 
   // Ficha do jogo ----------------------------------------------------------
@@ -657,7 +660,8 @@ td.jogo { font: 600 16px var(--f-display); }
       if (!String(marca).includes(j.resultado)) return "marcado errou";   // resultado fora da marcação
       return RES[i] === j.resultado ? "marcado acertou" : "marcado sobra"; // acertou / cobertura que não saiu
     };
-    const pc = (i) => celulaPick(p[i], (favIdx === i ? faixa(p[i]) + " fav" : faixa(p[i])), marcadoEm(i), j.resultado, RES[i]);
+    const bp = j.bolsa && j.bolsa.p ? j.bolsa.p : null;
+    const pc = (i) => celulaPick(p[i], (favIdx === i ? faixa(p[i]) + " fav" : faixa(p[i])), marcadoEm(i), j.resultado, RES[i], bp && p[i] == null ? bp[i] : null);
     const alertas = [];
     const ord = completo ? [...p].sort((a, b) => b - a) : null;
     if (ord && ord[1] - ord[2] < 2) alertas.push('<span class="chip warn">par-moeda</span>');
