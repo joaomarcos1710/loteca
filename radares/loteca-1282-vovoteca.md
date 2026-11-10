@@ -48,3 +48,4 @@ Probabilidades 1/X/2 (%) e cotas médias: 1 Itália 23/25/52 (4,29·3,90·1,86) 
 - Jogos 1 a 7: quinta 12/11. Jogos 8 a 14: sexta 13/11.
 - **Jogo 12 confirmado: Sérvia x Alemanha, sexta 13/11** (a ficha já estava assim). A busca genérica que apontou Alemanha x Luxemburgo e Eslováquia não se aplica a este concurso.
 - Os horários por jogo não aparecem nessa página. Os das fichas vieram dos agentes e precisam ser conferidos no app da Caixa.
+- **Horários confirmados pelo João no app da Caixa (10/11/2026):** jogos 2, 7 e 8 às 14h00; demais jogos às 16h45 (de Brasília). Datas conforme a programação acima.
