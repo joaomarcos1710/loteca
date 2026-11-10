@@ -96,3 +96,9 @@ Votação "Quem vai ganhar?" (1 / X / 2, %), com o número de votos. **Opinião 
 - 8 Moldávia x Cazaquistão: 54 / 16 / 30 (5,8 mil)
 
 Atenção: o app mostra mais concentração no favorito que a VovoEnquete em vários jogos (ex.: Itália 13% para o mandante contra 12% na VovoEnquete; Inglaterra 83% contra 81%). São leituras de públicos diferentes e não devem ser somadas.
+
+## Auditoria do 1282 (10/11/2026)
+- Os 14 jogos têm horário, bolsa Vovoteca, votação de público (`sofascore`) e multidão VovoEnquete.
+- Datas: jogos 1 a 7 na quinta 12/11; jogos 8 a 14 na sexta 13/11 (programação da Caixa via ValorFinal). Horários de 14h00 e 16h45 confirmados pelo João no app.
+- Removidas as notas de alerta de data nas fichas dos jogos 8 a 10, já resolvidas.
+- Ainda pendente: odds de mercado (Kalshi sem a Liga das Nações nesta data) e enquete nova do VovoEnquete perto do fechamento (quinta, 13h).
