@@ -72,3 +72,14 @@ Probabilidades 1/X/2 (%) e cotas médias: 1 Itália 23/25/52 (4,29·3,90·1,86) 
 - **Pagamento de prêmios:** relatos de que o resgate pelo app ficava em "concurso em apuração", e de que prêmios pequenos (ex.: R$ 70,22) só saem na agência, com declaração de acréscimo patrimonial. Relato de leitor, não verificado.
 - **Croácia (jogo 4):** leitores falam em zebra, com Croácia com 3 pontos e Inglaterra com 9 no grupo, após o 7x0 na ida. Opinião. Compare com a bolsa (Croácia 9% para vencer) e com a enquete (Croácia 4,8%).
 - **Não é dado do projeto:** comentários sobre bolões, cotas e "ganhadores fantasmas". Ignorados como evidência.
+
+## Prints de app de placar (enviados pelo João em 10/11/2026, sem data visível)
+Votação "Quem vai ganhar?" de outro público (app de placar, não é a VovoEnquete). **Opinião de público, não probabilidade.** Gravada em `sofascore` nos jogos 9 a 14 do 1282.
+- 9 Bulgária x Islândia: 30 / 10 / 60 (5,4 mil votos)
+- 10 Luxemburgo x Estônia: 36 / 12 / 52 (4,3 mil)
+- 11 Holanda x Grécia: 74 / 9 / 17 (19 mil)
+- 12 Sérvia x Alemanha: 12 / 5 / 83 (18 mil)
+- 13 Escócia x Macedônia do Norte: 88 / 6 / 6 (6,7 mil)
+- 14 Eslovênia x Suíça: 12 / 8 / 80 (8,9 mil)
+
+Outros jogos nos prints, que **não são do 1282** (provavelmente da grade seguinte, 1283): Geórgia x Hungria (14/11), Eslováquia x Ilhas Faroé, Liechtenstein x Azerbaijão, Andorra x Gibraltar. Não gravados como jogos do 1282.
