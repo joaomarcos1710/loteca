@@ -83,3 +83,16 @@ Votação "Quem vai ganhar?" de outro público (app de placar, não é a VovoEnq
 - 14 Eslovênia x Suíça: 12 / 8 / 80 (8,9 mil)
 
 Outros jogos nos prints, que **não são do 1282** (provavelmente da grade seguinte, 1283): Geórgia x Hungria (14/11), Eslováquia x Ilhas Faroé, Liechtenstein x Azerbaijão, Andorra x Gibraltar. Não gravados como jogos do 1282.
+
+## Prints do app de placar (10/11/2026, 14h57 a 15h00): votação atualizada dos jogos 1 a 8
+Votação "Quem vai ganhar?" (1 / X / 2, %), com o número de votos. **Opinião de público, não probabilidade.** Gravada em `sofascore` nos jogos 1 a 8. Quando havia uma leitura anterior do mesmo jogo com menos votos, a mais recente substituiu.
+- 1 Itália x França: 13 / 8 / 79 (48 mil)
+- 2 Turquia x Bélgica: 22 / 9 / 69 (39 mil)
+- 3 Albânia x Finlândia: 64 / 10 / 26 (13 mil)
+- 4 Inglaterra x Croácia: 83 / 5 / 12 (36 mil)
+- 5 Tchéquia x Espanha: 3 / 4 / 93 (31 mil)
+- 6 Montenegro x Letônia: 83 / 8 / 9 (9,6 mil)
+- 7 Armênia x Chipre: 45 / 15 / 40 (13 mil)
+- 8 Moldávia x Cazaquistão: 54 / 16 / 30 (5,8 mil)
+
+Atenção: o app mostra mais concentração no favorito que a VovoEnquete em vários jogos (ex.: Itália 13% para o mandante contra 12% na VovoEnquete; Inglaterra 83% contra 81%). São leituras de públicos diferentes e não devem ser somadas.
