@@ -34,3 +34,10 @@ Multidão em 1/X/2 (%): 1 Itália 12,5/23,3/64,2 · 2 Turquia 17,0/23,0/60,0 · 
 - Gravado em `jogos/1282-NN` (campos m1/mx/m2 e enquetes). Não há probabilidade de mercado ainda, então o volante mostra só a multidão.
 - Próximo snapshot da mesma enquete substitui este (votos acumulados).
 - Ponto de atenção: a multidão cravou o favorito em 10 de 14 jogos (acima de 50%), e no 4 (Inglaterra) deu 81%. Multidão concentrada não é evidência de acerto; só entra como sinal de público.
+
+## Bolsa Vovoteca 1282 MS (mercado europeu 08/11/2026, print colado pelo João)
+Probabilidades 1/X/2 (%) e cotas médias: 1 Itália 23/25/52 (4,29·3,90·1,86) · 2 Turquia 26/25/49 · 3 Albânia 51/28/21 · 4 Inglaterra 77/14/9 · 5 R. Tcheca 5/12/83 · 6 Montenegro 71/19/10 · 7 Armênia 41/29/30 · 8 Moldávia 36/31/33 · 9 Bulgária 22/27/51 · 10 Luxemburgo 44/32/24 · 11 Holanda 67/20/13 · 12 Sérvia 10/15/75 · 13 Escócia 80/15/5 · 14 Eslovênia 17/25/58.
+- **Fonte:** Bolsa Vovoteca, o mesmo mercado europeu que usamos. **Checagem, não fonte independente** (CLAUDE.md). Gravada em `jogos/1282-NN.bolsa`, sem substituir p1/px/p2, porque ainda não temos consenso de mercado para o 1282 (Kalshi sem jogos em 12/11).
+- **Zebra pelo critério do Vovoteca (até 12%):** Croácia no jogo 4 (9% no 2, cotas 11,60). É a mesma zebra que o vídeo chamou de "monumental".
+- **Comparação com a enquete (1299 votos):** multidão e mercado concordam nos favoritos em quase todos os jogos. Maiores diferenças: Suíça (enquete 68%, bolsa 58%), Holanda (74% x 67%) e Albânia (23% no 2 pela bolsa x 23% no 2 pela enquete, mas bolsa dá 51% ao mandante).
+- Mesmo mercado da bolsa de 05/11 do 1281: serve de checagem de divergência, não de fonte nova.
