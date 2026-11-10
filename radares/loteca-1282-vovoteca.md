@@ -49,3 +49,10 @@ Probabilidades 1/X/2 (%) e cotas médias: 1 Itália 23/25/52 (4,29·3,90·1,86) 
 - **Jogo 12 confirmado: Sérvia x Alemanha, sexta 13/11** (a ficha já estava assim). A busca genérica que apontou Alemanha x Luxemburgo e Eslováquia não se aplica a este concurso.
 - Os horários por jogo não aparecem nessa página. Os das fichas vieram dos agentes e precisam ser conferidos no app da Caixa.
 - **Horários confirmados pelo João no app da Caixa (10/11/2026):** jogos 2, 7 e 8 às 14h00; demais jogos às 16h45 (de Brasília). Datas conforme a programação acima.
+
+## Análise da Bolsa 1282 (Vovoteca, imagem enviada pelo João em 10/11/2026)
+**Opinião do Vovoteca, não fonte independente.** Registro do que o material diz e de como bate com a bolsa de 08/11.
+- Diz: "odd final 8.392" (muito baixa), "6 cotas abaixo de 1,50" e "5 entre 1,5 e 2,00"; jogo de maior divisão "digno de triplo": Moldávia x Cazaquistão (jogo 8); empates para cercar: Luxemburgo x Estônia e Moldávia x Cazaquistão (jogos 8 e 10); melhores secos: Espanha, Escócia, Inglaterra, Alemanha e Montenegro (jogos 5, 13, 4, 12, 6); empates como surpresa nos jogos 1, 2 e 14; "quase impossíveis" (odds acima de 10 pontos): Croácia, Tchéquia e Macedônia (jogos 4, 5 e 13).
+- **Conferência com a bolsa de 08/11:** "6 cotas abaixo de 1,50" bate em torno de 5 a 6 (cotas 1,18 a 1,50); a contagem "8 na coluna 1 com 6 na coluna 2" não bate com um limite de 50%, que daria 5 e 5. O critério não está explícito no material, então fica como dúvida.
+- **Odd total:** na bolsa de 08/11 o total é 1.633; aqui aparece 8.392. São métricas diferentes ou outra data. Não usar sem confirmar.
+- Mesma leitura de favoritos da bolsa: Espanha, Inglaterra e Alemanha como secos; a Macedônia como zebra.
