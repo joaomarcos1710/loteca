@@ -28,3 +28,9 @@ Fonte: https://www.youtube.com/watch?v=O7_61RxVFvU (resumo colado pelo João em 
 - **14 Eslovênia x Suíça (17:12):** confronto decisivo; Suíça líder invicta com retorno de Embolo, Zakaria e Xhaka; leve favoritismo suíço.
 
 Conferir antes de usar: a afirmação de que a Sérvia é "lanterna" (a ficha de dados dá 4 derrotas e a grade mostra a Sérvia com desfalques) e os números de gols do 7x0 e do 3x0.
+
+## VovoEnquete 1282 MS (n=1299, print de 10/11/2026, colado pelo João)
+Multidão em 1/X/2 (%): 1 Itália 12,5/23,3/64,2 · 2 Turquia 17,0/23,0/60,0 · 3 Albânia 43,0/33,7/23,3 · 4 Inglaterra 81,3/13,9/4,8 · 5 R. Tcheca 7,2/11,6/81,1 · 6 Montenegro 52,9/35,4/11,7 · 7 Armênia 53,4/35,0/11,6 · 8 Moldávia 39,7/39,3/21,1 · 9 Bulgária 53,5/23,6/22,9 · 10 Luxemburgo 41,3/31,8/26,9 · 11 Holanda 73,7/18,2/8,2 · 12 Sérvia 12,8/17,8/69,4 · 13 Escócia 80,1/14,5/5,5 · 14 Eslovênia 12,3/19,5/68,2.
+- Gravado em `jogos/1282-NN` (campos m1/mx/m2 e enquetes). Não há probabilidade de mercado ainda, então o volante mostra só a multidão.
+- Próximo snapshot da mesma enquete substitui este (votos acumulados).
+- Ponto de atenção: a multidão cravou o favorito em 10 de 14 jogos (acima de 50%), e no 4 (Inglaterra) deu 81%. Multidão concentrada não é evidência de acerto; só entra como sinal de público.
