@@ -41,3 +41,10 @@ Probabilidades 1/X/2 (%) e cotas médias: 1 Itália 23/25/52 (4,29·3,90·1,86) 
 - **Zebra pelo critério do Vovoteca (até 12%):** Croácia no jogo 4 (9% no 2, cotas 11,60). É a mesma zebra que o vídeo chamou de "monumental".
 - **Comparação com a enquete (1299 votos):** multidão e mercado concordam nos favoritos em quase todos os jogos. Maiores diferenças: Suíça (enquete 68%, bolsa 58%), Holanda (74% x 67%) e Albânia (bolsa dá 51% ao mandante e 21% ao visitante; enquete dá 43% e 23%).
 - Mesmo mercado da bolsa de 05/11 do 1281: serve de checagem de divergência, não de fonte nova.
+
+## Programação 1282 conferida (10/11/2026)
+- Fonte: valorfinal.com.br/loterias/loteca/programacao, que copia a programação publicada pela Caixa. **O site oficial da Caixa não abriu nesta sessão** (página sem a grade, e a página de programação retornou 404).
+- Prazo: apostas até **quinta 12/11, às 13h**.
+- Jogos 1 a 7: quinta 12/11. Jogos 8 a 14: sexta 13/11.
+- **Jogo 12 confirmado: Sérvia x Alemanha, sexta 13/11** (a ficha já estava assim). A busca genérica que apontou Alemanha x Luxemburgo e Eslováquia não se aplica a este concurso.
+- Os horários por jogo não aparecem nessa página. Os das fichas vieram dos agentes e precisam ser conferidos no app da Caixa.
