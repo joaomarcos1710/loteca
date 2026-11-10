@@ -102,3 +102,12 @@ Atenção: o app mostra mais concentração no favorito que a VovoEnquete em vá
 - Datas: jogos 1 a 7 na quinta 12/11; jogos 8 a 14 na sexta 13/11 (programação da Caixa via ValorFinal). Horários de 14h00 e 16h45 confirmados pelo João no app.
 - Removidas as notas de alerta de data nas fichas dos jogos 8 a 10, já resolvidas.
 - Ainda pendente: odds de mercado (Kalshi sem a Liga das Nações nesta data) e enquete nova do VovoEnquete perto do fechamento (quinta, 13h).
+
+## Visita aos sites cadastrados (11/11/2026)
+- **Arena do AZ** (https://arenadoaz.com/2026/11/08/loteca-1282-cotacoes-probabilidades-precos/): cotações bet365, atualização 10/11 07h. Odds 1/X/2: 1 4,50·4,00·1,73 · 2 3,70·4,00·1,90 · 3 1,83·3,40·4,50 · 4 1,27·6,50·9,00 · 5 11,00·7,50·1,22 · 6 1,30·5,50·9,00 · 7 2,30·3,25·3,20 · 8 2,63·3,00·2,88 · 9 4,33·3,60·1,80 · 10 2,15·3,10·3,50 · 11 1,50·4,50·6,00 · 12 10,00·6,50·1,25 · 13 1,17·7,00·15,00 · 14 5,50·3,60·1,65.
+- **Consenso de mercado gravado no volante (p1/px/p2):** média de Bolsa Vovoteca (08/11) e bet365 via Arena do AZ (10/11), margem removida por Shin. Maior dispersão: jogo 5 (3,7 p.p.) e jogo 1 (3,1 p.p.). As duas fontes usam o mesmo mercado europeu; não são independentes. Kalshi sem esta rodada.
+- **Movimento de 08/11 para 10/11:** França subiu (52,7% → 55,9%), Tchéquia subiu de 4,4% para 7,9% (Espanha 83,7% → 80,0%), Islândia e Alemanha subiram ~2,5 p.p.
+- **VovoEnquete, parcial de terça 13h (mais de 1.500 votos):** percentuais arredondados iguais aos de 1.299 votos (diferença máxima de 1 ponto). Sem mudança no volante.
+- **Vovoteca:** sem notícia de desfalque no post. Prazo 1282: quinta 13h. Calendário da imagem "Loteca em dobro": rateio do 1282 em 13/11, 1283 em 17/11, especiais 1284 e 1285 em 23/11 e 30/11.
+- **Grade 1283 (imagem do Vovoteca, a confirmar na Caixa):** 1 Singapura x Brasil (amistoso, terça 7h) · 2 Gibraltar x Malta · 3 Alemanha x Holanda · 4 Grécia x Sérvia · 5 Macedônia x Eslovênia · 6 Suíça x Escócia (segunda 16h45) · 7 Dinamarca x Noruega · 8 País de Gales x Portugal · 9 Bósnia x Romênia · 10 Hungria x Irlanda · 11 Israel x Áustria · 12 Polônia x Suécia · 13 Ucrânia x Geórgia (terça 16h45) · 14 Quênia x África do Sul (terça 13h). Registro: sexta 13/11 18h até segunda 15h.
+- **Sem dado novo:** sites-de-apostas.net (página só com palpites de setembro), LotequeirosBR (erro 503), buscas de notícias de Itália x França e Holanda x Grécia (só material de outubro).
