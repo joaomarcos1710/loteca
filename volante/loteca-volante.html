@@ -605,6 +605,7 @@ td.jogo { font: 600 16px var(--f-display); }
     if (j.m1 == null) return "";
     let h = `<p>Média ponderada pelos votos: <b>${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}</b></p>`;
     if (j.enquetes && j.enquetes.length) h += "<ul>" + j.enquetes.map((e) => `<li>${esc(e.nome)} (n=${esc(e.n)}): ${e.p.map(pct).join(" · ")}</li>`).join("") + "</ul>";
+    if (j.bolsa && j.bolsa.p) h += `<p class="muted">Checagem: ${esc(j.bolsa.fonte || "Bolsa Vovoteca")} (mesmo mercado europeu, não é fonte independente): ${j.bolsa.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.bolsa.cotas ? ` · cotas ${j.bolsa.cotas.map((x) => esc(String(x).replace(".", ","))).join(" · ")}` : ""}</p>`;
     if (j.sofascore && j.sofascore.p) h += `<p class="muted">Sofascore, torcida global (fora da média): ${j.sofascore.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.sofascore.votos ? ` · ${esc(j.sofascore.votos)} votos` : ""}</p>`;
     return h;
   }
