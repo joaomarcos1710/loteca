@@ -152,3 +152,7 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 - **Consenso de 3 fontes** com o Polymarket novo: jogo 1 passou a 22,5 / 24,9 / 52,6. França (52,6%) e Islândia (52,2%) praticamente empatadas como favorito mais fraco depois dos jogos 2, 7, 8 e 10. Fronteira: 5T segue 2T 7T 8T 9T 10T com 2,99%; trocar 9 por 1 dá 2,97%. Só com o Polymarket (fonte mais fresca), a França está em 49,5% e o triplo no jogo 1 passa a valer mais que no 9.
 - Sem AJ: a notícia já está no preço da fonte mais recente; ajustar também seria contar duas vezes.
 - Vovoteca: sem post novo. Arena do AZ: sem odds novas.
+
+## Visita 2026-11-11 18:48 (BRT)
+- Rotina diária. Sem post novo no Vovoteca desde 09/11. **Sem novidades.**
+- Polymarket conferido às 17h15: variação máxima de 2 p.p. desde 14h45 (Armênia 40,5 → 38,5). França 50,5%. Volante não alterado.
