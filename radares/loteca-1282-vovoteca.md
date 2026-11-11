@@ -129,3 +129,12 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 - **Arena do AZ, "Palpites AAZ" (10/11 20h)** — https://arenadoaz.com/2026/11/10/loteca-1282-palpites-historicos/ — **opinião, baseada nas estatísticas da bet365 (não é fonte independente).** 8 duplos (R$ 512): 1 X2 · 2 X2 · 7 1X · 8 1X · 9 X2 · 10 X2 · 11 1-2 · 14 X2. Secos: 3→1, 4→1, 5→2, 6→1, 12→2, 13→1. Pela fronteira, 8D é estrutura dominada (5T custa R$ 486 e tem P(14) maior).
 - A imagem confirma: jogos 12 e 13/11, rateio oficial 13/11, captação até 12/11 13h, estimativa R$ 500.000, acumulado final 5 de R$ 140.071,01 e especial de R$ 1.379.433,29 (batem com o print da Caixa).
 - Cotações da Arena do AZ: imagem idêntica à de 10/11 07h (sem atualização). Vovoteca: sem post novo. Enquete de terça 13h reenviada pelo João: já registrada.
+
+## Comentários novos do post 1282 (até 10/11 22h, colados pelo João)
+**Opinião do Vovô e de leitores; não é fonte independente. Sem nomes.**
+- **Termômetro da multidão (3 leitores com palpites por jogo):** o triplo aparece nos jogos 1, 7 e 8; duplos em 2, 3, 9, 10 e 14. Um leitor foi seco no mandante em 7, 8, 9 e 10 (contra o mercado no 9). Coincide com a nossa leitura: os jogos abertos são 7, 8 e 10, depois 1, 2, 3 e 9.
+- **Zebras citadas por leitores:** Croácia (jogo 4) e Grécia (jogo 11), com o argumento de que apostador individual ganha sozinho quando elas saem. Mercado: Croácia 9%, Grécia 14,5%. Sem evidência nova; não muda nada.
+- **Espanha (jogo 5):** leitor afirma que a Espanha poupa por causa de Espanha x Inglaterra. Confere com a imprensa (RFEF: Yamal e Oyarzabal fora). Já no preço.
+- **Vovô:** diz que montou bolão de 9 duplos com 80% de peso na bolsa europeia, porque em jogos internacionais ela "pontua mais que a enquete". Opinião; é a mesma hipótese que o projeto mede (mercado × multidão).
+- **Vovô (10/11 20h15):** a Caixa já teria previsão de premiação para os especiais 1284 e 1285. Valor não informado no comentário.
+- Demais comentários: debate sobre distribuição de prêmios, saque no app e moderação. Sem dado para o projeto.
