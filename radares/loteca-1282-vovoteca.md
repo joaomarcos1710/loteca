@@ -144,3 +144,11 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 - **Nova fonte: Polymarket** (mercado de previsão, regra de 90 min + acréscimos, API pública `gamma-api.polymarket.com`, série uefa-nations-league). Tem os 14 jogos. Ponto médio de compra/venda (1/X/2): 1 20,5/23,5/55,5 · 2 24,5/22,5/52,5 · 3 49,5/28,5/21,5 · 4 78,5/13,5/7,5 · 5 6,5/11,5/81,5 · 6 75,5/16,5/8,5 · 7 39,5/28,5/31,5 · 8 35,5/31,5/32,5 · 9 20,5/26,5/53,5 · 10 43,5/30,5/25,5 · 11 63,5/20,5/15,5 · 12 9,5/13,5/77,5 · 13 82,5/12,5/5,5 · 14 16,5/25,5/58,5.
 - Liquidez: alta nos jogos 1, 4 e 5 (US$ 30–85 mil), baixa nos jogos da Liga C (jogo 8: ~US$ 250). Nos jogos pouco negociados o preço tende a copiar as casas.
 - **Consenso passou a 3 fontes** (Polymarket, bet365, Bolsa Vovoteca). Mudança máxima de ~1 p.p. por resultado. Fronteira: 5T continua 2T 7T 8T 9T 10T, P(14) 3,09% (antes 3,05%). Média de 10 casas citada pela Sports Mole para o jogo 1 (4,25 / 3,80 / 1,77) bate com o consenso.
+
+## Atualização 11/11/2026 14h45 (BRT)
+- **Notícia posterior às odds da bet365:** Mbappé não treinou na quarta e segue "em tratamento", dúvida para Itália x França (Al Jazeera, 11/11). França também sem Saliba, Dembélé, Koné, Kalulu, Akliouche e Lepaul. https://www.aljazeera.com/sports/2026/11/11/italy-vs-france-uefa-nations-league-preview-team-news
+- **Polymarket reagiu no jogo 1:** França 55,5% → 49,5%; Itália 20,5% → 24,5%; empate 23,5% → 26,5% (US$ 90 mil negociados na França). Demais jogos mudaram no máximo 1 p.p.
+- **Holanda (jogo 11):** Van Dijk e Brobbey teriam deixado a convocação (Khel Now, não confirmado na KNVB). Polymarket sem mudança.
+- **Consenso de 3 fontes** com o Polymarket novo: jogo 1 passou a 22,5 / 24,9 / 52,6. França (52,6%) e Islândia (52,2%) praticamente empatadas como favorito mais fraco depois dos jogos 2, 7, 8 e 10. Fronteira: 5T segue 2T 7T 8T 9T 10T com 2,99%; trocar 9 por 1 dá 2,97%. Só com o Polymarket (fonte mais fresca), a França está em 49,5% e o triplo no jogo 1 passa a valer mais que no 9.
+- Sem AJ: a notícia já está no preço da fonte mais recente; ajustar também seria contar duas vezes.
+- Vovoteca: sem post novo. Arena do AZ: sem odds novas.

@@ -4,7 +4,7 @@ Prazo: quinta 12/11, 13h (programação da Caixa via ValorFinal; Vovoteca).
 
 Fontes de mercado (as duas usam o mercado europeu; não são independentes):
   Bolsa Vovoteca (cotas médias, 08/11) e bet365 via Arena do AZ (10/11 07h).
-  Polymarket (mercado de previsão, 10/11 22h30) entra como terceira fonte.
+  Polymarket (mercado de previsão; snapshot 11/11 14h45) entra como terceira fonte.
   Kalshi não cobre esta rodada. Base = consenso (Shin) + AJ.
 Premissa: jogos independentes.
 """
@@ -45,13 +45,15 @@ ODDS = [
 
 FONTES = [
     # Polymarket: mercado de previsão, regra de 90 min + acréscimos (igual à Loteca). API pública
-    # gamma-api.polymarket.com (série uefa-nations-league), ponto médio de compra/venda, 10/11 ~22h30 BRT.
+    # gamma-api.polymarket.com (série uefa-nations-league), ponto médio de compra/venda, 11/11 14h45 BRT.
     # Liquidez baixa nos jogos menores (jogo 8: ~US$ 250 negociados); alta em 1, 4 e 5 (US$ 30-85 mil).
-    {"nome": "Polymarket", "hora": "10/11 22h30 BRT", "tipo": "prob", "dados": {
-        1: (20.5, 23.5, 55.5), 2: (24.5, 22.5, 52.5), 3: (49.5, 28.5, 21.5), 4: (78.5, 13.5, 7.5),
-        5: (6.5, 11.5, 81.5), 6: (75.5, 16.5, 8.5), 7: (39.5, 28.5, 31.5), 8: (35.5, 31.5, 32.5),
-        9: (20.5, 26.5, 53.5), 10: (43.5, 30.5, 25.5), 11: (63.5, 20.5, 15.5), 12: (9.5, 13.5, 77.5),
-        13: (82.5, 12.5, 5.5), 14: (16.5, 25.5, 58.5)}},
+    {"nome": "Polymarket", "hora": "11/11 14h45 BRT", "tipo": "prob", "dados": {
+        1: (24.5, 26.5, 49.5), 2: (23.5, 22.5, 53.5), 3: (50.5, 29.5, 20.5), 4: (79.5, 13.5, 7.5),
+        5: (6.5, 11.5, 81.5), 6: (75.5, 16.5, 7.5), 7: (40.5, 28.5, 31.5), 8: (35.5, 31.5, 32.5),
+        9: (20.5, 26.5, 52.5), 10: (44.5, 30.5, 25.5), 11: (63.5, 20.5, 15.5), 12: (8.5, 13.5, 77.5),
+        13: (82.5, 12.5, 5.5), 14: (16.5, 25.5, 57.5)}},
+    # Snapshot anterior (10/11 22h30): jogo 1 era 20,5/23,5/55,5. A França caiu 6 p.p. depois da
+    # notícia de 11/11 (Mbappé não treinou, "em tratamento", Al Jazeera). Ver radar.
     {"nome": "bet365 (via Arena do AZ)", "hora": "10/11 07h", "tipo": "odds",
      "dados": {i: tuple(ODDS[i - 1]) for i in range(1, 15)}},
     {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "08/11", "tipo": "odds", "dados": {
