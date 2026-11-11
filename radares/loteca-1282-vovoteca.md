@@ -138,3 +138,9 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 - **Vovô:** diz que montou bolão de 9 duplos com 80% de peso na bolsa europeia, porque em jogos internacionais ela "pontua mais que a enquete". Opinião; é a mesma hipótese que o projeto mede (mercado × multidão).
 - **Vovô (10/11 20h15):** a Caixa já teria previsão de premiação para os especiais 1284 e 1285. Valor não informado no comentário.
 - Demais comentários: debate sobre distribuição de prêmios, saque no app e moderação. Sem dado para o projeto.
+
+## Mercado europeu conferido direto (10/11/2026 22h30 BRT)
+- SportyTrader e Oddspedia bloquearam o acesso (403); não contornado. Kalshi continua sem a rodada.
+- **Nova fonte: Polymarket** (mercado de previsão, regra de 90 min + acréscimos, API pública `gamma-api.polymarket.com`, série uefa-nations-league). Tem os 14 jogos. Ponto médio de compra/venda (1/X/2): 1 20,5/23,5/55,5 · 2 24,5/22,5/52,5 · 3 49,5/28,5/21,5 · 4 78,5/13,5/7,5 · 5 6,5/11,5/81,5 · 6 75,5/16,5/8,5 · 7 39,5/28,5/31,5 · 8 35,5/31,5/32,5 · 9 20,5/26,5/53,5 · 10 43,5/30,5/25,5 · 11 63,5/20,5/15,5 · 12 9,5/13,5/77,5 · 13 82,5/12,5/5,5 · 14 16,5/25,5/58,5.
+- Liquidez: alta nos jogos 1, 4 e 5 (US$ 30–85 mil), baixa nos jogos da Liga C (jogo 8: ~US$ 250). Nos jogos pouco negociados o preço tende a copiar as casas.
+- **Consenso passou a 3 fontes** (Polymarket, bet365, Bolsa Vovoteca). Mudança máxima de ~1 p.p. por resultado. Fronteira: 5T continua 2T 7T 8T 9T 10T, P(14) 3,09% (antes 3,05%). Média de 10 casas citada pela Sports Mole para o jogo 1 (4,25 / 3,80 / 1,77) bate com o consenso.
