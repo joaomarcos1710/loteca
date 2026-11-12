@@ -156,3 +156,7 @@ Gravado em `noticias` dos jogos 1, 4, 5 e 12. Lido por resumo de busca, não nas
 ## Visita 2026-11-11 18:48 (BRT)
 - Rotina diária. Sem post novo no Vovoteca desde 09/11. **Sem novidades.**
 - Polymarket conferido às 17h15: variação máxima de 2 p.p. desde 14h45 (Armênia 40,5 → 38,5). França 50,5%. Volante não alterado.
+
+## Visita 2026-11-12 18:48 (BRT)
+- Rotina diária. Prazo do 1282 encerrado (hoje 13h); jogos 1 a 7 em andamento hoje, 8 a 14 amanhã. Sem post novo no Vovoteca desde 09/11. **Sem novidades.**
+- A partir de agora a rotina passa a acompanhar o 1283 (grade gravada no volante em 12/11).
