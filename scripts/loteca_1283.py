@@ -1,0 +1,136 @@
+"""
+Loteca 1283 — segunda 16/11 (jogos 2-6) e terça 17/11/2026 (jogos 1, 7-14).
+Liga das Nações (rodada 6), amistoso Singapura x Brasil e eliminatória da Copa Africana.
+Prazo: segunda 16/11, 15h (programação oficial da Caixa, conferida em 13/11).
+
+Fontes de mercado: Polymarket (snapshot 13/11 20h50 BRT). Por enquanto é a ÚNICA fonte;
+bet365 (Arena do AZ) e Bolsa Vovoteca entram quando saírem. Kalshi não cobre a rodada.
+Base = consenso (Shin) + AJ. Premissa: jogos independentes.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import loteca_model as m  # noqa: E402
+import banco  # noqa: E402
+
+N = 1283
+
+JOGOS = [
+    "Singapura x Brasil",
+    "Gibraltar x Malta",
+    "Alemanha x Holanda",
+    "Grécia x Sérvia",
+    "Macedônia do Norte x Eslovênia",
+    "Suíça x Escócia",
+    "Dinamarca x Noruega",
+    "País de Gales x Portugal",
+    "Bósnia x Romênia",
+    "Hungria x Irlanda do Norte",
+    "Israel x Áustria",
+    "Polônia x Suécia",
+    "Ucrânia x Geórgia",
+    "Quênia x África do Sul",
+]
+
+# Polymarket, ponto médio (outcomePrices) dos mercados "vence"/"empata", 13/11/2026 ~20h50 BRT.
+# API pública gamma-api.polymarket.com. Regra: 90 min + acréscimos.
+# Liquidez (US$ negociados no mercado mais ativo): alta em 1, 3, 5, 6, 8 (US$ 0,8-5 mil);
+# QUASE NULA em 2, 9, 10, 12, 13, 14 (spread de 10-40 p.p.: preço pouco confiável).
+POLY = {
+    1: (1.5, 3.0, 95.6), 2: (11.0, 29.5, 56.5), 3: (51.5, 22.5, 26.5), 4: (67.5, 20.5, 13.5),
+    5: (14.5, 26.0, 60.0), 6: (55.5, 26.5, 18.5), 7: (38.0, 24.5, 38.0), 8: (10.5, 18.5, 71.5),
+    9: (58.5, 26.0, 14.5), 10: (51.0, 34.5, 18.0), 11: (15.5, 25.5, 62.0), 12: (40.0, 34.0, 43.5),
+    13: (44.5, 32.0, 27.5), 14: (22.5, 25.0, 54.0),
+}
+
+# Sem casa de apostas ainda: ODDS = odds justas do Polymarket normalizado (só para o relatório).
+ODDS = [[round(sum(POLY[i]) / x, 2) for x in POLY[i]] for i in range(1, 15)]
+
+FONTES = [
+    {"nome": "Polymarket", "hora": "13/11 20h50 BRT", "tipo": "prob", "dados": POLY},
+]
+
+
+def cenarios():
+    """Cenários com base no CONSENSO das fontes."""
+    return m.cenarios_consenso(FONTES, AJ)
+
+
+# Ajustes por notícia: nenhum ainda (coleta de notícias pendente).
+AJ = {}
+MOTIVOS_AJ = {}
+PAR = {}
+
+TAGS = {i: "" for i in range(1, 15)}
+TAGS[1] = "amistoso;rotacao"
+
+# Multidão: VovoEnquete 1283 ainda não coletada.
+ENQUETES = []
+
+SOFASCORE = {"hora": "", "dados": {}}
+
+
+def _multidao():
+    # Trava: cada enquete precisa ter os 14 jogos e cada linha somar ~100%.
+    for e in ENQUETES:
+        faltam = sorted(set(range(1, 15)) - set(e["dados"]))
+        assert not faltam, f"enquete {e['nome']} sem os jogos {faltam}"
+        for j, v in e["dados"].items():
+            assert abs(sum(v) - 100) < 0.6, f"enquete {e['nome']}, jogo {j}: soma {sum(v):.2f}"
+    out = {}
+    if not ENQUETES:
+        return {j: ("", "", "") for j in range(1, 15)}
+    for j in range(1, 15):
+        tot = [0.0, 0.0, 0.0]; n = 0
+        for e in ENQUETES:
+            v = e["dados"].get(j)
+            if not v:
+                continue
+            s = sum(v)
+            for k in range(3):
+                tot[k] += e["n"] * 100 * v[k] / s
+            n += e["n"]
+        out[j] = tuple(round(x / n, 1) for x in tot)
+    return out
+
+
+MULTIDAO = _multidao()
+MULTIDAO_FONTE = " + ".join(f"{e['nome']} (n={e['n']}, {e['hora']})" for e in ENQUETES) + "; média ponderada pelos votos"
+
+COMP = {i: "Liga das Nações" for i in range(1, 15)}
+COMP[1] = "Amistoso"
+COMP[14] = "Eliminatórias da Copa Africana"
+
+
+def checar_fontes():
+    """Cada fonte contra a média das OUTRAS, nos 14 jogos (alerta se ≥ 3 p.p.).
+    Substitui a antiga checagem com o Kalshi, que era circular (o Kalshi já entra na média)."""
+    al = m.comparar_fontes(FONTES)
+    print("\nCada fonte x média das outras (alerta se ≥ 3 p.p.):")
+    if not al:
+        print("  nenhuma fonte se afasta 3 p.p. ou mais das demais em nenhum jogo")
+    for j, nm, d in al:
+        print(f"  jogo {j:>2} · {nm}: " + " ".join(f"{m.RES[i]} {100 * d[i]:+5.1f}" for i in range(3)))
+    return al
+
+
+if __name__ == "__main__":
+    cens, saidas = m.relatorio(JOGOS, ODDS, AJ, MOTIVOS_AJ, PAR, cens=cenarios())
+    print("\nFontes por jogo (Shin), média e dispersão (máx − mín):")
+    for j, (med, disp, ps) in enumerate(m.consenso(FONTES), 1):
+        alerta = "  <-- fontes discordam ≥ 3 p.p." if max(disp) >= 0.03 else ""
+        print(f"  {j:>2} média {' / '.join(f'{100 * x:4.1f}' for x in med)} | dispersão {' / '.join(f'{100 * x:3.1f}' for x in disp)} | n={len(ps)}{alerta}")
+    checar_fontes()
+    if "--registrar" in sys.argv:
+        base = cens["base (Shin+AJ)"]
+        # No banco, odd* = odds JUSTAS do consenso (1/p), coerentes com mkt*/mod* (média das fontes).
+        odds_justas = [[round(1 / x, 3) for x in p] for p in base]
+        info = {i: {"data": "2026-11-16" if i in (2, 3, 4, 5, 6) else "2026-11-17", "competicao": COMP[i], "tags": TAGS[i],
+                    "fonte_odds": "consenso: " + " + ".join(f["nome"] for f in FONTES if i in f["dados"]) + " (odds justas = 1/p)",
+                    "hora_odds": "2026-11-13 20h50 BRT (Polymarket)",
+                    "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
+                for i in range(1, 15)}
+        banco.registrar_previsoes(N, JOGOS, odds_justas, cens, AJ, MOTIVOS_AJ, info)
+        print(f"\nPrevisões do {N} gravadas em dados/jogos.csv")
