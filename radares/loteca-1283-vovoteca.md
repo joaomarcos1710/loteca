@@ -36,3 +36,17 @@ Ponto médio dos mercados, API pública. Ainda é a única fonte de mercado (bet
 | 14 Quênia x África do Sul | 22,5 / 25,0 / 54,0 | quase nula |
 
 Nos jogos de liquidez quase nula, o spread entre compra e venda chega a 10–40 p.p. O ponto médio ali é palpite de quem cotou, não preço de mercado. Precisa de casa de apostas para confirmar.
+
+## Notícias e contexto (coleta de 13/11/2026, noite)
+Fontes: UEFA.com (cenários do grupo A2, atualizado 13/11 22h30 CET), NBC Sports (tabelas após a rodada 4), UEFA (calendário por seleção), Sofascore Notícias, SuperSport. "Cálculo próprio" = pontos somados por mim a partir dos resultados publicados.
+
+- **1 Singapura x Brasil:** amistoso. O Brasil joga contra o Japão em 14/11, também em Singapura. São 26 convocados, 5 deles estreantes. Rotação no 2º jogo é provável (inferência).
+- **3 Alemanha x Holanda / 4 Grécia x Sérvia (grupo A2):** Holanda 11, Grécia 8, Alemanha 8, Sérvia 0 (fato, UEFA). A Sérvia já está confirmada em 4º e não tem nada em jogo. Holanda, Alemanha e Grécia têm.
+- **5 Macedônia x Eslovênia / 6 Suíça x Escócia (grupo B1, cálculo próprio):** Suíça 13 (já campeã), Eslovênia 8, Escócia 7, Macedônia 0 (já rebaixada). **A Suíça não tem nada em jogo**, e a Escócia precisa vencer. Possível sinal contra o favorito do jogo 6, mas só vale como evidência com escalação confirmada ou movimento de odds.
+- **7 Dinamarca x Noruega / 8 Gales x Portugal (grupo A4):** depende da rodada de sábado, 14/11. Portugal já está nas quartas.
+- **9 Bósnia x Romênia / 12 Polônia x Suécia (grupo B4):** Suécia 10, Bósnia 8, Polônia 4, Romênia 0 após 4 rodadas. A rodada 5 é em 14/11.
+- **10 Hungria x Irlanda do Norte / 13 Ucrânia x Geórgia (grupo B2, cálculo próprio):** Irlanda do Norte 8, Hungria 7, Ucrânia 4, Geórgia 2 após 4 rodadas.
+- **11 Israel x Áustria (grupo B3, cálculo próprio):** Áustria 8, Irlanda 5, Kosovo 5, Israel 2.
+- **14 Quênia x África do Sul:** a ida, em 13/11 em Joanesburgo, terminou **2x2**, com gol do Quênia no fim (SuperSport). A volta é em Nairóbi.
+
+**Pendente:** a rodada 5 de sábado, 14/11, muda o contexto de 8 dos 14 jogos. Também faltam desfalques confirmados (convocações e cortes) e prováveis escalações (UEFA.com publica na véspera). Nenhum ajuste nas probabilidades por enquanto: AJ = {}.
