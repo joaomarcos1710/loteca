@@ -71,3 +71,30 @@ Post: https://vovoteca.com/2026/11/14/loteca-1283prognosticos-matriz-boloes-ofic
 - **Jogos 2, 9, 11 e 14:** as divergências ficam todas nos mercados de liquidez quase nula do Polymarket. A Bolsa é mais confiável aí.
 
 **Volante:** consenso Polymarket + Bolsa gravado em p1/px/p2, mais o campo `bolsa` com as cotas. Nenhum ajuste por notícia.
+
+## Rodada 5 de sábado (14/11) e Polymarket 19h35 BRT
+Resultados (fato, mercados encerrados do Polymarket com o placar final de 90 min):
+Noruega 3x1 Gales · **Portugal 1x4 Dinamarca** · Geórgia 0x2 Hungria · Irlanda do Norte 1x0 Ucrânia · Kosovo 0x0 Israel · Áustria 1x0 Irlanda · Romênia 2x1 Polônia · Suécia 3x2 Bósnia.
+
+Tabelas (cálculo próprio; desempates não conferidos):
+- **A4:** Portugal 12, Dinamarca 9, Noruega 6, Gales 3.
+- **B2:** Irlanda do Norte 11, Hungria 10, Ucrânia 4, Geórgia 2.
+- **B3:** Áustria 11 (já campeã), Kosovo 6, Irlanda 5, Israel 3.
+- **B4:** Suécia 13 (já campeã), Bósnia 8 (já garantida em 2º), Polônia 4, Romênia 3.
+
+**Favoritos sem nada em jogo na rodada 6 (fato derivado das tabelas):** Suíça (jogo 6), Bósnia (jogo 9), Áustria (jogo 11) e Suécia (jogo 12). Os adversários dos quatro lutam contra o rebaixamento ou por vaga.
+
+Movimento do Polymarket (13/11 20h50 → 14/11 19h35), só nos mercados com volume:
+- **Jogo 8:** Portugal 71,5 → 66,5 (US$ 9,5 mil negociados) depois do 1x4.
+- **Jogo 9:** Bósnia 58,5 → 51,0 e Romênia 14,5 → 22,0 (US$ 396).
+- **Jogo 6:** Suíça 55,5 → 56,5 (US$ 4,4 mil). Estável, mas ainda **8 p.p. abaixo da Bolsa** (65%).
+- Jogo 2: Malta 56,5 → 66,0 (US$ 323).
+- Jogos 12, 13 e 14 continuam sem negócios (US$ 3 a 11): preço sem valor informativo.
+
+**Checagem de zebra (regra: 2 de 4 sinais):**
+- **Jogo 9 (Romênia ou empate):** contexto estrutural medido (a Bósnia não tem nada em jogo, a Romênia precisa vencer) + movimento de odds (−7,5 p.p. na Bósnia). **São 2 sinais.** Mas o volume é baixo (US$ 396) e não existe confirmação de escalação. É candidato a cobertura (duplo 1X ou triplo), não a "ir na zebra".
+- **Jogo 6 (Suíça):** contexto + divergência entre as fontes (Polymarket 8 p.p. abaixo da Bolsa). A divergência não é movimento, e a Bolsa pode ser mais velha. **1,5 sinal:** favorito vulnerável, falta a escalação.
+- **Jogo 11 (Áustria) e jogo 12 (Suécia):** só o contexto (1 sinal). Os mercados do Polymarket aqui não têm negócio para medir movimento.
+- **Jogo 8 (Portugal):** caiu 5 p.p. com volume alto, mas Portugal **tem** algo em jogo (o 1º lugar). O mercado já reagiu, e ajustar de novo seria contar duas vezes.
+
+Nenhum ajuste manual (AJ = {}). Os favoritos sem nada em jogo entram como `sem-nada-em-jogo` nas tags. O mercado já embute parte disso; o resto se decide com a escalação de domingo.
