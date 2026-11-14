@@ -3,8 +3,8 @@ Loteca 1283 — segunda 16/11 (jogos 2-6) e terça 17/11/2026 (jogos 1, 7-14).
 Liga das Nações (rodada 6), amistoso Singapura x Brasil e eliminatória da Copa Africana.
 Prazo: segunda 16/11, 15h (programação oficial da Caixa, conferida em 13/11).
 
-Fontes de mercado: Polymarket (snapshot 13/11 20h50 BRT). Por enquanto é a ÚNICA fonte;
-bet365 (Arena do AZ) e Bolsa Vovoteca entram quando saírem. Kalshi não cobre a rodada.
+Fontes de mercado: Polymarket (13/11 20h50 BRT) e Bolsa Vovoteca (13/11).
+bet365 (Arena do AZ) entra quando sair. Kalshi não cobre a rodada.
 Base = consenso (Shin) + AJ. Premissa: jogos independentes.
 """
 
@@ -50,6 +50,13 @@ ODDS = [[round(sum(POLY[i]) / x, 2) for x in POLY[i]] for i in range(1, 15)]
 
 FONTES = [
     {"nome": "Polymarket", "hora": "13/11 20h50 BRT", "tipo": "prob", "dados": POLY},
+    # Bolsa Vovoteca (cotas médias do mercado europeu, 13/11), imagem 1283-bolsa-2.png lida em 14/11.
+    # Mesmo mercado europeu: checagem, não fonte independente das casas.
+    {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "13/11", "tipo": "odds", "dados": {
+        1: (20.00, 11.00, 1.13), 2: (5.90, 4.00, 1.80), 3: (1.80, 4.00, 3.80), 4: (1.40, 4.50, 6.50),
+        5: (5.33, 3.40, 1.64), 6: (1.49, 4.30, 6.20), 7: (2.40, 3.80, 2.42), 8: (7.50, 5.00, 1.32),
+        9: (1.71, 3.50, 4.50), 10: (1.84, 3.25, 4.60), 11: (4.75, 4.20, 1.55), 12: (2.28, 3.40, 2.80),
+        13: (2.10, 3.33, 3.20), 14: (5.30, 3.50, 1.71)}},
 ]
 
 

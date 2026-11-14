@@ -50,3 +50,24 @@ Fontes: UEFA.com (cenários do grupo A2, atualizado 13/11 22h30 CET), NBC Sports
 - **14 Quênia x África do Sul:** a ida, em 13/11 em Joanesburgo, terminou **2x2**, com gol do Quênia no fim (SuperSport). A volta é em Nairóbi.
 
 **Pendente:** a rodada 5 de sábado, 14/11, muda o contexto de 8 dos 14 jogos. Também faltam desfalques confirmados (convocações e cortes) e prováveis escalações (UEFA.com publica na véspera). Nenhum ajuste nas probabilidades por enquanto: AJ = {}.
+
+## Visita 2026-11-14 18:47 (BRT)
+Post: https://vovoteca.com/2026/11/14/loteca-1283prognosticos-matriz-boloes-oficiais-1284loteca-especial/ (14/11). Consulta às 18h47.
+
+**Fato (lido no post e nas imagens):**
+- **Bolsa 1283** (`1283-bolsa-2.png`, "mercado europeu 13/11/26"), cotas médias 1/X/2:
+  1 Singapura x Brasil 20,00/11,00/1,13 · 2 Gibraltar x Malta 5,90/4,00/1,80 · 3 Alemanha x Holanda 1,80/4,00/3,80 · 4 Grécia x Sérvia 1,40/4,50/6,50 · 5 Macedônia x Eslovênia 5,33/3,40/1,64 · 6 Suíça x Escócia 1,49/4,30/6,20 · 7 Dinamarca x Noruega 2,40/3,80/2,42 · 8 Gales x Portugal 7,50/5,00/1,32 · 9 Bósnia x Romênia 1,71/3,50/4,50 · 10 Hungria x Irlanda (do Norte) 1,84/3,25/4,60 · 11 Israel x Áustria 4,75/4,20/1,55 · 12 Polônia x Suécia 2,28/3,40/2,80 · 13 Ucrânia x Geórgia 2,10/3,33/3,20 · 14 Quênia x África do Sul 5,30/3,50/1,71.
+- **Prêmio estimado do 1283:** R$ 500 mil, igual ao da Caixa.
+- **Prazo:** o Vovoteca diz "segunda até as 15:45h". A Caixa diz **15h**. **Vale o da Caixa.**
+- **1284 Especial:** o Vovoteca fala em R$ 3,5 milhões, e o prêmio não acumula na faixa de 14 (passa para os 13). Grade do 1284 só em imagem, não lida nesta visita.
+
+**Opinião do Vovô ("Analisando a Bolsa", `1283-ANALISANDO.png`):** "digno de triplo" em Polônia x Suécia e Ucrânia x Geórgia; tendência de empate em Gibraltar x Malta, Hungria x Irlanda e Dinamarca x Noruega; melhores secos: Brasil e Portugal, depois Grécia e África do Sul; "surpresas": empate em Bósnia x Romênia, empate em Quênia x África do Sul e vitória da Holanda. Matriz no texto: 14 secos sem garantia, 5 duplos, 1 triplo, 1 zebra (sem dizer quais jogos).
+
+**Enquete:** só um comentário do site diz que passou de 1.200 votos, sem percentuais. Não lida.
+
+**Comparação Bolsa x Polymarket (Shin; alerta ≥ 3 p.p.):**
+- **Jogo 6 (Suíça):** Bolsa 65% x Polymarket 55%. É a maior divergência da rodada (9 p.p.), no sentido "Suíça mais fraca no Polymarket", o mesmo do contexto (Suíça já campeã). Os horários das duas coletas não batem, e a Bolsa pode ser anterior. **É sinal, não ajuste:** vou conferir na próxima coleta do Polymarket.
+- **Jogo 12 (Polônia x Suécia):** a Bolsa põe a Polônia como leve favorita (41/27/32); o Polymarket tem a Suécia na frente, mas quase sem liquidez.
+- **Jogos 2, 9, 11 e 14:** as divergências ficam todas nos mercados de liquidez quase nula do Polymarket. A Bolsa é mais confiável aí.
+
+**Volante:** consenso Polymarket + Bolsa gravado em p1/px/p2, mais o campo `bolsa` com as cotas. Nenhum ajuste por notícia.
