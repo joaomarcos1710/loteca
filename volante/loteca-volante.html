@@ -670,7 +670,8 @@ td.jogo { font: 600 16px var(--f-display); }
     if (sb.length) alertas.push(`<span class="chip vx">👥↓ ${sb.map((i) => RES[i]).join("·")}</span>`);
     const inf = inflados(j);
     if (inf.length) alertas.push(`<span class="chip warn">⚠️ inflado ${inf.map((i) => RES[i]).join("·")}</span>`);
-    (j.tags || []).forEach((t) => alertas.push(`<span class="chip">${esc(String(t).replace(/-/g, " "))}</span>`));
+    // tags pode vir como lista ou como texto separado por ";" (dado gravado à mão): aceita os dois.
+    (Array.isArray(j.tags) ? j.tags : String(j.tags || "").split(";").filter(Boolean)).forEach((t) => alertas.push(`<span class="chip">${esc(String(t).replace(/-/g, " "))}</span>`));
     const aberto = S.aberto === j.id;
     // "dom 08/11 · 17h" vira "dom 17h"; "quinta 16h45" fica igual.
     const hora = String(j.quando || j.dia || "").replace(/^(\S+)\s+\d{2}\/\d{2}\s*·\s*/, "$1 ");
