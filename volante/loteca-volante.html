@@ -407,15 +407,15 @@ td.jogo { font: 600 16px var(--f-display); }
           <tbody id="historicoLinhas"></tbody>
         </table>
       </div>
-      <h3 class="sub">Placar geral · acertos por concurso</h3>
+      <h3 class="sub">Disputa João × Claude · três placares</h3>
       <div class="compare" id="placarGeral"></div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th class="num">Vovoteca secos</th><th class="num">Vovoteca sugestão</th><th>Disputa</th><th class="num">Custo João / Claude</th></tr></thead>
+          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th class="num">Vovoteca secos</th><th class="num">Vovoteca sugestão</th><th>Duelo</th><th class="num">P(14) por R$ 10 mil · J / C</th><th>Eficiência</th><th class="num">Caixa J / C</th></tr></thead>
           <tbody id="placarLinhas"></tbody>
         </table>
       </div>
-      <p class="lead">Só entram concursos apurados (todos os jogos com resultado). Mais acertos não é lucro: compare também custo e P(14) prevista. Com poucos concursos o placar é ruído; o mínimo para concluir algo é 30.</p>
+      <p class="lead"><b>Duelo:</b> mais acertos leva 1 ponto e empate vale ½; com acertos iguais, ganha quem gastou menos. <b>Eficiência:</b> ganha quem comprou mais P(14) por real. <b>Caixa:</b> prêmio recebido menos o custo, acumulado; deve ficar negativo para os dois, porque o valor esperado da Loteca é negativo. Só entram concursos apurados e com os dois cartões. Com poucos concursos os placares são ruído; o mínimo para concluir algo é 30.</p>
       <h3 class="sub">Concursos anteriores</h3>
       <div class="tablewrap">
         <table>
@@ -783,34 +783,51 @@ td.jogo { font: 600 16px var(--f-display); }
   // Nomes dos autores de cartões. Vovoteca = referência para comparar (não apostado por nós).
   const NOMES = { joao: "João", claude: "Claude", vovoteca: "Vovoteca (secos)", vovoteca_sug: "Vovoteca (sugestão)" };
 
-  // Placar geral João × Claude (+ Vovoteca como referência): acertos por concurso, só com concursos totalmente apurados.
+  // Disputa João × Claude, em três placares (combinado com o João em 14/11/2026):
+  //  1. Duelo: mais acertos leva 1 ponto, empate ½; com acertos iguais, ganha quem gastou menos.
+  //  2. Eficiência: P(14) prevista ÷ custo; ganha quem comprou mais chance por real.
+  //  3. Caixa: saldo acumulado (prêmio recebido − custo).
+  // Só entram concursos totalmente apurados e com os dois cartões.
   function renderPlacarGeral() {
     const nums = [...new Set(S.cartoes.map((c) => Number(c.concurso)))].sort((a, b) => b - a);
-    let vj = 0, vc = 0, emp = 0, n = 0, somaJ = 0, somaC = 0;
+    const pt = { duelo: { j: 0, c: 0 }, efic: { j: 0, c: 0 }, caixa: { j: 0, c: 0 } };
+    let n = 0, somaJ = 0, somaC = 0;
+    const efTxt = (c) => (c && c.p14 > 0 && c.custo > 0) ? (1e4 * c.p14 / c.custo).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) : "—";
     const linhas = nums.map((num) => {
       const jogos = S.jogos.filter((j) => j.concurso === num);
-      const cj = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "joao");
-      const cc = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "claude");
-      const cv = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "vovoteca");
-      const cvs = S.cartoes.find((c) => Number(c.concurso) === num && c.autor === "vovoteca_sug");
+      const achar = (autor) => S.cartoes.find((c) => Number(c.concurso) === num && c.autor === autor);
+      const cj = achar("joao"), cc = achar("claude"), cv = achar("vovoteca"), cvs = achar("vovoteca_sug");
       const av = cv ? acertosDe(cv, jogos) : null, avs = cvs ? acertosDe(cvs, jogos) : null;
       const aj = cj ? acertosDe(cj, jogos) : null, ac = cc ? acertosDe(cc, jogos) : null;
       const ok = (a) => a && a.acertos != null && !a.pendentes;
       const cel = (a) => !a || a.acertos == null ? "—" : a.pendentes ? `${a.acertos} <small>(${a.pendentes} pend.)</small>` : `<b>${a.acertos}</b>`;
-      let res = "em andamento";
-      if (!cj || !cc) res = "falta um dos cartões";
+      let duelo = "em andamento", efic = "—", caixaJ = "—", caixaC = "—";
+      if (!cj || !cc) duelo = "falta um dos cartões";
       else if (ok(aj) && ok(ac)) {
         n++; somaJ += aj.acertos; somaC += ac.acertos;
-        if (aj.acertos > ac.acertos) { vj++; res = "João"; } else if (aj.acertos < ac.acertos) { vc++; res = "Claude"; } else { emp++; res = "empate"; }
+        // 1. Duelo
+        if (aj.acertos !== ac.acertos) { const w = aj.acertos > ac.acertos ? "j" : "c"; pt.duelo[w] += 1; duelo = w === "j" ? "João" : "Claude"; }
+        else if (Number(cj.custo) !== Number(cc.custo)) { const w = Number(cj.custo) < Number(cc.custo) ? "j" : "c"; pt.duelo[w] += 1; duelo = (w === "j" ? "João" : "Claude") + " <small>(gastou menos)</small>"; }
+        else { pt.duelo.j += 0.5; pt.duelo.c += 0.5; duelo = "empate"; }
+        // 2. Eficiência
+        const ej = cj.p14 / cj.custo, ec = cc.p14 / cc.custo;
+        if (ej > 0 && ec > 0) {
+          if (ej > ec) { pt.efic.j += 1; efic = "João"; } else if (ec > ej) { pt.efic.c += 1; efic = "Claude"; } else { pt.efic.j += 0.5; pt.efic.c += 0.5; efic = "empate"; }
+        }
+        // 3. Caixa
+        const sj = (Number(cj.premio) || 0) - Number(cj.custo), sc = (Number(cc.premio) || 0) - Number(cc.custo);
+        pt.caixa.j += sj; pt.caixa.c += sc; caixaJ = reais(sj); caixaC = reais(sc);
       }
-      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td class="num">${cel(av)}</td><td class="num">${cel(avs)}</td><td>${res}</td><td class="num">${cj ? reais(cj.custo) : "—"} / ${cc ? reais(cc.custo) : "—"}</td></tr>`;
+      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td class="num">${cel(av)}</td><td class="num">${cel(avs)}</td><td>${duelo}</td><td class="num">${efTxt(cj)} / ${efTxt(cc)}</td><td>${efic}</td><td class="num">${caixaJ} / ${caixaC}</td></tr>`;
     }).join("");
-    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="7">Nenhum cartão registrado.</td></tr>';
+    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="9">Nenhum cartão registrado.</td></tr>';
+    const meio = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+    const media = (s) => n ? "média " + (s / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—";
     $("#placarGeral").innerHTML = `
-      <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${nums.length} com cartão</span></div>
-      <div class="stat"><span>Vitórias João</span><b>${vj}</b><span>${n ? "média " + (somaJ / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—"}</span></div>
-      <div class="stat"><span>Vitórias Claude</span><b>${vc}</b><span>${n ? "média " + (somaC / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—"}</span></div>
-      <div class="stat"><span>Empates</span><b>${emp}</b><span>mesmo número de acertos</span></div>`;
+      <div class="stat"><span>1 · Duelo (acertos)</span><b>${meio(pt.duelo.j)} x ${meio(pt.duelo.c)}</b><span>João x Claude · ${media(somaJ)} / ${media(somaC)}</span></div>
+      <div class="stat"><span>2 · Eficiência (P(14) por real)</span><b>${meio(pt.efic.j)} x ${meio(pt.efic.c)}</b><span>João x Claude</span></div>
+      <div class="stat"><span>3 · Caixa (recebido − gasto)</span><b>${reais(pt.caixa.j)}</b><span>João · Claude ${reais(pt.caixa.c)}</span></div>
+      <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${nums.length} com cartão · mínimo 30 para concluir</span></div>`;
   }
 
   function renderHistorico() {
