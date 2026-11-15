@@ -187,3 +187,12 @@ Bolão deles: 6 duplos + 2 triplos (15 cotas).
   - Jogo 4: volume subiu (US$ 367 → 1.213), preço estável (Grécia 67,5).
   - Jogo 14: África do Sul 57 → 51,5, mas só US$ 25 de volume (sem valor).
   - Demais jogos: variações ≤ 1,5 p.p.
+
+## VovoEnquete 1283 FS (print do João, 15/11 ~12h, 1.810 votos)
+1 5,5/10,4/84,1 · 2 31,4/41,2/27,4 · 3 52,1/32,2/15,8 · 4 65,3/19,9/14,8 · 5 26,9/27,0/46,1 · 6 67,5/22,2/10,3 · 7 36,3/29,8/33,9 · 8 10,4/14,7/74,9 · 9 52,9/26,8/20,3 · 10 48,6/30,3/21,1 · 11 22,9/24,0/53,1 · 12 36,6/28,6/34,8 · 13 60,3/25,5/14,2 · 14 13,9/23,0/63,2.
+
+Alertas (mercado = consenso de 3 fontes):
+- **👥↓ valor escondido:** 2 Malta (mercado 63 x multidão 27); 3 Holanda (25 x 16); 5 Eslovênia (60 x 46); 6 Escócia (17 x 10); 13 Geórgia (29 x 14); 14 Quênia (18 x 14).
+- **⚠️ público inflado:** 2 Gibraltar (31 x 13) e empate (41 x 24); 5 Macedônia (27 x 15); 13 Ucrânia (60 x 43).
+
+Fronteira com E[prêmio] (arrecadação de referência R$ 1.734.498, a do 1282): **retornos de 120% a 187% em todas as estruturas. NÃO é confiável.** A conta supõe que os apostadores marcam de forma independente, e no 1282 essa mesma conta subestimou o número de ganhadores de 14 em 25x (6,6 previstos x 162 reais). Serve para ordenar estruturas, não como expectativa de lucro.

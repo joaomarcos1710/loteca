@@ -88,8 +88,14 @@ TAGS[9] = "sem-nada-em-jogo"  # Bósnia já garantida em 2º no B4
 TAGS[11] = "sem-nada-em-jogo"  # Áustria já campeã do B3
 TAGS[12] = "sem-nada-em-jogo"  # Suécia já campeã do B4
 
-# Multidão: VovoEnquete 1283 ainda não coletada.
-ENQUETES = []
+# Multidão: VovoEnquete 1283 FS, 1810 votos (print do João, 15/11 ~12h).
+ENQUETES = [
+    {"nome": "VovoEnquete", "n": 1810, "hora": "15/11 ~12h (print do João)", "dados": {
+        1: (5.47, 10.39, 84.14), 2: (31.38, 41.22, 27.40), 3: (52.10, 32.15, 15.75), 4: (65.30, 19.94, 14.75),
+        5: (26.91, 27.02, 46.08), 6: (67.51, 22.15, 10.33), 7: (36.30, 29.78, 33.92), 8: (10.39, 14.70, 74.92),
+        9: (52.93, 26.80, 20.28), 10: (48.56, 30.33, 21.10), 11: (22.93, 23.98, 53.09), 12: (36.57, 28.62, 34.81),
+        13: (60.33, 25.47, 14.20), 14: (13.87, 22.98, 63.15)}},
+]
 
 # App de placar Sofascore, "Quem vai ganhar?" (prints do João, 14/11 22h17-22h25). NÃO entra na MULTIDAO.
 SOFASCORE = {"hora": "14/11 22h20 BRT (prints do João)", "dados": {
