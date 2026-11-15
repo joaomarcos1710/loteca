@@ -119,3 +119,6 @@ Suíça 100% em casa · Escócia 67% fora · Irlanda do Norte 100% fora · Hungr
 - **Opiniões sem dado:** "Grécia empata ou perde por ressaca do 0x7"; "Alemanha x Holanda é jogo para triplo"; "1283 acima de 200 ganhadores".
 - **Vovoteca:** a enquete passou de 1.200 votos na madrugada de 14/11, sem percentuais publicados. O 1284 Especial (estimativa de R$ 3,5 milhões) não acumula no 14: sem ganhador, o prêmio passa para os 13.
 - **Loterias Caixa:** leitores relatam o portal lento e o cartão recusado (aposta feita via Pix). Vale apostar com antecedência na segunda.
+
+## Polymarket 14/11 21h49 BRT (pedido do João)
+Mudanças contra 19h35 (só com volume): jogo 9, Romênia 22,0 → 24,0 (volume US$ 396 → 818); jogo 12, primeiros negócios (US$ 418): Polônia 42,5 / 25,5 / 32,5 (antes não tinha negócio); jogo 14, África do Sul 53,5 → 57,0 (US$ 11, sem valor). Os demais variaram ≤ 1 p.p.
