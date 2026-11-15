@@ -148,3 +148,32 @@ Público x mercado (consenso de 3 fontes), diferenças ≥ 15 p.p.:
   - A África do Sul já está em Nairóbi; o jogo é no Nyayo National Stadium.
   - Grupo D (Sofascore): África do Sul 7, Quênia 2. **O Quênia precisa vencer.**
 - **Sem resultado** nas buscas por imprensa dinamarquesa, norueguesa, polonesa e galesa/portuguesa para estes jogos. Fica para a coleta de segunda.
+
+## Vídeo "A Bancada da Loteca #22" (YouTube kFp-6822soo, publicado 14/11 ~15h BRT) — opinião
+Transcrição da legenda pública (veio traduzida automaticamente para o inglês), obtida em 15/11 pela API de dados da Firecrawl. O download direto foi bloqueado pelo YouTube (429/403) e não foi contornado.
+**Gravado antes da rodada 5 de sábado**: várias tabelas citadas já mudaram.
+
+Palpites (opinião dos apresentadores):
+| Jogo | Palpite | Observação |
+|---|---|---|
+| 1 Singapura x Brasil | seco Brasil | "presente da banca" |
+| 2 Gibraltar x Malta | X seco ou X2 | |
+| 3 Alemanha x Holanda | triplo ou duplo aberto (12) | Alemanha leve favorita |
+| 4 Grécia x Sérvia | seco Grécia | Sérvia "só cumpre tabela" |
+| 5 Macedônia x Eslovênia | X2 ou seco Eslovênia | |
+| 6 Suíça x Escócia | 1X | medo de a Suíça "tirar o pé" de novo (como no 0x0 com a Eslovênia) |
+| 7 Dinamarca x Noruega | duplo aberto 12 | |
+| 8 Gales x Portugal | seco Portugal (ou duplo para zebra) | |
+| 9 Bósnia x Romênia | **"barbada": seco Bósnia** | |
+| 10 Hungria x Irlanda do Norte | triplo, ou duplo com o X | |
+| 11 Israel x Áustria | seco Áustria | risco de empate |
+| 12 Polônia x Suécia | seco Suécia, ou duplo com o X | |
+| 13 Ucrânia x Geórgia | X ou 1X | "dois times sem ataque" (0x0 na ida) |
+| 14 Quênia x África do Sul | seco África do Sul, ou X2 | |
+Bolão deles: 6 duplos + 2 triplos (15 cotas).
+
+**Erros e defasagens (conferidos):**
+- Jogo 9: a Bósnia já está garantida em 2º e perdeu de 3x2 para a Suécia no sábado; a Romênia venceu a Polônia e luta contra o rebaixamento. A "barbada" foi analisada antes disso.
+- Jogo 12: "Polônia briga pelo 2º" está errado depois de sábado. A Polônia luta contra a queda, e a Suécia já é campeã, sem nada em jogo.
+- Jogo 8: Portugal perdeu de 1x4 para a Dinamarca no sábado.
+- Jogo 14: o vídeo cita "Guiné"/"Guiana" no grupo, confuso; a tabela do Sofascore mostra África do Sul 7 e Quênia 2.
