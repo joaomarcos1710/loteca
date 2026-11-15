@@ -111,3 +111,11 @@ Nenhum ajuste manual (AJ = {}). Os favoritos sem nada em jogo entram como `sem-n
 Vovoteca, "Planilha desempenho-Loteca 1283-foco casa x fora". **As posições são de antes da rodada 5 de sábado** (ex.: Hungria 7 e Irlanda do Norte 8, hoje 10 e 11; Romênia 0, hoje 3).
 Aproveitamento em casa / fora na Liga das Nações (2 a 3 jogos por seleção; amostra pequena, não entra no modelo):
 Suíça 100% em casa · Escócia 67% fora · Irlanda do Norte 100% fora · Hungria 50% em casa · Ucrânia 0% em casa · Geórgia 17% fora · Israel 17% em casa · Áustria 33% fora · Bósnia 67% em casa · Romênia 0% fora · Polônia 67% em casa · Suécia 67% fora · Sérvia 0% fora · Macedônia 0% em casa · Gales 50% em casa · Portugal 100% fora · Dinamarca 50% em casa · Noruega 0% fora · Quênia 33% em casa · África do Sul 100% fora (5x0 Eritreia).
+
+## Comentários do post de 14/11 (colados pelo João em 15/11): opinião de leitor, não fonte
+- **Fato confirmado a partir de um comentário:** Japão 3x2 Brasil (14/11, Singapura), confirmado na ESPN Brasil e em outros veículos. O Polymarket depois do jogo segue com Brasil 96% contra Singapura.
+- **Afirmações de leitor que conferi e estão ERRADAS:** "Bósnia 4 jogos 4 derrotas" (a Bósnia tem 8 pontos e já está garantida em 2º) e "Polônia sem chance de classificação, não precisa de duplo" (a Polônia luta contra o rebaixamento, e a Suécia é que não tem nada em jogo).
+- **Afirmações de leitor que conferem com os dados:** a Bósnia e a Suécia só cumprem tabela; a Romênia e a Polônia brigam pela permanência; a Noruega precisa vencer a Dinamarca.
+- **Opiniões sem dado:** "Grécia empata ou perde por ressaca do 0x7"; "Alemanha x Holanda é jogo para triplo"; "1283 acima de 200 ganhadores".
+- **Vovoteca:** a enquete passou de 1.200 votos na madrugada de 14/11, sem percentuais publicados. O 1284 Especial (estimativa de R$ 3,5 milhões) não acumula no 14: sem ganhador, o prêmio passa para os 13.
+- **Loterias Caixa:** leitores relatam o portal lento e o cartão recusado (aposta feita via Pix). Vale apostar com antecedência na segunda.
