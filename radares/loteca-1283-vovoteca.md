@@ -98,3 +98,11 @@ Movimento do Polymarket (13/11 20h50 → 14/11 19h35), só nos mercados com volu
 - **Jogo 8 (Portugal):** caiu 5 p.p. com volume alto, mas Portugal **tem** algo em jogo (o 1º lugar). O mercado já reagiu, e ajustar de novo seria contar duas vezes.
 
 Nenhum ajuste manual (AJ = {}). Os favoritos sem nada em jogo entram como `sem-nada-em-jogo` nas tags. O mercado já embute parte disso; o resto se decide com a escalação de domingo.
+
+## Visita 2026-11-15 (Vovoteca, Arena do AZ, sites-de-apostas.net)
+- **Vovoteca:** nenhum post novo desde 14/11. A VovoEnquete do 1283 não tem percentuais publicados (não votamos para destravar).
+- **sites-de-apostas.net:** nenhum prognóstico para os jogos de 16 e 17/11 na listagem consultada.
+- **Arena do AZ, cotações** (https://arenadoaz.com/2026/11/13/loteca-1283-cotacoes-probabilidades-precos/, imagem "Atualização 14.11.2026 às 19:00h", bet365): entrou como **3ª fonte de mercado**. O jogo 1 ficou de fora porque a cota do Brasil aparece como 1,00 (arredondada).
+  - **Jogo 6:** bet365 dá 1,70 para a Suíça (≈56%), praticamente igual ao Polymarket (56,5%). A Bolsa de 13/11 (65%) era a fonte desatualizada. **O sinal de divergência no jogo 6 caiu:** o mercado depois de sábado converge em ~56%.
+  - **Jogo 9:** bet365 dá 1,70 para a Bósnia (≈55%), contra 51% no Polymarket.
+- **Arena do AZ, palpites (opinião, não fonte)** (https://arenadoaz.com/2026/11/14/loteca-1283-palpites-historicos/, imagem Palpites-Loteca-9.png): secos em Brasil, Grécia, Eslovênia, Suíça, Portugal e Bósnia; duplos em Gibraltar x Malta (X2), Alemanha x Holanda (12), Dinamarca x Noruega (12), Hungria x Irlanda do Norte (1X), Israel x Áustria (X2), Polônia x Suécia (12), Ucrânia x Geórgia (1X) e Quênia x África do Sul (X2). Desdobramento de R$ 512 (1 duplo fixo + 7 desdobrados). Repete o favorito da bet365 em todos os secos.
