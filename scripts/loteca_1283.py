@@ -34,25 +34,25 @@ JOGOS = [
     "Quênia x África do Sul",
 ]
 
-# Polymarket, ponto médio (outcomePrices), 14/11/2026 21h49 BRT (snapshot de 19h35 no histórico do git).
+# Polymarket, ponto médio (outcomePrices), 15/11/2026 11h51 BRT (snapshots anteriores no histórico do git).
 # API pública gamma-api.polymarket.com. Regra: 90 min + acréscimos.
 # Snapshot anterior (13/11 20h50): 1 (1.5,3.0,95.6) 2 (11.0,29.5,56.5) 3 (51.5,22.5,26.5) 4 (67.5,20.5,13.5)
 #   5 (14.5,26.0,60.0) 6 (55.5,26.5,18.5) 7 (38.0,24.5,38.0) 8 (10.5,18.5,71.5) 9 (58.5,26.0,14.5)
 #   10 (51.0,34.5,18.0) 11 (15.5,25.5,62.0) 12 (40.0,34.0,43.5) 13 (44.5,32.0,27.5) 14 (22.5,25.0,54.0)
-# Liquidez (maior volume do jogo, US$): 1: 848 · 2: 323 · 3: 6.319 · 4: 367 · 5: 3.272 · 6: 4.421 · 7: 2.345
-#   8: 10.496 · 9: 818 · 10: 173 · 11: 173 · 12: 418 · 13: 3 · 14: 11 (13 e 14: preço sem negócio).
+# Liquidez (maior volume do jogo, US$): 1: 1.433 · 2: 416 · 3: 6.718 · 4: 1.213 · 5: 3.345 · 6: 4.505 · 7: 2.427
+#   8: 10.869 · 9: 823 · 10: 203 · 11: 2.986 · 12: 772 · 13: 83 · 14: 25 (13 e 14: quase sem negócio).
 POLY = {
-    1: (0.9, 3.5, 96.3), 2: (11.0, 23.0, 66.5), 3: (51.0, 22.5, 26.5), 4: (67.5, 20.5, 12.5),
-    5: (14.0, 24.5, 62.5), 6: (56.5, 25.5, 18.5), 7: (39.5, 24.0, 36.5), 8: (14.0, 19.5, 66.5),
-    9: (50.5, 26.0, 24.0), 10: (49.5, 28.5, 22.0), 11: (16.0, 21.0, 63.5), 12: (42.5, 25.5, 32.5),
-    13: (43.0, 28.5, 29.0), 14: (21.5, 31.0, 57.0),
+    1: (1.4, 3.0, 96.4), 2: (11.5, 24.0, 65.0), 3: (50.5, 22.5, 26.5), 4: (67.5, 19.5, 13.5),
+    5: (13.5, 23.5, 62.5), 6: (55.5, 25.5, 18.5), 7: (40.5, 24.5, 36.5), 8: (13.5, 18.5, 66.5),
+    9: (50.5, 25.5, 23.5), 10: (50.0, 28.5, 22.0), 11: (21.5, 23.5, 55.5), 12: (43.0, 26.5, 32.0),
+    13: (43.5, 28.5, 29.0), 14: (18.5, 31.0, 51.5),
 }
 
 # Sem casa de apostas ainda: ODDS = odds justas do Polymarket normalizado (só para o relatório).
 ODDS = [[round(sum(POLY[i]) / x, 2) for x in POLY[i]] for i in range(1, 15)]
 
 FONTES = [
-    {"nome": "Polymarket", "hora": "14/11 21h49 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Polymarket", "hora": "15/11 11h51 BRT", "tipo": "prob", "dados": POLY},
     # Bolsa Vovoteca (cotas médias do mercado europeu, 13/11), imagem 1283-bolsa-2.png lida em 14/11.
     # Mesmo mercado europeu: checagem, não fonte independente das casas.
     {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "13/11", "tipo": "odds", "dados": {
@@ -155,7 +155,7 @@ if __name__ == "__main__":
         odds_justas = [[round(1 / x, 3) for x in p] for p in base]
         info = {i: {"data": "2026-11-16" if i in (2, 3, 4, 5, 6) else "2026-11-17", "competicao": COMP[i], "tags": TAGS[i],
                     "fonte_odds": "consenso: " + " + ".join(f["nome"] for f in FONTES if i in f["dados"]) + " (odds justas = 1/p)",
-                    "hora_odds": "2026-11-14 21h49 BRT (Polymarket) + Bolsa 13/11",
+                    "hora_odds": "2026-11-15 11h51 BRT (Polymarket) + Bolsa 13/11",
                     "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
                 for i in range(1, 15)}
         banco.registrar_previsoes(N, JOGOS, odds_justas, cens, AJ, MOTIVOS_AJ, info)

@@ -177,3 +177,13 @@ Bolão deles: 6 duplos + 2 triplos (15 cotas).
 - Jogo 12: "Polônia briga pelo 2º" está errado depois de sábado. A Polônia luta contra a queda, e a Suécia já é campeã, sem nada em jogo.
 - Jogo 8: Portugal perdeu de 1x4 para a Dinamarca no sábado.
 - Jogo 14: o vídeo cita "Guiné"/"Guiana" no grupo, confuso; a tabela do Sofascore mostra África do Sul 7 e Quênia 2.
+
+## Atualização 15/11 11h51 BRT
+- **Vovoteca:** sem post novo; a VovoEnquete continua sem percentuais.
+- **Polymarket (contra 14/11 21h49):**
+  - **Jogo 11, Israel x Áustria: Áustria 63,5 → 55,5 e Israel 16 → 21,5, com volume de US$ 173 → US$ 2.986.** É dinheiro de verdade entrando contra a Áustria.
+    - A busca não achou a causa. Só um post (Instagram, 14/11) diz que o Rangnick estava "confiante apesar de alguns desfalques" para o jogo contra a Irlanda.
+    - **Sinais:** contexto estrutural (Áustria já campeã, Israel precisa vencer) + movimento de odds com volume. **São 2 sinais: candidato a cobertura.** Não é seco em Israel: o consenso continua com a Áustria em 58,5%.
+  - Jogo 4: volume subiu (US$ 367 → 1.213), preço estável (Grécia 67,5).
+  - Jogo 14: África do Sul 57 → 51,5, mas só US$ 25 de volume (sem valor).
+  - Demais jogos: variações ≤ 1,5 p.p.
