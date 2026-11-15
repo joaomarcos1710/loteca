@@ -122,3 +122,17 @@ Suíça 100% em casa · Escócia 67% fora · Irlanda do Norte 100% fora · Hungr
 
 ## Polymarket 14/11 21h49 BRT (pedido do João)
 Mudanças contra 19h35 (só com volume): jogo 9, Romênia 22,0 → 24,0 (volume US$ 396 → 818); jogo 12, primeiros negócios (US$ 418): Polônia 42,5 / 25,5 / 32,5 (antes não tinha negócio); jogo 14, África do Sul 53,5 → 57,0 (US$ 11, sem valor). Os demais variaram ≤ 1 p.p.
+
+## Sofascore "Quem vai ganhar?" (prints do João, 14/11 22h17–22h25)
+Votos do público do app (de 786 a 10 mil por jogo). **Não é a multidão da Loteca** e não entra na MULTIDAO; o campo `sofascore` fica nas fichas.
+1 9/9/82 · 2 23/13/64 · 3 54/14/32 · 4 72/8/20 · 5 20/11/69 · 6 76/10/14 · 7 29/13/58 · 8 10/7/83 · 9 78/5/17 · 10 76/10/14 · 11 12/8/80 · 12 50/9/41 · 13 61/11/28 · 14 20/13/67.
+As classificações do app conferem com os meus cálculos (ex.: Irlanda do Norte 11 x Hungria 10; Bósnia 8 x Romênia 3; Áustria 11 x Israel 3).
+
+Público x mercado (consenso de 3 fontes), diferenças ≥ 15 p.p.:
+- **Jogo 9:** Bósnia 78% no público x 54% no mercado (+24).
+- **Jogo 10:** Hungria 76% x 50% (+26).
+- **Jogo 7:** Noruega 58% x 37% (+21). O público inverte o favorito.
+- **Jogo 11:** Áustria 80% x 61% (+19).
+- **Jogo 13:** Ucrânia 61% x 43% (+18).
+- **Jogo 6:** Suíça 76% x 59% (+17).
+- **Empate:** o público dá 5–14% em todos os jogos, contra 18–29% no mercado.

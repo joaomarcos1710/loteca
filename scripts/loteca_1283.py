@@ -91,7 +91,11 @@ TAGS[12] = "sem-nada-em-jogo"  # Suécia já campeã do B4
 # Multidão: VovoEnquete 1283 ainda não coletada.
 ENQUETES = []
 
-SOFASCORE = {"hora": "", "dados": {}}
+# App de placar Sofascore, "Quem vai ganhar?" (prints do João, 14/11 22h17-22h25). NÃO entra na MULTIDAO.
+SOFASCORE = {"hora": "14/11 22h20 BRT (prints do João)", "dados": {
+    1: (9, 9, 82), 2: (23, 13, 64), 3: (54, 14, 32), 4: (72, 8, 20), 5: (20, 11, 69), 6: (76, 10, 14),
+    7: (29, 13, 58), 8: (10, 7, 83), 9: (78, 5, 17), 10: (76, 10, 14), 11: (12, 8, 80), 12: (50, 9, 41),
+    13: (61, 11, 28), 14: (20, 13, 67)}}
 
 
 def _multidao():
