@@ -106,3 +106,8 @@ Nenhum ajuste manual (AJ = {}). Os favoritos sem nada em jogo entram como `sem-n
   - **Jogo 6:** bet365 dá 1,70 para a Suíça (≈56%), praticamente igual ao Polymarket (56,5%). A Bolsa de 13/11 (65%) era a fonte desatualizada. **O sinal de divergência no jogo 6 caiu:** o mercado depois de sábado converge em ~56%.
   - **Jogo 9:** bet365 dá 1,70 para a Bósnia (≈55%), contra 51% no Polymarket.
 - **Arena do AZ, palpites (opinião, não fonte)** (https://arenadoaz.com/2026/11/14/loteca-1283-palpites-historicos/, imagem Palpites-Loteca-9.png): secos em Brasil, Grécia, Eslovênia, Suíça, Portugal e Bósnia; duplos em Gibraltar x Malta (X2), Alemanha x Holanda (12), Dinamarca x Noruega (12), Hungria x Irlanda do Norte (1X), Israel x Áustria (X2), Polônia x Suécia (12), Ucrânia x Geórgia (1X) e Quênia x África do Sul (X2). Desdobramento de R$ 512 (1 duplo fixo + 7 desdobrados). Repete o favorito da bet365 em todos os secos.
+
+## Planilha de desempenho casa x fora (print do João, 15/11)
+Vovoteca, "Planilha desempenho-Loteca 1283-foco casa x fora". **As posições são de antes da rodada 5 de sábado** (ex.: Hungria 7 e Irlanda do Norte 8, hoje 10 e 11; Romênia 0, hoje 3).
+Aproveitamento em casa / fora na Liga das Nações (2 a 3 jogos por seleção; amostra pequena, não entra no modelo):
+Suíça 100% em casa · Escócia 67% fora · Irlanda do Norte 100% fora · Hungria 50% em casa · Ucrânia 0% em casa · Geórgia 17% fora · Israel 17% em casa · Áustria 33% fora · Bósnia 67% em casa · Romênia 0% fora · Polônia 67% em casa · Suécia 67% fora · Sérvia 0% fora · Macedônia 0% em casa · Gales 50% em casa · Portugal 100% fora · Dinamarca 50% em casa · Noruega 0% fora · Quênia 33% em casa · África do Sul 100% fora (5x0 Eritreia).
