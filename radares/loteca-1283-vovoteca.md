@@ -207,3 +207,6 @@ Fronteira com E[prêmio] (arrecadação de referência R$ 1.734.498, a do 1282):
 | Variante A, 3D+3T: T 7, 12, 13 · D 9 (1X), 11 (X2), 14 (X2) | R$ 432 | 1,31% | 8,7% |
 | Variante C, 5T: 7, 9, 11, 12, 13 | R$ 486 | 1,33% | 9,0% |
 Cobrir 9 e 11 custa cerca de 0,17–0,24 p.p. de P(14) no mesmo preço, **pelas probabilidades de mercado**, que já incorporam o movimento. Só compensa se a escalação de segunda trouxer informação nova que o mercado ainda não precificou. Variantes acima de R$ 600 descartadas.
+
+## Visita 2026-11-15 18:47 (BRT)
+Sem novidades: nenhum post novo desde 14/11, e a VovoEnquete continua sem percentuais em texto (o print de 1.810 votos, enviado pelo João, já foi registrado). Prazo confirmado pela Caixa: segunda 16/11, 15h.
