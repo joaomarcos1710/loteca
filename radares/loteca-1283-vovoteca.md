@@ -196,3 +196,14 @@ Alertas (mercado = consenso de 3 fontes):
 - **⚠️ público inflado:** 2 Gibraltar (31 x 13) e empate (41 x 24); 5 Macedônia (27 x 15); 13 Ucrânia (60 x 43).
 
 Fronteira com E[prêmio] (arrecadação de referência R$ 1.734.498, a do 1282): **retornos de 120% a 187% em todas as estruturas. NÃO é confiável.** A conta supõe que os apostadores marcam de forma independente, e no 1282 essa mesma conta subestimou o número de ganhadores de 14 em 25x (6,6 previstos x 162 reais). Serve para ordenar estruturas, não como expectativa de lucro.
+
+## Fronteira 15/11 12h12 (Polymarket igual ao de 11h51; escalações ainda não saíram)
+Ótimos do modelo (maximin) e variantes que cobrem os jogos 9 e 11 (2 sinais):
+| Cartão | Custo | P(14) | P(≥13) |
+|---|---|---|---|
+| 5T: 7, 10, 12, 13, 14 | R$ 486 | 1,57% | 10,1% |
+| 3D+3T: T 7, 12, 13 · D 3 (12), 10 (1X), 14 (X2) | R$ 432 | 1,49% | 9,4% |
+| 1D+4T: T 7, 10, 12, 13 · D 14 (X2) | R$ 324 | 1,29% | 8,6% |
+| Variante A, 3D+3T: T 7, 12, 13 · D 9 (1X), 11 (X2), 14 (X2) | R$ 432 | 1,31% | 8,7% |
+| Variante C, 5T: 7, 9, 11, 12, 13 | R$ 486 | 1,33% | 9,0% |
+Cobrir 9 e 11 custa cerca de 0,17–0,24 p.p. de P(14) no mesmo preço, **pelas probabilidades de mercado**, que já incorporam o movimento. Só compensa se a escalação de segunda trouxer informação nova que o mercado ainda não precificou. Variantes acima de R$ 600 descartadas.
