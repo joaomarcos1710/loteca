@@ -136,3 +136,15 @@ Público x mercado (consenso de 3 fontes), diferenças ≥ 15 p.p.:
 - **Jogo 13:** Ucrânia 61% x 43% (+18).
 - **Jogo 6:** Suíça 76% x 59% (+17).
 - **Empate:** o público dá 5–14% em todos os jogos, contra 18–29% no mercado.
+
+## Imprensa europeia e africana (15/11)
+- **Jogo 3 (Alemanha x Holanda):**
+  - kicker: jogo em Berlim; Klopp diz que espera "um grande jogo".
+  - **Frenkie de Jong** com "leves incômodos físicos", segundo comunicado da federação holandesa visto num post de Instagram. Marcado como **dúvida** até confirmação.
+- **Jogo 6 (Suíça x Escócia):** o ToffeeWeb, site de prognóstico, diz que Yakin "confirmou rotação significativa", com estreantes (Samuel Ballet, Roggerio Nyakossi). **Não achei a fonte primária** (coletiva, Blick, SRF), então fica marcado como **dúvida**. O Polymarket não se mexeu (Suíça ~56%). Se a escalação de segunda confirmar, é o 2º sinal no jogo 6.
+- **Jogo 14 (Quênia x África do Sul):**
+  - SuperSport (14/11): McCarthy espera "outro choque" em Nairóbi.
+  - Citizen TV (Quênia): a ida foi 2x2, com gol do Ryan Ogam no fim.
+  - A África do Sul já está em Nairóbi; o jogo é no Nyayo National Stadium.
+  - Grupo D (Sofascore): África do Sul 7, Quênia 2. **O Quênia precisa vencer.**
+- **Sem resultado** nas buscas por imprensa dinamarquesa, norueguesa, polonesa e galesa/portuguesa para estes jogos. Fica para a coleta de segunda.
