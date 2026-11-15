@@ -90,7 +90,7 @@ def main():
         cart = " ".join(f"{i + 1}{t}" for i, t in enumerate(tipos) if t != "S")
         ev = None
         mult = getattr(L, "MULTIDAO", None)
-        if mult:
+        if mult and all(isinstance(x, (int, float)) for v in mult.values() for x in v):  # sem enquete: pula o E[prêmio]
             mu = [[x / 100 for x in mult[i + 1]] for i in range(len(base))]
             ev = m.premio_esperado(base, mu, covs, a.arrecadacao, a.acumulado, n_sims=120_000)
         linhas.append((D, T, comb, custo, mt["P14"], pior, mt["P>=13"], mt["E13"], cart, ev))
