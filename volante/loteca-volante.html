@@ -301,6 +301,7 @@ td.jogo { font: 600 16px var(--f-display); }
     <button role="tab" data-tab="radar" aria-selected="false">Radar de zebras</button>
     <button role="tab" data-tab="vivo" aria-selected="false">Ao vivo</button>
     <button role="tab" data-tab="rateio" aria-selected="false">Rateio</button>
+    <button role="tab" data-tab="fontes" aria-selected="false">Fontes</button>
     <button role="tab" data-tab="avaliacao" aria-selected="false">Avaliação</button>
   </nav>
 
@@ -369,6 +370,25 @@ td.jogo { font: 600 16px var(--f-display); }
     </section>
 
     <!-- AVALIAÇÃO -->
+    <section class="panel" data-view="fontes" hidden>
+      <h2>Fontes · o que cada site diz</h2>
+      <p class="lead">Probabilidade do <b>favorito de cada fonte</b> em cada jogo, e a média. <b>Média do mercado</b> = consenso oficial (Polymarket, Bolsa e casas, sem margem), que é o número usado no cartão. <b>Média de todas</b> também inclui o público (Sofascore e enquete). Ela serve só para comparar: o público superestima o favorito e quase ignora o empate. Depois dos jogos, a tabela de baixo dá a nota de cada fonte (log loss: menor = melhor).</p>
+      <div class="tablewrap">
+        <table>
+          <thead id="fontesCab"></thead>
+          <tbody id="fontesLinhas"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Nota de cada fonte neste concurso</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Fonte</th><th class="num">Jogos com resultado</th><th class="num">Log loss</th><th class="num">Acertos do favorito</th></tr></thead>
+          <tbody id="fontesNota"></tbody>
+        </table>
+      </div>
+      <p class="lead">Um concurso não diz qual fonte é melhor: são 14 jogos. A comparação séria é a da aba Avaliação, depois de 30 concursos.</p>
+    </section>
+
     <section class="panel" data-view="avaliacao" hidden>
       <h2>Avaliação do método</h2>
       <p class="lead">Mede se as probabilidades do mercado acertam mais do que o chute por taxa-base (45/26/29) e do que a multidão. Quanto menor o log loss e o Brier, melhor. Só entram concursos com os 14 resultados lançados.</p>
@@ -1187,6 +1207,38 @@ td.jogo { font: 600 16px var(--f-display); }
     $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
   }
 
+  // Fontes: cada site em colunas (mercado e público), média do mercado (consenso) e média de todas.
+  function renderFontes() {
+    const jogos = jogosDoSel();
+    const norm = (v) => { if (!v || v.length !== 3 || v.some((x) => x == null || isNaN(x))) return null; const t = v[0] + v[1] + v[2]; return t > 0 ? v.map((x) => x / t) : null; };
+    const fontesDe = (j) => {
+      const out = [];
+      (j.fontes || []).forEach((f) => { const p = norm(f.p); if (p) out.push({ nome: f.nome, tipo: "mercado", p }); });
+      const so = j.sofascore && norm(j.sofascore.p); if (so) out.push({ nome: "Sofascore (público)", tipo: "publico", p: so });
+      const mu = norm([j.m1, j.mx, j.m2]); if (mu) out.push({ nome: "Enquete (multidão)", tipo: "publico", p: mu });
+      return out;
+    };
+    const nomes = [];
+    ["mercado", "publico"].forEach((t) => jogos.forEach((j) => fontesDe(j).forEach((f) => { if (f.tipo === t && !nomes.includes(f.nome)) nomes.push(f.nome); })));
+    const R = ["1", "X", "2"], pct = (x) => Math.round(100 * x) + "%";
+    const media = (ps) => { if (!ps.length) return null; const m = [0, 1, 2].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length); return norm(m); };
+    const cel = (p) => { if (!p) return '<td class="num">—</td>'; const k = p.indexOf(Math.max(...p)); return `<td class="num" title="${R.map((r, i) => r + " " + pct(p[i])).join(" · ")}"><b>${R[k]}</b> ${pct(p[k])}<br><small>${p.map(pct).join(" / ")}</small></td>`; };
+    $("#fontesCab").innerHTML = `<tr><th class="c">Jogo</th><th>Confronto</th>${nomes.map((n) => `<th class="num">${esc(n)}</th>`).join("")}<th class="num">Média do mercado</th><th class="num">Média de todas</th><th class="c">Resultado</th></tr>`;
+    const notas = {};
+    const ll = (p, r) => -Math.log(Math.max(p[R.indexOf(r)], 1e-6));
+    const somar = (nome, p, r) => { if (!p || !r) return; const a = (notas[nome] = notas[nome] || { n: 0, ll: 0, fav: 0 }); a.n++; a.ll += ll(p, r); if (R[p.indexOf(Math.max(...p))] === r) a.fav++; };
+    $("#fontesLinhas").innerHTML = jogos.map((j) => {
+      const fs = fontesDe(j), porNome = Object.fromEntries(fs.map((f) => [f.nome, f.p]));
+      const consenso = norm([j.p1, j.px, j.p2]) || media(fs.filter((f) => f.tipo === "mercado").map((f) => f.p));
+      const todas = media(fs.map((f) => f.p));
+      fs.forEach((f) => somar(f.nome, f.p, j.resultado)); somar("Média do mercado", consenso, j.resultado); somar("Média de todas", todas, j.resultado);
+      return `<tr><td class="c">${j.n}</td><td>${esc(j.mandante)} x ${esc(j.visitante)}</td>${nomes.map((n) => cel(porNome[n])).join("")}${cel(consenso)}${cel(todas)}<td class="c">${j.resultado ? "<b>" + esc(j.resultado) + "</b>" : "—"}</td></tr>`;
+    }).join("") || `<tr><td colspan="${nomes.length + 5}">Nenhum jogo neste concurso.</td></tr>`;
+    const ordem = [...nomes, "Média do mercado", "Média de todas"].filter((n) => notas[n]).sort((a, b) => notas[a].ll / notas[a].n - notas[b].ll / notas[b].n);
+    $("#fontesNota").innerHTML = ordem.map((n) => { const a = notas[n]; return `<tr><td>${esc(n)}</td><td class="num">${a.n}</td><td class="num"><b>${(a.ll / a.n).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</b></td><td class="num">${a.fav} de ${a.n}</td></tr>`; }).join("")
+      || '<tr><td colspan="4">Sem resultados lançados ainda: a nota sai depois dos jogos.</td></tr>';
+  }
+
   // Avaliação: log loss e Brier por concurso, do mercado, da multidão e da taxa-base (45/26/29).
   function renderAvaliacao() {
     const base = [0.45, 0.26, 0.29];
@@ -1246,6 +1298,7 @@ td.jogo { font: 600 16px var(--f-display); }
     renderVivo();
     renderResultados();
     renderRateio();
+    renderFontes();
     mostrarAba();
   }
 
