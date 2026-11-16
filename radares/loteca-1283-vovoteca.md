@@ -210,3 +210,13 @@ Cobrir 9 e 11 custa cerca de 0,17–0,24 p.p. de P(14) no mesmo preço, **pelas 
 
 ## Visita 2026-11-15 18:47 (BRT)
 Sem novidades: nenhum post novo desde 14/11, e a VovoEnquete continua sem percentuais em texto (o print de 1.810 votos, enviado pelo João, já foi registrado). Prazo confirmado pela Caixa: segunda 16/11, 15h.
+
+## Checagem final 16/11 14h31 BRT (prazo 15h)
+- **Jogo 6:**
+  - ESPN (16/11): Yakin "provavelmente vai rodar". Segundo a imprensa suíça, Kobel será poupado, e Freuler, Ndoye e Zakaria podem descansar; a escalação provável da ESPN tem muitos reservas.
+  - Outras prévias (Yahoo/Independent, WhoScored) dão a Suíça com titulares. **Escalação oficial ainda não saiu: segue como dúvida.**
+  - **Polymarket: Suíça 55,5 → 52,5 e Escócia 18,5 → 22,5, com US$ 108 mil negociados.** Contexto + movimento de odds = 2 sinais.
+- Bósnia e Áustria: nenhuma notícia de escalação encontrada.
+- Polymarket final: volumes altos em 3, 4, 5 e 6 (US$ 60–175 mil); demais sem mudança relevante.
+- **Cartão do Claude mantido (5T: 7, 10, 12, 13, 14).** Com os preços finais, o P(14) é 1,54%. Trocar um triplo pelo jogo 6 daria 1,43%; o mercado já precificou a rotação.
+- Previsões finais registradas em dados/jogos.csv (`--registrar`).
