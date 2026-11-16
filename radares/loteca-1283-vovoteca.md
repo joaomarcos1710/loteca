@@ -220,3 +220,6 @@ Sem novidades: nenhum post novo desde 14/11, e a VovoEnquete continua sem percen
 - Polymarket final: volumes altos em 3, 4, 5 e 6 (US$ 60–175 mil); demais sem mudança relevante.
 - **Cartão do Claude mantido (5T: 7, 10, 12, 13, 14).** Com os preços finais, o P(14) é 1,54%. Trocar um triplo pelo jogo 6 daria 1,43%; o mercado já precificou a rotação.
 - Previsões finais registradas em dados/jogos.csv (`--registrar`).
+
+## Visita 2026-11-16 18:47 (BRT)
+Prazo do 1283 encerrado (15h). Nenhum post novo. O post de 14/11 mudou de título para "Loteca 1283: Placar-Rateio / 1284: Loteca Especial" (agora acompanha o placar). Grade do 1284 só em imagem (1284-GRADE), não lida; prazo e prêmio do 1284 não aparecem em texto. Sem novidades relevantes.
