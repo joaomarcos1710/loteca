@@ -1568,8 +1568,9 @@ table.fontes td.ex { min-width: 240px; }
       grafLinha("Calibração · log loss médio (menor = melhor)", `n = ${llM.length} concurso(s) com os 14 resultados`, [{ nome: "Mercado", cor: CORES.mercado, pts: llM }, { nome: "Multidão", cor: CORES.multidao, pts: llU }, { nome: "Taxa-base 45/26/29", cor: CORES.base, pts: llB }], f3) +
       tabSin;
     // Gasto real do João (cartões + concursos antigos) contra a perda esperada pelo histórico da Caixa.
-    // RETORNO = prêmios pagos ÷ arrecadação, líquido de IR, concursos 1000–1279 (ponderado pelo dinheiro).
-    const RETORNO = 0.34;
+    // RETORNO = prêmios pagos ÷ arrecadação, líquido de IR, ponderado pelo dinheiro, concursos 1200–1279
+    // (todos já com 55% da arrecadação em prêmios). Com a regra antiga (37,61%), 1000–1199 deu 0,30.
+    const RETORNO = 0.39;
     const meus = S.cartoes.filter((c) => c.autor === "joao");
     const gasto = meus.reduce((t, c) => t + Number(c.custo || 0), 0) + S.historico.reduce((t, h) => t + Number(h.custo || 0), 0);
     const recebido = meus.reduce((t, c) => t + Number(c.premio || 0), 0) + S.historico.reduce((t, h) => t + Number(h.premio || 0), 0);
@@ -1577,7 +1578,7 @@ table.fontes td.ex { min-width: 240px; }
     $("#diarioCaixa").innerHTML = `<div class="compare">
       <div class="stat"><span>Gasto acumulado (João)</span><b>${reais(gasto)}</b><span>${nConc} concurso(s) · média ${reais(nConc ? gasto / nConc : null)}</span></div>
       <div class="stat"><span>Recebido em prêmios</span><b>${reais(recebido)}</b><span>resultado ${reais(recebido - gasto)}</span></div>
-      <div class="stat"><span>Perda esperada pelo histórico</span><b>${reais(-gasto * (1 - RETORNO))}</b><span>a Loteca devolve cerca de R$ 0,34 por real apostado</span></div>
+      <div class="stat"><span>Perda esperada pelo histórico</span><b>${reais(-gasto * (1 - RETORNO))}</b><span>a Loteca devolveu R$ 0,39 por real nos concursos 1200 a 1279</span></div>
       <div class="stat"><span>Nesse ritmo, em 52 concursos</span><b>${reais(nConc ? 52 * gasto / nConc : null)}</b><span>perda esperada ${reais(nConc ? -52 * gasto / nConc * (1 - RETORNO) : null)}</span></div></div>`;
     // Anotações
     const tipoSel = $("#notaTipo"), filtro = $("#notaFiltro");

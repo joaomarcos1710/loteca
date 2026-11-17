@@ -32,7 +32,7 @@ Mandei o briefing do projeto para sete IAs: Grok, Copilot, Gemini, Perplexity, D
 - **O problema não é a variância: é o tamanho do efeito.** Com desvio de 0,07, detectar 1% de ganho pede cerca de 30 concursos. Mas as diferenças reais entre fontes boas são de **0,03% a 0,24%**, e não de 1%. Para detectar 0,2%, a conta dá perto de 700 concursos.
 - **A Pinnacle é melhor, mas por muito pouco:** 0,03% sobre a média das casas. Vale como âncora; não muda o jogo.
 
-**Retorno histórico.** O "0,28 por real" do briefing era a média das razões por concurso. Ponderando pelo dinheiro apostado, o retorno líquido nos concursos 1000 a 1279 é **0,34 por real** (0,287 na faixa de 14 e 0,056 na de 13). O saldo acumulado que entra e sai do período é menor que 0,3% da arrecadação e não muda a conta. O retorno bruto estimado ficou em 0,48, abaixo dos 0,55 da regra; essa diferença ainda não está explicada.
+**Retorno histórico.** O "0,28 por real" do briefing era a média das razões por concurso. Ponderando pelo dinheiro apostado, o retorno líquido nos concursos 1000 a 1279 é **0,34 por real**. O saldo acumulado que entra e sai do período é menor que 0,3% da arrecadação. O retorno bruto ficou em 0,48, abaixo dos 0,55 da regra, **porque a regra mudou no período**: até cerca de dezembro de 2024 a Loteca pagava 37,61% em prêmios (divisão 70/15/15), e depois passou a 55%. Na regra atual (concursos 1200 a 1279), o retorno líquido é **0,39 por real**. Esses percentuais foram inferidos dos rateios, e não lidos em norma.
 
 **Imposto no concurso 1282.** O prêmio de 14 saiu líquido de 30% (R$ 4.121 × 0,70 = R$ 2.885,47). O de 13 saiu sem imposto, por ficar abaixo da isenção (R$ 95.397 ÷ 2.703 = R$ 35,29).
 
