@@ -82,3 +82,11 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
 - **Consenso (Shin):** 1 Palmeiras 40,0/29,2/30,8 · 4 Atlético-MG 27,1/30,7/42,2 · 11 Bragantino 43,7/26,2/30,2 · 10 Fluminense 53,8/25,3/20,9 · 12 Osasuna 54,6/25,7/19,7.
 - **Fronteira (`--especial`):** 5T em 1, 4, 10, 11 e 12 → P(14) 2,17% (R$ 486). 1D+3T (R$ 108) → 0,94%. 4T (R$ 162) → 1,18%. Ainda preliminar: falta a rodada de meio de semana (18 e 19/11).
 - **Comentários do Vovoteca (colados pelo João, opinião):** Palmeiras x Flamengo "tem cara de empate"; enquete do 1284 "indo para mil votos"; no placar do Vovô, com 7 jogos e nenhuma surpresa, 16.998 apostas seguiam vivas para o 14 no 1283. Sobre o 1283: Gibraltar x Malta era jogo para cumprir tabela (Malta já classificada), e esse contexto não estava marcado no nosso registro.
+
+## Visita 2026-11-17 18:50 (BRT)
+- **Link:** https://vovoteca.com/ (consulta às 18h50). Post mais recente continua sendo o de 14/11 ("Loteca 1283: Placar-Rateio / 1284: Loteca Especial"), atualizado; nenhum post novo.
+- **Fato:** concurso em aberto é o 1284, prazo sábado 21/11 15h (programação da Caixa, conferida em 16/11; a página do Vovoteca não traz o prazo em texto).
+- **Fato (imagem lida hoje):** Bolsa do 1284 publicada, já registrada na seção acima. `1284-analisando.png` e `1284-desempenho.png` ainda não existem (404).
+- **Vovô (dado do placar dele):** 1283 marcado como finalizado; com 7 jogos, 16.998 apostas seguiam vivas para o 14. Rateio oficial do 1283 (ganhadores de 14 e 13): não consta.
+- **Enquete do 1284:** não legível na página (só para quem vota; não votamos). Leitor citou "indo para mil votos".
+- **O que mudou desde a visita anterior:** só a Bolsa. Sem outras novidades.
