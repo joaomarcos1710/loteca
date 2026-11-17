@@ -57,3 +57,11 @@ O E[prêmio] oscila muito entre estruturas (ex.: 8D com 101%), um sinal de ruíd
 - Todos os brasileiros do 1284 têm 3 a 4 dias de descanso até o jogo da Loteca. Para o 1284, o que importa é **quem poupar titulares no meio de semana** e os **cartões e lesões** dessa rodada. Conferir na sexta.
 - **Dado útil:** os mercados do Kalshi para a rodada de quarta já estão com spread de 1 a 2,5 p.p. Os jogos do 1284 devem ganhar liquidez do mesmo jeito perto da data. Coletar de novo na sexta e no sábado.
 - Europa: a Data FIFA terminou em 17/11, e os europeus não têm jogo no meio da semana; o risco ali é a viagem de volta dos jogadores das seleções (sul-americanos, principalmente).
+
+## Vídeo "Loteca 1284: Os Detalhes que Quase Ninguém Percebe" (canal LOTECA – Informações dos Jogos da Semana, 15/11) — opinião
+Transcrição da legenda automática (pt) obtida pela API de dados da Firecrawl em 17/11. Vídeo de 12 min.
+**Palpite (placar plausível):** 1 Palmeiras 1x1 Flamengo · 2 Athletico 2x0 · 3 Bahia 2x0 · 4 Atlético-MG 1x1 Boca · 5 Chape 0x2 Cruzeiro · 6 Real 3x0 · 7 Juve 2x0 · 8 Barça 3x1 · 9 Liverpool 2x1 · 10 Flu 2x0 · 11 Bragantino 1x1 Vasco · 12 Osasuna 2x0 · 13 Atalanta 1x2 Inter · 14 Getafe 0x1 Atlético.
+**Cotas citadas (casa não identificada; só a do favorito na maioria dos jogos):** Athletico 1,48 · Bahia 1,38 · Atlético-MG 3,50 / X 3,00 / Boca 2,30 · Cruzeiro 1,61 · Real 1,24 · Juve 1,36 · Barça 1,25 · Liverpool 1,79 · Flu 1,70 · Bragantino 2,16 / X 3,50 / Vasco 3,10 · Osasuna 1,75 · Inter 1,62 · Atlético 1,64.
+- **Sinal útil (a confirmar com a bet365):** nos favoritos brasileiros, essas cotas implicam mais favoritismo que o Kalshi, de liquidez baixa. Athletico ~65% (Kalshi 57), Bahia ~70% (60), Flu ~57% (51). Se a bet365 confirmar, o "público inflado" desses jogos é menor do que parecia.
+- **Afirmações a conferir:** final em Barranquilla (Colômbia), campo neutro; Flamengo líder com 76 e Palmeiras 73; "Inter com Champions 1 dia depois" (provável erro de transcrição; conferir o calendário).
+- Não entra no modelo: a casa não é identificada e o 1X2 está incompleto.
