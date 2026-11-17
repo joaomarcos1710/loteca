@@ -115,7 +115,11 @@ table.caixa { min-width: 680px; }
 table.caixa td.jg { font: 700 18px var(--f-display); color: var(--caixa); width: 56px; text-align: center; }
 table.caixa td.time { font: 600 17px/1.2 var(--f-display); word-break: keep-all; }
 table.caixa td.time small { display: block; font: 400 11px var(--f-body); color: var(--muted); }
-table.caixa td.pickcell { width: 84px; text-align: center; }
+table.caixa td.pickcell { width: 84px; text-align: center; padding-left: 3px; padding-right: 3px; }
+@media (min-width: 641px) { table.caixa td.jg { width: 112px; } table.caixa td.jg .resfinal { white-space: nowrap; font-size: 11px; } }
+table.caixa td.tm, table.caixa th.tm { text-align: right; }
+table.caixa td.tv, table.caixa th.tv { text-align: left; }
+table.caixa td.tm .time, table.caixa td.tv .time { font: 600 16px/1.2 var(--f-display); }
 table.caixa td.alertas { min-width: 180px; }
 table.caixa tr.jogo { cursor: pointer; }
 table.caixa tr.jogo:hover td { filter: brightness(.98); }
@@ -250,18 +254,20 @@ td.jogo { font: 600 16px var(--f-display); }
   table.caixa { min-width: 0; }
   table.caixa thead { display: none; }
   table.caixa, table.caixa tbody { display: block; }
-  table.caixa tr.jogo { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "jg jg jg" "m x v" "al al al"; gap: 6px 4px; padding: 10px 8px; border-top: 1px solid var(--rule); }
+  table.caixa tr.jogo { display: grid; grid-template-columns: minmax(0,1fr) repeat(3, 56px) minmax(0,1fr); grid-template-areas: "jg jg jg jg jg" "m p1 px p2 v" "al al al al al"; gap: 6px 4px; padding: 10px 6px; border-top: 1px solid var(--rule); align-items: center; }
   table.caixa tr.jogo td { display: block; padding: 0; border: 0; background: transparent !important; min-width: 0; width: auto; }
   table.caixa tr.jogo td.jg { grid-area: jg; display: flex; align-items: baseline; gap: 8px; text-align: left; width: auto; }
   table.caixa tr.jogo td.jg small { display: inline; }
-  table.caixa tr.jogo td:nth-child(2) { grid-area: m; }
-  table.caixa tr.jogo td.pickcell { grid-area: x; align-self: end; }
-  table.caixa tr.jogo td:nth-child(4) { grid-area: v; }
+  table.caixa tr.jogo td.tm { grid-area: m; text-align: right; }
+  table.caixa tr.jogo td.p1 { grid-area: p1; }
+  table.caixa tr.jogo td.px { grid-area: px; }
+  table.caixa tr.jogo td.p2 { grid-area: p2; }
+  table.caixa tr.jogo td.tv { grid-area: v; text-align: left; }
   table.caixa tr.jogo td.alertas { grid-area: al; }
-  table.caixa tr.jogo td:nth-child(2) > div, table.caixa tr.jogo td:nth-child(4) > div { flex-direction: column !important; align-items: center !important; gap: 4px !important; }
-  table.caixa tr.jogo td:nth-child(2) > div { flex-direction: column-reverse !important; }
-  table.caixa .time { font: 600 14px/1.2 var(--f-display); text-align: center; overflow-wrap: anywhere; }
-  .pc { min-width: 0; width: 100%; padding: 8px 4px; font-size: 14px; }
+  table.caixa tr.jogo td.alertas:has(> span:only-child[style]) { display: none; }
+  table.caixa .time { font: 600 13px/1.15 var(--f-display); overflow-wrap: anywhere; hyphens: auto; }
+  .pc { min-width: 0; width: 100%; padding: 8px 2px; font-size: 12.5px; box-sizing: border-box; }
+  .pc .z { display: none; }
   table.caixa tr.jogo.par { background: var(--stripe); }
   table.caixa tr.ficha, table.caixa tr.ficha td { display: block; }
   table.caixa tr.ficha td { padding: 12px 10px 16px; }
@@ -358,7 +364,7 @@ td.jogo { font: 600 16px var(--f-display); }
       <div class="tablewrap">
         <table class="caixa">
           <thead>
-            <tr><th class="c">Jogo</th><th>Coluna 1</th><th class="c">x</th><th>Coluna 2</th><th>Alertas</th></tr>
+            <tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Alertas</th></tr>
           </thead>
           <tbody id="linhas"></tbody>
         </table>
@@ -714,13 +720,15 @@ td.jogo { font: 600 16px var(--f-display); }
     const linha = `
       <tr class="jogo${idx % 2 ? " par" : ""}" data-id="${esc(j.id)}" tabindex="0" aria-expanded="${aberto}">
         <td class="jg">${esc(j.n)}${hora ? `<small>${esc(hora)}</small>` : ""}${j.resultado ? `<small class="resfinal"><b>Resultado: ${esc(j.resultado)}</b>${j.golsM != null && j.golsV != null ? ` (${esc(j.golsM)}x${esc(j.golsV)})` : ""}</small>` : ""}</td>
-        <td><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pc(0)}<span class="time">${esc(j.mandante)}</span></div></td>
-        <td class="pickcell">${pc(1)}</td>
-        <td><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="time">${esc(j.visitante)}</span>${pc(2)}</div></td>
+        <td class="tm"><span class="time">${esc(j.mandante)}</span></td>
+        <td class="pickcell p1">${pc(0)}</td>
+        <td class="pickcell px">${pc(1)}</td>
+        <td class="pickcell p2">${pc(2)}</td>
+        <td class="tv"><span class="time">${esc(j.visitante)}</span></td>
         <td class="alertas">${alertas.join("") || '<span style="color:var(--muted)">—</span>'}</td>
       </tr>`;
     if (!aberto) return linha;
-    return linha + `<tr class="ficha"><td colspan="5">${fichaHTML(j)}</td></tr>`;
+    return linha + `<tr class="ficha"><td colspan="7">${fichaHTML(j)}</td></tr>`;
   }
 
   function renderVolante() {
@@ -737,7 +745,7 @@ td.jogo { font: 600 16px var(--f-display); }
       if (f === "sub") return subapostados(j).length > 0;
       return true;
     });
-    if (!visiveis.length) { $("#linhas").innerHTML = '<tr><td colspan="5">Nenhum jogo com este filtro.</td></tr>'; return; }
+    if (!visiveis.length) { $("#linhas").innerHTML = '<tr><td colspan="7">Nenhum jogo com este filtro.</td></tr>'; return; }
     $("#linhas").innerHTML = visiveis.map((j, idx) => linhaJogo(j, claude ? claude[String(j.n)] : null, idx)).join("");
   }
 
