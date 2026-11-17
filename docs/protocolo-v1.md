@@ -1,6 +1,6 @@
-# Protocolo de avaliação: versão 1 (RASCUNHO)
+# Protocolo de avaliação: versão 1
 
-> Rascunho de 17/11/2026, escrito depois da revisão de sete IAs (`docs/resposta-as-ias.md`). **Ainda não vale:** falta o OK do João nos itens marcados com ⚠️. Depois de aprovado, só muda em revisão programada, e a mudança abre a versão 2. Resultados de versões diferentes não se somam.
+> **Aprovado pelo João em 17/11/2026. Vale a partir do concurso 1284.** Escrito depois da revisão de sete IAs (`docs/resposta-as-ias.md`). Só muda em revisão programada, e a mudança abre a versão 2. Resultados de versões diferentes não se somam.
 
 ## 1. Hipótese nula
 O método **não tem vantagem** sobre o consenso de mercado. O projeto existe para tentar refutar isso, e não para colecionar sinais.
@@ -27,12 +27,22 @@ Zebra 0–12%; público inflado: multidão > mercado + 10 p.p.; valor escondido:
 - Tamanho de amostra: recalcular com `python3 scripts/poder_amostra.py`. Medido em 17/11/2026: a diferença entre fontes boas é de 0,03% a 0,24% de log loss; detectar 0,2% pede cerca de 700 concursos. **30 concursos só detectam efeito grande ou erro grosseiro.**
 - Revisão a cada 10 concursos: só leitura dos números. Aos 30: primeira avaliação formal, sem direito a declarar vantagem.
 
-## 6. Pendente de decisão do João ⚠️
-- Teto mensal ou anual de gasto.
-- Regra de parada: em que condição reduzir a aposta ou encerrar.
-- Painel de agentes: manter, encolher ou desligar.
-- Bolsa do Vovoteca: dentro ou fora da média de probabilidade.
-- Ajuste por notícia: manter ±7 p.p., reduzir ou zerar.
+## 6. Decisões do João (17/11/2026)
+| Tema | Decisão |
+|---|---|
+| Teto por mês ou ano | **Não criar.** Continua só o teto de R$ 600 por concurso. O volante mostra o gasto acumulado e a perda esperada. |
+| Regra de parada | **O Claude avisa** quando entender que não vale continuar. Critérios do aviso logo abaixo. |
+| Painel de agentes | **Números desligados.** Fica só a coleta de notícias e escalações. Os registros antigos ficam em `dados/painel.csv`. |
+| Bolsa do Vovoteca | **Dentro da média** de probabilidade. Registrado: ela usa o mesmo mercado das outras fontes, então dá peso extra a esse mercado. |
+| Ajuste por notícia | **Zero no cartão.** O ajuste é anotado em sombra (jogo, p.p., motivo, fonte, hora) e auditado contra a cotação na hora do jogo. Se a auditoria mostrar que ele acerta a direção, volta na revisão. |
+
+**Notícias continuam centrais** (pedido do João): elas definem a hora de coletar as cotações (sempre depois da notícia), decidem o par do duplo quando dois resultados estão a menos de 2 p.p. e marcam os jogos de alta incerteza.
+
+**Quando o Claude avisa que não vale continuar:**
+- em toda revisão de 10 concursos, mostra gasto, prêmios, perda esperada e se algum sinal ou modelo bateu a referência;
+- avisa de forma explícita se, aos 30 concursos, a previsão do número de ganhadores não for melhor que a conta simples;
+- avisa na hora se a aposta subir depois de uma perda, ou se o gasto passar a pesar no orçamento do João;
+- registro permanente: pelo valor esperado, a aposta nunca "vale" (devolve cerca de R$ 0,39 por real). O que se compra é diversão e chance de prêmio. A parte de pesquisa não depende do tamanho da aposta.
 
 ## 7. Estudo do rateio (bloco B): desenho combinado em 17/11/2026
 Não mexe em probabilidades, estruturas nem cartões. Só mede.

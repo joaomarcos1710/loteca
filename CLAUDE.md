@@ -103,9 +103,9 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
   - **ogol.com.br bloqueia** acesso automatizado (403 e checagem de cookie); não contornar.
 - **🦓 Zebra (volante) = regra do Vovoteca:** resultado com probabilidade de mercado **de 0% a 12%** (faixas: super favorito 70–100, favorito 45–69, normal 26–44, surpresa 13–25, zebra 0–12). Definida pelo João em 05/11/2026.
 - **👥↓ Valor escondido** (skill v2, definido pelo João em 05/11/2026): coluna com P_mercado ≥ 15% e (Lev = P_mercado / P_multidão ≥ 1,25 **ou** Δ = P_mercado − P_multidão ≥ 8 p.p.). **⚠️ Público inflado:** P_multidão > P_mercado + 10 p.p. São dados de rateio e par-moeda, **não são zebra**. "Zebra com evidência" continua exigindo 2 dos 4 sinais.
-- **Ajuste por notícia pós-odds:** limite de **±7 p.p.** por resultado, redistribuídos proporcionalmente (skill v2, 05/11/2026).
+- **Ajuste por notícia: zero no cartão desde o 1284** (decisão do João, 17/11/2026). O ajuste (até ±7 p.p.) é só anotado em sombra, com motivo, fonte e hora, e auditado contra a cotação na hora do jogo. Notícias continuam centrais: definem a hora da coleta das odds, o par do duplo e os jogos de alta incerteza.
 - **Agentes de LLM (Professor / Advogado do Azarão) desligados em 06/11/2026** pelo João, seguindo o brief (agentes fora da v1; só voltam se provarem ganho fora da amostra). Os textos do 1281 ficam em `radares/` como registro.
-- Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós: serve de checagem, não de fonte independente.
+- Bolsa do Vovoteca (`<concurso>-bolsa.png`) usa o mesmo mercado europeu que nós, então não é fonte independente. **Decisão do João (17/11/2026): ela entra na média de probabilidade mesmo assim.**
 
 ## Histórico e aprendizados
 
@@ -144,7 +144,8 @@ volante/        loteca-volante.html: o volante único de todos os concursos (art
 ## Skill da rotina semanal (desde 08/11/2026)
 
 - `.claude/skills/loteca-semanal/SKILL.md`: a ordem do trabalho (identificar, coletar, modelo, painel, estrutura, registrar, apurar). Pedido do João: um painel de agentes de personalidades diferentes.
-- **Painel em modo sombra:** 5 agentes independentes (notícias, motivação, contrário à multidão, cético, estatístico), sem conversar entre si. Cada um grava ajustes em p.p. (máx. ±7, motivo e fonte obrigatórios) com `python3 scripts/painel.py registrar <N> arquivo.json`, antes dos jogos. `agregar` mostra a média em log-odds contra o mercado; `avaliar` mede o Brier pareado depois.
+- ⚠️ **Painel numérico DESLIGADO em 17/11/2026** (decisão do João, depois da revisão de 7 IAs): fica só a coleta de notícias e escalações. O texto abaixo é registro do que existia.
+- **Painel em modo sombra (até o 1283):** 5 agentes independentes (notícias, motivação, contrário à multidão, cético, estatístico), sem conversar entre si. Cada um grava ajustes em p.p. (máx. ±7, motivo e fonte obrigatórios) com `python3 scripts/painel.py registrar <N> arquivo.json`, antes dos jogos. `agregar` mostra a média em log-odds contra o mercado; `avaliar` mede o Brier pareado depois.
 - **O painel não entra no cartão** até 30 concursos apurados, ganho de Brier positivo com |t| > 2, mantido em duas revisões. 2.000 agentes foram descartados: mesmo modelo, mesmos dados, erros que andam juntos, e conversa entre eles converge para o consenso.
 - Dados em `dados/painel.csv`. Testes em `tests/test_painel.py`.
 
@@ -180,6 +181,14 @@ Regras definidas **antes** dos resultados, para o Claude cobrar quando a emoçã
 - Mudança de método só numa **revisão programada a cada 10 concursos**, com dados do `dados/` e `python3 scripts/banco.py`. Nunca por um concurso isolado.
 - Se o João pedir para quebrar uma regra, o Claude mostra o número que a regra protege (custo, P(14) por real, histórico) e pergunta de novo. A decisão final é dele, mas registrada no relatório.
 - O próprio Claude também tem vieses: tende a concordar, a construir narrativas e a errar contas. Toda conclusão precisa de dado no banco, não de história.
+
+## Protocolo versão 1 (aprovado em 17/11/2026, vale desde o 1284)
+- Texto completo em `docs/protocolo-v1.md`; a revisão das 7 IAs está em `docs/resposta-as-ias.md`.
+- **Hipótese nula:** o método não tem vantagem sobre o mercado. 30 concursos só detectam efeito grande (medido: `python3 scripts/poder_amostra.py`).
+- **Sem teto anual** (decisão do João); o Diário do volante mostra gasto acumulado e perda esperada.
+- **Regra de parada: o Claude avisa.** Em toda revisão de 10 concursos, mostrar gasto, prêmios e se algo bateu a referência. Avisar de forma explícita se, aos 30, a previsão de ganhadores não bater a conta simples, se a aposta subir depois de perda ou se o gasto pesar no orçamento dele.
+- **Estudo do rateio** (M0/M1/M2, só medição): primeiro passo é medir quantos concursos antigos têm cotação para os 14 jogos.
+- "Público inflado" e "valor escondido" contam como **um sinal só**. Guardar também os sinais rejeitados.
 
 ## Proibições
 
