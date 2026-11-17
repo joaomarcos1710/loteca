@@ -239,15 +239,6 @@ td.jogo { font: 600 16px var(--f-display); }
   .compare > * { min-width: 0; }
   .stat { overflow-wrap: anywhere; }
   .tablewrap table { max-width: none; }
-  /* Ao vivo: cada jogo vira um bloco (número + confronto, depois resultado, depois placar). */
-  table:has(#apuracaoLinhas) thead { display: none; }
-  table:has(#apuracaoLinhas), #apuracaoLinhas { display: block; }
-  #apuracaoLinhas tr { display: grid; grid-template-columns: 34px 1fr; gap: 8px 6px; padding: 12px 8px; border-top: 1px solid var(--rule); }
-  #apuracaoLinhas td { display: block; padding: 0; border: 0; }
-  #apuracaoLinhas td:nth-child(1) { grid-column: 1; grid-row: 1; }
-  #apuracaoLinhas td:nth-child(2) { grid-column: 2; grid-row: 1; }
-  #apuracaoLinhas td:nth-child(3) { grid-column: 2; grid-row: 2; }
-  #apuracaoLinhas td:nth-child(4) { grid-column: 2; grid-row: 3; }
   .gol { width: 64px; }
   .stat b { font-size: 22px; }
 
@@ -297,6 +288,39 @@ td.jogo { font: 600 16px var(--f-display); }
   .tabs button, .chip-filtro, button { min-height: 44px; }
 }
 #fontesLinhas td small { white-space: nowrap; }
+
+td.num, th.num { white-space: nowrap; }
+/* Linha padrão "Time (1)(X)(2) Time" nas abas Meu volante, Volante do Claude, Radar e Ao vivo */
+table.lin5 td.tm, table.lin5 th.tm { text-align: right; }
+table.lin5 td.tv, table.lin5 th.tv { text-align: left; }
+table.lin5 .time { font: 600 16px/1.2 var(--f-display); }
+table.lin5 td.c1, table.lin5 td.c2, table.lin5 td.c3 { width: 76px; padding-left: 3px; padding-right: 3px; }
+table.lin5 td.n small.hora { display: block; font: 400 11px var(--f-data); }
+table.lin5 span.mk { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; min-height: 44px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--rule); background: var(--sheet); box-sizing: border-box; }
+table.lin5 span.mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+table.lin5 span.mk.acertou { background: var(--b-fv); border-color: var(--b-fv); color: #fff; }
+table.lin5 span.mk.errou { background: var(--b-zb); border-color: var(--b-zb); color: #fff; }
+table.lin5 span.mk.sobra { background: var(--muted); border-color: var(--muted); color: #fff; }
+table.lin5 span.mk small { font: 400 11px var(--f-data); }
+table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
+@media (max-width: 640px) {
+  table.lin5 { min-width: 0; }
+  table.lin5 thead { display: none; }
+  table.lin5, table.lin5 tbody { display: block; }
+  table.lin5 tbody tr { display: grid; grid-template-columns: minmax(0,1fr) repeat(3, 56px) minmax(0,1fr); grid-template-areas: "n n n ex ex" "m a b c v"; gap: 6px 4px; padding: 10px 6px; border-top: 1px solid var(--rule); align-items: center; }
+  table.lin5 tbody td { display: block; padding: 0; border: 0; min-width: 0; width: auto; background: transparent; }
+  table.lin5 td.n { grid-area: n; text-align: left; font-weight: 700; color: var(--caixa); }
+  table.lin5 td.n small.hora { display: inline; margin-left: 8px; color: var(--muted); font-weight: 400; }
+  table.lin5 td.tm { grid-area: m; }
+  table.lin5 td.c1 { grid-area: a; width: auto; } table.lin5 td.c2 { grid-area: b; width: auto; } table.lin5 td.c3 { grid-area: c; width: auto; }
+  table.lin5 td.tv { grid-area: v; }
+  table.lin5 td.ex { grid-area: ex; text-align: right; font-size: 13px; }
+  table.lin5 .time { font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
+  table.lin5 td.c1 > *, table.lin5 td.c2 > *, table.lin5 td.c3 > * { width: 100%; min-width: 0; box-sizing: border-box; }
+  table.lin5.vivo tbody tr { grid-template-areas: "n n n n n" "m a b c v" ". ex ex ex ."; }
+  table.lin5.vivo td.ex { text-align: center; }
+  table.lin5.vivo .resbtns button { min-width: 0; width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -379,8 +403,8 @@ td.jogo { font: 600 16px var(--f-display); }
       <div class="compare" id="meuResumo"></div>
       <div id="meuAvisos"></div>
       <div class="tablewrap">
-        <table>
-          <thead><tr><th class="c">Jogo</th><th>Confronto</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th>Tipo</th></tr></thead>
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Tipo</th></tr></thead>
           <tbody id="meuLinhas"></tbody>
         </table>
       </div>
@@ -431,8 +455,8 @@ td.jogo { font: 600 16px var(--f-display); }
       <div id="claudeSituacao"></div>
       <div id="claudeEstruturas"></div>
       <div class="tablewrap">
-        <table>
-          <thead><tr><th class="c">Jogo</th><th>Confronto</th><th class="c">Marcado</th><th class="num">P(1)</th><th class="num">P(X)</th><th class="num">P(2)</th></tr></thead>
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Marcado</th></tr></thead>
           <tbody id="claudeLinhas"></tbody>
         </table>
       </div>
@@ -473,8 +497,8 @@ td.jogo { font: 600 16px var(--f-display); }
       <p class="lead">Jogos com algum resultado em até 12% no mercado (regra do Vovoteca). Zebra só entra no cartão com dois critérios de evidência, decidida junto com você.</p>
       <div id="radarAnalise"></div>
       <div class="tablewrap">
-        <table>
-          <thead><tr><th class="c">Jogo</th><th>Confronto</th><th>Faixa(s)</th><th class="num">P(1)</th><th class="num">P(X)</th><th class="num">P(2)</th><th class="num">Multidão 1 · X · 2</th></tr></thead>
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Multidão 1 · X · 2</th></tr></thead>
           <tbody id="radarLinhas"></tbody>
         </table>
       </div>
@@ -486,8 +510,8 @@ td.jogo { font: 600 16px var(--f-display); }
       <p class="lead">Marque o resultado de cada jogo assim que ele terminar. Cada cartão mostra se ainda está vivo para os 14, quantos acertos tem e quantos jogos faltam.</p>
       <div class="compare" id="vivoStatus"></div>
       <div class="tablewrap">
-        <table>
-          <thead><tr><th class="c">Jogo</th><th>Confronto</th><th>Resultado</th><th>Placar (90 min)</th></tr></thead>
+        <table class="lin5 vivo">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Placar (90 min)</th></tr></thead>
           <tbody id="apuracaoLinhas"></tbody>
         </table>
       </div>
@@ -567,6 +591,13 @@ td.jogo { font: 600 16px var(--f-display); }
   }
 
   // Acertos contra o resultado oficial. Jogos sem resultado contam como pendentes.
+  // "0 duplo(s), 5 triplo(s)" -> "5T"; "3 duplos e 2 triplos" -> "3D+2T"; textos já curtos ficam iguais.
+  const estr = (t) => {
+    const s0 = String(t || ""); const d = s0.match(/(\d+)\s*duplo/i), tr = s0.match(/(\d+)\s*triplo/i);
+    if (!d && !tr) return s0;
+    const D = d ? +d[1] : 0, T = tr ? +tr[1] : 0;
+    return [D ? D + "D" : "", T ? T + "T" : ""].filter(Boolean).join("+") || s0;
+  };
   function acertosDe(cartao, jogos) {
     const m = marcasDe(cartao);
     if (!m || !jogos.length) return { acertos: null, pendentes: null, erros: null };  // sem marcas ou sem jogos: não apura
@@ -776,12 +807,18 @@ td.jogo { font: 600 16px var(--f-display); }
     const jogos = jogosDoSel();
     const c = cartoesDoSel().find((x) => x.autor === "claude");
     const m = marcasDe(c);
-    $("#claudeLead").innerHTML = c ? `${esc(c.estrutura || "")}${c.custo != null ? " · " + reais(c.custo) : ""}${c.p14 != null ? " · P(14) " + pctFrac(c.p14) : ""}` : "Sem cartão registrado para este concurso.";
+    $("#claudeLead").innerHTML = c ? `${esc(estr(c.estrutura))}${c.custo != null ? " · " + reais(c.custo) : ""}${c.p14 != null ? " · P(14) " + pctFrac(c.p14) : ""}` : "Sem cartão registrado para este concurso.";
     renderEstruturas();
-    if (!c || !m) { $("#claudeLinhas").innerHTML = '<tr><td colspan="6">Nenhuma marcação registrada.</td></tr>'; return; }
+    if (!c || !m) { $("#claudeLinhas").innerHTML = '<tr><td colspan="7">Nenhuma marcação registrada.</td></tr>'; return; }
     $("#claudeLinhas").innerHTML = jogos.map((j) => {
-      const marca = m[String(j.n)] || "—";
-      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}</td><td class="c"><b>${esc(marca)}</b></td><td class="num">${pct(j.p1)}</td><td class="num">${pct(j.px)}</td><td class="num">${pct(j.p2)}</td></tr>`;
+      const marca = m[String(j.n)] || "";
+      const cel = (i) => {
+        const r = RES[i], p = [j.p1, j.px, j.p2][i], sel = marca.includes(r);
+        const est = !sel || !j.resultado ? "" : !marca.includes(j.resultado) ? " errou" : r === j.resultado ? " acertou" : " sobra";
+        return `<td class="c c${i + 1}"><span class="mk${est}" aria-pressed="${sel}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></span></td>`;
+      };
+      const tipo = marca.length === 3 ? "triplo" : marca.length === 2 ? "duplo" : marca.length === 1 ? "seco" : "—";
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${cel(0)}${cel(1)}${cel(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${tipo}</td></tr>`;
     }).join("");
   }
 
@@ -887,14 +924,14 @@ td.jogo { font: 600 16px var(--f-display); }
       if (!c) return `<div class="stat"><span>${nomes[a]}</span><b>—</b><span>sem cartão registrado</span></div>`;
       const ac = acertosDe(c, jogos);
       const nota = ac.pendentes ? `${ac.pendentes} jogo(s) pendente(s)` : "cartão apurado";
-      return `<div class="stat"><span>${nomes[a]} · ${esc(c.estrutura || "")}</span><b>${ac.acertos ?? "—"}</b><span>${nota} · custo ${reais(c.custo)}</span></div>`;
+      return `<div class="stat"><span>${nomes[a]} · ${esc(estr(c.estrutura))}</span><b>${ac.acertos ?? "—"}</b><span>${nota} · custo ${reais(c.custo)}</span></div>`;
     }).join("");
     const linhas = ordem.map((a) => {
       const c = cs.find((x) => x.autor === a);
       if (!c) return "";
       const ac = acertosDe(c, jogos);
       const pill = ac.acertos == null ? '<span class="pill wait">—</span>' : ac.pendentes ? `<span class="pill wait">${ac.acertos} · ${ac.pendentes} pend.</span>` : `<span class="pill ${ac.acertos >= 13 ? "hit" : "miss"}">${ac.acertos}</span>`;
-      return `<tr><td>${nomes[a]}</td><td>${esc(c.estrutura || "")}</td><td class="num">${reais(c.custo)}</td><td class="num">${pctFrac(c.p14)}</td><td class="num">${pill}</td><td class="num">${reais(c.premio)}</td></tr>`;
+      return `<tr><td>${nomes[a]}</td><td>${esc(estr(c.estrutura))}</td><td class="num">${reais(c.custo)}</td><td class="num">${pctFrac(c.p14)}</td><td class="num">${pill}</td><td class="num">${reais(c.premio)}</td></tr>`;
     }).join("");
     $("#historicoLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão registrado neste concurso.</td></tr>';
   }
@@ -906,7 +943,8 @@ td.jogo { font: 600 16px var(--f-display); }
     $("#radarLinhas").innerHTML = jogos.map((j) => {
       const zb = [j.p1, j.px, j.p2].map((x, i) => (x != null && x <= 12 ? RES[i] : null)).filter(Boolean).join(" · ");
       const multidao = j.m1 != null ? `${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}` : "—";
-      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}</td><td>${zb}</td><td class="num">${pct(j.p1)}</td><td class="num">${pct(j.px)}</td><td class="num">${pct(j.p2)}</td><td class="num">${multidao}</td></tr>`;
+      const cel = (i) => { const x = [j.p1, j.px, j.p2][i]; return `<td class="c c${i + 1}">${x == null ? "—" : `<span class="pc ${faixa(x)}">${pct(x)}${x <= 12 ? " 🦓" : ""}</span>`}</td>`; };
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${cel(0)}${cel(1)}${cel(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex"><small class="muted">zebra: ${zb} · multidão</small> ${multidao}</td></tr>`;
     }).join("");
   }
 
@@ -918,11 +956,11 @@ td.jogo { font: 600 16px var(--f-display); }
       const c = cs.find((x) => x.autor === a);
       if (!c) return `<div class="stat"><span>${nome}</span><b>—</b><span>sem cartão cadastrado</span></div>`;
       const m = marcasDe(c);
-      if (!m) return `<div class="stat"><span>${nome} · ${esc(c.estrutura || "")}</span><b>—</b><span>sem marcas registradas</span></div>`;
+      if (!m) return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>—</b><span>sem marcas registradas</span></div>`;
       const ac = acertosDe(c, jogos);
       const morto = jogos.some((j) => m[String(j.n)] && j.resultado && !String(m[String(j.n)]).includes(j.resultado));
       const estado = morto ? "fora do 14" : ac.pendentes ? `vivo · faltam ${ac.pendentes} jogo(s)` : "14 acertos";
-      return `<div class="stat"><span>${nome} · ${esc(c.estrutura || "")}</span><b>${ac.acertos ?? "—"}</b><span>${estado}</span></div>`;
+      return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>${ac.acertos ?? "—"}</b><span>${estado}</span></div>`;
     }).join("");
   }
 
@@ -936,9 +974,9 @@ td.jogo { font: 600 16px var(--f-display); }
     }
     $("#apuracaoLinhas").innerHTML = jogosDoSel().map((j) => {
       const busy = !!S.ocupado[j.id];
-      const btns = RES.map((r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" aria-label="Jogo ${esc(j.n)}, ${esc(j.mandante)} x ${esc(j.visitante)}: resultado ${r}" ${busy ? "disabled" : ""}>${r}</button>`).join("");
-      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}<br><small class="muted">${esc(j.quando || "")}</small></td><td><span class="resbtns">${btns}</span></td><td><span class="gols"><input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="m" data-id="${esc(j.id)}" value="${j.golsM ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.mandante)}" ${busy ? "disabled" : ""}> x <input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="v" data-id="${esc(j.id)}" value="${j.golsV ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.visitante)}" ${busy ? "disabled" : ""}></span></td></tr>`;
-    }).join("") || '<tr><td colspan="4">Nenhum jogo neste concurso.</td></tr>';
+      const btn = (r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" aria-label="Jogo ${esc(j.n)}, ${esc(j.mandante)} x ${esc(j.visitante)}: resultado ${r}" ${busy ? "disabled" : ""}>${r}</button>`;
+      return `<tr><td class="c n">${esc(j.n)}<small class="muted hora">${esc(j.quando || "")}</small></td><td class="tm"><span class="time">${esc(j.mandante)}</span></td><td class="c c1 resbtns">${btn("1")}</td><td class="c c2 resbtns">${btn("X")}</td><td class="c c3 resbtns">${btn("2")}</td><td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex"><span class="gols"><input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="m" data-id="${esc(j.id)}" value="${j.golsM ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.mandante)}" ${busy ? "disabled" : ""}> x <input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="v" data-id="${esc(j.id)}" value="${j.golsV ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.visitante)}" ${busy ? "disabled" : ""}></span></td></tr>`;
+    }).join("") || '<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>';
   }
 
   // Meu volante ---------------------------------------------------------------
@@ -987,7 +1025,7 @@ td.jogo { font: 600 16px var(--f-display); }
 
   function renderMeu() {
     const jogos = jogosDoSel();
-    if (!jogos.length) { $("#meuLinhas").innerHTML = '<tr><td colspan="6">Nenhum jogo neste concurso.</td></tr>'; $("#meuResumo").innerHTML = ""; $("#meuAvisos").innerHTML = ""; return; }
+    if (!jogos.length) { $("#meuLinhas").innerHTML = '<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>'; $("#meuResumo").innerHTML = ""; $("#meuAvisos").innerHTML = ""; return; }
     carregarMeu();
     $("#meuLinhas").innerHTML = jogos.map((j) => {
       const mk = meu.marcas[String(j.n)] || "";
@@ -995,10 +1033,11 @@ td.jogo { font: 600 16px var(--f-display); }
         const p = [j.p1, j.px, j.p2][i];
         const sel = mk.includes(r);
         const est = !sel || !j.resultado ? "" : !mk.includes(j.resultado) ? " errou" : r === j.resultado ? " acertou" : " sobra";
-        return `<td class="c"><button type="button" class="mk${est}" data-n="${esc(j.n)}" data-r="${r}" aria-pressed="${sel}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></button></td>`;
+        return `<td class="c c${i + 1}"><button type="button" class="mk${est}" data-n="${esc(j.n)}" data-r="${r}" aria-pressed="${sel}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></button></td>`;
       }).join("");
       const tipo = mk.length === 3 ? "triplo" : mk.length === 2 ? "duplo" : mk.length === 1 ? "seco" : '<span class="alerta">falta marcar</span>';
-      return `<tr><td class="c">${esc(j.n)}</td><td class="jogo">${esc(j.mandante)} x ${esc(j.visitante)}</td>${btns}<td>${tipo}</td></tr>`;
+      const [b1, bx, b2] = btns.split("</td>").filter(Boolean).map((x) => x + "</td>");
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${b1}${bx}${b2}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${tipo}</td></tr>`;
     }).join("");
 
     const a = analiseMeu(jogos);
@@ -1213,7 +1252,7 @@ td.jogo { font: 600 16px var(--f-display); }
       const nome = NOMES[card.autor] || esc(card.autor);
       const m = marcasDe(card);
       const comb = card.custo != null ? `${Math.round(card.custo / 2)}` : "—";
-      const semDados = (msg) => `<tr><td>${nome}</td><td>${esc(card.estrutura || "")}</td><td class="num">${comb}</td><td colspan="3">${msg}</td></tr>`;
+      const semDados = (msg) => `<tr><td>${nome}</td><td>${esc(estr(card.estrutura))}</td><td class="num">${comb}</td><td colspan="3">${msg}</td></tr>`;
       if (!m) return semDados("sem marcas registradas");
       if (jogos.some((j) => !m[String(j.n)])) return semDados("marcas incompletas");
       if (!enquete) return semDados("sem enquete da multidão para este concurso");
@@ -1226,7 +1265,7 @@ td.jogo { font: 600 16px var(--f-display); }
       }
       const esperados = (A / 2) * cobertura;
       const premioPorGanhador = (P > 0 ? P : 0.2695 * A) / (1 + esperados);
-      return `<tr><td>${nome}</td><td>${esc(card.estrutura || "")}</td><td class="num">${comb}</td><td class="num">${(100 * cobertura).toLocaleString("pt-BR", { maximumSignificantDigits: 3 })}%</td><td class="num">${esperados.toFixed(2).replace(".", ",")}</td><td class="num">${reais(premioPorGanhador)}</td></tr>`;
+      return `<tr><td>${nome}</td><td>${esc(estr(card.estrutura))}</td><td class="num">${comb}</td><td class="num">${(100 * cobertura).toLocaleString("pt-BR", { maximumSignificantDigits: 3 })}%</td><td class="num">${esperados.toFixed(2).replace(".", ",")}</td><td class="num">${reais(premioPorGanhador)}</td></tr>`;
     }).join("");
     $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
   }
