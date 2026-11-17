@@ -321,6 +321,41 @@ table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
   table.lin5.vivo td.ex { text-align: center; }
   table.lin5.vivo .resbtns button { min-width: 0; width: 100%; }
 }
+
+/* Celular: tabelas largas (Fontes, Rateio, Avaliação, Histórico) viram cartões "rótulo: valor" */
+@media (max-width: 640px) {
+  table.cards { min-width: 0 !important; border: 0; }
+  table.cards thead { display: none; }
+  table.cards, table.cards tbody { display: block; }
+  table.cards tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px 10px; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 10px; background: var(--sheet); }
+  table.cards tbody tr:nth-child(even) { background: var(--stripe); }
+  table.cards tbody td { display: block; padding: 0; border: 0; text-align: left !important; min-width: 0; white-space: normal; background: transparent !important; }
+  table.cards tbody td::before { content: attr(data-label); display: block; font: 600 10.5px var(--f-data); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  table.cards tbody td.cab { grid-column: 1 / -1; font: 700 15px/1.25 var(--f-display); }
+  table.cards tbody td.cab::before { display: none; }
+  table.cards tbody td.cab + td.cab { margin-top: -4px; }
+  table.cards tbody td.so { grid-column: 1 / -1; }
+  table.cards tbody td.so::before { display: none; }
+  table.cards tbody td[data-label=""]::before { display: none; }
+  .tablewrap:has(> table.cards) { overflow: visible; border: 0; box-shadow: none; background: transparent; }
+}
+
+/* Fontes: lista compacta por site */
+table.fontes ul.flist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font: 500 12.5px var(--f-data); }
+table.fontes ul.flist li { display: flex; justify-content: space-between; gap: 10px; }
+table.fontes ul.flist li .nm { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.fontes ul.flist li .vs { white-space: nowrap; color: var(--muted); }
+table.fontes ul.flist li .vs i { font-style: normal; opacity: .5; margin: 0 2px; }
+table.fontes ul.flist li .vs .fv { color: var(--ink); font-weight: 700; }
+table.fontes ul.flist li .vs .rok { color: var(--b-fv); font-weight: 700; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+table.fontes ul.flist li.publico .nm { color: var(--muted); }
+table.fontes ul.flist li.sep { font: 600 10.5px var(--f-data); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 4px; border-top: 1px dashed var(--rule); padding-top: 3px; }
+table.fontes td.ex { min-width: 240px; }
+.pub-ex { font-weight: 600; }
+@media (max-width: 640px) {
+  table.lin5.fontes tbody tr { grid-template-areas: "n n n n n" "m a b c v" "ex ex ex ex ex"; }
+  table.lin5.fontes td.ex { text-align: left; min-width: 0; background: var(--paper) !important; border-radius: 6px; padding: 6px 8px; margin-top: 4px; }
+}
 </style>
 </head>
 <body>
@@ -418,10 +453,10 @@ table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
     <!-- AVALIAÇÃO -->
     <section class="panel" data-view="fontes" hidden>
       <h2>Fontes · o que cada site diz</h2>
-      <p class="lead">Probabilidade do <b>favorito de cada fonte</b> em cada jogo, e a média. <b>Média do mercado</b> = consenso oficial (Polymarket, Bolsa e casas, sem margem), que é o número usado no cartão. <b>Média de todas</b> também inclui o público (Sofascore e enquete). Ela serve só para comparar: o público superestima o favorito e quase ignora o empate. Depois dos jogos, a tabela de baixo dá a nota de cada fonte (log loss: menor = melhor).</p>
+      <p class="lead">Os quadros 1 · X · 2 são a <b>média do mercado</b>, o número usado no cartão. Embaixo de cada jogo, o que cada site diz (1 / X / 2). <span class="pub-ex">Público</span> = Sofascore e enquete: servem só para comparar, porque inflam o favorito e quase ignoram o empate.</p>
       <div class="tablewrap">
-        <table>
-          <thead id="fontesCab"></thead>
+        <table class="lin5 fontes">
+          <thead id="fontesCab"><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>O que cada site diz (1 / X / 2)</th></tr></thead>
           <tbody id="fontesLinhas"></tbody>
         </table>
       </div>
@@ -1286,17 +1321,31 @@ table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
     const R = ["1", "X", "2"], pct = (x) => Math.round(100 * x) + "%";
     const media = (ps) => { if (!ps.length) return null; const m = [0, 1, 2].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length); return norm(m); };
     const cel = (p) => { if (!p) return '<td class="num">—</td>'; const k = p.indexOf(Math.max(...p)); return `<td class="num" title="${R.map((r, i) => r + " " + pct(p[i])).join(" · ")}"><b>${R[k]}</b> ${pct(p[k])}<br><small>${p.map(pct).join(" / ")}</small></td>`; };
-    $("#fontesCab").innerHTML = `<tr><th class="c">Jogo</th><th>Confronto</th>${nomes.map((n) => `<th class="num">${esc(n)}</th>`).join("")}<th class="num">Média do mercado</th><th class="num">Média de todas</th><th class="c">Resultado</th></tr>`;
     const notas = {};
     const ll = (p, r) => -Math.log(Math.max(p[R.indexOf(r)], 1e-6));
     const somar = (nome, p, r) => { if (!p || !r) return; const a = (notas[nome] = notas[nome] || { n: 0, ll: 0, fav: 0 }); a.n++; a.ll += ll(p, r); if (R[p.indexOf(Math.max(...p))] === r) a.fav++; };
+    const curto = (n) => String(n).replace(/\s*\((via |cotas|público|multidão)[^)]*\)/i, "").replace(" (Arena do AZ)", "");
+    const linhaFonte = (f, res) => {
+      const k = f.p.indexOf(Math.max(...f.p));
+      const vals = f.p.map((x, i) => `<span class="${i === k ? "fv" : ""}${res && R[i] === res ? " rok" : ""}">${Math.round(100 * x)}</span>`).join("<i>/</i>");
+      return `<li class="${f.tipo}"><span class="nm">${esc(curto(f.nome))}</span><span class="vs">${vals}</span></li>`;
+    };
     $("#fontesLinhas").innerHTML = jogos.map((j) => {
-      const fs = fontesDe(j), porNome = Object.fromEntries(fs.map((f) => [f.nome, f.p]));
+      const fs = fontesDe(j);
       const consenso = norm([j.p1, j.px, j.p2]) || media(fs.filter((f) => f.tipo === "mercado").map((f) => f.p));
       const todas = media(fs.map((f) => f.p));
       fs.forEach((f) => somar(f.nome, f.p, j.resultado)); somar("Média do mercado", consenso, j.resultado); somar("Média de todas", todas, j.resultado);
-      return `<tr><td class="c">${j.n}</td><td>${esc(j.mandante)} x ${esc(j.visitante)}</td>${nomes.map((n) => cel(porNome[n])).join("")}${cel(consenso)}${cel(todas)}<td class="c">${j.resultado ? "<b>" + esc(j.resultado) + "</b>" : "—"}</td></tr>`;
-    }).join("") || `<tr><td colspan="${nomes.length + 5}">Nenhum jogo neste concurso.</td></tr>`;
+      const fav = consenso ? consenso.indexOf(Math.max(...consenso)) : -1;
+      const box = (i) => {
+        if (!consenso) return `<td class="c c${i + 1}">—</td>`;
+        const x = 100 * consenso[i], ok = j.resultado ? (R[i] === j.resultado ? " acertou" : "") : "";
+        return `<td class="c c${i + 1}"><span class="pc ${faixa(x)}${i === fav ? " fav" : ""}${ok ? " marcado acertou" : ""}">${Math.round(x)}%</span></td>`;
+      };
+      const merc = fs.filter((f) => f.tipo === "mercado"), pub = fs.filter((f) => f.tipo === "publico");
+      const lista = `<ul class="flist">${merc.map((f) => linhaFonte(f, j.resultado)).join("")}${pub.length ? `<li class="sep">Público</li>${pub.map((f) => linhaFonte(f, j.resultado)).join("")}` : ""}</ul>`;
+      const hora = j.resultado ? `<small class="muted hora">Resultado: <b>${esc(j.resultado)}</b>${j.golsM != null ? ` (${esc(j.golsM)}x${esc(j.golsV)})` : ""}</small>` : "";
+      return `<tr><td class="c n">${j.n}${hora}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${box(0)}${box(1)}${box(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${fs.length ? lista : '<span class="muted">sem fontes</span>'}</td></tr>`;
+    }).join("") || `<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>`;
     const ordem = [...nomes, "Média do mercado", "Média de todas"].filter((n) => notas[n]).sort((a, b) => notas[a].ll / notas[a].n - notas[b].ll / notas[b].n);
     $("#fontesNota").innerHTML = ordem.map((n) => { const a = notas[n]; return `<tr><td>${esc(n)}</td><td class="num">${a.n}</td><td class="num"><b>${(a.ll / a.n).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</b></td><td class="num">${a.fav} de ${a.n}</td></tr>`; }).join("")
       || '<tr><td colspan="4">Sem resultados lançados ainda: a nota sai depois dos jogos.</td></tr>';
@@ -1339,6 +1388,28 @@ table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
       <p class="lead"><b>${veredito}</b></p>`;
   }
 
+
+  // Tabelas largas viram cartões no celular: copia o título de cada coluna para o atributo data-label
+  // das células (o CSS mostra "rótulo: valor"). Roda sempre que o conteúdo muda.
+  function rotularTabelas() {
+    document.querySelectorAll("section.panel table:not(.caixa):not(.lin5)").forEach((t) => {
+      t.classList.add("cards");
+      const ths = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+      if (!ths.length) return;
+      t.querySelectorAll("tbody tr").forEach((tr) => {
+        const tds = [...tr.children];
+        if (tds.length === 1) { tds[0].classList.add("so"); return; }
+        tds.forEach((td, i) => {
+          const rot = ths[i] || "";
+          if (td.dataset.label !== rot) td.dataset.label = rot;
+          td.classList.toggle("cab", i === 0 || (i === 1 && /^(confronto|jogo|estrutura|cart[aã]o)$/i.test(rot)));
+        });
+      });
+    });
+  }
+  let rotPend = false;
+  new MutationObserver(() => { if (rotPend) return; rotPend = true; requestAnimationFrame(() => { rotPend = false; rotularTabelas(); }); })
+    .observe(document.body, { childList: true, subtree: true });
   function renderTudo() {
     renderSituacoes();
     renderAvaliacao();
