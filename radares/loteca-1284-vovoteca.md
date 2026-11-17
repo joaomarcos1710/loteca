@@ -49,3 +49,11 @@ A confirmar: competição e horário de cada jogo, principalmente o jogo 4 (Atl�
 `python3 scripts/fronteira.py 1284 --especial --arrecadacao 5000000 --acumulado 1446211` (arrecadação e acumulado são suposições).
 Não dominadas no topo: 5T R$ 486 (P14 1,74%, triplos 1, 4, 5, 10, 11) · 3D+3T R$ 432 (1,54%) · 1D+4T R$ 324 (1,32%). Núcleo: triplos em 1 (Palmeiras x Flamengo), 4 (final da Sul-Americana) e 11 (Bragantino x Vasco).
 O E[prêmio] oscila muito entre estruturas (ex.: 8D com 101%), um sinal de ruído do Monte Carlo com uma enquete de 565 votos. Não usar.
+
+## Rodada de meio de semana (Brasileirão, 18–19/11), pelo Kalshi
+- Qua 18/11: Coritiba x Santos · Remo x Chapecoense · Cruzeiro x Palmeiras · Flamengo x Athletico · Grêmio x Bahia.
+- Qui 19/11: Vasco x Internacional · Vitória x Bragantino · São Paulo x Fluminense.
+- **Atlético-MG e Mirassol não aparecem** na rodada (a confirmar: jogo adiado por causa da final da Sul-Americana?).
+- Todos os brasileiros do 1284 têm 3 a 4 dias de descanso até o jogo da Loteca. Para o 1284, o que importa é **quem poupar titulares no meio de semana** e os **cartões e lesões** dessa rodada. Conferir na sexta.
+- **Dado útil:** os mercados do Kalshi para a rodada de quarta já estão com spread de 1 a 2,5 p.p. Os jogos do 1284 devem ganhar liquidez do mesmo jeito perto da data. Coletar de novo na sexta e no sábado.
+- Europa: a Data FIFA terminou em 17/11, e os europeus não têm jogo no meio da semana; o risco ali é a viagem de volta dos jogadores das seleções (sul-americanos, principalmente).
