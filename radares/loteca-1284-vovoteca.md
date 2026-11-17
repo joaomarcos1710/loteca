@@ -123,3 +123,28 @@ Fontes: Kalshi (Brasileirão), UEFA.com (tabelas da fase de liga de Champions, E
 
 **Leitura (opinião, a conferir com as escalações):** o Palmeiras tem 4 jogos em 11 dias (18, 21, 24 e 28/11); é o time com mais motivo para rodar elenco. A afirmação do vídeo "Inter com Champions 1 dia depois" estava errada: o jogo é 3 dias depois (quarta 25/11).
 - **Complemento (Kalshi, 17/11 19h):** na semana seguinte, Chapecoense x Palmeiras (ter. 24/11), Atlético-MG x Corinthians (qua. 25/11) e Fluminense x Cruzeiro (sex. 27/11). Os demais brasileiros da grade só voltam a jogar em 28 e 29/11 (Botafogo x Bahia, Coritiba x Flamengo, Internacional x Bragantino, Mirassol x Athletico-PR, Atlético-MG x Vasco). Remo não apareceu na lista.
+
+## Notícias dos jogos (pesquisa de 17/11, ~19h40). Ainda cedo: a rodada de meio de semana é em 18 e 19/11
+Protocolo versão 1: notícia **não mexe na probabilidade**; marca incerteza e define a hora da coleta das cotações. Tudo abaixo é de imprensa (não de comunicado oficial), salvo indicação.
+
+**1 Palmeiras x Flamengo**
+- Palmeiras (fato, vários veículos em 17/11): Piquerez (coxa, lesão na seleção; sem prazo, pode perder a final de 28/11), Murilo (coxa esquerda, dúvida para a final) e Paulinho (panturrilha) fora. Contra o Cruzeiro (18/11), Gustavo Gómez e Mauricio não chegam a tempo da seleção; a escalação provável é de maioria reserva.
+- Flamengo (fato): líder com 76 pontos, 5 vitórias seguidas; técnico Leonardo Jardim. Plata e Valencia com o Equador (uma fonte) × Plata titular (outra): **divergência**. Paquetá (joelho) é dúvida; Danilo: fontes divergem (volta × mais semanas fora por fraturas na mandíbula).
+**2 Athletico-PR x Remo**
+- Athletico (fato): Viveros (expulso) e Dantas (3º amarelo) suspensos contra o Flamengo em 18/11, logo voltam para o Remo. Mendoza e Esquivel são dúvidas (dores). 5º lugar, 54 pontos, 4 jogos sem vencer. Remo: 29 pontos (zona de rebaixamento, a conferir); desfalques não encontrados.
+**3 Bahia x Coritiba**
+- Bahia: só Léo Vieira em tratamento (uma fonte). Coritiba: nada encontrado.
+**4 Atlético-MG x Boca Juniors (final da Sul-Americana, Barranquilla, sáb. 21/11, 20h; fonte divergente diz 19h30)**
+- Atlético-MG: Alan Franco fora (suspenso, segundo a imprensa argentina; lesionado, segundo a brasileira): **divergência**. Dúvidas: Maycon, Victor Hugo, Thiago Borbas, Lyanco. Em 13/11 eram 8 desfalques contra o Mirassol. Técnico: Eduardo Domínguez.
+- Boca: Milton Delgado com entorse leve no joelho (deve jogar); Lautaro Blanco é a principal dúvida. Técnico: Arruabarrena. Provável: Montero; Lozano, Di Lollo, Herrera, Blanco; Ascacibar, Paredes, Delgado; Villa, Merentiel e um terceiro atacante.
+**5 Chapecoense x Cruzeiro**
+- Cruzeiro (para 18/11): suspensos Jonathan Jesus e Kauã Moraes; Wesley fora (STJD); lesionados João Marcelo, Sinisterra, Gabriel Pec; Felipe Morais em dúvida. Técnico: Artur Jorge. Chapecoense: nada encontrado (briga contra o rebaixamento).
+**6 Real Madrid x Celta** · **8 Barcelona x Villarreal** · **14 Getafe x Atlético de Madrid**
+- Imprensa espanhola de 16/11 ("vírus Fifa"): há lesionados da data Fifa nos três grandes, mas os resultados da busca **misturam artigos de datas diferentes** e nomes que não consegui conferir. Não registrar nomes sem checar no clube. Barcelona espera recuperar Dani Olmo e Koundé para o Villarreal (uma fonte). Uma página lista Real Madrid x Celta em 22/11; o Kalshi dá 21/11 17h: **conferir a data**.
+**9 Liverpool x Manchester United**
+- United: novo técnico (Pochettino, no lugar de Carrick); Ugarte (joelho, grave) e Baleba (posterior) fora; Shaw e Rashford podem voltar. Liverpool (técnico Iraola): Van Dijk saiu da seleção, Szoboszlai (joelho) e Gravenberch (calcanhar) em observação; Frimpong em recuperação.
+**10 Fluminense x Mirassol** · **11 Bragantino x Vasco**
+- Fluminense: Savarino e Canobbio (seleções em 17/11) são dúvidas para 19/11. Mirassol, Bragantino e Vasco: nada encontrado ainda.
+**7 Juventus x Venezia · 12 Osasuna x Málaga · 13 Atalanta x Inter:** nada confiável encontrado ainda.
+
+**Pendências para quinta/sexta:** escalações de 18 e 19/11 (quem poupou, cartões, lesões), comunicados oficiais, data de Real x Celta, e Itália.
