@@ -32,7 +32,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
 - No 1281, entre R$ 486 e R$ 600 as estruturas 8D (R$ 512) e 5D+2T (R$ 576) são dominadas por 5T (R$ 486). A próxima estrutura melhor que 5T é **2D+4T (R$ 648)**, acima do teto. Isso **depende das probabilidades de cada concurso**: rodar `fronteira.py` sempre. Outra opção acima de R$ 486 são **2 cartões** combinados, avaliados por P(≥1 cartão com 14).
 - **Volante do Claude (06/11/2026, combinado com o João):** comparar 4D, 5D, 6D, 1D+3T, 3T, 4T, 5T e 2D+3T, mais os desdobres de Hamming no mesmo custo (`python3 scripts/sugestoes.py <N> --json ...` → aba "🤖 Volante do Claude"). **Jogos-base: 1D+3T e 5T.** O 6D foi trocado pelo João por 1D+3T, porque o 6D era dominado. 4D+3T (R$ 864) **ficou fora** por decisão do João (acima do teto).
 - **Disputa João × Claude (06/11/2026):** a cada concurso o Claude registra **uma aposta principal** (dentro do teto, não dominada, escolhida na véspera e gravada antes dos jogos). Na apuração, a aba "Histórico" do volante compara os acertos com o cartão do João (coleção "cartoes": documentos `<N>-joao` e `<N>-claude`). Comparar também custo e P(14) prevista, não só acertos.
-- **Pontuação da disputa (combinada em 14/11/2026), na aba "Histórico":** 1. **Duelo:** mais acertos = 1 ponto, empate = ½; com acertos iguais, ganha quem gastou menos. 2. **Eficiência:** P(14) prevista ÷ custo. 3. **Caixa:** prêmio − custo, acumulado. Placar após 1282: duelo 1 x 1, eficiência 0 x 2 (João x Claude).
+- **Pontuação da disputa (combinada em 14/11/2026), na aba "Histórico":** 1. **Duelo:** mais acertos = 1 ponto, empate = ½; com acertos iguais, ganha quem gastou menos. 2. **Eficiência:** P(14) prevista ÷ custo. 3. **Caixa:** prêmio − custo, acumulado. Placar após 1283 (João x Claude x Vovô): duelo 1,5 x 1,5 x 0; eficiência 1 x 2 x 0. No 1283 os três fizeram 12; João e Claude empataram (R$ 486 cada, Vovô R$ 864).
 - **Vovoteca na disputa (17/11/2026, pedido do João):** o bolão oficial do Vovoteca (cartões `<N>-vovoteca-bolao`, autor `vovoteca_bolao`) entra como 3º jogador nos três placares. Custo = bolão inteiro; P(14) calculado com as nossas probabilidades de mercado. Matriz do Vovô (`vovoteca`) e Bancada (`bancada`) ficam só como referência. Ler os cartões nas imagens `<N>-bolao-vovoteca.png`, `<N>-matriz.png` e `<N>-bancada*.png` do post do concurso.
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
 
@@ -116,6 +116,8 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 | 1278 | 4 triplos (R$ 162) + bolão | — | |
 | 1279 | 2T + 4D (R$ 288) | 8 | sem relatório prévio |
 | 1280 | 2T + 4D (R$ 288) | **12** | 9/9 na quarta; caiu em Milan (0x2) e R. Sociedad (1x1) |
+| 1282 | ver volante | **13** | prêmio R$ 35,29; Claude 12 |
+| 1283 | 5T (R$ 486) | **12** | caiu em Gibraltar x Malta (1x1) e Israel x Áustria (1x1); Claude 12, Vovô 12, Bancada 12. Log loss: mercado 0,792 · multidão 0,725 (a multidão ganhou; no 1282 foi o contrário) |
 
 Calibração 1280 (de sessão anterior; **não reproduzível pelo banco**, porque os arquivos de cartões e apurações de 1275–1280 não estão no repositório): mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
 
