@@ -75,3 +75,10 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
 
 ## Fronteira 17/11 (Kalshi + Polymarket + Clube da Aposta; enquete n=565)
 5T R$ 486: P14 1,95% (triplos 1, 4, 5, 10, 11) · 3D+3T R$ 432: 1,77% (T 1, 4, 11 · D 5, 10, 12) · 1D+4T R$ 324: 1,51% (T 1, 4, 5, 11 · D 10) · 4T R$ 162: 1,02% (T 1, 4, 5, 11). Dominadas: 5D, 6D, 7D, 8D, 5D+1T, 6D+1T, 5D+2T. P(14) subiu ~0,2 p.p. em relação à rodada anterior porque a casa deu mais força aos favoritos brasileiros 2 e 3.
+
+## Atualização de 17/11, 18h50 (protocolo versão 1 em vigor)
+- **Kalshi novo** (`dados/odds/kalshi_2026-11-17_1847/1848_BRT.csv`). Movimento desde 16/11 23h36: Chapecoense x Cruzeiro foi de 58,4% para 65,6% no Cruzeiro; Palmeiras subiu de 38,8% para 40,5%. Jogos brasileiros seguem com spread de 11 a 27 p.p. (preço pouco confiável).
+- **Bolsa Vovoteca 1284** publicada ("mercado europeu 17/11/26", cotas médias). Entra na média por decisão do João. **Jogo 12 fora:** a imagem traz Osasuna 3,27 / 4,06 / Málaga 2,16, o inverso das outras três fontes (Osasuna ~55%). Provável erro da imagem; conferir quando o Vovô republicar.
+- **Consenso (Shin):** 1 Palmeiras 40,0/29,2/30,8 · 4 Atlético-MG 27,1/30,7/42,2 · 11 Bragantino 43,7/26,2/30,2 · 10 Fluminense 53,8/25,3/20,9 · 12 Osasuna 54,6/25,7/19,7.
+- **Fronteira (`--especial`):** 5T em 1, 4, 10, 11 e 12 → P(14) 2,17% (R$ 486). 1D+3T (R$ 108) → 0,94%. 4T (R$ 162) → 1,18%. Ainda preliminar: falta a rodada de meio de semana (18 e 19/11).
+- **Comentários do Vovoteca (colados pelo João, opinião):** Palmeiras x Flamengo "tem cara de empate"; enquete do 1284 "indo para mil votos"; no placar do Vovô, com 7 jogos e nenhuma surpresa, 16.998 apostas seguiam vivas para o 14 no 1283. Sobre o 1283: Gibraltar x Malta era jogo para cumprir tabela (Malta já classificada), e esse contexto não estava marcado no nosso registro.

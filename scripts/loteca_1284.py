@@ -24,13 +24,13 @@ JOGOS = [
     "Atalanta x Inter", "Getafe x Atlético de Madrid",
 ]
 
-# Kalshi (scripts/kalshi.py, dados/odds/kalshi_2026-11-16_2336/2337_BRT.csv), meio do spread.
+# Kalshi (scripts/kalshi.py, dados/odds/kalshi_2026-11-17_1847/1848_BRT.csv), meio do spread.
 # Jogos brasileiros com spread de 17 a 28 p.p.: preço pouco confiável. Jogo 4 (final da
 # Sul-Americana) não existe no Kalshi.
 KALSHI = {
-    1: (38.8, 30.6, 30.6), 2: (56.8, 23.4, 19.8), 3: (60.5, 22.3, 17.2), 5: (18.0, 23.6, 58.4),
-    6: (83.1, 10.4, 6.5), 7: (72.0, 17.5, 10.5), 8: (82.1, 10.4, 7.5), 9: (55.2, 22.4, 22.4),
-    10: (50.5, 26.0, 23.5), 11: (42.1, 26.7, 31.2), 12: (54.5, 25.8, 19.7), 13: (18.7, 20.7, 60.6),
+    1: (40.5, 31.0, 28.5), 2: (57.6, 24.5, 18.0), 3: (61.8, 22.2, 15.9), 5: (15.7, 18.7, 65.6),
+    6: (83.9, 10.6, 5.5), 7: (72.5, 17.0, 10.5), 8: (82.0, 10.5, 7.5), 9: (55.2, 22.4, 22.4),
+    10: (52.5, 26.8, 20.7), 11: (44.3, 26.6, 29.1), 12: (55.0, 25.5, 19.5), 13: (18.8, 20.8, 60.4),
     14: (15.5, 24.0, 60.5),
 }
 # Polymarket, ponto médio, 17/11 ~00h BRT. Volume (US$): 1: 30 · 3: 0 · 4: 121 · 5: 146 · 6: 15.385 ·
@@ -44,7 +44,7 @@ POLY = {
 ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or POLY[i])] for i in range(1, 15)]
 
 FONTES = [
-    {"nome": "Kalshi", "hora": "16/11 23h36 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Kalshi", "hora": "17/11 18h47 BRT", "tipo": "prob", "dados": KALSHI},
     {"nome": "Polymarket", "hora": "17/11 00h BRT", "tipo": "prob", "dados": POLY},
     # Clube da Aposta (clubedaposta.com, "atualizado em 16/11/2026"): odds "reunidas" de casa não
     # identificada (widget odds.show). Mesmos números citados no vídeo do canal LOTECA (15/11).
@@ -52,6 +52,15 @@ FONTES = [
         1: (2.33, 3.22, 3.12), 2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.35, 3.00, 2.25),
         6: (1.19, 6.90, 13.00), 7: (1.35, 5.00, 7.80), 8: (1.20, 7.20, 10.50), 10: (1.70, 3.70, 4.70),
         11: (2.16, 3.50, 3.10), 12: (1.75, 3.60, 4.50)}},
+    # Bolsa Vovoteca ("mercado europeu 17/11/26", cotas médias; imagem 1284-bolsa.png lida em 17/11 18h50).
+    # Entra na média por decisão do João (17/11/2026), embora use o mesmo mercado das outras fontes.
+    # Jogo 12 FORA: a imagem traz 3,27 / 4,06 / 2,16 (Málaga favorito), o inverso de Kalshi, Polymarket
+    # e Clube da Aposta (Osasuna ~55%). Diferença de 25 p.p.: provável erro da imagem; conferir.
+    {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "17/11", "tipo": "odds", "dados": {
+        1: (2.33, 3.40, 2.85), 2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.60, 3.26, 2.34),
+        5: (5.00, 4.10, 1.60), 6: (1.24, 7.06, 14.60), 7: (1.40, 5.39, 8.80), 8: (1.24, 7.60, 12.40),
+        9: (1.81, 4.35, 4.29), 10: (1.70, 3.70, 4.70), 11: (2.16, 3.50, 3.10),
+        13: (4.69, 4.69, 1.70), 14: (5.85, 3.88, 1.70)}},
 ]
 
 
