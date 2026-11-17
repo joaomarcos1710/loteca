@@ -72,3 +72,6 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
 - 1 Palmeiras 2,33 / 3,22 / 3,12 · 2 Athletico 1,48 / 4,20 / 6,25 · 3 Bahia 1,38 / 4,75 / 7,00 · 4 Atlético-MG 3,35 / 3,00 / 2,25 · 6 Real 1,19 / 6,90 / 13,00 · 7 Juve 1,35 / 5,00 / 7,80 · 8 Barça 1,20 / 7,20 / 10,50 · 10 Flu 1,70 / 3,70 / 4,70 · 11 Bragantino 2,16 / 3,50 / 3,10 · 12 Osasuna 1,75 / 3,60 / 4,50.
 - Não traz palpite seco/duplo/triplo nem argumentos factuais.
 - **Divergência com os mercados de previsão nos favoritos brasileiros:** Bahia 69% (Kalshi 60, Polymarket 55), Athletico 64% (Kalshi 57), Flu 56% (Kalshi 50, Polymarket 49,5). A casa é a fonte com liquidez nesses jogos; a decisão final espera a bet365 e a Bolsa.
+
+## Fronteira 17/11 (Kalshi + Polymarket + Clube da Aposta; enquete n=565)
+5T R$ 486: P14 1,95% (triplos 1, 4, 5, 10, 11) · 3D+3T R$ 432: 1,77% (T 1, 4, 11 · D 5, 10, 12) · 1D+4T R$ 324: 1,51% (T 1, 4, 5, 11 · D 10) · 4T R$ 162: 1,02% (T 1, 4, 5, 11). Dominadas: 5D, 6D, 7D, 8D, 5D+1T, 6D+1T, 5D+2T. P(14) subiu ~0,2 p.p. em relação à rodada anterior porque a casa deu mais força aos favoritos brasileiros 2 e 3.
