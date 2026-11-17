@@ -122,3 +122,4 @@ Fontes: Kalshi (Brasileirão), UEFA.com (tabelas da fase de liga de Champions, E
 - Restante da rodada brasileira de 24 a 26/11: não levantado.
 
 **Leitura (opinião, a conferir com as escalações):** o Palmeiras tem 4 jogos em 11 dias (18, 21, 24 e 28/11); é o time com mais motivo para rodar elenco. A afirmação do vídeo "Inter com Champions 1 dia depois" estava errada: o jogo é 3 dias depois (quarta 25/11).
+- **Complemento (Kalshi, 17/11 19h):** na semana seguinte, Chapecoense x Palmeiras (ter. 24/11), Atlético-MG x Corinthians (qua. 25/11) e Fluminense x Cruzeiro (sex. 27/11). Os demais brasileiros da grade só voltam a jogar em 28 e 29/11 (Botafogo x Bahia, Coritiba x Flamengo, Internacional x Bragantino, Mirassol x Athletico-PR, Atlético-MG x Vasco). Remo não apareceu na lista.
