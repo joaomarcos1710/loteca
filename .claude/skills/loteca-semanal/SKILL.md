@@ -28,6 +28,7 @@ Grade, datas, horários e **prazo** (confirmar no app Loterias CAIXA; varia por 
 Copiar o último `scripts/loteca_<N>.py`, atualizar `JOGOS`, `FONTES`, `ENQUETES`, `TAGS`, e rodar com `--registrar`. Probabilidade = média das fontes sem margem (Shin). Conferir a dispersão entre fontes (≥ 3 p.p. = sinal de notícia ou mercado fraco).
 
 ## 4. Painel de agentes — MODO SOMBRA
+> ⚠️ **DESLIGADO em 17/11/2026** (decisão do João, protocolo versão 1): não rodar o painel numérico. Fazer só a coleta de notícias e escalações por jogo. Se houver vontade de ajustar uma probabilidade por notícia, anotar o ajuste em sombra (jogo, p.p., motivo, fonte, hora); ele **não entra no cartão**. O texto abaixo fica como registro.
 Objetivo: medir se um painel pequeno bate o mercado. **O resultado do painel NÃO entra no cartão.** Agentes LLM não têm backtest honesto (o modelo pode "lembrar" resultados passados); só vale o teste para frente.
 
 1. Escolher 5 lentes. Cada uma vira um subagente (ferramenta Agent), **rodando em paralelo e sem ver os outros**:
