@@ -994,7 +994,11 @@ table.fontes td.ex { min-width: 240px; }
       if (!m) return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>—</b><span>sem marcas registradas</span></div>`;
       const ac = acertosDe(c, jogos);
       const morto = jogos.some((j) => m[String(j.n)] && j.resultado && !String(m[String(j.n)]).includes(j.resultado));
-      const estado = morto ? "fora do 14" : ac.pendentes ? `vivo · faltam ${ac.pendentes} jogo(s)` : "14 acertos";
+      // Situação nos dois prêmios: vivo/fora para o 14 e para o 13 (o 13 aceita 1 erro).
+      const err = ac.erros || 0, pend = ac.pendentes || 0, falta = pend ? ` · faltam ${pend} jogo(s)` : "";
+      const estado = err === 0 ? (pend ? `vivo para o 14 e o 13${falta}` : "🏆 fez 14!")
+        : err === 1 ? (pend ? `fora do 14 · vivo para o 13${falta}` : "🎉 fez 13!")
+        : `fora do 14 e do 13 (${err} erros)`;
       return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>${ac.acertos ?? "—"}</b><span>${estado}</span></div>`;
     }).join("");
   }
