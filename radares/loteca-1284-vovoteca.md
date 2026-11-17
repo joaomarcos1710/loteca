@@ -90,3 +90,7 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
 - **Vovô (dado do placar dele):** 1283 marcado como finalizado; com 7 jogos, 16.998 apostas seguiam vivas para o 14. Rateio oficial do 1283 (ganhadores de 14 e 13): não consta.
 - **Enquete do 1284:** não legível na página (só para quem vota; não votamos). Leitor citou "indo para mil votos".
 - **O que mudou desde a visita anterior:** só a Bolsa. Sem outras novidades.
+
+## Prazo confirmado pelo João (17/11, texto da Caixa)
+- **Fato:** "Período de apostas: 17/11/2026 até as 15h do dia 21/11/2026. Realização dos jogos: 21/11/2026 a 22/11/2026." Bate com a programação conferida em 16/11.
+- **Hora de corte do protocolo versão 1 para o 1284:** sábado 21/11, 15h. Nada coletado depois entra na previsão.
