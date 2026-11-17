@@ -196,6 +196,14 @@ td.jogo { font: 600 16px var(--f-display); }
 .graf svg text { fill: var(--muted); font: 11px var(--f-data); }
 .graf .leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: .85rem; margin-top: 4px; }
 .graf .leg i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+.sinal { border-top: 1px solid var(--rule); padding: 8px 0; }
+.sinal .st { display: flex; justify-content: space-between; gap: 8px; }
+.sinal .st span { color: var(--muted); font-size: .85rem; }
+.mb { display: grid; grid-template-columns: 8.5em 1fr 2.6em; gap: 8px; align-items: center; font-size: .88rem; margin: 3px 0; }
+.mb .trilho { background: var(--stripe); border-radius: 4px; height: 10px; overflow: hidden; }
+.mb .trilho i { display: block; height: 100%; border-radius: 4px; }
+.mb b { text-align: right; font-family: var(--f-data); font-weight: 500; } .mb b.forte { font-weight: 700; }
+.sinal .veredito { margin: 4px 0 0; font-size: .88rem; }
 .graf table { width: 100%; font-size: .9rem; border-collapse: collapse; }
 .graf td, .graf th { padding: 4px 6px; border-bottom: 1px solid var(--rule); text-align: right; }
 .graf td:first-child, .graf th:first-child { text-align: left; }
@@ -1540,12 +1548,18 @@ table.fontes td.ex { min-width: 240px; }
       });
     });
     const f1 = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-    const linhaSin = (rot, o) => `<tr><td>${rot}</td><td>${o.n}</td><td><b>${o.saiu}</b></td><td>${f1(o.em)}</td><td>${f1(o.eu)}</td></tr>`;
-    const quem = (o) => !o.n ? "" : Math.abs(o.saiu - o.em) < Math.abs(o.saiu - o.eu) ? "mercado" : Math.abs(o.saiu - o.em) > Math.abs(o.saiu - o.eu) ? "multidão" : "empate";
-    const tabSin = `<div class="graf"><h4>Mercado × multidão</h4><p class="sub">Quando discordam, quem chega mais perto do que saiu? ${sin.inflado.n + sin.valor.n} casos</p>
-      <table><thead><tr><th>Sinal</th><th>Casos</th><th>Saíram</th><th>Mercado esperava</th><th>Multidão esperava</th></tr></thead><tbody>
-      ${linhaSin("⚠️ Público inflado", sin.inflado)}${linhaSin("👥↓ Valor escondido", sin.valor)}</tbody></table>
-      <p class="sub" style="margin-top:6px">Mais perto até agora: inflado → <b>${quem(sin.inflado) || "—"}</b> · valor escondido → <b>${quem(sin.valor) || "—"}</b>. Com menos de ~100 casos, é ruído.</p></div>`;
+    const quem = (o) => !o.n ? "—" : Math.abs(o.saiu - o.em) < Math.abs(o.saiu - o.eu) ? "mercado" : Math.abs(o.saiu - o.em) > Math.abs(o.saiu - o.eu) ? "multidão" : "empate";
+    const bloco = (rot, expl, o) => {
+      const max = Math.max(o.saiu, o.em, o.eu, 1);
+      const barra = (nome, v, cor, forte) => `<div class="mb"><span>${nome}</span><div class="trilho"><i style="width:${(100 * v / max).toFixed(1)}%;background:${cor}"></i></div><b${forte ? ' class="forte"' : ""}>${f1(v)}</b></div>`;
+      return `<div class="sinal"><div class="st"><b>${rot}</b><span>${o.n} caso(s)</span></div><p class="sub">${expl}</p>
+        ${barra("Saíram", o.saiu, "var(--ink)", true)}${barra("Mercado esperava", o.em, CORES.mercado)}${barra("Multidão esperava", o.eu, CORES.multidao)}
+        <p class="veredito">Mais perto: <b>${quem(o)}</b></p></div>`;
+    };
+    const tabSin = `<div class="graf"><h4>Mercado × multidão</h4><p class="sub">Quando discordam, quem chega mais perto do que saiu?</p>
+      ${bloco("⚠️ Público inflado", "multidão ≥ 10 p.p. acima do mercado", sin.inflado)}
+      ${bloco("👥↓ Valor escondido", "mercado ≥ 15% e multidão bem abaixo", sin.valor)}
+      <p class="sub">${sin.inflado.n + sin.valor.n} casos no total. Com menos de ~100, é ruído.</p></div>`;
     const f3 = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
     $("#diarioGraficos").innerHTML =
       grafLinha("Acertos por concurso", `n = ${nAp} concurso(s) apurado(s)`, ser(ac), (v) => f1(v)) +
