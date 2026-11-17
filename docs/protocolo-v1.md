@@ -30,7 +30,7 @@ Zebra 0–12%; público inflado: multidão > mercado + 10 p.p.; valor escondido:
 ## 6. Decisões do João (17/11/2026)
 | Tema | Decisão |
 |---|---|
-| Teto por mês ou ano | **Não criar.** Continua só o teto de R$ 600 por concurso. O volante mostra o gasto acumulado e a perda esperada. |
+| Teto por mês ou ano | **Não criar.** Continua só o teto de R$ 600 por concurso, que é **limite, e não meta**: o João apostou abaixo dele em todos os concursos e pode descer até 4 duplos (R$ 32) quando achar a aposta desnecessária. O volante mostra o gasto acumulado e a perda esperada. |
 | Regra de parada | **O Claude avisa** quando entender que não vale continuar. Critérios do aviso logo abaixo. |
 | Painel de agentes | **Números desligados.** Fica só a coleta de notícias e escalações. Os registros antigos ficam em `dados/painel.csv`. |
 | Bolsa do Vovoteca | **Dentro da média** de probabilidade. Registrado: ela usa o mesmo mercado das outras fontes, então dá peso extra a esse mercado. |
