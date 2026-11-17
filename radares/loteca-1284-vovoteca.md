@@ -24,3 +24,11 @@ Fonte: loterias.caixa.gov.br/Paginas/Programacao-Loteca.aspx
 | 14 | Getafe | Atlético de Madrid | dom |
 
 A confirmar: competição e horário de cada jogo, principalmente o jogo 4 (Atlético-MG x Boca: Libertadores? amistoso?).
+
+## Odds (16/11 23h36 – 17/11 00h BRT)
+- **Kalshi:** 13 jogos (sem o jogo 4). Jogos brasileiros com spread de 17 a 28 p.p.
+- **Polymarket:** 13 jogos (sem o jogo 2). Volume real só nos europeus (US$ 600 a 22,5 mil); nos brasileiros, de US$ 0 a 146.
+- Nos jogos com liquidez (6, 7, 8, 9, 12, 13, 14), as duas fontes batem em ≤ 1 p.p.
+- **Divergência ≥ 3 p.p.:** jogo 3 (Bahia 60,5 no Kalshi x 55,5 no Polymarket) e jogo 5 (Cruzeiro 58,4 x 52,5). Os dois mercados são finos: falta casa de apostas para confirmar.
+- **Arena do AZ** e **Vovoteca**: ainda sem cotas do 1284 (só a programação).
+- Script: scripts/loteca_1284.py.
