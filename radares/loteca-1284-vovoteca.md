@@ -94,3 +94,11 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
 ## Prazo confirmado pelo João (17/11, texto da Caixa)
 - **Fato:** "Período de apostas: 17/11/2026 até as 15h do dia 21/11/2026. Realização dos jogos: 21/11/2026 a 22/11/2026." Bate com a programação conferida em 16/11.
 - **Hora de corte do protocolo versão 1 para o 1284:** sábado 21/11, 15h. Nada coletado depois entra na previsão.
+
+## VovoEnquete 1284 com 1.077 votos (print do João, 17/11 ~19h)
+- Substitui o retrato de 565 votos (mesma enquete, votos cumulativos). Quase não mudou: maior variação foi o empate de Atalanta x Inter (21,6% → 25,1%).
+- **Divergência multidão × mercado (um sinal só, de rateio; não é probabilidade):**
+  - multidão muito acima do mercado no favorito: Athletico-PR (+23), Fluminense (+22), Cruzeiro (+21), Bahia (+18), Atl. de Madrid (+15), Juventus (+13);
+  - multidão acima do mercado no **empate**: Bragantino x Vasco (+13) e Palmeiras x Flamengo (+11);
+  - mercado bem acima da multidão: Boca Juniors (42 x 28), Bragantino (44 x 33), Flamengo (31 x 23), Man. United (23 x 8), Mirassol (21 x 7), Málaga (20 x 6).
+- Sinais marcados e **não usados** para mexer em probabilidade (protocolo versão 1): todos os acima.
