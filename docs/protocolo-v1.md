@@ -33,3 +33,12 @@ Zebra 0–12%; público inflado: multidão > mercado + 10 p.p.; valor escondido:
 - Painel de agentes: manter, encolher ou desligar.
 - Bolsa do Vovoteca: dentro ou fora da média de probabilidade.
 - Ajuste por notícia: manter ±7 p.p., reduzir ou zerar.
+
+## 7. Estudo do rateio (bloco B): desenho combinado em 17/11/2026
+Não mexe em probabilidades, estruturas nem cartões. Só mede.
+- **Modelos comparados:** M0 = escolhas independentes; M1 = independentes, com preferência extra pelo consenso (um expoente); M2 = mistura de apostadores independentes com uma fração λ de apostadores "de consenso", que agem sobre o cartão inteiro.
+- **Alvo:** número de apostas com 14 por concurso (Poisson; binomial negativa como alternativa). Segunda medida: a razão entre ganhadores de 13 e de 14.
+- **Dados:** histórico da Caixa. **Primeiro passo:** medir em quantos concursos antigos há cotação para os 14 jogos; sem isso o estudo não é viável.
+- **Validação:** só no tempo (ajusta no passado, testa no futuro). O resultado é registrado mesmo que nenhum modelo melhore nada.
+- **Limite conhecido:** sem as escolhas da multidão na época, o parâmetro é uma calibração reduzida, e não uma descrição de como as pessoas apostam.
+- **Unidades:** todo efeito mínimo detectável é escrito em log loss absoluto (por exemplo, 0,002), além do percentual.
