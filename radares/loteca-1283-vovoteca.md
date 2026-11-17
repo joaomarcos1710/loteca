@@ -231,3 +231,8 @@ Resultados (Polymarket, mercados encerrados; conferem com o que o João lançou 
 - **Jogo 6:** a Suíça "sem nada em jogo", com boato de rotação, venceu de 4x0. O sinal (contexto + movimento) não se confirmou. Um caso só; registrar para a medição dos sinais.
 - **Jogo 2:** o empate era o resultado mais apostado pela multidão (41%); 24% no mercado.
 - **Jogo 1:** o Polymarket mostra o evento com período "CAN", mas os mercados continuam abertos e cotados (Brasil 98,5%), com início marcado para 17/11 7h BRT. Sem notícia de cancelamento: tratar como falha de dados até confirmação.
+
+## Comentários do post (16/11 18h–22h, colados pelo João) — opinião de leitor
+- Clima geral: "rodada pulverizada", "todo mundo vivo", "acima de 200 ganhadores". Sem dado: é impressão de leitor.
+- Um leitor conta que, de 13 bolões postados no site, 6 seguem vivos para o 13, porque "muitos bolões de 6 triplos foram seco na Malta". **Indício (não medido) de que o empate do jogo 2 eliminou parte dos bolões grandes**, apesar de ser o resultado mais votado na enquete (41%). Isso ajuda a entender por que o rateio de 13 pode não ser tão baixo quanto parecia.
+- 1284: um leitor acha que Palmeiras x Flamengo "tem cara de empate". Opinião; o mercado dá 39/30/31.
