@@ -32,3 +32,15 @@ A confirmar: competição e horário de cada jogo, principalmente o jogo 4 (Atl�
 - **Divergência ≥ 3 p.p.:** jogo 3 (Bahia 60,5 no Kalshi x 55,5 no Polymarket) e jogo 5 (Cruzeiro 58,4 x 52,5). Os dois mercados são finos: falta casa de apostas para confirmar.
 - **Arena do AZ** e **Vovoteca**: ainda sem cotas do 1284 (só a programação).
 - Script: scripts/loteca_1284.py.
+
+## VovoEnquete 1284 (print do João, 17/11 ~00h, 565 votos: amostra pequena)
+1 36,5/40,2/23,4 · 2 85,8/10,4/3,7 · 3 82,0/14,2/3,9 · 4 33,6/37,4/29,0 · 5 6,9/11,9/81,2 · 6 87,4/8,7/3,9 · 7 85,8/10,6/3,5 · 8 87,3/9,4/3,4 · 9 64,3/28,1/7,6 · 10 76,1/17,4/6,6 · 11 31,7/40,2/28,1 · 12 60,9/33,1/6,0 · 13 15,4/21,6/63,0 · 14 7,1/17,7/75,2.
+
+**Público inflado nos favoritos brasileiros** (mercado de liquidez baixa; conferir com bet365):
+- Athletico 86 x 57 · Bahia 82 x 57 · Cruzeiro 81 x 55 · Fluminense 76 x 51.
+
+**Valor escondido** (mercado ≥ 15% e multidão bem abaixo):
+- Remo 20 x 4 · Coritiba 21 x 4 · Mirassol 24 x 6 · Chapecoense 21 x 7 · Getafe 16 x 7 · Man United 22 x 8 · Málaga 20 x 6.
+- Empates: 2 (23 x 10), 3 (22 x 14), 5 (24 x 12), 10 (26 x 17).
+
+**Jogo 1:** a multidão põe o empate na frente (40%). O Flamengo tem 23% na multidão e 31% no mercado (valor).
