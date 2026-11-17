@@ -1202,6 +1202,19 @@ table.fontes td.ex { min-width: 240px; }
       const erros = aj && aj.acertos != null ? aj.erros : 0;
       const fora14 = erros >= 1, fora13 = erros >= 2;
       const dv = fora14 ? 0 : 1;   // o "+1" (você) só entra na divisão se você ainda está vivo
+      // Cenário "só favoritos": se todos os jogos que faltam derem o favorito do mercado.
+      let cenFav = "";
+      if (pendentes.length) {
+        const favR = (j) => { const p = [j.p1, j.px, j.p2]; return RES[p.indexOf(Math.max(...p))]; };
+        let prodF = 1, erroF = erroBase;
+        pendentes.forEach((j) => { const wk = w(j, favR(j)); prodF *= wk; erroF += (1 - wk) / wk; });
+        const f14 = CALIB * C * frac * prodF, f13 = f14 * erroF;
+        const lista = pendentes.map((j) => `${j.n}: ${favR(j)}`).join(" · ");
+        cenFav = `<div class="stat"><span>Se der favorito em todos os ${pendentes.length} jogo(s) que faltam</span>
+          <b>14: ${f14 < 1 ? "acumula" : reais(Math.round(PREV.prev14 / (1 + f14)))}</b>
+          <span>13: ~${reais(Math.round(premio13(f13)))} · ≈ ${fmtN(f14)} ganhadores de 14 e ${fmtN(f13)} de 13</span>
+          <span class="muted">${esc(lista)} · é o cenário que mais divide o prêmio</span></div>`;
+      }
       const seu = !aj || aj.acertos == null ? "" : `<div class="stat"><span>Seu cartão (João)</span><b>${aj.acertos} acerto(s)</b><span>${aj.pendentes ? "faltam " + aj.pendentes + " jogo(s)" : aj.acertos >= 14 ? "14 acertos" : aj.acertos === 13 ? "13 acertos" : "fora da premiação"}</span></div>`;
       $("#rateioPagamento").innerHTML = `
         <div class="compare">
@@ -1209,6 +1222,7 @@ table.fontes td.ex { min-width: 240px; }
           <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "< 1" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
           <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção: se os jogos saírem como a multidão e o mercado indicam, ≈ " + fmtN(m14) + " apostas fariam os 14"}</span>`}</div>
           <div class="stat"><span>13 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span><b>${reais(Math.round(premio13(fora13 ? Math.max(m13, 1) - 1 : m13)))}</b><span>${decididos.length ? (fora13 ? "você já errou " + erros + " jogos e está fora do 13; ≈ " + fmtN(m13) + " devem acertar sem você" : "≈ " + fmtN(m13) + " devem acertar além de você") : "projeção: ≈ " + fmtN(m13) + " apostas com 13, nenhuma confirmada"}</span></div>
+          ${cenFav}
           ${seu}
         </div>
         <p class="lead">Estimativa pela enquete do Vovoteca (mediana, fator ×${CALIB} do 1280); muda a cada resultado lançado. Quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13. O valor final é o da Caixa.</p>`;
