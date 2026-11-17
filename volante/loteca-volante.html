@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Loteca Volante</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -275,6 +276,21 @@ td.jogo { font: 600 16px var(--f-display); }
 .glossario dt { font: 600 13px var(--f-data); white-space: nowrap; }
 .glossario dd { margin: 0; }
 @media (max-width: 640px) { .glossario dl { grid-template-columns: 1fr; gap: 2px; } .glossario dd { margin-bottom: 8px; } }
+
+/* Tablet (iPad retrato e paisagem): menos aperto nas tabelas largas */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .resfinal { white-space: nowrap; font-size: 11px; }
+  #fontesLinhas td small { white-space: nowrap; }
+  #fontesLinhas td, #fontesCab th { padding-left: 8px; padding-right: 8px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs button { white-space: nowrap; flex: 0 0 auto; }
+}
+/* Telas de toque: alvos de pelo menos 44 px e sem zoom automático em campos */
+@media (hover: none) and (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+  .tabs button, .chip-filtro, button { min-height: 44px; }
+}
+#fontesLinhas td small { white-space: nowrap; }
 </style>
 </head>
 <body>
