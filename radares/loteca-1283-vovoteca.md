@@ -223,3 +223,11 @@ Sem novidades: nenhum post novo desde 14/11, e a VovoEnquete continua sem percen
 
 ## Visita 2026-11-16 18:47 (BRT)
 Prazo do 1283 encerrado (15h). Nenhum post novo. O post de 14/11 mudou de título para "Loteca 1283: Placar-Rateio / 1284: Loteca Especial" (agora acompanha o placar). Grade do 1284 só em imagem (1284-GRADE), não lida; prazo e prêmio do 1284 não aparecem em texto. Sem novidades relevantes.
+
+## Parcial após segunda 16/11 (consulta 16/11 23h BRT)
+Resultados (Polymarket, mercados encerrados; conferem com o que o João lançou na aba Ao vivo):
+2 Gibraltar 1x1 Malta (X) · 3 Alemanha 5x0 Holanda (1) · 4 Grécia 1x0 Sérvia (1) · 5 Macedônia 0x3 Eslovênia (2) · 6 Suíça 4x0 Escócia (1).
+- **Cartões:** João e Claude erraram só o jogo 2 (os dois secos em Malta). Os dois seguem vivos para 13.
+- **Jogo 6:** a Suíça "sem nada em jogo", com boato de rotação, venceu de 4x0. O sinal (contexto + movimento) não se confirmou. Um caso só; registrar para a medição dos sinais.
+- **Jogo 2:** o empate era o resultado mais apostado pela multidão (41%); 24% no mercado.
+- **Jogo 1:** o Polymarket mostra o evento com período "CAN", mas os mercados continuam abertos e cotados (Brasil 98,5%), com início marcado para 17/11 7h BRT. Sem notícia de cancelamento: tratar como falha de dados até confirmação.
