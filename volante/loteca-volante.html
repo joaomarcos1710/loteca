@@ -193,6 +193,8 @@ td.jogo { font: 600 16px var(--f-display); }
 .stat b { font: 700 26px var(--f-display); font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 13px; }
 .resbtns { display: inline-flex; gap: 4px; }
+/* No Ao vivo, .resbtns está na própria célula: ela precisa continuar sendo célula de tabela (senão a grade quebra no iPad e no PC) */
+@media (min-width: 641px) { table.lin5.vivo td.resbtns { display: table-cell; text-align: center; vertical-align: middle; } }
 .resbtns button {
   min-width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--caixa); background: transparent;
   color: var(--caixa); font: 700 14px var(--f-data); cursor: pointer;
