@@ -38,7 +38,7 @@ Mandei o briefing do projeto para sete IAs: Grok, Copilot, Gemini, Perplexity, D
 
 **A unidade dos "162 ganhadores".** São apostas premiadas. Na faixa de 14, cada aposta contém a combinação vencedora no máximo uma vez, então aposta e combinação dão o mesmo número. A unidade não explica o erro.
 
-**O "6,6 previsto".** Foi calculado **depois** do resultado, com os percentuais da enquete nos resultados que saíram. Não era uma previsão registrada antes. A mesma conta, no concurso 1280, tinha dado a ordem de grandeza certa. Ou seja: é um ponto só, como o Manus disse, e a premissa de independência falha nas grades de favoritos, e não sempre.
+**O "6,6 previsto".** Foi calculado **depois** do resultado, com os percentuais da enquete nos resultados que saíram. Não era uma previsão registrada antes. A mesma conta, no concurso 1280, tinha dado a ordem de grandeza certa. Ou seja: são dois pontos com resultados opostos, como o Manus disse. Isso é anedota, e não teste: ainda não sabemos quando a premissa de independência falha.
 
 **As referências.** Conferimos quatro, e todas existem:
 - **Clair e Letscher (2007):** em bolões grandes, fugir do consenso rende mais. Porém o artigo assume que os adversários escolhem cada jogo de forma independente, que é a premissa que falhou aqui, e estuda bolões sem retenção de 45%.
