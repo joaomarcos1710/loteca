@@ -102,3 +102,23 @@ https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-
   - multidão acima do mercado no **empate**: Bragantino x Vasco (+13) e Palmeiras x Flamengo (+11);
   - mercado bem acima da multidão: Boca Juniors (42 x 28), Bragantino (44 x 33), Flamengo (31 x 23), Man. United (23 x 8), Mirassol (21 x 7), Málaga (20 x 6).
 - Sinais marcados e **não usados** para mexer em probabilidade (protocolo versão 1): todos os acima.
+
+## Calendário dos 28 times: antes e depois do 1284 (pesquisa de 17/11, ~19h10)
+Fontes: Kalshi (Brasileirão), UEFA.com (tabelas da fase de liga de Champions, Europa League e Conference League), imprensa (final da Libertadores).
+
+**Antes (18 e 19/11):**
+- Europa: sem jogos de clubes. Foi data Fifa (seleções em 16 e 17/11); o risco é desgaste e viagem de quem foi convocado.
+- Brasil, quarta 18/11: Coritiba x Santos · Remo x Chapecoense · Cruzeiro x Palmeiras · Flamengo x Athletico-PR · Grêmio x Bahia.
+- Brasil, quinta 19/11: Vasco x Internacional · Vitória x Bragantino · São Paulo x Fluminense.
+- Não achei jogo de Atlético-MG, Mirassol e Boca Juniors nesses dias (conferir).
+
+**Depois:**
+- Champions, terça 24/11: Real Madrid x PSV.
+- Champions, quarta 25/11: Sabah x Barcelona · Slavia Praga x Villarreal · Atlético de Madrid x Viking · Club Brugge x Liverpool · Sporting x Manchester United · Inter x Stuttgart.
+- Europa League, quinta 26/11: Juventus x Omonia · Celta x Bournemouth.
+- Conference League, quinta 26/11: Borac x Atalanta · Iberia Tbilisi x Getafe.
+- Sem competição europeia: Venezia, Osasuna, Málaga.
+- Brasil: Chapecoense x Palmeiras na terça 24/11 (Kalshi). **Final da Libertadores no sábado 28/11: Palmeiras x Estudiantes, em Montevidéu.** O Flamengo caiu na semifinal para o Estudiantes, nos pênaltis.
+- Restante da rodada brasileira de 24 a 26/11: não levantado.
+
+**Leitura (opinião, a conferir com as escalações):** o Palmeiras tem 4 jogos em 11 dias (18, 21, 24 e 28/11); é o time com mais motivo para rodar elenco. A afirmação do vídeo "Inter com Champions 1 dia depois" estava errada: o jogo é 3 dias depois (quarta 25/11).
