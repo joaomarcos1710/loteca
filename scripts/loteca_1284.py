@@ -46,6 +46,12 @@ ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or POLY[i])] for i in range(1
 FONTES = [
     {"nome": "Kalshi", "hora": "16/11 23h36 BRT", "tipo": "prob", "dados": KALSHI},
     {"nome": "Polymarket", "hora": "17/11 00h BRT", "tipo": "prob", "dados": POLY},
+    # Clube da Aposta (clubedaposta.com, "atualizado em 16/11/2026"): odds "reunidas" de casa não
+    # identificada (widget odds.show). Mesmos números citados no vídeo do canal LOTECA (15/11).
+    {"nome": "Clube da Aposta (casa n/id.)", "hora": "16/11", "tipo": "odds", "dados": {
+        1: (2.33, 3.22, 3.12), 2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.35, 3.00, 2.25),
+        6: (1.19, 6.90, 13.00), 7: (1.35, 5.00, 7.80), 8: (1.20, 7.20, 10.50), 10: (1.70, 3.70, 4.70),
+        11: (2.16, 3.50, 3.10), 12: (1.75, 3.60, 4.50)}},
 ]
 
 

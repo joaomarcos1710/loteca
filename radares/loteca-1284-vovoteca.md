@@ -65,3 +65,10 @@ Transcrição da legenda automática (pt) obtida pela API de dados da Firecrawl 
 - **Sinal útil (a confirmar com a bet365):** nos favoritos brasileiros, essas cotas implicam mais favoritismo que o Kalshi, de liquidez baixa. Athletico ~65% (Kalshi 57), Bahia ~70% (60), Flu ~57% (51). Se a bet365 confirmar, o "público inflado" desses jogos é menor do que parecia.
 - **Afirmações a conferir:** final em Barranquilla (Colômbia), campo neutro; Flamengo líder com 76 e Palmeiras 73; "Inter com Champions 1 dia depois" (provável erro de transcrição; conferir o calendário).
 - Não entra no modelo: a casa não é identificada e o 1X2 está incompleto.
+
+## Clube da Aposta (clubedaposta.com, "atualizado em 16/11/2026")
+https://clubedaposta.com/loterias/palpites-loteca/palpites-loteca-1284-palpites-loteca-semana/
+- **1X2 de 10 jogos**, odds "reunidas" de casa **não identificada** (widget odds.show). São os mesmos números citados no vídeo do canal LOTECA. Entrou como 3ª fonte no consenso, com esse aviso.
+- 1 Palmeiras 2,33 / 3,22 / 3,12 · 2 Athletico 1,48 / 4,20 / 6,25 · 3 Bahia 1,38 / 4,75 / 7,00 · 4 Atlético-MG 3,35 / 3,00 / 2,25 · 6 Real 1,19 / 6,90 / 13,00 · 7 Juve 1,35 / 5,00 / 7,80 · 8 Barça 1,20 / 7,20 / 10,50 · 10 Flu 1,70 / 3,70 / 4,70 · 11 Bragantino 2,16 / 3,50 / 3,10 · 12 Osasuna 1,75 / 3,60 / 4,50.
+- Não traz palpite seco/duplo/triplo nem argumentos factuais.
+- **Divergência com os mercados de previsão nos favoritos brasileiros:** Bahia 69% (Kalshi 60, Polymarket 55), Athletico 64% (Kalshi 57), Flu 56% (Kalshi 50, Polymarket 49,5). A casa é a fonte com liquidez nesses jogos; a decisão final espera a bet365 e a Bolsa.
