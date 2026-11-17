@@ -514,7 +514,7 @@ table.fontes td.ex { min-width: 240px; }
       <div class="compare" id="placarGeral"></div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th class="num">Vovoteca secos</th><th class="num">Vovoteca sugestão</th><th>Duelo</th><th class="num">P(14) por R$ 10 mil · J / C</th><th>Eficiência</th><th class="num">Caixa J / C</th></tr></thead>
+          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th>Referências (Vovoteca e Bancada)</th><th>Duelo</th><th class="num">P(14) por R$ 10 mil · J / C</th><th>Eficiência</th><th class="num">Caixa J / C</th></tr></thead>
           <tbody id="placarLinhas"></tbody>
         </table>
       </div>
@@ -900,7 +900,9 @@ table.fontes td.ex { min-width: 240px; }
   }
 
   // Nomes dos autores de cartões. Vovoteca = referência para comparar (não apostado por nós).
-  const NOMES = { joao: "João", claude: "Claude", vovoteca: "Vovoteca (secos)", vovoteca_sug: "Vovoteca (sugestão)" };
+  const NOMES = { joao: "João", claude: "Claude", vovoteca: "Vovoteca (matriz, secos)", vovoteca_sug: "Vovoteca (sugestão)", vovoteca_bolao: "Vovoteca (bolão oficial)", bancada: "Bancada da Loteca (bolão)" };
+  const REFS = ["vovoteca", "vovoteca_sug", "vovoteca_bolao", "bancada"];
+  const CURTO = { vovoteca: "Matriz", vovoteca_sug: "Sugestão", vovoteca_bolao: "Bolão Vovô", bancada: "Bancada" };
 
   // Disputa João × Claude, em três placares (combinado com o João em 14/11/2026):
   //  1. Duelo: mais acertos leva 1 ponto, empate ½; com acertos iguais, ganha quem gastou menos.
@@ -915,8 +917,8 @@ table.fontes td.ex { min-width: 240px; }
     const linhas = nums.map((num) => {
       const jogos = S.jogos.filter((j) => j.concurso === num);
       const achar = (autor) => S.cartoes.find((c) => Number(c.concurso) === num && c.autor === autor);
-      const cj = achar("joao"), cc = achar("claude"), cv = achar("vovoteca"), cvs = achar("vovoteca_sug");
-      const av = cv ? acertosDe(cv, jogos) : null, avs = cvs ? acertosDe(cvs, jogos) : null;
+      const cj = achar("joao"), cc = achar("claude");
+      const refsTxt = REFS.map((a) => { const c = achar(a); if (!c) return ""; const r = acertosDe(c, jogos); return r.acertos == null ? "" : `${CURTO[a]} ${r.pendentes ? r.acertos + "<small>+" + r.pendentes + "</small>" : "<b>" + r.acertos + "</b>"}`; }).filter(Boolean).join(" · ") || "—";
       const aj = cj ? acertosDe(cj, jogos) : null, ac = cc ? acertosDe(cc, jogos) : null;
       const ok = (a) => a && a.acertos != null && !a.pendentes;
       const cel = (a) => !a || a.acertos == null ? "—" : a.pendentes ? `${a.acertos} <small>(${a.pendentes} pend.)</small>` : `<b>${a.acertos}</b>`;
@@ -937,9 +939,9 @@ table.fontes td.ex { min-width: 240px; }
         const sj = (Number(cj.premio) || 0) - Number(cj.custo), sc = (Number(cc.premio) || 0) - Number(cc.custo);
         pt.caixa.j += sj; pt.caixa.c += sc; caixaJ = reais(sj); caixaC = reais(sc);
       }
-      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td class="num">${cel(av)}</td><td class="num">${cel(avs)}</td><td>${duelo}</td><td class="num">${efTxt(cj)} / ${efTxt(cc)}</td><td>${efic}</td><td class="num">${caixaJ} / ${caixaC}</td></tr>`;
+      return `<tr><td class="c">${num}</td><td class="num">${cel(aj)}</td><td class="num">${cel(ac)}</td><td>${refsTxt}</td><td>${duelo}</td><td class="num">${efTxt(cj)} / ${efTxt(cc)}</td><td>${efic}</td><td class="num">${caixaJ} / ${caixaC}</td></tr>`;
     }).join("");
-    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="9">Nenhum cartão registrado.</td></tr>';
+    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="8">Nenhum cartão registrado.</td></tr>';
     const meio = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
     const media = (s) => n ? "média " + (s / n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " acertos" : "—";
     $("#placarGeral").innerHTML = `
@@ -955,7 +957,7 @@ table.fontes td.ex { min-width: 240px; }
     const jogos = jogosDoSel();
     const cs = cartoesDoSel();
     const nomes = NOMES;
-    const ordem = ["joao", "claude", "vovoteca", "vovoteca_sug"];
+    const ordem = ["joao", "claude", ...REFS.filter((a) => cs.some((x) => x.autor === a))];
     $("#comparacao").innerHTML = ordem.map((a) => {
       const c = cs.find((x) => x.autor === a);
       if (!c) return `<div class="stat"><span>${nomes[a]}</span><b>—</b><span>sem cartão registrado</span></div>`;
@@ -988,7 +990,7 @@ table.fontes td.ex { min-width: 240px; }
   function renderVivo() {
     const jogos = jogosDoSel();
     const cs = cartoesDoSel();
-    $("#vivoStatus").innerHTML = ["joao", "claude", "vovoteca", "vovoteca_sug"].map((a) => {
+    $("#vivoStatus").innerHTML = ["joao", "claude", ...REFS.filter((a) => cs.some((x) => x.autor === a))].map((a) => {
       const nome = NOMES[a];
       const c = cs.find((x) => x.autor === a);
       if (!c) return `<div class="stat"><span>${nome}</span><b>—</b><span>sem cartão cadastrado</span></div>`;

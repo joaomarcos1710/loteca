@@ -236,3 +236,11 @@ Resultados (Polymarket, mercados encerrados; conferem com o que o João lançou 
 - Clima geral: "rodada pulverizada", "todo mundo vivo", "acima de 200 ganhadores". Sem dado: é impressão de leitor.
 - Um leitor conta que, de 13 bolões postados no site, 6 seguem vivos para o 13, porque "muitos bolões de 6 triplos foram seco na Malta". **Indício (não medido) de que o empate do jogo 2 eliminou parte dos bolões grandes**, apesar de ser o resultado mais votado na enquete (41%). Isso ajuda a entender por que o rateio de 13 pode não ser tão baixo quanto parecia.
 - 1284: um leitor acha que Palmeiras x Flamengo "tem cara de empate". Opinião; o mercado dá 39/30/31.
+
+## Cartões de referência gravados no volante (17/11)
+Lidos das imagens do Vovoteca (wp-content/uploads/2026/11/):
+- **1283-bolao-vovoteca.png:** bolão oficial Vovoteca, 4D+3T (R$ 864; 12 cotas de R$ 97,20). Triplos em 2, 3 e 14; duplos em 6 (12), 7 (12), 8 (X2) e 11 (X2).
+- **1283-matriz.png:** matriz do Vovô, 14 secos ("visão pessoal"). Os jogos 10, 11 e 14 foram lidos como X (conferir).
+- **1283-bancada-registrado.png:** Bancada da Loteca (Matheus e Paulinho), 6D+2T (R$ 1.152; 15 cotas de R$ 103,67), conforme o comprovante da Caixa.
+- 1282: bolão Vovoteca 9D (fez 13), matriz (10 acertos) e Bancada 6D+2T (fez 13). A imagem da Bancada de 1282 traz o título "NO 1281", mas a grade é a do 1282.
+Os custos de bolão incluem mais combinações do que o nosso teto de R$ 600: comparar acertos sabendo que eles gastam 2 vezes mais.
