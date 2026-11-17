@@ -44,3 +44,8 @@ A confirmar: competição e horário de cada jogo, principalmente o jogo 4 (Atl�
 - Empates: 2 (23 x 10), 3 (22 x 14), 5 (24 x 12), 10 (26 x 17).
 
 **Jogo 1:** a multidão põe o empate na frente (40%). O Flamengo tem 23% na multidão e 31% no mercado (valor).
+
+## Fronteira 17/11 (Kalshi + Polymarket + VovoEnquete n=565)
+`python3 scripts/fronteira.py 1284 --especial --arrecadacao 5000000 --acumulado 1446211` (arrecadação e acumulado são suposições).
+Não dominadas no topo: 5T R$ 486 (P14 1,74%, triplos 1, 4, 5, 10, 11) · 3D+3T R$ 432 (1,54%) · 1D+4T R$ 324 (1,32%). Núcleo: triplos em 1 (Palmeiras x Flamengo), 4 (final da Sul-Americana) e 11 (Bragantino x Vasco).
+O E[prêmio] oscila muito entre estruturas (ex.: 8D com 101%), um sinal de ruído do Monte Carlo com uma enquete de 565 votos. Não usar.

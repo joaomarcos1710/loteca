@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--base", action="store_true", help="cartão ótimo só no cenário base (DP), em vez de maximin")
     ap.add_argument("--arrecadacao", type=float, default=2_000_000, help="arrecadação estimada do concurso (R$)")
     ap.add_argument("--acumulado", type=float, default=0.0, help="acumulado somado ao fundo de 14 (R$)")
+    ap.add_argument("--especial", action="store_true", help="concurso especial: sem ganhador de 14, o fundo vai para os 13")
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
     cens = L.cenarios() if hasattr(L, "cenarios") else m.cenarios(L.ODDS, L.AJ)
@@ -92,7 +93,7 @@ def main():
         mult = getattr(L, "MULTIDAO", None)
         if mult and all(isinstance(x, (int, float)) for v in mult.values() for x in v):  # sem enquete: pula o E[prêmio]
             mu = [[x / 100 for x in mult[i + 1]] for i in range(len(base))]
-            ev = m.premio_esperado(base, mu, covs, a.arrecadacao, a.acumulado, n_sims=120_000)
+            ev = m.premio_esperado(base, mu, covs, a.arrecadacao, a.acumulado, n_sims=120_000, distribui_sem_14=a.especial)
         linhas.append((D, T, comb, custo, mt["P14"], pior, mt["P>=13"], mt["E13"], cart, ev))
 
     crit = "cartão ótimo no cenário base" if a.base else "cartão por maximin entre cenários"
@@ -118,7 +119,7 @@ def main():
     print("Premissas: jogos independentes; P(14) estimada pelo mercado (Shin + AJ).")
     if any(l[-1] for l in linhas):
         print(f"E[prêmio]: Monte Carlo com a multidão (enquete) como apostas concorrentes, arrecadação R$ {a.arrecadacao:,.0f}, "
-              f"acumulado R$ {a.acumulado:,.0f}, concurso regular (sem 14 = acumula), prêmios líquidos de IR 30%. Retorno = E[prêmio] / custo (100% = empata).")
+              f"acumulado R$ {a.acumulado:,.0f}, {"ESPECIAL (sem 14, os 13 levam)" if a.especial else "concurso regular (sem 14 = acumula)"}, prêmios líquidos de IR 30%. Retorno = E[prêmio] / custo (100% = empata).")
         melhor = max(linhas, key=lambda l: l[-1]["retorno_por_real"] if l[-1] else -1)
         print(f"Maior retorno por real: {melhor[0]}D{melhor[1]}T ({100 * melhor[-1]['retorno_por_real']:.0f}%). Estimativa grosseira: a multidão real é desconhecida.")
 
