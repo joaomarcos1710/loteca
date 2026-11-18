@@ -24,14 +24,14 @@ JOGOS = [
     "Atalanta x Inter", "Getafe x Atlético de Madrid",
 ]
 
-# Kalshi (scripts/kalshi.py, dados/odds/kalshi_2026-11-17_1918_BRT.csv), meio do spread.
+# Kalshi (scripts/kalshi.py, dados/odds/kalshi_2026-11-18_2002_BRT.csv), meio do spread.
 # Jogos brasileiros com spread de 11 a 27 p.p.: preço pouco confiável. Jogo 4 (final da
 # Sul-Americana) não existe no Kalshi.
 KALSHI = {
     1: (38.9, 27.8, 33.2),
     2: (59.2, 25.1, 15.7),
     3: (69.7, 18.5, 11.8),
-    5: (15.3, 18.6, 66.1),
+    5: (15.5, 18.6, 65.9),
     6: (84.1, 10.4, 5.5),
     7: (72.1, 17.4, 10.4),
     8: (82.9, 10.6, 6.5),
@@ -40,23 +40,23 @@ KALSHI = {
     11: (45.1, 26.8, 28.1),
     12: (52.7, 26.4, 20.9),
     13: (18.4, 20.4, 61.2),
-    14: (15.0, 23.5, 61.5),
+    14: (14.9, 23.3, 61.9),
 }
 # Polymarket (scripts/polymarket.py), ponto médio, 17/11 22h40 BRT. Jogos europeus: spread de 1 p.p.
 # e volume de US$ 0,6 mil a 25 mil. Jogos brasileiros (1, 3, 5, 10, 11): spread de 11 a 39 p.p. e
 # volume perto de zero, preço pouco confiável. Jogo 2 sem mercado. Jogo 4: a busca não achou o
 # mercado em 17/11 22h40; fica o valor de 17/11 00h (volume US$ 121).
 POLY = {
-    1: (37.0, 27.5, 31.5),
+    1: (37.0, 27.0, 31.5),
     3: (68.0, 18.5, 12.0),
     4: (27.0, 31.5, 43.5),
-    5: (15.0, 20.0, 65.0),
+    5: (15.0, 20.5, 65.0),
     6: (84.5, 10.5, 5.5),
     7: (72.5, 17.5, 10.5),
     8: (81.5, 11.5, 6.5),
     9: (55.5, 22.5, 22.5),
-    10: (55.5, 27.0, 21.5),
-    11: (49.5, 27.5, 31.0),
+    10: (55.5, 26.5, 21.0),
+    11: (49.5, 27.0, 30.5),
     12: (53.5, 26.5, 21.0),
     13: (18.5, 20.5, 61.5),
     14: (14.5, 23.5, 62.5),

@@ -205,3 +205,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Previsões de leitores e do Vovô:** a afirmação de que "o Vovô acertou na mosca" é elogio de leitor. O Vovô diz ter usado enquete + Bolsa. Sem valor como evidência.
 - **Favoritos citados por um leitor:** Bahia, Cruzeiro, Fluminense, Liverpool e Osasuna. Opinião, sem fonte.
 - **Boca x Atlético-MG:** um leitor diz que o Boca tem 6 vitórias seguidas e o Atlético está 7 jogos sem vencer. A conferir.
+
+## Cotações de 18/11, 20h02 (Kalshi e Polymarket)
+- Mudanças pequenas: Chapecoense x Cruzeiro (Cruzeiro 65,9 Kalshi), Getafe x Atlético (Atlético 61,9 Kalshi), Polymarket em Palmeiras, Bragantino x Vasco e Fluminense (até 1 ponto).
+- Bolsa do Vovô de 17/11 (imagem já lida): sem mudança; jogo 12 continua invertido e fora do consenso.
+- Fronteira: sem mudança relevante. Consenso e volante atualizados.
