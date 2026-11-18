@@ -167,3 +167,10 @@ Link: https://www.youtube.com/watch?v=258pyLHjg3U · 25min56 · legenda automát
 ## LotequeirosBR (blog parceiro), consulta de 17/11 ~22h50
 - Link: https://lotequeirosbr.blogspot.com/ . Único conteúdo do 1284: o post "Loteca Especial 1284 no YouTube" (atualizado em 17/11), que só aponta para o vídeo da Bancada #23 já lido. Sem imagem dos cartões dos bolões.
 - Os posts de palpite jogo a jogo ainda são os do 1281 (publicados na sexta 06/11). Padrão observado: os do concurso novo saem na sexta. Voltar em 20/11.
+
+## Vídeo "Palpites do Vilas: Loteca 1284" (canal palpitesdovilas, publicado em 16/11; transcrição lida em 17/11 à noite)
+Link: https://www.youtube.com/watch?v=FybB7MKKMEA · 14min46 · legenda automática com muitos erros. **Opinião de um apresentador; gravado antes das notícias de lesão do Palmeiras.** Os percentuais que ele cita são dele (nem sempre somam 100) e não entram como fonte.
+- **Palpites:** 1 triplo · 2 Athletico-PR · 3 Bahia · 4 "duplo aberto" (1 ou 2) · 5 Cruzeiro · 6 Real Madrid · 7 Juventus · 8 Barcelona · 9 Liverpool · 10 Fluminense · 11 cobertura múltipla (a legenda não deixa claro qual) · 12 Osasuna · 13 Inter com empate (X2) · 14 Atlético de Madrid.
+- **Calendário (bate com o Kalshi):** jogos 1, 3, 4, 5 e 6 no sábado; 2 e 7 a 14 no domingo. Reforça que Real Madrid x Celta é no **sábado 21/11**. A rodada 35 do Brasileirão termina em 19/11; Mirassol 0x0 Atlético-MG foi em 14/11.
+- **Retrospectos citados, a conferir:** Bahia x Coritiba na Bahia: 20 jogos, 5 vitórias do Bahia, **14 empates**, 1 do Coritiba; Palmeiras x Flamengo em São Paulo: 22-18-12 em 52 jogos; Chapecoense x Cruzeiro em Chapecó: 7-2-4; Bragantino x Vasco: 3-6-3 em 12 jogos; Atlético-MG x Boca: último encontro 0x0 (Libertadores 2021).
+- **Contradição entre os dois vídeos:** o Vilas diz que o Barcelona "ganhou do Real Madrid"; a Bancada diz que o Barcelona perdeu o clássico para o Real. Não usar nenhum dos dois sem conferir.
