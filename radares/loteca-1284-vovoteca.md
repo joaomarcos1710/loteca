@@ -182,3 +182,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **5 Chapecoense** (para 18/11): Rafael Carvalheira (ligamento cruzado) e Maurício Garcez (perna) fora. **2 Remo** (para 18/11): Marllon suspenso (volta contra o Athletico), João Lucas fora (ligamento do joelho), Gabriel Poveda (coxa); Jaderson e Matheus Felipe em dúvida. (OGol, Trivela, Futebol Interior.)
 - **1 Palmeiras, calendário (fato, CNN Brasil e Gazeta Esportiva):** final da **Copa do Brasil em jogo único, domingo 06/12, em Brasília, contra o Grêmio**. Sequência: Cruzeiro (18/11), Flamengo (21/11), Chapecoense (24/11), final da Libertadores (28/11), final da Copa do Brasil (06/12).
 - **13 Atalanta x Inter, 11 Bragantino x Vasco, 3 Coritiba, 10 Mirassol:** nada do jogo deste fim de semana ainda. Na Itália, as prováveis saem de quinta a sábado. Vasco: técnico Renato Gaúcho (título de matéria; desfalques não lidos).
+
+## Visita 2026-11-18 ~09h50 (BRT), rotina diária
+- **Post novo (17/11):** "Loteca 1284: Prognósticos-Estatísticas-Matriz / Bolões oficiais" (38 comentários). Prazo, prêmio e enquete: não constam no texto.
+- **Imagem `1284-MATRIZ-PRO.png`: NÃO é cartão de bolão.** É anúncio de um simulador de desdobramentos pago ("Matriz Pro", 5 triplos + 4 duplos + 5 secos, com a promessa "garantia de 13 pontos"). Não entra como referência de cartão nem como fonte. A promessa é de venda, sem base que a sustente: a matriz não garante nada.
+- **Imagem `1284-grade-2.png`:** grade, já registrada.
+- **Bancada e Vovô:** nenhum cartão do 1284 publicado ainda (sem `1284-bancada*.png` nem `1284-bolao-vovoteca.png`).
+- **Sem novidades relevantes** para as fichas (sem enquete, sem cotas Bolsa novas, sem notícia confirmada).
