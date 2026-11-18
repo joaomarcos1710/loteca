@@ -189,3 +189,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Imagem `1284-grade-2.png`:** grade, já registrada.
 - **Bancada e Vovô:** nenhum cartão do 1284 publicado ainda (sem `1284-bancada*.png` nem `1284-bolao-vovoteca.png`).
 - **Sem novidades relevantes** para as fichas (sem enquete, sem cotas Bolsa novas, sem notícia confirmada).
+
+## Cotações de 18/11, 19h18 a 19h20 (Kalshi e Polymarket)
+- **Jogo 3 Bahia x Coritiba mexeu forte:** Kalshi Bahia 61,5% → **69,7%** (Coritiba 16,3 → 11,8). Polymarket Bahia 68,0%, spread de 14 p.p. A causa não foi identificada (sem notícia confirmada nesta coleta); conferir escalações de sábado.
+- **Jogo 1:** Palmeiras 36,5 → 38,9 no Kalshi; Flamengo 33,8 → 33,2. Polymarket Palmeiras 37,0 / Flamengo 31,5. Consenso: 39,6 / 28,2 / 32,2.
+- **Jogo 5:** Cruzeiro 65,6 → 66,1 (Kalshi). Demais jogos: variação menor que 2 p.p.
+- **Liquidez:** Polymarket continua com spread alto nos brasileiros (11 a 25 p.p.) e volume perto de zero; Fluminense x Mirassol com spread de 25 p.p.
+- **Fronteira (`--especial`), recalculada:** 1D R$ 4 → 0,11% · 1T R$ 6 → 0,14% · 1D+3T R$ 108 → 1,15% · 4T R$ 162 → 1,45% · 3D+3T R$ 432 → 2,37% · 5T R$ 486 → 2,66%. Estruturas com triplo no jogo 3 subiram (o Bahia ficou mais favorito).
