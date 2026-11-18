@@ -46,7 +46,7 @@ Conferência: 55% da arrecadação é R$ 841.099. Com 70% para 14 acertos (líqu
 | Vovô (bolão) | R$ 864 | 12 | 12 pts |
 | Bancada | R$ 1.152 | 12 | 12 pts |
 
-- Duelo: três empatados em 12 (João e Claude dividem o ponto, com menor custo empatado; Vovô e Bancada não entram na pontuação de duelo acumulada). Acumulado após 1283: João 1,5 x Claude 1,5 x Vovô 0.
+- Duelo: três empatados em 12. João e Claude têm o mesmo acerto e o mesmo custo (R$ 486), então dividem o ponto (½ cada). O Vovô gastou mais (R$ 864) e perde o desempate. Acumulado: João 1,5 x Claude 1,5 x Vovô 0. A Bancada é só referência, fora do placar.
 - Eficiência: João (P(14) 1,62% / R$ 486) ganhou o ponto. Acumulado: João 1 x Claude 2 x Vovô 0.
 - Caixa: todos perderam o custo. Prêmio − custo: João −R$ 486, Claude −R$ 486, Vovô −R$ 864.
 
@@ -61,5 +61,5 @@ Conferência: 55% da arrecadação é R$ 841.099. Com 70% para 14 acertos (líqu
 - Ganhadores de 14: 33. A projeção de independência para o 1283 (não registrada antes do resultado) não foi calculada; não usar como previsão.
 
 ## Aprendizados
-1. Os dois empates de 1-1 em Gibraltar x Malta e em Israel x Áustria foram os jogos que mais custaram. Nos dois, nós não tínhamos cobertura (ou tínhamos só o favorito de um lado).
+1. Os dois empates de 1-1 em Gibraltar x Malta (jogo 2) e Israel x Áustria (jogo 11) custaram a rodada. Nos dois, João e Claude marcaram só o favorito (2 seco). Nenhum dos dois tinha o X.
 2. A consulta ao rateio oficial deve ser sempre confirmada no site da Caixa antes de fechar a apuração (esta foi em 17/11, pelo texto colado pelo João).
