@@ -210,3 +210,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Mudanças pequenas: Chapecoense x Cruzeiro (Cruzeiro 65,9 Kalshi), Getafe x Atlético (Atlético 61,9 Kalshi), Polymarket em Palmeiras, Bragantino x Vasco e Fluminense (até 1 ponto).
 - Bolsa do Vovô de 17/11 (imagem já lida): sem mudança; jogo 12 continua invertido e fora do consenso.
 - Fronteira: sem mudança relevante. Consenso e volante atualizados.
+
+## Bolões de lotéricas (referência, sem compra), 18/11
+- Cinco anúncios de bolões vendidos por lotéricas (Arena da Sorte, Reginato, Planalto, Britânia e outro com código online). Não usados como cartão.
+- **Taxa de 35% em todos:** tarifa de serviço = 35% do valor oficial da cota (conferido em três recibos). Bolão de 6 duplos e 2 triplos: 15 cotas de R$ 103,67 = R$ 1.555, contra custo oficial de R$ 1.152 (1,35×). Bolão do Vovô: 12 cotas de R$ 97,20 = R$ 1.166, contra R$ 864 (1,35×).
+- **Efeito:** cada real pago num desses bolões devolve em média 0,39 ÷ 1,35 ≈ 0,29, antes do imposto.
+- O custo registrado no banco para a Bancada (R$ 1.152) é o oficial; quem paga o bolão, paga R$ 1.555.
+- Recibos não verificáveis na imagem. Nenhum deles foi usado como evidência de bolão existente.
