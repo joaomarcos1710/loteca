@@ -221,5 +221,5 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 ## VovoEnquete 1284 com 1.822 votos (print do João, 18/11 ~20h)
 - Substitui a de 1.077 votos (votos cumulativos). Maior mudança: Palmeiras x Flamengo (multidão 35,7 / 42,0 / 22,3, antes 36,7 / 40,6 / 22,7) e Atlético-MG x Boca (31 / 42 / 27, empate subiu).
 - Divergências multidão × mercado no empate: jogo 1 (42% x 28%), jogo 4 (42% x 31%), jogo 11 (40% x 27%).
-- Favorito inflado: Athletico-PR (+21), Bahia (+10), Juventus (+10), Atlético de Madrid (+11), Cruzeiro (+18).
+- Favorito inflado: Athletico-PR (+21), Bahia (+10), Juventus (+10), Atlético de Madrid (+12), Cruzeiro (+16).
 - Sinal de rateio, não de probabilidade. Não entra na média de probabilidade.
