@@ -196,3 +196,12 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Jogo 5:** Cruzeiro 65,6 → 66,1 (Kalshi). Demais jogos: variação menor que 2 p.p.
 - **Liquidez:** Polymarket continua com spread alto nos brasileiros (11 a 25 p.p.) e volume perto de zero; Fluminense x Mirassol com spread de 25 p.p.
 - **Fronteira (`--especial`), recalculada:** 1D R$ 4 → 0,11% · 1T R$ 6 → 0,14% · 1D+3T R$ 108 → 1,15% · 4T R$ 162 → 1,45% · 3D+3T R$ 432 → 2,37% · 5T R$ 486 → 2,66%. Estruturas com triplo no jogo 3 subiram (o Bahia ficou mais favorito).
+
+## Comentários do post 1284 (17–18/11, 40 comentários colados pelo João). Opinião de leitor e do Vovô; não é fonte.
+- **Arrecadação do 1283 confirmada pelo cálculo:** 764.635 apostas × R$ 2,00 = R$ 1.529.270, bate com o total publicado.
+- **Possível mudança no acumulado do 1284 (alegação, não confirmada):** dois leitores (comentários 4 e 24) dizem que a Caixa somou ao acumulado do 1284 o valor reservado ao 1285 (concurso especial de final 5, que tinha ~R$ 265 mil). Se for verdade, a estimativa de R$ 3,5 milhões pode incluir dinheiro que seria do 1285. Não consegui confirmar: a página da Caixa que li não mostra os acumulados separados. **Conferir no app antes de qualquer decisão que dependa do valor do prêmio.**
+- **Jogo 12 (Osasuna x Málaga):** um leitor perguntou se a cota da Bolsa estava invertida; o Vovô respondeu que vai verificar. Confirma a nossa exclusão da Bolsa nesse jogo.
+- **Pagamento online:** leitores relatam erro de tokenização ao pagar a Loteca com cartão de crédito no site da Caixa. Verificar antes de sexta-feira se o pagamento funciona.
+- **Previsões de leitores e do Vovô:** a afirmação de que "o Vovô acertou na mosca" é elogio de leitor. O Vovô diz ter usado enquete + Bolsa. Sem valor como evidência.
+- **Favoritos citados por um leitor:** Bahia, Cruzeiro, Fluminense, Liverpool e Osasuna. Opinião, sem fonte.
+- **Boca x Atlético-MG:** um leitor diz que o Boca tem 6 vitórias seguidas e o Atlético está 7 jogos sem vencer. A conferir.
