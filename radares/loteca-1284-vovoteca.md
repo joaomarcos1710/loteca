@@ -163,3 +163,7 @@ Link: https://www.youtube.com/watch?v=258pyLHjg3U · 25min56 · legenda automát
 - **Liquidez (Polymarket):** jogos europeus com spread de 1 p.p. e volume de US$ 0,6 mil a 25 mil; jogos brasileiros com spread de 11 a 39 p.p. e volume perto de zero. Kalshi nos brasileiros: spread de 11 a 27 p.p. Jogo 4 não achado no Polymarket nesta coleta (mantido o valor de 17/11 00h); jogo 2 sem mercado.
 - **Fronteira (`--especial`):** 4D R$ 32 → 0,38% · 3T R$ 54 → 0,68% · 1D+3T R$ 108 → 1,02% · 4T R$ 162 → 1,27% · 1D+4T R$ 324 → 1,87% · 3D+3T R$ 432 → 2,11% · 5T R$ 486 → 2,33% (triplos em 1, 4, 10, 11 e 12).
 - Novo script `scripts/polymarket.py` (ponto médio, spread e volume por jogo).
+
+## LotequeirosBR (blog parceiro), consulta de 17/11 ~22h50
+- Link: https://lotequeirosbr.blogspot.com/ . Único conteúdo do 1284: o post "Loteca Especial 1284 no YouTube" (atualizado em 17/11), que só aponta para o vídeo da Bancada #23 já lido. Sem imagem dos cartões dos bolões.
+- Os posts de palpite jogo a jogo ainda são os do 1281 (publicados na sexta 06/11). Padrão observado: os do concurso novo saem na sexta. Voltar em 20/11.
