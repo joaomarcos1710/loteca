@@ -232,3 +232,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Corinthians 4 x 0 Botafogo: visto ao vivo aos 82', não confirmado como final.
 - Grêmio x Bahia: só placar parcial (0 x 0) encontrado. Relevante para o jogo 3 (Bahia x Coritiba).
 - Não usado para mexer em probabilidade (protocolo versão 1). Odds de sábado seguem como estão até a coleta de quinta.
+
+## Rotina das 23h50 de 18/11: resultados de quarta NÃO confirmados
+- Busca de placares finais (23h50 e depois): não encontrei placar confirmado para Coritiba x Santos, Grêmio x Bahia, Remo x Chapecoense nem Cruzeiro x Palmeiras de 18/11. Os resultados das buscas eram de temporadas anteriores.
+- **Correção ao radar de 23h19:** o Flamengo 2 x 1 Athletico (VAVEL) e o Cruzeiro 2 x 1 Palmeiras (Fox Sports) não foram confirmados em segunda fonte. Há manchetes conflitantes sobre o Cruzeiro x Palmeiras (uma diz que o Cruzeiro venceu e tomou a liderança do Palmeiras; outra diz que o Palmeiras venceu e manteve a disputa). Tratar tudo isso como não confirmado.
+- Título do Brasileirão: não confirmado como matemático; depende da tabela oficial.
+- Próxima tentativa de placares: quinta à noite, junto com os jogos de Vasco x Internacional, Vitória x Bragantino e São Paulo x Fluminense.
