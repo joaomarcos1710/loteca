@@ -243,3 +243,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Posts recentes: continua o de 17/11 ("Loteca 1284: Prognósticos-Estatísticas-Matriz / Bolões oficiais"), agora com cerca de 90 comentários (eram 40 quando colados pelo João). Nenhum post novo desde 17/11.
 - Prazo, prêmio, bolões, enquete e cotas Bolsa do 1284 na página inicial: não constam como texto. Imagens do post (matriz-anúncio e grade) não mudaram.
 - Sem novidades relevantes para as fichas. Nenhum aviso ao João.
+
+## Cotações bet365 via Arena do AZ (19/11, atualização 07h00) — nova fonte no consenso
+- Fonte: https://arenadoaz.com/2026/11/17/loteca-1284-cotacoes-probabilidades/ (imagem Cotacoes-Probabilidades-32.png, lida em 19/11). Tabela de cotas e probabilidades "Arena do AZ" (bet365 segundo a própria tabela). Nenhuma cota arredondada para 1,00.
+- Jogo 1 Palmeiras x Flamengo: bet365 2,87 / 3,50 / 2,20 → Flamengo com a maior cota de vitória do mercado hoje. Consenso: 38,1 / 27,6 / 34,2 (era 39,7 / 28,1 / 32,2).
+- Jogo 12 Osasuna x Málaga: bet365 1,80 / 3,50 / 4,50, coerente com as outras fontes; a cota invertida da Bolsa continua excluída.
+- Consenso atualizado. Fronteira (`--especial --arrecadacao 5000000 --acumulado 1446211`, conforme o pedido da rotina): 1D R$ 4 → 0,11% · 1T R$ 6 → 0,15% · 1D+3T R$ 108 → 1,18% · 4T R$ 162 → 1,49% · 3D+3T R$ 432 → 2,44% · 5T R$ 486 → 2,71%.
+- **Pendência:** o acumulado de R$ 1.446.211 e a arrecadação de R$ 5 milhões vêm do pedido da rotina, não de fonte oficial conferida nesta sessão. Conferir na Caixa antes de decidir com base no prêmio.
