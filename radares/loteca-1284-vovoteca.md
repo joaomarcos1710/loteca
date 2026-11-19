@@ -238,3 +238,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Correção ao radar de 23h19:** o Flamengo 2 x 1 Athletico (VAVEL) e o Cruzeiro 2 x 1 Palmeiras (Fox Sports) não foram confirmados em segunda fonte. Há manchetes conflitantes sobre o Cruzeiro x Palmeiras (uma diz que o Cruzeiro venceu e tomou a liderança do Palmeiras; outra diz que o Palmeiras venceu e manteve a disputa). Tratar tudo isso como não confirmado.
 - Título do Brasileirão: não confirmado como matemático; depende da tabela oficial.
 - Próxima tentativa de placares: quinta à noite, junto com os jogos de Vasco x Internacional, Vitória x Bragantino e São Paulo x Fluminense.
+
+## Visita 2026-11-19 18:48 (BRT), rotina diária
+- Posts recentes: continua o de 17/11 ("Loteca 1284: Prognósticos-Estatísticas-Matriz / Bolões oficiais"), agora com cerca de 90 comentários (eram 40 quando colados pelo João). Nenhum post novo desde 17/11.
+- Prazo, prêmio, bolões, enquete e cotas Bolsa do 1284 na página inicial: não constam como texto. Imagens do post (matriz-anúncio e grade) não mudaram.
+- Sem novidades relevantes para as fichas. Nenhum aviso ao João.
