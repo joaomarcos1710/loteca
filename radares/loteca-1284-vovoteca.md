@@ -223,3 +223,12 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Divergências multidão × mercado no empate: jogo 1 (42% x 28%), jogo 4 (42% x 31%), jogo 11 (40% x 27%).
 - Favorito inflado: Athletico-PR (+21), Bahia (+10), Juventus (+10), Atlético de Madrid (+12), Cruzeiro (+16).
 - Sinal de rateio, não de probabilidade. Não entra na média de probabilidade.
+
+## Resultados de quarta 18/11 (busca às 23h19; PROVISÓRIO, confirmar com a rotina das 23h50)
+- Flamengo 2 x 1 Athletico-PR (VAVEL, fim de jogo): Kerwin abriu, Carrascal empatou, Jorginho virou de pênalti. Relevante para o jogo 1 (Palmeiras x Flamengo): o Flamengo chega invicto na semana.
+- Cruzeiro 2 x 1 Palmeiras (Fox Sports, placar final; a Gazeta mostra linha confusa): o Cruzeiro emenda o 5º triunfo. Relevante para o jogo 5 (Chapecoense x Cruzeiro) e para o desgaste do Palmeiras.
+- Coritiba 0 x 1 Santos (manchete da Gazeta): Santos gol no fim.
+- Remo x Chapecoense: 2 x 0 para o Remo (Gazeta, não confirmado).
+- Corinthians 4 x 0 Botafogo: visto ao vivo aos 82', não confirmado como final.
+- Grêmio x Bahia: só placar parcial (0 x 0) encontrado. Relevante para o jogo 3 (Bahia x Coritiba).
+- Não usado para mexer em probabilidade (protocolo versão 1). Odds de sábado seguem como estão até a coleta de quinta.
