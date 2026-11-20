@@ -262,3 +262,4 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - São Paulo 0 x 1 Fluminense (ESPN, placar final; gol de Hércules aos 32').
 - Vitória 2 x 1 Bragantino (Fox Sports).
 - Para o 1284: Fluminense (jogo 10) chega de vitória fora; Bragantino (jogo 11) de derrota; Vasco de três vitórias seguidas. Sem efeito na probabilidade (protocolo v1); o Kalshi das 22h07 já mostrava o movimento.
+- **Rotina das 23h50 (19/11):** desfalques e suspensões para Fluminense x Mirassol e Bragantino x Vasco: nada confirmado nas buscas (só um post genérico de Instagram sobre "desfalques" do Bragantino, sem nomes; tratar como dúvida). Kalshi às 23h51 (`dados/odds/kalshi_2026-11-19_2351_BRT.csv`): jogo 10 = 60,9 / 22,3 / 16,8; jogo 11 = 39,7 / 26,0 / 34,4. Mudança < 1 p.p. desde 22h07: consenso e fronteira mantidos.
