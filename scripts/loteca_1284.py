@@ -24,7 +24,7 @@ JOGOS = [
     "Atalanta x Inter", "Getafe x Atlético de Madrid",
 ]
 
-# Kalshi (scripts/kalshi.py, dados/odds/kalshi_2026-11-18_2002_BRT.csv), meio do spread.
+# Kalshi (jogos 6-14: dados/odds/kalshi_2026-11-19_2207_BRT.csv; 1-5: 18/11 20h02), meio do spread.
 # Jogos brasileiros com spread de 11 a 27 p.p.: preço pouco confiável. Jogo 4 (final da
 # Sul-Americana) não existe no Kalshi.
 KALSHI = {
@@ -33,14 +33,14 @@ KALSHI = {
     3: (69.7, 18.5, 11.8),
     5: (15.5, 18.6, 65.9),
     6: (84.1, 10.4, 5.5),
-    7: (72.1, 17.4, 10.4),
+    7: (72.4, 17.1, 10.6),
     8: (82.9, 10.6, 6.5),
-    9: (55.2, 22.4, 22.4),
-    10: (53.1, 27.2, 19.7),
-    11: (45.1, 26.8, 28.1),
-    12: (52.7, 26.4, 20.9),
-    13: (18.4, 20.4, 61.2),
-    14: (14.9, 23.3, 61.9),
+    9: (55.0, 21.8, 23.3),
+    10: (59.9, 23.2, 16.8),
+    11: (39.8, 26.6, 33.6),
+    12: (53.5, 25.8, 20.7),
+    13: (18.5, 20.0, 61.5),
+    14: (15.4, 22.4, 62.2),
 }
 # Polymarket (scripts/polymarket.py), ponto médio, 17/11 22h40 BRT. Jogos europeus: spread de 1 p.p.
 # e volume de US$ 0,6 mil a 25 mil. Jogos brasileiros (1, 3, 5, 10, 11): spread de 11 a 39 p.p. e

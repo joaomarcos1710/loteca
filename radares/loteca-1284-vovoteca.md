@@ -250,3 +250,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 12 Osasuna x Málaga: bet365 1,80 / 3,50 / 4,50, coerente com as outras fontes; a cota invertida da Bolsa continua excluída.
 - Consenso atualizado. Fronteira (`--especial --arrecadacao 5000000 --acumulado 1446211`, conforme o pedido da rotina): 1D R$ 4 → 0,11% · 1T R$ 6 → 0,15% · 1D+3T R$ 108 → 1,18% · 4T R$ 162 → 1,49% · 3D+3T R$ 432 → 2,44% · 5T R$ 486 → 2,71%.
 - **Pendência:** o acumulado de R$ 1.446.211 e a arrecadação de R$ 5 milhões vêm do pedido da rotina, não de fonte oficial conferida nesta sessão. Conferir na Caixa antes de decidir com base no prêmio.
+
+## Quinta 19/11, 22h07 (BRT): placares confirmados e Kalshi atualizado
+- **18/11 (confirmados, ESPN + Folha):** Flamengo 2 x 1 Athletico-PR; Cruzeiro 2 x 1 Palmeiras. Com isso o Palmeiras x Flamengo (jogo 1) pode decidir o título, segundo a Folha. O título não está confirmado como matemático.
+- **19/11:** Vitória 2 x 1 Bragantino (Fox Sports); Vasco 2 x 1 Internacional (vídeo de gol da UOL, falta confirmar o placar final); São Paulo x Fluminense em andamento às 22h07.
+- **Kalshi (dados/odds/kalshi_2026-11-19_2207_BRT.csv):** jogo 10 Fluminense 53,1 → 59,9 (+6,8); jogo 11 Bragantino 45,1 → 39,8 (−5,3), depois da derrota do Bragantino e da vitória do Vasco. Os europeus mudaram menos de 1 p.p. Os jogos de sábado (1, 2, 3, 5) não aparecem no Kalshi agora; ficam os valores de 18/11.
+- Consenso: jogo 10 = 56,4 / 24,7 / 18,9; jogo 11 = 43,4 / 26,2 / 30,4. Pelo protocolo v1, a notícia não mexe na probabilidade: o movimento entra pelo mercado.
