@@ -293,3 +293,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - H2H: o United venceu os 2 últimos (3x2 em mai/2026; 2x1 em Anfield em out/2025). 21 jogos em 9 anos: 8 Liverpool, 6 empates, 7 United.
 - ESPN: o United fechou com Pochettino por 2 anos (técnico novo).
 - Leitura: nada que o mercado não tenha; o H2H é amostra pequena. Mantém par-moeda X x 2 (22,2 x 22,7).
+
+## Jogo 12 Osasuna x Málaga: o que os sites dizem (20/11 ~01h)
+- Mercado: Kalshi 53,5/25,8/20,7; Robinhood 54/26/20 (mesmo tipo de mercado). Docsports: Osasuna −182, Málaga +150.
+- The Stats Zone (19/11): palpite **1X e menos de 3,5 gols**. Málaga lanterna, 0V 5E 7D (5 pontos, 6 da salvação), perdeu 2x1 do Racing na última. Osasuna: técnico Jagoba Arrasate; derrotas seguidas e depois 1x1 com o Athletic. (Corrige o vídeo do Vovô: o Málaga tem 5 pontos, não 25.)
+- Desfalques (Stats Zone): Osasuna sem Aitor Fernández (goleiro), Bretones e Del Castillo; dúvidas Herrando, Diego Rico, Aimar Oroz. Málaga sem Rafita, Aznou (suspenso), Lobete e Ochoa; dúvidas Murillo, Puga, Juan Cruz.
+- Modelos (opinião): Dimers 54,5% Osasuna, placar mais provável 1x1; Forebet (só o trecho da busca, site não acessado) 1x1.
+- Leitura: o X é o 2º resultado com folga (26,0 x 20,5): o duplo 1X segue a regra. Sem sinal de zebra.
