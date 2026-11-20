@@ -69,13 +69,13 @@ FONTES = [
     # Clube da Aposta (clubedaposta.com, "atualizado em 16/11/2026"): odds "reunidas" de casa não
     # identificada (widget odds.show). Mesmos números citados no vídeo do canal LOTECA (15/11).
     {"nome": "Clube da Aposta (casa n/id.)", "hora": "16/11", "tipo": "odds", "dados": {
-        1: (2.33, 3.22, 3.12), 2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.35, 3.00, 2.25),
+        2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.35, 3.00, 2.25),
         6: (1.19, 6.90, 13.00), 7: (1.35, 5.00, 7.80), 8: (1.20, 7.20, 10.50), 10: (1.70, 3.70, 4.70),
         11: (2.16, 3.50, 3.10), 12: (1.75, 3.60, 4.50)}},
     # bet365 via Arena do AZ, "Loteca 1284 - Cotações / Probabilidades" (imagem Cotacoes-Probabilidades-32.png,
     # atualização 19/11/2026 07h00). Jogo 12 Osasuna x Málaga com cota coerente (1,80), ao contrário da Bolsa.
     {"nome": "bet365 (via Arena do AZ)", "hora": "19/11 07h00", "tipo": "odds", "dados": {
-        1: (2.87, 3.50, 2.20), 2: (1.49, 4.20, 5.75), 3: (1.50, 4.50, 6.70), 4: (3.50, 3.10, 2.20),
+        2: (1.49, 4.20, 5.75), 3: (1.50, 4.50, 6.70), 4: (3.50, 3.10, 2.20),
         5: (6.50, 4.50, 1.39), 6: (1.18, 7.50, 13.00), 7: (1.33, 5.25, 9.00), 8: (1.20, 7.50, 10.00),
         9: (1.73, 4.20, 4.20), 10: (1.70, 3.70, 4.70), 11: (2.17, 3.45, 3.10), 12: (1.80, 3.50, 4.50),
         13: (5.00, 4.33, 1.60), 14: (6.25, 3.90, 1.55)}},
@@ -84,10 +84,19 @@ FONTES = [
     # Jogo 12 FORA: a imagem traz 3,27 / 4,06 / 2,16 (Málaga favorito), o inverso de Kalshi, Polymarket
     # e Clube da Aposta (Osasuna ~55%). Diferença de 25 p.p.: provável erro da imagem; conferir.
     {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "17/11", "tipo": "odds", "dados": {
-        1: (2.33, 3.40, 2.85), 2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.60, 3.26, 2.34),
+        2: (1.48, 4.20, 6.25), 3: (1.38, 4.75, 7.00), 4: (3.60, 3.26, 2.34),
         5: (5.00, 4.10, 1.60), 6: (1.24, 7.06, 14.60), 7: (1.40, 5.39, 8.80), 8: (1.24, 7.60, 12.40),
         9: (1.81, 4.35, 4.29), 10: (1.70, 3.70, 4.70), 11: (2.16, 3.50, 3.10),
         13: (4.69, 4.69, 1.70), 14: (5.85, 3.88, 1.70)}},
+    # JOGO 1: Clube da Aposta (2,33/3,22/3,12), bet365 19/11 07h (2,87/3,50/2,20) e Bolsa (2,33/3,40/2,85)
+    # RETIRADOS do jogo 1 em 20/11 21h: são anteriores à notícia do Palmeiras reserva (BandSports,
+    # 19/11 14h59) e o mercado andou ~15 p.p. depois dela. Regra da metodologia: notícia posterior às
+    # cotas tem valor; cota velha não entra. Valores mantidos aqui para auditoria.
+    # Casas coletadas em 20/11 ~21h (páginas de prognóstico com odds; uma casa por jogo):
+    #   jogo 1: 1xBet/1win via Futbol24 (Paripesa 3,80/3,60/1,85 parecida); jogo 2: FanDuel −230/+360/+500;
+    #   jogo 4: Stake via Futbolred (BetMines mostra 3,50/3,10/2,25).
+    {"nome": "Casas 20/11 noite (1xBet, FanDuel, Stake)", "hora": "20/11 ~21h", "tipo": "odds", "dados": {
+        1: (4.09, 3.74, 1.89), 2: (1.435, 4.60, 6.00), 4: (3.65, 3.00, 2.25)}},
 ]
 
 

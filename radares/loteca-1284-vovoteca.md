@@ -341,3 +341,11 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
   - Flamengo: Rossi; Varela, Danilo, Léo Ortiz, Alex Sandro; Jorginho, Saúl; Carrascal, Arrascaeta, Samuel Lino; Pedro. Fora: **Pulgar e Léo Pereira (suspensos)**. De la Cruz poupado (só post de Instagram; dúvida).
 - Notícia de bastidor (Facebook, dúvida): torcedores do Palmeiras devolvendo ingressos depois das falas de Abel e Leila.
 - Fronteira: 1D+3T R$ 108 = 1,24% · 4T R$ 162 = 1,56% · 1D+4T R$ 324 = 2,22% (agora 1T 4T 10D 11T 12T) · 5T R$ 486 = 2,77%.
+
+## Sexta 20/11, ~21h (BRT): odds de casas para os jogos 1, 2 e 4
+- Arena do AZ (bet365): a página não mudou desde 19/11 07h (modificada 19/11 10h21, mesma imagem).
+- **Jogo 1:** 1xBet e 1win 4,09 / 3,74 / 1,89; Paripesa 3,80 / 3,60 / 1,85 (Futbol24, 20/11). Futbol24 sugere Flamengo a 2,07.
+- **Jogo 2:** FanDuel Athletico −230 / empate +360 / Remo +500 (= 1,43 / 4,60 / 6,00). Statz.ai (modelo) 58/25/17.
+- **Jogo 4:** Stake 3,65 / 3,00 / 2,25 (Futbolred); BetMines 3,50 / 3,10 / 2,25. Kalshi de campeão: Boca 58%, Galo 44% (inclui prorrogação e pênaltis; não é o mercado dos 90 min).
+- **Decisão de método (reversível):** no jogo 1 saem do consenso as três fontes anteriores à notícia do Palmeiras reserva (Clube da Aposta 16/11, Bolsa 17/11, bet365 19/11 07h). Ficam Kalshi, Polymarket e 1xBet, todos de 20/11. Jogo 1 = **22,7 / 25,6 / 51,8**, dispersão de 1,4 p.p. (era 22).
+- Fronteira: 3T R$ 54 = 0,84% · 1D+3T R$ 108 = 1,25% · 4T R$ 162 = 1,58% · 1D+4T R$ 324 = 2,24% · 5T R$ 486 = 2,80%.
