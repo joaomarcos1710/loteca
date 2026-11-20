@@ -263,3 +263,16 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Vitória 2 x 1 Bragantino (Fox Sports).
 - Para o 1284: Fluminense (jogo 10) chega de vitória fora; Bragantino (jogo 11) de derrota; Vasco de três vitórias seguidas. Sem efeito na probabilidade (protocolo v1); o Kalshi das 22h07 já mostrava o movimento.
 - **Rotina das 23h50 (19/11):** desfalques e suspensões para Fluminense x Mirassol e Bragantino x Vasco: nada confirmado nas buscas (só um post genérico de Instagram sobre "desfalques" do Bragantino, sem nomes; tratar como dúvida). Kalshi às 23h51 (`dados/odds/kalshi_2026-11-19_2351_BRT.csv`): jogo 10 = 60,9 / 22,3 / 16,8; jogo 11 = 39,7 / 26,0 / 34,4. Mudança < 1 p.p. desde 22h07: consenso e fronteira mantidos.
+
+## Vídeo VOVOTECA TV "Loteca 1284 especial: análises + bolões" (gravado 18/11 18h19, antes dos jogos de quarta)
+- Link: https://www.youtube.com/watch?v=w1Wl6MCqGfA (transcrição automática do YouTube, lida inteira em 20/11). **Opinião de analista, não fonte independente** (usa a Bolsa e a enquete que já temos).
+- Matriz raiz (secos): 1 X · 2 1 · 3 1 · 4 X · 5 2 · 6 1 · 7 1 · 8 1 · 9 1 · 10 1 · 11 1 · 12 1 · 13 2 · 14 2.
+- Duplos sugeridos: 1 (1X), 4 (X2; "se puder, triplo"), 9 (1X), 11 (1X), 12 (1X). Triplo: **jogo 14** (Getafe invicto em casa: 3V 3E). Zebra indicada: **Mirassol** (jogo 10).
+- Bolões Vovoteca: A "caça-zebras" 3T+4D em 12 cotas de R$ 97,20; B 2T+6D em 15 cotas de R$ 103,67. Cartões ainda não lidos (imagens não vistas).
+- Comparação com o mercado (consenso de 19/11):
+  - Mirassol 18,9% = faixa "surpresa" (13–25), não zebra (0–12) pela própria regra do Vovoteca. Sem 2 sinais de evidência.
+  - Triplo no 14: o par 2+X já cobre 84,6%; o triplo rende menos P(14) por real que um triplo no 1, no 4 ou no 11 (fronteira).
+  - Jogo 1 (X na matriz) e jogo 4 (X) coincidem com o público inflado no empate (enquete 42%/42% vs mercado 28%/31%).
+  - Análise gravada antes de Cruzeiro 2x1 Palmeiras e Vasco 2x1 Inter: a parte do jogo 1 e do jogo 11 está desatualizada.
+- A checar (dúvida, comentário de leitor no vídeo): "Abel Ferreira jogou a toalha e vai focar nas outras competições" → risco de Palmeiras reserva no jogo 1 (final da Libertadores contra o Estudiantes no 1285). "Um empate já dá o título ao Flamengo": não confirmado.
+- Afirmações não conferidas: Real Madrid perdeu do Celta por 2x0 em casa na temporada passada; números do Málaga ("25 pontos, zero vitórias") são incoerentes.
