@@ -309,3 +309,11 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Calendário:** Inter x Stuttgart pela Champions em 25/11 (quarta seguinte) → risco de rotação parcial. Não confirmado.
 - Descartadas por serem antigas: Sports Mole (dez/2025) e Yahoo (mar/2025), que apareceram na busca como se fossem deste jogo.
 - Leitura: favorito claro, Atalanta irregular (1 vitória nos últimos 5). Par-moeda 1 x X (19,0 x 20,7): se for duplo, 2X. Sem sinal de zebra.
+
+## Jogo 14 Getafe x Atlético de Madrid: o que os sites dizem (20/11 ~01h)
+- Mercado: Kalshi 15,4/22,4/62,2; Transfermarkt cita Atlético a 1,66 (1win).
+- The Stats Zone (19/11): palpite **Atlético vence e menos de 3,5 gols**. Getafe sem Gudelj, Uche e Juanmi; o Atlético sem Lookman, com Romero e Marc Pubill em dúvida. O Getafe marcou só 8 gols em 12 jogos; o Atlético é 3º, a 5 pontos do Barça, e vinha de 7 vitórias seguidas antes de perder para o Barça.
+- Simulação OddAlerts (modelo, 100 mil simulações): 19,4/25,5/55,2; placar mais provável 0x1 (13%), depois 1x1 (12%) e 0x2 (11%). Statz.ai (modelo): 0x1 mais provável (14%).
+- Vídeo (YouTube, só o título): "Atlético com muitos desfalques; Getafe briga contra o rebaixamento".
+- Getafe invicto em casa (3V 3E, segundo o Vovô): nenhuma fonte desta coleta confirma nem desmente.
+- Leitura: o favorito está bem sustentado; o empate é o 2º resultado (22,4 x 15,4). Os modelos dão ao X um pouco mais que o mercado, mas modelo não é critério (Dixon-Coles perdeu para o mercado). Sem zebra com evidência.
