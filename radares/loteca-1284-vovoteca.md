@@ -284,3 +284,12 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Mercado reagiu:** Polymarket 20/11 00h = Palmeiras 22,5 / X 25,5 / Flamengo 52,5 (vol. US$ 52 mil, spread 1 p.p.), contra 37 / 27 / 31,5 em 17/11. Kalshi sem mercado agora. Clube da Aposta, Bolsa e bet365 (19/11 07h) são anteriores à notícia do Massini.
 - Consenso com o Polymarket novo: 34,9 / 27,0 / 38,1, **dispersão de 22 p.p.**: as outras fontes estão velhas. Recoletar odds no sábado de manhã e, se possível, depois da escalação. O triplo no jogo 1 já estava em todas as estruturas, então a P(14) não muda.
 - **Rateio:** enquete 1.822 votos = Flamengo 22,3% contra mercado novo ~52%: valor escondido forte no 2 (razão 2,3). Se o Flamengo ganhar, pouca gente da multidão acerta esse jogo. Sinal de rateio, não de probabilidade (protocolo v1).
+
+## Jogo 9 Liverpool x Man. United: o que os sites dizem (20/11 ~01h)
+- Mercado: Kalshi 55,0/21,8/23,3; Robinhood 56/24/23; og.com 56/23/23 (todos o mesmo mercado de previsão, não independentes).
+- Oddspedia: palpite Liverpool 2x1; comunidade 55% no Liverpool (21 de 38 votos); modelo "Smartbet" 44/25/31 (modelo próprio, não mercado: nossos estudos mostram que modelo perde para o mercado).
+- Desfalques (Oddspedia, não conferido em fonte oficial): Liverpool sem Frimpong, Conor Bradley, Leoni, Nallo e **Ekitike**; United sem Ugarte e **Sesko**.
+- Forma (Oddspedia): Liverpool V E D D V (perdeu 2x3 do Fenerbahçe em casa e 0x1 do Arsenal); United D D D V E.
+- H2H: o United venceu os 2 últimos (3x2 em mai/2026; 2x1 em Anfield em out/2025). 21 jogos em 9 anos: 8 Liverpool, 6 empates, 7 United.
+- ESPN: o United fechou com Pochettino por 2 anos (técnico novo).
+- Leitura: nada que o mercado não tenha; o H2H é amostra pequena. Mantém par-moeda X x 2 (22,2 x 22,7).
