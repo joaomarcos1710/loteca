@@ -325,3 +325,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Regra da Loteca:** vale o placar de 90 min + acréscimos. Se a final for para prorrogação ou pênaltis, o resultado na Loteca é **X**. Isso explica parte do empate alto no mercado (30,6%) e na multidão (41,7%).
 - Contexto do vídeo do Vovô: o Boca vem de uma série invicta (não conferido).
 - Consenso: 27,0 / 30,6 / 42,5. Três vias equilibradas, sem resultado acima de 43%: triplo natural. Mantido em todas as estruturas.
+
+## Visita 2026-11-20 18:48 (BRT), rotina diária
+- Posts recentes: continua o de 17/11 ("Loteca 1284: Prognósticos-Matriz / Bolões oficiais / 1285 Programação"), agora com 127 comentários (eram ~90 em 19/11). Nenhum post novo em 19 ou 20/11.
+- Prazo e prêmio do 1284 não aparecem em texto na página inicial (prazo segue 21/11 15h, confirmado antes).
+- Sem novidades relevantes para as fichas. Nenhum aviso ao João.
