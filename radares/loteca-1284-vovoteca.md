@@ -256,3 +256,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **19/11:** Vitória 2 x 1 Bragantino (Fox Sports); Vasco 2 x 1 Internacional (vídeo de gol da UOL, falta confirmar o placar final); São Paulo x Fluminense em andamento às 22h07.
 - **Kalshi (dados/odds/kalshi_2026-11-19_2207_BRT.csv):** jogo 10 Fluminense 53,1 → 59,9 (+6,8); jogo 11 Bragantino 45,1 → 39,8 (−5,3), depois da derrota do Bragantino e da vitória do Vasco. Os europeus mudaram menos de 1 p.p. Os jogos de sábado (1, 2, 3, 5) não aparecem no Kalshi agora; ficam os valores de 18/11.
 - Consenso: jogo 10 = 56,4 / 24,7 / 18,9; jogo 11 = 43,4 / 26,2 / 30,4. Pelo protocolo v1, a notícia não mexe na probabilidade: o movimento entra pelo mercado.
+
+## Quinta 19/11, fim da rodada: placares finais confirmados
+- Vasco 2 x 1 Internacional (ESPN: "Vasco vence e empurra Inter de volta para a zona de rebaixamento").
+- São Paulo 0 x 1 Fluminense (ESPN, placar final; gol de Hércules aos 32').
+- Vitória 2 x 1 Bragantino (Fox Sports).
+- Para o 1284: Fluminense (jogo 10) chega de vitória fora; Bragantino (jogo 11) de derrota; Vasco de três vitórias seguidas. Sem efeito na probabilidade (protocolo v1); o Kalshi das 22h07 já mostrava o movimento.
