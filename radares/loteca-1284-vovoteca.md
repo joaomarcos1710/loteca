@@ -317,3 +317,11 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Vídeo (YouTube, só o título): "Atlético com muitos desfalques; Getafe briga contra o rebaixamento".
 - Getafe invicto em casa (3V 3E, segundo o Vovô): nenhuma fonte desta coleta confirma nem desmente.
 - Leitura: o favorito está bem sustentado; o empate é o 2º resultado (22,4 x 15,4). Os modelos dão ao X um pouco mais que o mercado, mas modelo não é critério (Dixon-Coles perdeu para o mercado). Sem zebra com evidência.
+
+## Jogo 4 Atlético-MG x Boca (final da Sul-Americana, jogo único em Barranquilla): o que os sites dizem (20/11 ~01h)
+- **Fato (UOL, 17/11):** o Galo não vence há 7 jogos (5 derrotas e 2 empates; o último foi 0x0 com o Mirassol). Vai à final "pressionado".
+- **Fato (ge, 18/11):** o Galo viajou com o **elenco completo** para a Colômbia na quarta. Gazeta divulgou a lista de relacionados.
+- **Horário divergente:** ge diz 18h30, Gazeta e UOL dizem 19h30 (de Brasília). Nos dois casos é depois do prazo da Loteca (15h).
+- **Regra da Loteca:** vale o placar de 90 min + acréscimos. Se a final for para prorrogação ou pênaltis, o resultado na Loteca é **X**. Isso explica parte do empate alto no mercado (30,6%) e na multidão (41,7%).
+- Contexto do vídeo do Vovô: o Boca vem de uma série invicta (não conferido).
+- Consenso: 27,0 / 30,6 / 42,5. Três vias equilibradas, sem resultado acima de 43%: triplo natural. Mantido em todas as estruturas.
