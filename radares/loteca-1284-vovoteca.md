@@ -330,3 +330,14 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Posts recentes: continua o de 17/11 ("Loteca 1284: Prognósticos-Matriz / Bolões oficiais / 1285 Programação"), agora com 127 comentários (eram ~90 em 19/11). Nenhum post novo em 19 ou 20/11.
 - Prazo e prêmio do 1284 não aparecem em texto na página inicial (prazo segue 21/11 15h, confirmado antes).
 - Sem novidades relevantes para as fichas. Nenhum aviso ao João.
+
+## Sexta 20/11, 20h14 (BRT): odds novas e escalações prováveis
+- **Kalshi e Polymarket atualizados** (dados/odds/kalshi_2026-11-20_2014_BRT.csv e _2015). Jogo 1 agora também no Kalshi: Palmeiras 22,4 / X 24,9 / Flamengo 52,6 (Polymarket 22,5/26,5/51,5). Os dois mercados de previsão concordam.
+- Consenso (5 fontes): jogo 1 = 31,6 / 26,6 / 41,8. Dispersão de 22 p.p. porque bet365 (19/11 07h), Clube da Aposta e Bolsa são anteriores à notícia do time reserva. Os mercados de previsão (atualizados) dão Flamengo ~52%.
+- Outros movimentos (consenso): jogo 9 Liverpool 55,1 → 56,2; jogo 11 Bragantino 43,4 → 41,8; jogo 3 Bahia 68,4 → 66,5; jogo 10 Flu 56,4 → 57,3.
+- Jogo 2 (Athletico x Remo) e jogo 4 (Galo x Boca) sem mercado no Kalshi agora.
+- **Escalações prováveis (Flashscore, 20/11 08h):**
+  - Palmeiras: Carlos Miguel; Giay, Gustavo Gómez, Bruno Fuchs; Lucas Benedetti, Marlon Freitas, Lucas Evangelista, Andreas Pereira, Allan Gabriel; Vitor Roque, Flaco López. Fora: Barboza (suspenso), Jefté, Piquerez e Murilo (lesionados). "Pode escalar um grande número de reservas." Paulinho também é dúvida (ge, 20/11).
+  - Flamengo: Rossi; Varela, Danilo, Léo Ortiz, Alex Sandro; Jorginho, Saúl; Carrascal, Arrascaeta, Samuel Lino; Pedro. Fora: **Pulgar e Léo Pereira (suspensos)**. De la Cruz poupado (só post de Instagram; dúvida).
+- Notícia de bastidor (Facebook, dúvida): torcedores do Palmeiras devolvendo ingressos depois das falas de Abel e Leila.
+- Fronteira: 1D+3T R$ 108 = 1,24% · 4T R$ 162 = 1,56% · 1D+4T R$ 324 = 2,22% (agora 1T 4T 10D 11T 12T) · 5T R$ 486 = 2,77%.

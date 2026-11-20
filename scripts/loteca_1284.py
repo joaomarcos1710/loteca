@@ -24,48 +24,48 @@ JOGOS = [
     "Atalanta x Inter", "Getafe x Atlético de Madrid",
 ]
 
-# Kalshi (jogos 6-14: dados/odds/kalshi_2026-11-19_2207_BRT.csv; 1-5: 18/11 20h02), meio do spread.
+# Kalshi 20/11 20h14 (dados/odds/kalshi_2026-11-20_2014/2015_BRT.csv); jogo 2 sem mercado agora (fica 18/11), meio do spread.
 # Jogos brasileiros com spread de 11 a 27 p.p.: preço pouco confiável. Jogo 4 (final da
 # Sul-Americana) não existe no Kalshi.
 KALSHI = {
-    1: (38.9, 27.8, 33.2),
+    1: (22.4, 24.9, 52.6),
     2: (59.2, 25.1, 15.7),
-    3: (69.7, 18.5, 11.8),
-    5: (15.5, 18.6, 65.9),
-    6: (84.1, 10.4, 5.5),
-    7: (72.4, 17.1, 10.6),
-    8: (82.9, 10.6, 6.5),
-    9: (55.0, 21.8, 23.3),
-    10: (59.9, 23.2, 16.8),
-    11: (39.8, 26.6, 33.6),
-    12: (53.5, 25.8, 20.7),
-    13: (18.5, 20.0, 61.5),
-    14: (15.4, 22.4, 62.2),
+    3: (64.8, 20.0, 15.2),
+    5: (14.0, 19.0, 66.9),
+    6: (84.2, 10.3, 5.4),
+    7: (71.9, 17.6, 10.6),
+    8: (81.1, 11.4, 7.5),
+    9: (57.8, 21.6, 20.6),
+    10: (59.5, 23.1, 17.3),
+    11: (38.9, 26.4, 34.7),
+    12: (52.7, 26.4, 20.9),
+    13: (17.4, 20.4, 62.2),
+    14: (14.6, 22.6, 62.8),
 }
 # Polymarket (scripts/polymarket.py), ponto médio, 17/11 22h40 BRT. Jogos europeus: spread de 1 p.p.
 # e volume de US$ 0,6 mil a 25 mil. Jogos brasileiros (1, 3, 5, 10, 11): spread de 11 a 39 p.p. e
 # volume perto de zero, preço pouco confiável. Jogo 2 sem mercado. Jogo 4: a busca não achou o
 # mercado em 17/11 22h40; fica o valor de 17/11 00h (volume US$ 121).
 POLY = {
-    1: (22.5, 25.5, 52.5),  # 20/11 00h BRT, apos noticia de Palmeiras reserva; vol US$ 52 mil, spread 1 p.p.
-    3: (68.0, 18.5, 12.0),
+    1: (22.5, 26.5, 51.5),
+    3: (64.5, 20.5, 15.5),
     4: (27.0, 31.5, 43.5),
-    5: (15.0, 20.5, 65.0),
-    6: (84.5, 10.5, 5.5),
+    5: (14.0, 19.0, 67.5),
+    6: (84.5, 11.5, 5.5),
     7: (72.5, 17.5, 10.5),
-    8: (81.5, 11.5, 6.5),
-    9: (55.5, 22.5, 22.5),
-    10: (55.5, 26.5, 21.0),
-    11: (49.5, 27.0, 30.5),
-    12: (53.5, 26.5, 21.0),
-    13: (18.5, 20.5, 61.5),
+    8: (81.5, 11.5, 7.5),
+    9: (57.5, 22.5, 21.5),
+    10: (59.0, 23.0, 18.0),
+    11: (39.0, 27.0, 34.0),
+    12: (52.5, 26.5, 21.5),
+    13: (17.5, 20.5, 61.5),
     14: (14.5, 23.5, 62.5),
 }
 ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or POLY[i])] for i in range(1, 15)]
 
 FONTES = [
-    {"nome": "Kalshi", "hora": "17/11 19h18 BRT", "tipo": "prob", "dados": KALSHI},
-    {"nome": "Polymarket", "hora": "17/11 19h20 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Kalshi", "hora": "20/11 20h14 BRT (jogo 2: 18/11)", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "20/11 20h15 BRT (jogos 2 e 4: 17/11)", "tipo": "prob", "dados": POLY},
     # Clube da Aposta (clubedaposta.com, "atualizado em 16/11/2026"): odds "reunidas" de casa não
     # identificada (widget odds.show). Mesmos números citados no vídeo do canal LOTECA (15/11).
     {"nome": "Clube da Aposta (casa n/id.)", "hora": "16/11", "tipo": "odds", "dados": {
