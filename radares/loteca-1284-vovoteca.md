@@ -276,3 +276,11 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
   - Análise gravada antes de Cruzeiro 2x1 Palmeiras e Vasco 2x1 Inter: a parte do jogo 1 e do jogo 11 está desatualizada.
 - A checar (dúvida, comentário de leitor no vídeo): "Abel Ferreira jogou a toalha e vai focar nas outras competições" → risco de Palmeiras reserva no jogo 1 (final da Libertadores contra o Estudiantes no 1285). "Um empate já dá o título ao Flamengo": não confirmado.
 - Afirmações não conferidas: Real Madrid perdeu do Celta por 2x0 em casa na temporada passada; números do Málaga ("25 pontos, zero vitórias") são incoerentes.
+
+## Escalação do Palmeiras (busca de 20/11, ~00h BRT)
+- **Fato (declaração):** Abel Ferreira após Cruzeiro 2x1 Palmeiras (18/11): "Este título está entregue, por isso agora vamos fazer aquilo que for o melhor para o Palmeiras" (Terra / Notícias ao Minuto, 19/11).
+- **Fato:** final da Libertadores (Palmeiras x Estudiantes) em 28/11, uma semana depois. Flamengo 79 x 73 Palmeiras; o empate dá o título ao Flamengo (Notícias ao Minuto).
+- **Apuração de jornalista, não confirmada pelo clube:** Paulo Massini (BandSports) crava time majoritariamente reserva (Terra, 19/11 14h59; CazéTV repercute "nenhum titular"). Citados como possíveis: Gustavo Gómez, Carlos Miguel, Vitor Roque. "Abel evitou antecipar a escalação." Escalação oficial só ~1h antes do jogo (sábado 16h30).
+- **Mercado reagiu:** Polymarket 20/11 00h = Palmeiras 22,5 / X 25,5 / Flamengo 52,5 (vol. US$ 52 mil, spread 1 p.p.), contra 37 / 27 / 31,5 em 17/11. Kalshi sem mercado agora. Clube da Aposta, Bolsa e bet365 (19/11 07h) são anteriores à notícia do Massini.
+- Consenso com o Polymarket novo: 34,9 / 27,0 / 38,1, **dispersão de 22 p.p.**: as outras fontes estão velhas. Recoletar odds no sábado de manhã e, se possível, depois da escalação. O triplo no jogo 1 já estava em todas as estruturas, então a P(14) não muda.
+- **Rateio:** enquete 1.822 votos = Flamengo 22,3% contra mercado novo ~52%: valor escondido forte no 2 (razão 2,3). Se o Flamengo ganhar, pouca gente da multidão acerta esse jogo. Sinal de rateio, não de probabilidade (protocolo v1).

@@ -47,7 +47,7 @@ KALSHI = {
 # volume perto de zero, preço pouco confiável. Jogo 2 sem mercado. Jogo 4: a busca não achou o
 # mercado em 17/11 22h40; fica o valor de 17/11 00h (volume US$ 121).
 POLY = {
-    1: (37.0, 27.0, 31.5),
+    1: (22.5, 25.5, 52.5),  # 20/11 00h BRT, apos noticia de Palmeiras reserva; vol US$ 52 mil, spread 1 p.p.
     3: (68.0, 18.5, 12.0),
     4: (27.0, 31.5, 43.5),
     5: (15.0, 20.5, 65.0),
