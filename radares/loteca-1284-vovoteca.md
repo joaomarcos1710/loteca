@@ -300,3 +300,12 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Desfalques (Stats Zone): Osasuna sem Aitor Fernández (goleiro), Bretones e Del Castillo; dúvidas Herrando, Diego Rico, Aimar Oroz. Málaga sem Rafita, Aznou (suspenso), Lobete e Ochoa; dúvidas Murillo, Puga, Juan Cruz.
 - Modelos (opinião): Dimers 54,5% Osasuna, placar mais provável 1x1; Forebet (só o trecho da busca, site não acessado) 1x1.
 - Leitura: o X é o 2º resultado com folga (26,0 x 20,5): o duplo 1X segue a regra. Sem sinal de zebra.
+
+## Jogo 13 Atalanta x Inter: o que os sites dizem (20/11 ~01h)
+- Mercado: Kalshi 18,5/20,0/61,5; Robinhood Atalanta 18¢. Fox Sports (casa US): Inter −167, Atalanta +359.
+- Forebet (só o trecho da busca): Inter 57%.
+- Fox Sports (página do jogo, atualizada 18/11): Atalanta 12ª; últimos 5 = V 1x0 Monza, E 1x1 Kairat, D 0x3 Parma, E 2x2 Fiorentina, E 4x4 Frosinone. Inter 2ª; V 2x0 Como, V 3x0 Feyenoord, D 1x3 Milan, V 2x0 Venezia, V 2x1 Fiorentina. Manchete: "Inter depende de Lautaro Martínez".
+- **Akanji (zagueiro da Inter) voltou antes da seleção suíça com "pequenos problemas físicos"** (Fox Sports). Dúvida para domingo.
+- **Calendário:** Inter x Stuttgart pela Champions em 25/11 (quarta seguinte) → risco de rotação parcial. Não confirmado.
+- Descartadas por serem antigas: Sports Mole (dez/2025) e Yahoo (mar/2025), que apareceram na busca como se fossem deste jogo.
+- Leitura: favorito claro, Atalanta irregular (1 vitória nos últimos 5). Par-moeda 1 x X (19,0 x 20,7): se for duplo, 2X. Sem sinal de zebra.
