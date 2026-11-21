@@ -349,3 +349,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Jogo 4:** Stake 3,65 / 3,00 / 2,25 (Futbolred); BetMines 3,50 / 3,10 / 2,25. Kalshi de campeão: Boca 58%, Galo 44% (inclui prorrogação e pênaltis; não é o mercado dos 90 min).
 - **Decisão de método (reversível):** no jogo 1 saem do consenso as três fontes anteriores à notícia do Palmeiras reserva (Clube da Aposta 16/11, Bolsa 17/11, bet365 19/11 07h). Ficam Kalshi, Polymarket e 1xBet, todos de 20/11. Jogo 1 = **22,7 / 25,6 / 51,8**, dispersão de 1,4 p.p. (era 22).
 - Fronteira: 3T R$ 54 = 0,84% · 1D+3T R$ 108 = 1,25% · 4T R$ 162 = 1,58% · 1D+4T R$ 324 = 2,24% · 5T R$ 486 = 2,80%.
+
+## Visita 2026-11-21 18:47 (BRT), rotina diária
+- Post novo: "Loteca 1284: Placar-Rateio / 1285: Programação" (21/11, 62 comentários): https://vovoteca.com/2026/11/21/loteca-1284placar-rateio-1285programacao/ (não aberto nesta visita).
+- O post de 17/11 chegou a 169 comentários.
+- Prazo (21/11 15h) já passou; cartões do João e do Claude registrados antes. Sem aviso ao João (a regra da rotina é avisar só antes do prazo). Placar e rateio ficam para a apuração.
