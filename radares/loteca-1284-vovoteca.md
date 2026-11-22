@@ -363,3 +363,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 5 Chapecoense x Cruzeiro: em andamento (0x0 aos 32').
 - Vovô (comentário 19h43, antes do jogo 4): 33.979 apostas vivas após 3 jogos; previsão de 294 com 14 se os favoritos confirmarem.
 - Cartões: João errou o jogo 1 (Flamengo seco); Claude errou o jogo 3 (Bahia seco). Os dois com no máximo 13.
+
+## Sábado 21/11, ~21h50: jogo 5 e a questão do "Cruzeiro reserva" (alerta do João)
+- Intervalo: Chapecoense 0x0 Cruzeiro. Escalação do Cruzeiro (placardefutebol): Otávio; Fagner, Fabrício Bruno, Jonathan Jesus, Gabriel Rojas; Zé Lucas, Matheus Henrique, Matheus Pereira; Marquinhos, Bruno Rodrigues, Neyser Villarreal. A "provável" publicada de manhã (Instagram) era quase igual. Não consegui confirmar quantos são reservas: não há fonte primária nesta coleta.
+- **Falha de processo (nossa):** não fizemos a checagem de escalação e rotação dos jogos brasileiros de sábado (2, 3, 5). Eu tinha deixado "os brasileiros para sábado com as escalações" e não fiz antes do prazo. O Bahia (jogo 3) também caiu.
+- Último mercado registrado do jogo 5: Kalshi 20/11 20h14 = 14,0 / 19,0 / 66,9. Não temos a cotação de fechamento para saber se o mercado precificou uma rotação.
+- Aprendizado para a revisão: checklist de escalação e rotação de **todos** os jogos de sábado na manhã do prazo, com uma última coleta de odds depois disso.
