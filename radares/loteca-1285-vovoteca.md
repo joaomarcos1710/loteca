@@ -30,3 +30,8 @@
 - 1285: **no máximo 1 triplo (jogo 1, Palmeiras x Estudiantes) e o resto em duplos, com valor mais baixo**. Teto continua só como limite (protocolo v1). Valor exato a definir quando houver odds.
 - Escada de custo de 1T + nD (limite da Caixa: 1T aceita até 8 duplos): 0D R$ 6 · 1D R$ 12 · 2D R$ 24 · 3D R$ 48 · 4D R$ 96 · 5D R$ 192 · 6D R$ 384 · 7D R$ 768 (acima do teto).
 - Ainda sem odds: a escolha de **qual jogo leva o triplo** vem da fronteira (a que tiver o seco mais fraco), não do palpite. O jogo 1 é candidato forte (final em campo neutro, X vale prorrogação e pênaltis), mas confirmar com o mercado.
+
+## Visita 2026-11-22 18:47 (BRT), rotina diária
+- Posts recentes: o mais novo continua o de 21/11 ("Loteca 1284: Placar-Rateio / 1285: Programação", 297 comentários); depois o de 17/11 (177) e o de 14/11 (216). Nenhum post novo de 22/11. Não verifiquei a categoria "Loteca Programação".
+- Prazo do 1285 (28/11) e prêmio estimado (R$ 1 milhão) seguem como na EG News; horário-limite "a confirmar". Sem cotas Bolsa, bolões oficiais nem matriz do 1285 publicados.
+- Sem novidades. Nenhum aviso ao João.
