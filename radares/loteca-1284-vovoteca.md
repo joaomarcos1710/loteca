@@ -369,3 +369,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Falha de processo (nossa):** não fizemos a checagem de escalação e rotação dos jogos brasileiros de sábado (2, 3, 5). Eu tinha deixado "os brasileiros para sábado com as escalações" e não fiz antes do prazo. O Bahia (jogo 3) também caiu.
 - Último mercado registrado do jogo 5: Kalshi 20/11 20h14 = 14,0 / 19,0 / 66,9. Não temos a cotação de fechamento para saber se o mercado precificou uma rotação.
 - Aprendizado para a revisão: checklist de escalação e rotação de **todos** os jogos de sábado na manhã do prazo, com uma última coleta de odds depois disso.
+
+## Domingo 22/11, manhã: resultados confirmados
+- Jogo 5 Chapecoense **1x2** Cruzeiro → **2** (placardefutebol, encerrado; gols de Matheus Pereira, Kauan Faria e Wesley). Os dois cartões tinham 2: acerto.
+- Jogo 7 Juventus **4x0** Venezia → **1** (placardefutebol, encerrado).
+- Jogo 8 Barcelona **3x2** Villarreal → **1** (virada depois de 0x2 aos 6'; gols de Gerard Martín 56', Fermín 60', contra de Pau Navarro 66'). A fonte (AS) mostrava 3x2 aos 92' com 5 min de acréscimo e o placardefutebol 3x2 aos 94': placar final a confirmar no apito.
+- Lançados por você na aba Ao vivo: 5 = 2, 7 = 1, 8 = 1.
