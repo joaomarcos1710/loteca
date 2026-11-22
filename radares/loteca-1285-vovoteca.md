@@ -1,0 +1,27 @@
+# Radar Loteca 1285 (especial)
+
+## 22/11/2026: primeiro retrato (print do João, VovoEnquete, 538 votos)
+- **Fatos (EG News, 17-18/11):** prêmio estimado **R$ 1 milhão**; apostas de 23 a 28/11, horário-limite "a confirmar" (megaloterias cita sorteio 28/11 às 16h, não oficial). Regra do especial: se ninguém acerta 14, o valor da faixa principal vai para os acertadores de 13. 90% para 14 acertos, 10% para 13. Aposta mínima R$ 4,00 (1 duplo).
+- **Grade (datas e horários de cada jogo ainda não confirmados):** 1 Palmeiras x Estudiantes (final da Libertadores, 28/11, Montevidéu) · 2 Real Madrid x Alavés · 3 Botafogo-RJ x Bahia · 4 Everton x Liverpool · 5 Celta x Villarreal · 6 Valencia x Osasuna · 7 Coritiba x Flamengo · 8 Vitória x Santos · 9 Arsenal x Manchester City · 10 Corinthians x Grêmio · 11 Mirassol x Athletico-PR · 12 Inter-RS x Bragantino · 13 Atlético-MG x Vasco · 14 Real Sociedad x Sevilla.
+
+| Jogo | 1 | X | 2 |
+|---|---|---|---|
+| 1 Palmeiras x Estudiantes | 66,17 | 20,82 | 13,01 |
+| 2 Real Madrid x Alavés | 89,22 | 7,81 | 2,97 |
+| 3 Botafogo-RJ x Bahia | 47,21 | 33,46 | 19,33 |
+| 4 Everton x Liverpool | 14,68 | 24,16 | 61,15 |
+| 5 Celta x Villarreal | 39,59 | 31,78 | 28,62 |
+| 6 Valencia x Osasuna | 62,64 | 27,14 | 10,22 |
+| 7 Coritiba x Flamengo | 24,35 | 25,09 | 50,56 |
+| 8 Vitória x Santos | 36,99 | 23,79 | 39,22 |
+| 9 Arsenal x Man. City | 53,35 | 28,25 | 18,40 |
+| 10 Corinthians x Grêmio | 63,94 | 25,84 | 10,22 |
+| 11 Mirassol x Athletico-PR | 49,81 | 28,25 | 21,93 |
+| 12 Inter-RS x Bragantino | 68,59 | 20,63 | 10,78 |
+| 13 Atlético-MG x Vasco | 52,60 | 25,09 | 22,30 |
+| 14 Real Sociedad x Sevilla | 62,45 | 23,79 | 13,75 |
+
+- Só 538 votos: o público muda até sábado. É multidão, não probabilidade.
+- Sem odds do 1285 ainda. Nenhum sinal de rateio calculado (precisa do mercado).
+- **A aplicar do 1284 (aprendizados registrados na revisão):** checagem de escalação e rotação de todos os jogos brasileiros na manhã do prazo; coleta final de odds depois disso; gravar a cotação de fechamento; a aposta do Claude fica gravada antes dos jogos.
+- Pontos a checar no 1285: Flamengo (jogo 7) pode chegar campeão e com rotação; Palmeiras (jogo 1) é uma final em campo neutro (90 min; prorrogação e pênaltis valem X na Loteca); Atlético-MG (jogo 13) vem de final perdida.
