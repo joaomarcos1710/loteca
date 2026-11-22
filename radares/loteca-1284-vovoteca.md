@@ -354,3 +354,12 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Post novo: "Loteca 1284: Placar-Rateio / 1285: Programação" (21/11, 62 comentários): https://vovoteca.com/2026/11/21/loteca-1284placar-rateio-1285programacao/ (não aberto nesta visita).
 - O post de 17/11 chegou a 169 comentários.
 - Prazo (21/11 15h) já passou; cartões do João e do Claude registrados antes. Sem aviso ao João (a regra da rotina é avisar só antes do prazo). Placar e rateio ficam para a apuração.
+
+## Sábado 21/11, 21h34 (BRT): resultados parciais
+- Jogo 1 Palmeiras **1x1** Flamengo → **X** (ge). Flamengo campeão brasileiro.
+- Jogo 3 Bahia **0x1** Coritiba → **2** (placardefutebol, encerrado; gol de Breno Lopes).
+- Jogo 4 Atlético-MG **0x2** Boca (Ascacíbar 16', Merentiel 48'; placardefutebol, encerrado) → **2**. Boca campeão.
+- Jogo 6 Real Madrid **2x1** Celta → **1** (UOL; virada com Vini Jr. saindo do banco).
+- Jogo 5 Chapecoense x Cruzeiro: em andamento (0x0 aos 32').
+- Vovô (comentário 19h43, antes do jogo 4): 33.979 apostas vivas após 3 jogos; previsão de 294 com 14 se os favoritos confirmarem.
+- Cartões: João errou o jogo 1 (Flamengo seco); Claude errou o jogo 3 (Bahia seco). Os dois com no máximo 13.
