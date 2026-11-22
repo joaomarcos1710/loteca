@@ -382,3 +382,6 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 9 Liverpool x United em andamento (0x0 aos 4'). Resto pendente.
 - Cartões João e Claude: cada um com 1 erro (jogos 1 e 3) → 13 só se os 7 jogos restantes baterem: P = 63,7% × 57,3% × 60,6% × 61,3% ≈ 13,6% (jogos 9, 11, 12 cobertos por triplo). Cada cartão gera 1 aposta com 13 pontos.
 - Prêmio de 13: faixa de 13 = 5,5% da arrecadação (10% de 55%) dividida pelas apostas com 13. Com 8.015 apostas: R$ 13,7 (arrecadação 2 mi), 20,6 (3 mi), 27,4 (4 mi), 34,3 (5 mi). Sem acertador de 14, a faixa de 14 vai para os de 13 (especial).
+
+## Domingo 22/11, ~14h50: jogo 12
+- Osasuna **1x0** Málaga → **1** (placardefutebol, encerrado; gol de Budimir aos 20'). Triplo nos dois cartões: acerto.
