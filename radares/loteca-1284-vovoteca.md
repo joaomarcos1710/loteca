@@ -373,5 +373,5 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 ## Domingo 22/11, manhã: resultados confirmados
 - Jogo 5 Chapecoense **1x2** Cruzeiro → **2** (placardefutebol, encerrado; gols de Matheus Pereira, Kauan Faria e Wesley). Os dois cartões tinham 2: acerto.
 - Jogo 7 Juventus **4x0** Venezia → **1** (placardefutebol, encerrado).
-- Jogo 8 Barcelona **3x2** Villarreal → **1** (virada depois de 0x2 aos 6'; gols de Gerard Martín 56', Fermín 60', contra de Pau Navarro 66'). A fonte (AS) mostrava 3x2 aos 92' com 5 min de acréscimo e o placardefutebol 3x2 aos 94': placar final a confirmar no apito.
+- Jogo 8 Barcelona **3x2** Villarreal → **1** (virada depois de 0x2 aos 6'; gols de Gerard Martín 56', Fermín 60', contra de Pau Navarro 66'). A fonte (AS) mostrava 3x2 aos 92' com 5 min de acréscimo e o placardefutebol 3x2 aos 94': vitória do Barça confirmada pelo João (22/11).
 - Lançados por você na aba Ao vivo: 5 = 2, 7 = 1, 8 = 1.
