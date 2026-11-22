@@ -390,3 +390,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 9 Liverpool **4x0** Man. United → **1** (triplo: acerto). Jogo 2 Athletico-PR **4x2** Remo → **1** (seco dos dois cartões: acerto).
 - Em andamento (placardefutebol, ~18h): Atalanta 1x3 Inter (57'); Getafe 0x2 Atlético de Madrid (intervalo). Pendentes: Fluminense x Mirassol (18h30) e Bragantino x Vasco (19h30).
 - Aviso: no volante os jogos 10 e 11 aparecem com resultado "X" e placar 0x0 antes de começar. Parece projeção da aba Ao vivo, não resultado. Conferir antes da apuração.
+
+## Domingo 22/11, ~19h: jogo 13 e fim do 13 pontos
+- Jogo 13 Atalanta **4x4** Inter → **X** (placardefutebol, 96': Inter 1x3 aos 57' e o 4x4 saiu com gols de De Ketelaere 80' e Kessié de pênalti 91'). Os dois cartões tinham 2 seco: erro.
+- **João e Claude com no máximo 12 pontos.** Sem prêmio para nenhum dos dois. Faltam só os jogos 10, 11 e 14 para fechar a contagem de acertos.
+- Probabilidade do X no jogo 13 pelo mercado: 20,8% (o 3º resultado mais provável do jogo).
