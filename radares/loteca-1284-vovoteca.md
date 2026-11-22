@@ -395,3 +395,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 13 Atalanta **4x4** Inter → **X** (placardefutebol, 96': Inter 1x3 aos 57' e o 4x4 saiu com gols de De Ketelaere 80' e Kessié de pênalti 91'). Os dois cartões tinham 2 seco: erro.
 - **João e Claude com no máximo 12 pontos.** Sem prêmio para nenhum dos dois. Faltam só os jogos 10, 11 e 14 para fechar a contagem de acertos.
 - Probabilidade do X no jogo 13 pelo mercado: 20,8% (o 3º resultado mais provável do jogo).
+
+## Domingo 22/11, ~20h: jogos 10 e 14 fechados; só falta o 11
+- Jogo 10 Fluminense **1x0** Mirassol → **1** (placardefutebol, encerrado). Seco dos dois cartões: acerto.
+- Jogo 14 Getafe **0x3** Atlético de Madrid → **2** (encerrado). Seco dos dois cartões: acerto.
+- Jogo 11 Bragantino x Vasco: 0x0 aos 47' do 1º tempo (triplo nos dois cartões: acerto de qualquer jeito). No volante o jogo 11 está com resultado "X" provisório: ajustar ao placar final.
+- **Fechamento:** com 1, 2, 3, 4... os dois cartões fecham com **12 acertos** (João erra o 1 e o 13; Claude erra o 3 e o 13).
