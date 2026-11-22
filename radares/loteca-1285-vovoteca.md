@@ -35,3 +35,11 @@
 - Posts recentes: o mais novo continua o de 21/11 ("Loteca 1284: Placar-Rateio / 1285: Programação", 297 comentários); depois o de 17/11 (177) e o de 14/11 (216). Nenhum post novo de 22/11. Não verifiquei a categoria "Loteca Programação".
 - Prazo do 1285 (28/11) e prêmio estimado (R$ 1 milhão) seguem como na EG News; horário-limite "a confirmar". Sem cotas Bolsa, bolões oficiais nem matriz do 1285 publicados.
 - Sem novidades. Nenhum aviso ao João.
+
+## 22/11 20h50: primeiro modelo do 1285 (PRELIMINAR, scripts/loteca_1285.py)
+- Fonte: Kalshi 22/11 20h40 (13 jogos; jogos brasileiros com spread de 2,5 a 34 p.p., preço pouco confiável) + estimativa provisória para o jogo 1 (Fox: Palmeiras −118 / Estudiantes +348; empate por diferença com margem de 5%). Datas: 28/11 = jogos 1, 2 e 3; 29/11 = os outros. Final da Libertadores às 17h (Brasília), Montevidéu.
+- Consenso: 1 Palmeiras 51,5/27,2/21,3 · 2 Real Madrid 85,0/9,5/5,5 · 3 Botafogo 38,6/26,9/34,6 · 4 Everton 26,5/26,0/47,5 · 5 Celta 35,7/27,1/37,2 · 6 Valencia 46,0/28,3/25,8 · 7 Coritiba 21,6/21,3/57,1 · 8 Vitória 34,9/29,8/35,3 · 9 Arsenal 50,0/24,5/25,5 · 10 Corinthians 53,0/27,0/20,0 · 11 Mirassol 45,9/26,4/27,7 · 12 Inter-RS 36,5/28,9/34,6 · 13 Galo 34,5/29,3/36,2 · 14 Real Sociedad 44,9/25,8/29,3.
+- **Grade muito aberta:** só o Real Madrid passa de 60%. P(14) por R$ 100 fica em ~0,09%, cerca de 10x menor que no 1284.
+- Estrutura do João (1 triplo no jogo 1 + duplos): R$ 48 (3D: jogos 8, 5, 13) = 0,029%; R$ 96 (4D: + jogo 12) = 0,057%; R$ 192 (5D: + jogo 3) = 0,109%. Melhor triplo da fronteira (jogo 8): 0,042%, 0,080%, 0,132%. O triplo no Palmeiras custa cerca de 30% da P(14) nessas faixas.
+- P(≥13) é de 20 a 30 vezes a P(14) (R$ 48: 0,52%). Como é especial, sem 14 os 13 levam a faixa principal.
+- Pendências: odds de casas nos jogos brasileiros e no jogo 1 (3 vias, 90 min); Polymarket com volume ~zero; escalação/rotação (Flamengo campeão, Galo vem de final).
