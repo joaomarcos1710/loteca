@@ -385,3 +385,8 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 
 ## Domingo 22/11, ~14h50: jogo 12
 - Osasuna **1x0** Málaga → **1** (placardefutebol, encerrado; gol de Budimir aos 20'). Triplo nos dois cartões: acerto.
+
+## Domingo 22/11, 18h01: jogos 2 e 9 fechados; 13 e 14 em andamento
+- Jogo 9 Liverpool **4x0** Man. United → **1** (triplo: acerto). Jogo 2 Athletico-PR **4x2** Remo → **1** (seco dos dois cartões: acerto).
+- Em andamento (placardefutebol, ~18h): Atalanta 1x3 Inter (57'); Getafe 0x2 Atlético de Madrid (intervalo). Pendentes: Fluminense x Mirassol (18h30) e Bragantino x Vasco (19h30).
+- Aviso: no volante os jogos 10 e 11 aparecem com resultado "X" e placar 0x0 antes de começar. Parece projeção da aba Ao vivo, não resultado. Conferir antes da apuração.
