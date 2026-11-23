@@ -401,3 +401,9 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Jogo 14 Getafe **0x3** Atlético de Madrid → **2** (encerrado). Seco dos dois cartões: acerto.
 - Jogo 11 Bragantino x Vasco: 0x0 aos 47' do 1º tempo (triplo nos dois cartões: acerto de qualquer jeito). No volante o jogo 11 está com resultado "X" provisório: ajustar ao placar final.
 - **Fechamento:** com 1, 2, 3, 4... os dois cartões fecham com **12 acertos** (João erra o 1 e o 13; Claude erra o 3 e o 13).
+
+## Domingo 22/11, noite: VovoPrevisões final (14 jogos finalizados), colado pelo João
+- **14 acertos: entre 59 e 73 apostas** (o Vovô avisa: "concurso sem zebras torna as previsões imprecisas"). **13 acertos: mais de 2.500 apostas** ("prêmio simbólico").
+- Projeção anterior (22/11 12h10, 7 jogos fechados): 189 com 14 e 8.015 com 13. A final caiu bastante depois do 4x4 da Atalanta, do Bragantino e do Coritiba.
+- Previsão matemática, não oficial. Guardada para a métrica 2 do protocolo v1 (erro em log do número de apostas com 14: previsto antes x real). A projeção de 12h10 foi feita com 7 jogos fechados, então não vale como previsão pré-jogo.
+- Conta grosseira: com 59 a 73 apostas com 14, a faixa de 14 (estimativa R$ 3,5 milhões) renderia algo perto de R$ 48 mil a R$ 59 mil por aposta antes do IR. Nós ficamos com 12: sem prêmio.
