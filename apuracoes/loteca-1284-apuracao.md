@@ -1,6 +1,17 @@
 # Loteca 1284 (especial): apuração
 
-> Apurado em 22/11/2026, noite. Resultados conferidos em placardefutebol, ESPN e ge. **Rateio oficial da Caixa ainda não publicado** (a API devolve vazio para o 1284 às 21h47 BRT): prêmio registrado como 0 e a conferir.
+> Apurado em 22/11/2026 (noite) e fechado em 23/11 com o **rateio oficial da Caixa**. Resultados conferidos em placardefutebol, ESPN e ge.
+
+## Rateio oficial (Caixa, 23/11/2026)
+
+| | Apostas | Prêmio por aposta |
+|---|---|---|
+| **14 acertos** | **111** | **R$ 35.941,35** (líquido de IR) |
+| **13 acertos** | **5.810** | **R$ 60,61** |
+
+- **Arrecadação: R$ 6.403.104**, 4,2 vezes a do 1283 (R$ 1.529.270). Concurso especial com acumulado de R$ 1.770.814,43 na faixa de 14; o acumulado do especial zerou e o 1285 parte de estimativa de R$ 1 milhão.
+- Faixa de 13 = 5,5% da arrecadação (5.810 × R$ 60,61 = R$ 352.144; 5,5% de R$ 6.403.104 = R$ 352.171): **bate com a regra**.
+- **Previsão do VovoPrevisões (final, 14 jogos fechados):** 59 a 73 com 14 e "mais de 2.500" com 13. **Real: 111 e 5.810.** Erro em log: 14 → +0,52 (+0,42 a +0,63 pela faixa), 13 → pelo menos +0,84. O Vovô **subestimou** os dois (concurso muito mais jogado que o esperado). Não existe, para o 1284, nossa previsão pré-jogo registrada (falha: a métrica 2 do protocolo v1 exigiria isso antes do prazo).
 
 ## Resultados
 
@@ -27,8 +38,8 @@ Notas: jogo 1 teve o X no mesmo dia da confirmação do título do Flamengo; jog
 
 | Cartão | Estrutura | Custo | P(14) prevista | P(≥13) | Acertos | Erros | Prêmio |
 |---|---|---|---|---|---|---|---|
-| João | 5 triplos (3, 4, 9, 11, 12) | R$ 486 | 2,18% | 12,9% | **12** | jogos 1 e 13 | R$ 0 (a conferir) |
-| Claude | 5 triplos (1, 4, 9, 11, 12) | R$ 486 | 2,80% | 15,4% | **12** | jogos 3 e 13 | R$ 0 (a conferir) |
+| João | 5 triplos (3, 4, 9, 11, 12) | R$ 486 | 2,18% | 12,9% | **12** | jogos 1 e 13 | **R$ 0** |
+| Claude | 5 triplos (1, 4, 9, 11, 12) | R$ 486 | 2,80% | 15,4% | **12** | jogos 3 e 13 | **R$ 0** |
 
 Os dois cartões eram iguais em 12 dos 14 jogos. A única diferença foi o triplo (João no 3, Claude no 1): errou o jogo em que o seco estava; o X do jogo 1 e o 2 do jogo 3 saíram. Os dois caíram no jogo 13 (Inter seca, deu X).
 
@@ -36,13 +47,13 @@ Os dois cartões eram iguais em 12 dos 14 jogos. A única diferença foi o tripl
 
 | | Acertos | Custo | P(14) prevista | P(14) por R$ 100 | Prêmio |
 |---|---|---|---|---|---|
-| João | 12 | R$ 486 | 2,18% | 0,449% | a conferir |
-| Claude | 12 | R$ 486 | 2,80% | **0,577%** | a conferir |
-| Vovô (bolão A, 3T+4D) | **13** | R$ 864 (bolão inteiro; cota R$ 97,20 com tarifa) | 2,40% | 0,278% | 2 prêmios de 13 (a conferir) |
+| João | 12 | R$ 486 | 2,18% | 0,449% | R$ 0 |
+| Claude | 12 | R$ 486 | 2,80% | **0,577%** | R$ 0 |
+| Vovô (bolão A, 3T+4D) | **13** | R$ 864 (bolão inteiro; cota R$ 97,20 com tarifa) | 2,40% | 0,278% | 2 prêmios de 13 = **R$ 121,22** |
 
 1. **Duelo:** Vovô **13**, João e Claude 12. **Ponto do Vovô.** João e Claude, 0 (empatados em acertos e custo).
 2. **Eficiência (P(14) ÷ custo):** Claude 0,577 > João 0,449 > Vovô 0,278. **Ponto do Claude.**
-3. **Caixa:** −R$ 486 para cada um de nós; Vovô −R$ 864 mais o prêmio de 13 (2 combinações de 13), a conferir com o rateio.
+3. **Caixa (prêmio − custo):** João **−R$ 486**, Claude **−R$ 486**, Vovô **−R$ 742,78** (R$ 121,22 − R$ 864). Caixa acumulado do 1283+1284 (só nós dois): −R$ 972 cada.
 4. **Placar acumulado (1282–1284, duelo x eficiência):** Duelo: João 1,5 · Claude 1,5 · Vovô 1,0. Eficiência: João 1 · Claude 3 · Vovô 0. (Atualização do placar combinado após o 1283: duelo 1,5 x 1,5 x 0 e eficiência 1 x 2 x 0.)
 5. O **bolão A** do Vovô (imagem `1284-13p-vovoteca.png`, lida em 22/11): 1:1X2, 2:1, 3:1X, 4:1X2, 5:2, 6:1, 7:1, 8:1, 9:1, 10:12, 11:1X2, 12:1, 13:X2, 14:12. Errou só o duplo do jogo 3. O **bolão B** (2T+6D, 15 cotas) não foi lido e não teve 13, segundo o próprio Vovô. Considerei o A como "o bolão oficial"; se a regra for outra com dois bolões, me corrija.
 6. **Bancada:** cartão do 1284 não lido.
@@ -69,6 +80,5 @@ Os dois cartões eram iguais em 12 dos 14 jogos. A única diferença foi o tripl
 
 ## Pendente
 
-- Rateio oficial da Caixa (14 e 13 acertos, valores) e conferência do prêmio: re-rodar `curl .../api/loteca/1284` e atualizar `dados/cartoes.csv`.
-- Previsão de ganhadores (VovoPrevisões, 12h10 de 22/11): 189 apostas com 14 e 8.015 com 13, projetadas com 7 jogos fechados. Comparar com o oficial (métrica 2 do protocolo v1).
-- Cartão da Bancada (não lido) e bolão B do Vovô.
+- Cartão da Bancada e bolão B do Vovô (não lidos).
+- Registrar, **antes** do prazo do 1285, a nossa previsão de ganhadores (modelo simples com a enquete) para a métrica 2 do protocolo v1.

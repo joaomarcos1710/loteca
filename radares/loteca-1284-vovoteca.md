@@ -414,3 +414,7 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - **Cartões com 14 (imagens `1284-14p-*.png`, lidas):** bolão de lotérica com 6 triplos (729 combinações, cota 2/50); bolão com 6 ou mais triplos em 20 cotas (cota R$ 72,90 + tarifa R$ 25,50 = R$ 98,40); bolão de 8 triplos da Princesa da Sorte; e um "jogo individual" de leitor. Todos exploram muitos triplos (6 a 8). Tarifa de serviço dos bolões: cerca de 35% sobre a cota.
 - **Opiniões de leitores (sem nomes):** muitos 13 pontos derrubados por Bahia, Inter e Mirassol; um leitor diz ter feito 14 com 7 duplos em aposta individual (não verificado); palpites de ganhadores: 60, 92-101, 205 (14) e ~900 (13). A projeção final do Vovô foi de 59-73 com 14.
 - Pontos para o 1285: o Vovô alerta para "equipes envolvidas na pré-loteca" (no sentido da rodada que mexe com rotação). Não é fato verificável.
+
+## Segunda 23/11, 16h52: rateio oficial do 1284 (API da Caixa, apurado em 23/11)
+- 14 acertos: **111 apostas, R$ 35.941,35**; 13 acertos: **5.810 apostas, R$ 60,61**; arrecadação **R$ 6.403.104**. Próximo (1285): estimativa R$ 1.000.000; acumulado do especial zerado.
+- Vovô previra 59-73 com 14 e >2.500 com 13: subestimou. Cartões: João e Claude 12 (sem prêmio); bolão A do Vovô 13 (2 x R$ 60,61 = R$ 121,22).
