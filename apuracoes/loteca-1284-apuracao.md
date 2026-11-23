@@ -34,10 +34,18 @@ Os dois cartões eram iguais em 12 dos 14 jogos. A única diferença foi o tripl
 
 ## Disputa (regra combinada em 14/11)
 
-1. **Duelo:** 12 x 12 acertos, mesmo custo (R$ 486): **empate, ½ ponto cada**.
-2. **Eficiência (P(14) prevista ÷ custo):** Claude 2,80% contra João 2,18%: **ponto para o Claude**.
-3. **Caixa:** prêmio − custo: −R$ 486 para cada, a confirmar com o rateio oficial.
-4. **Vovô (bolão oficial) e Bancada:** não registrados neste concurso. Os cartões do 1284 dos dois nunca foram lidos (imagens `1284-bolao-vovoteca.png`, `1284-matriz.png`, `1284-bancada*.png`). O Vovô entraria como 3º jogador; sem os cartões não dá para pontuar. **Pendente.**
+| | Acertos | Custo | P(14) prevista | P(14) por R$ 100 | Prêmio |
+|---|---|---|---|---|---|
+| João | 12 | R$ 486 | 2,18% | 0,449% | a conferir |
+| Claude | 12 | R$ 486 | 2,80% | **0,577%** | a conferir |
+| Vovô (bolão A, 3T+4D) | **13** | R$ 864 (bolão inteiro; cota R$ 97,20 com tarifa) | 2,40% | 0,278% | 2 prêmios de 13 (a conferir) |
+
+1. **Duelo:** Vovô **13**, João e Claude 12. **Ponto do Vovô.** João e Claude, 0 (empatados em acertos e custo).
+2. **Eficiência (P(14) ÷ custo):** Claude 0,577 > João 0,449 > Vovô 0,278. **Ponto do Claude.**
+3. **Caixa:** −R$ 486 para cada um de nós; Vovô −R$ 864 mais o prêmio de 13 (2 combinações de 13), a conferir com o rateio.
+4. **Placar acumulado (1282–1284, duelo x eficiência):** Duelo: João 1,5 · Claude 1,5 · Vovô 1,0. Eficiência: João 1 · Claude 3 · Vovô 0. (Atualização do placar combinado após o 1283: duelo 1,5 x 1,5 x 0 e eficiência 1 x 2 x 0.)
+5. O **bolão A** do Vovô (imagem `1284-13p-vovoteca.png`, lida em 22/11): 1:1X2, 2:1, 3:1X, 4:1X2, 5:2, 6:1, 7:1, 8:1, 9:1, 10:12, 11:1X2, 12:1, 13:X2, 14:12. Errou só o duplo do jogo 3. O **bolão B** (2T+6D, 15 cotas) não foi lido e não teve 13, segundo o próprio Vovô. Considerei o A como "o bolão oficial"; se a regra for outra com dois bolões, me corrija.
+6. **Bancada:** cartão do 1284 não lido.
 
 ## Calibração (14 jogos)
 
@@ -63,4 +71,4 @@ Os dois cartões eram iguais em 12 dos 14 jogos. A única diferença foi o tripl
 
 - Rateio oficial da Caixa (14 e 13 acertos, valores) e conferência do prêmio: re-rodar `curl .../api/loteca/1284` e atualizar `dados/cartoes.csv`.
 - Previsão de ganhadores (VovoPrevisões, 12h10 de 22/11): 189 apostas com 14 e 8.015 com 13, projetadas com 7 jogos fechados. Comparar com o oficial (métrica 2 do protocolo v1).
-- Cartões do Vovô e da Bancada.
+- Cartão da Bancada (não lido) e bolão B do Vovô.

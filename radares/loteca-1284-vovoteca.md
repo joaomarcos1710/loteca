@@ -407,3 +407,10 @@ Imprensa e sites de escalação provável; nada oficial. Notícia não mexe na p
 - Projeção anterior (22/11 12h10, 7 jogos fechados): 189 com 14 e 8.015 com 13. A final caiu bastante depois do 4x4 da Atalanta, do Bragantino e do Coritiba.
 - Previsão matemática, não oficial. Guardada para a métrica 2 do protocolo v1 (erro em log do número de apostas com 14: previsto antes x real). A projeção de 12h10 foi feita com 7 jogos fechados, então não vale como previsão pré-jogo.
 - Conta grosseira: com 59 a 73 apostas com 14, a faixa de 14 (estimativa R$ 3,5 milhões) renderia algo perto de R$ 48 mil a R$ 59 mil por aposta antes do IR. Nós ficamos com 12: sem prêmio.
+
+## Domingo 22/11, 22h: leitura dos comentários do post de 21/11 (página 6) e imagens
+- **Fatos do autor (Vovô), 21h52-21h56:** o rateio sai segunda 23/11 às 8h; o 1285 abre segunda 8h30 com "semana completa" para registro; ele postou 4 cartões de 14 acertos e só o dele com 13.
+- **Grade oficial do 1285 (imagem `1285-GRADE-2.png`, lida):** registro "segunda 23/11, 8h30, até **15h de sáb 28/11**"; horários dos jogos iguais aos que usei; observação: "concursos especiais não acumulam na faixa de 14, passa para 13". **Prazo do 1285 = sábado 28/11, 15h** (fonte Vovoteca; confirmar no app).
+- **Cartões com 14 (imagens `1284-14p-*.png`, lidas):** bolão de lotérica com 6 triplos (729 combinações, cota 2/50); bolão com 6 ou mais triplos em 20 cotas (cota R$ 72,90 + tarifa R$ 25,50 = R$ 98,40); bolão de 8 triplos da Princesa da Sorte; e um "jogo individual" de leitor. Todos exploram muitos triplos (6 a 8). Tarifa de serviço dos bolões: cerca de 35% sobre a cota.
+- **Opiniões de leitores (sem nomes):** muitos 13 pontos derrubados por Bahia, Inter e Mirassol; um leitor diz ter feito 14 com 7 duplos em aposta individual (não verificado); palpites de ganhadores: 60, 92-101, 205 (14) e ~900 (13). A projeção final do Vovô foi de 59-73 com 14.
+- Pontos para o 1285: o Vovô alerta para "equipes envolvidas na pré-loteca" (no sentido da rodada que mexe com rotação). Não é fato verificável.
