@@ -43,3 +43,12 @@
 - Estrutura do João (1 triplo no jogo 1 + duplos): R$ 48 (3D: jogos 8, 5, 13) = 0,029%; R$ 96 (4D: + jogo 12) = 0,057%; R$ 192 (5D: + jogo 3) = 0,109%. Melhor triplo da fronteira (jogo 8): 0,042%, 0,080%, 0,132%. O triplo no Palmeiras custa cerca de 30% da P(14) nessas faixas.
 - P(≥13) é de 20 a 30 vezes a P(14) (R$ 48: 0,52%). Como é especial, sem 14 os 13 levam a faixa principal.
 - Pendências: odds de casas nos jogos brasileiros e no jogo 1 (3 vias, 90 min); Polymarket com volume ~zero; escalação/rotação (Flamengo campeão, Galo vem de final).
+
+## Visita 2026-11-23 18:48 (BRT), rotina diária: post novo do Vovô e Bolsa do 1285
+- Post novo: "1285: Prognósticos-Análises-Matriz / Bolões oficiais" (23/11, 17 comentários): https://vovoteca.com/2026/11/23/1285prognosticos-analises-matriz-boloes-oficiais/ (partes ainda "EDITANDO").
+- **Prazo (divergência a confirmar no app):** texto do post diz **sábado às 16h**; a grade do Vovô (21/11) diz **15h**. Prêmio: "previsão inicial" de R$ 1 milhão, que ele diz que deve ser superado.
+- **Bolsa do 1285 (imagem `1285-BOLSA.png`, "mercado europeu 22/11/26", lida):** cotas médias 1: 2,00/3,25/4,70 · 2: 1,18/8,75/19,50 · 3: 2,06/3,70/3,20 · 4: 3,55/3,84/2,13 · 5: 2,83/3,63/2,59 · 6: 2,20/3,56/3,66 · 7: 5,20/4,33/1,70 · 8: 2,80/3,30/2,40 · 9: 2,06/3,87/3,85 · 10: 1,60/3,80/5,60 · 11: 2,08/3,45/3,30 · 12: 2,14/3,40/3,25 · 13: 2,65/3,30/2,55 · 14: 2,22/3,75/3,39. "Odd total 19.994" (moderada a alta).
+- **Análise do Vovô (imagem `1285-ANALISANDO.png`, opinião):** só 1 cota abaixo de 1,50 (Real Madrid); jogos "dignos de triplo": Celta x Villarreal, Vitória x Santos e Atlético-MG x Vasco; maior tendência de empate: **Palmeiras x Estudiantes**; melhores secos: Real Madrid, Corinthians e Flamengo; "surpresas vistas com respeito": vitória do City e empate de Corinthians x Grêmio; vitória do Alavés é "quase impossível".
+- Matriz do Vovô: texto "14 secos e 5 duplos" (cartão não lido). Bolões do post: imagens `1285-reginato-*`, `1285-PLANALTO-*`, `1285-jb-1`, `1285-camargo-1`, `1285-big-mega` (não lidas).
+- **Modelo preliminar atualizado** (`scripts/loteca_1285.py`: Kalshi 22/11 + Bolsa): jogo 1 = 49,2/30,1/20,7 (agora 3 vias real, no lugar da estimativa da Fox).
+- Fronteira de P(14) com o triplo no Palmeiras versus o melhor triplo (jogo 8 Vitória x Santos): R$ 48: 0,038% x 0,046% (perda de 19%); R$ 96: 0,067% x 0,081% (17%); R$ 192: 0,117% x 0,134% (13%); R$ 384: 0,193% x 0,216% (11%). A perda caiu em relação à primeira conta, porque o empate do jogo 1 subiu de 27% para 30%.

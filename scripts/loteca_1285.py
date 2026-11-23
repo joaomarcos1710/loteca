@@ -3,7 +3,7 @@ Loteca 1285 (ESPECIAL) — sábado 28/11 e domingo 29/11/2026.
 Prazo: sábado 28/11 (horário-limite a confirmar). Prêmio estimado R$ 1 milhão (EG News).
 Sem ganhador de 14, a faixa principal vai para os 13.
 
-PRELIMINAR (22/11, 6 dias antes): Kalshi (20h40, 13 jogos) + estimativa para o jogo 1.
+PRELIMINAR (23/11): Kalshi (22/11 20h40, 13 jogos) + Bolsa Vovoteca (22/11, 14 jogos).
 Refazer na manhã de sábado: checar escalação/rotação de todos os jogos e recoletar odds.
 Premissa: jogos independentes.
 """
@@ -47,11 +47,21 @@ KALSHI = {
 # ESTIMATIVA PROVISÓRIA a partir da Fox Sports (Palmeiras −118 / Estudiantes +348): empate obtido por
 # diferença com margem de 5% → 51,6 / 27,2 / 21,3. Trocar por cotação de 3 vias assim que houver.
 PROVISORIO = {1: (51.6, 27.2, 21.3)}
-ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or PROVISORIO[i])] for i in range(1, 15)]
+ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or PROVISORIO[i])] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
+
+# Bolsa Vovoteca ("mercado europeu 22/11/26", cotas médias; imagem 1285-BOLSA.png lida em 23/11).
+# Entra na média por decisão do João (17/11/2026), embora use o mesmo mercado das outras fontes.
+# Traz o jogo 1 em 3 vias (2,00 / 3,25 / 4,70), que não existia no Kalshi.
+BOLSA = {
+    1: (2.00, 3.25, 4.70), 2: (1.18, 8.75, 19.50), 3: (2.06, 3.70, 3.20), 4: (3.55, 3.84, 2.13),
+    5: (2.83, 3.63, 2.59), 6: (2.20, 3.56, 3.66), 7: (5.20, 4.33, 1.70), 8: (2.80, 3.30, 2.40),
+    9: (2.06, 3.87, 3.85), 10: (1.60, 3.80, 5.60), 11: (2.08, 3.45, 3.30), 12: (2.14, 3.40, 3.25),
+    13: (2.65, 3.30, 2.55), 14: (2.22, 3.75, 3.39),
+}
 
 FONTES = [
     {"nome": "Kalshi", "hora": "22/11 20h40 BRT", "tipo": "prob", "dados": KALSHI},
-    {"nome": "Estimativa provisória (Fox, jogo 1)", "hora": "22/11", "tipo": "prob", "dados": PROVISORIO},
+    {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "22/11 (imagem lida 23/11)", "tipo": "odds", "dados": BOLSA},
 ]
 
 
