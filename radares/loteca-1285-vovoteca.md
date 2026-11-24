@@ -60,3 +60,7 @@
 - **Buscas de notícia (Bahia, Inter-RS x Bragantino, Flamengo) não retornaram resultado nesta data:** não sei por que o mercado mexeu nos jogos 3, 4, 8 e 12. Dúvida, não fato.
 - Vovoteca: sem post novo depois de 23/11 (último: "1285: Prognósticos-Pré Loteca-Matriz / Bolões oficiais").
 - **Triplo no Palmeiras x melhor triplo (jogo 13, Galo x Vasco, seco em 36%), P(14):** R$ 48: 0,047% x 0,054% (perda de 14%); R$ 96: 0,077% x 0,088% (13%); R$ 192: 0,126% x 0,143% (12%); R$ 384: 0,204% x 0,232% (12%). Duplos preferidos para o Palmeiras: jogos 13, 5, 8, 14, 6, 11.
+
+## Visita 2026-11-24 18:48 (BRT), rotina diária
+- Posts: o mais novo continua o de 23/11 ("1285: Prognósticos-Pré Loteca-Matriz / Bolões oficiais"). Nenhum post novo desde então. Prazo (sábado 28/11, 15h ou 16h, a confirmar no app) e prêmio estimado (R$ 1 milhão) sem mudança.
+- Sem novidades. Nenhum aviso ao João.
