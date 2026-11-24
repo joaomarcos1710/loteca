@@ -52,3 +52,11 @@
 - Matriz do Vovô: texto "14 secos e 5 duplos" (cartão não lido). Bolões do post: imagens `1285-reginato-*`, `1285-PLANALTO-*`, `1285-jb-1`, `1285-camargo-1`, `1285-big-mega` (não lidas).
 - **Modelo preliminar atualizado** (`scripts/loteca_1285.py`: Kalshi 22/11 + Bolsa): jogo 1 = 49,2/30,1/20,7 (agora 3 vias real, no lugar da estimativa da Fox).
 - Fronteira de P(14) com o triplo no Palmeiras versus o melhor triplo (jogo 8 Vitória x Santos): R$ 48: 0,038% x 0,046% (perda de 19%); R$ 96: 0,067% x 0,081% (17%); R$ 192: 0,117% x 0,134% (13%); R$ 384: 0,193% x 0,216% (11%). A perda caiu em relação à primeira conta, porque o empate do jogo 1 subiu de 27% para 30%.
+
+## Terça 24/11, 16h15 (BRT): odds atualizadas
+- **Kalshi (dados/odds/kalshi_2026-11-24_1612 e _1614_BRT.csv)**, mudanças desde 22/11 (1/X/2): 3 Botafogo 38,6→**46,6** (Bahia 34,6→28,2) · 4 Everton 26,5→**21,6** (Liverpool 47,5→**52,8**) · 8 Vitória 34,9→31,3 (Santos 35,3→**40,7**) · 12 Inter-RS 36,5→**49,4** (Bragantino 34,6→25,1) · 10 Corinthians 53,0→50,6 (X 27,0→31,8) · demais variaram menos de 2 p.p. Spreads: jogos 10 (15,5 p.p.) e 13 (23 p.p.) ilíquidos; os demais 1 a 4,5 p.p.
+- **Consenso (Kalshi + Bolsa de 22/11):** 1 Palmeiras 49,2/30,1/20,7 · 2 Real 84,6/10,3/5,1 · 3 Botafogo 46,3/25,0/28,6 · 4 Everton 24,7/25,6/49,7 · 5 Celta 35,2/27,0/37,8 · 6 Valencia 45,2/28,4/26,5 · 7 Coritiba 20,7/22,3/57,0 · 8 Vitória 32,2/27,9/39,8 · 9 Arsenal 48,3/25,6/26,1 · 10 Corinthians 55,2/28,0/16,8 · 11 Mirassol 45,3/26,7/28,0 · 12 Inter-RS 46,8/26,4/26,8 · 13 Galo 34,0/29,9/36,1 · 14 R. Sociedad 44,9/26,0/29,1.
+- Fontes com dispersão ≥ 3 p.p.: jogos 4, 7, 10, 12 e 13 (a Bolsa é de 22/11 e o Kalshi, de 24/11).
+- **Buscas de notícia (Bahia, Inter-RS x Bragantino, Flamengo) não retornaram resultado nesta data:** não sei por que o mercado mexeu nos jogos 3, 4, 8 e 12. Dúvida, não fato.
+- Vovoteca: sem post novo depois de 23/11 (último: "1285: Prognósticos-Pré Loteca-Matriz / Bolões oficiais").
+- **Triplo no Palmeiras x melhor triplo (jogo 13, Galo x Vasco, seco em 36%), P(14):** R$ 48: 0,047% x 0,054% (perda de 14%); R$ 96: 0,077% x 0,088% (13%); R$ 192: 0,126% x 0,143% (12%); R$ 384: 0,204% x 0,232% (12%). Duplos preferidos para o Palmeiras: jogos 13, 5, 8, 14, 6, 11.
