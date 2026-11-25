@@ -97,3 +97,8 @@
 - Dispersão ≥ 3 p.p.: jogos 4, 7, 10 e 12 (Bolsa de 22/11 contra Kalshi de 25/11).
 - **Triplo no Palmeiras agora custa só 10% da P(14)** contra o melhor triplo (jogo 8): R$ 48 = 0,051% x 0,057% · R$ 96 = 0,085% x 0,094% · R$ 192 = 0,139% x 0,154% · R$ 384 = 0,226% x 0,251%. (O X do jogo 1 subiu de 30% para 31,2% e a perda caiu de 14% para 10%.) Duplos preferidos com o triplo no Palmeiras: 13, 5, 8, 6, 14, 11.
 - Todos secos: 1 1 1 2 2 1 2 2 1 1 1 1 2 1, P(14) = 0,0037%.
+
+## Visita 2026-11-25 18:48 (BRT), rotina diária
+- Posts: o mais novo continua o de 23/11, agora com o título "1285: Prognósticos-Pré Loteca-Matriz-**Cronograma Loteca Natal e Ano Novo** / Bolões oficiais" (o Vovô acrescentou o cronograma de fim de ano; conteúdo não lido). Nenhum post novo.
+- Prazo (sábado 28/11, 15h ou 16h, a confirmar no app) e prêmio estimado (R$ 1 milhão; Vovô vê R$ 1,5 milhão) sem mudança.
+- Sem novidades. Nenhum aviso ao João.
