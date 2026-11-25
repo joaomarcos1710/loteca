@@ -64,3 +64,21 @@
 ## Visita 2026-11-24 18:48 (BRT), rotina diária
 - Posts: o mais novo continua o de 23/11 ("1285: Prognósticos-Pré Loteca-Matriz / Bolões oficiais"). Nenhum post novo desde então. Prazo (sábado 28/11, 15h ou 16h, a confirmar no app) e prêmio estimado (R$ 1 milhão) sem mudança.
 - Sem novidades. Nenhum aviso ao João.
+
+## Quarta 25/11: leitura do post de 23/11 (59 comentários), da Bolsa e da agenda "Pré-Loteca" (prints do João)
+**Fatos conferidos**
+- **Chapecoense 3x0 Palmeiras (24/11)** (ge, ESPN, UOL: "Chape aproveita erro e bate jovens do Palmeiras em jogo 'que não vale nada'"): o Palmeiras jogou com time de jovens. Não diz nada sobre a escalação da final de sábado.
+- **Internacional 2x5 Vitória (23/11, Beira-Rio)** (ge, ESPN): explica em parte o Kalshi ter subido o Inter para ~49% contra o Bragantino (Inter em jogo de vida ou morte).
+- Regra do especial (leitor, bate com o EG News e a Caixa): 14 acertos leva 90% da premiação, 13 leva 10% e **não acumula na faixa de 14**: sem ganhador de 14, o prêmio vai para quem fez 13; só acumula se ninguém fizer nem 13. Faixa final 5: não destina 20% a especiais futuros.
+
+**Agenda "Pré-Loteca" do Vovoteca (imagem, "sujeita a alterações"; fonte secundária)**
+- Palmeiras: terça (24/11) misto na Chapecoense; final no sábado. Real Madrid: terça recebe PSV (Champions). Liverpool: quarta (26/11) visita o Club Brugge (Champions). Villarreal: quarta visita o Slavia (Champions). Celta: quinta recebe o Bournemouth (Liga Europa). Arsenal e City: terça (Dortmund e Napoli, Champions). Corinthians: quarta (25/11) visita o Atlético-MG (Brasileirão); Atlético-MG recebe o Corinthians na quarta. Real Sociedad: quinta visita o Crystal Palace (Liga Europa). Todos os outros: semana livre.
+- Jogos do 1285 com risco de rotação ou cansaço no fim de semana: 4 (Liverpool), 5 (Villarreal e Celta), 13 (Galo, joga quarta), 14 (Real Sociedad) e 10 (Corinthians, joga quarta). Os jogos 3, 6, 7, 8, 11 e 12 chegam descansados.
+
+**Opinião do Vovô (não é fonte independente)**
+- Estima o prêmio do 1285 em **R$ 1,5 milhão** (Caixa: R$ 1 milhão); diz que a enquete passou de 1.300 votos (nosso snapshot, 538, está velho). "Pulverização nessa duvido." Odd total da Bolsa: quase 20 mil pontos (1284: 1.318).
+- Sugestão dele de cartão: **2 a 3 triplos e 2 a 3 duplos** com as melhores colunas e cerco onde a Bolsa mostra medo. Reconhece "falta de bons secos" e diz que bolão precisa de ao menos 5 secos. Ele ainda não lançou o dele "devido a tantas dúvidas".
+- UFMG (repassada pelo Vovô, não verificada): Flamengo 80 pontos, campeão; Palmeiras 74, sem objetivo; Cruzeiro 66; Fluminense 63; Athletico 57 (99,5% Libertadores); Bahia 54 (52%); Atlético-MG 51 (42,9%); Bragantino 50 e Santos 50 (2,7%); Vasco 47; São Paulo 45; Coritiba 45 (44,1% Sula); Vitória 44; Botafogo 43 (4% de rebaixamento); Grêmio 41 (29,7%); Mirassol 41 (40,9%); Corinthians 40 (31,6%); Internacional 38 (93,7%); Remo e Chapecoense já rebaixados.
+- Cálculo de leitor (Pascoal, plausível): para o prêmio líquido de 14 chegar a R$ 1 milhão basta arrecadar metade do 1284 (R$ 3,2 milhões).
+
+**Opiniões de leitores (sem nomes, não são evidência)**: "grade muito difícil, poucos ganhadores de 14"; "muitos jogos equilibrados, tendência de empates"; bolões com Corinthians seco "por falta de bons secos"; duplo em Liverpool, Flamengo e Atlético-MG ("os times que derrubaram meu 14 na passada"); final Palmeiras x Estudiantes "beirando empate".
