@@ -3,7 +3,7 @@ Loteca 1285 (ESPECIAL) — sábado 28/11 e domingo 29/11/2026.
 Prazo: sábado 28/11 (horário-limite a confirmar). Prêmio estimado R$ 1 milhão (EG News).
 Sem ganhador de 14, a faixa principal vai para os 13.
 
-PRELIMINAR (24/11): Kalshi (24/11 16h14, 13 jogos) + Bolsa Vovoteca (22/11, 14 jogos).
+PRELIMINAR (25/11): Kalshi (25/11 12h06, 13 jogos) + Polymarket (8 jogos) + Bolsa Vovoteca (22/11, 14 jogos).
 Refazer na manhã de sábado: checar escalação/rotação de todos os jogos e recoletar odds.
 Premissa: jogos independentes.
 """
@@ -24,22 +24,22 @@ JOGOS = [
     "Atlético-MG x Vasco", "Real Sociedad x Sevilla",
 ]
 
-# Kalshi 24/11 16h12-16h14 (dados/odds/kalshi_2026-11-24_1612 e _1614_BRT.csv), meio do spread.
+# Kalshi 25/11 12h04-12h06 (dados/odds/kalshi_2026-11-25_1204 e _1206_BRT.csv), meio do spread.
 # Jogos brasileiros (3, 7, 8, 10, 11, 12, 13) com spread de 2,5 a 34 p.p.: preço pouco confiável.
 KALSHI = {
-    2: (85.1, 9.5, 5.5),  # spread 1.0 p.p.
-    3: (46.6, 25.2, 28.2),  # spread 1.5 p.p.
+    2: (85.2, 9.4, 5.4),  # spread 1.0 p.p.
+    3: (46.6, 25.3, 28.1),  # spread 2.5 p.p.
     4: (21.6, 25.6, 52.8),  # spread 1.0 p.p.
-    5: (35.5, 27.0, 37.5),  # spread 2.0 p.p.
-    6: (45.2, 28.9, 25.9),  # spread 1.0 p.p.
-    7: (22.5, 21.8, 55.7),  # spread 1.0 p.p.
-    8: (31.3, 28.0, 40.7),  # spread 3.5 p.p.
-    9: (48.3, 25.4, 26.4),  # spread 1.0 p.p.
-    10: (50.6, 31.8, 17.6),  # spread 15.5 p.p.
-    11: (45.1, 26.8, 28.1),  # spread 2.0 p.p.
-    12: (49.4, 25.6, 25.1),  # spread 4.5 p.p.
-    13: (32.7, 31.8, 35.5),  # spread 23.0 p.p.
-    14: (45.2, 25.6, 29.1),  # spread 2.0 p.p.
+    5: (35.1, 26.7, 38.1),  # spread 2.0 p.p.
+    6: (44.3, 29.4, 26.4),  # spread 1.0 p.p.
+    7: (22.9, 20.9, 56.2),  # spread 0.5 p.p.
+    8: (31.2, 28.5, 40.3),  # spread 2.0 p.p.
+    9: (49.3, 25.4, 25.4),  # spread 1.0 p.p.
+    10: (54.3, 29.3, 16.3),  # spread 7.0 p.p.
+    11: (45.0, 26.6, 28.4),  # spread 1.5 p.p.
+    12: (48.7, 25.6, 25.6),  # spread 2.0 p.p.
+    13: (34.4, 27.4, 38.2),  # spread 10.5 p.p.
+    14: (45.2, 26.1, 28.6),  # spread 2.0 p.p.
 }
 
 # Polymarket 22/11 ~20h45, só jogos europeus, volume quase zero (US$ 0 a 440): não usado como fonte.
@@ -59,8 +59,16 @@ BOLSA = {
     13: (2.65, 3.30, 2.55), 14: (2.22, 3.75, 3.39),
 }
 
+# Polymarket 25/11 ~12h10 BRT (scripts/polymarket.py adaptado), ponto médio, 3 vias. Volume quase zero nos
+# jogos 1, 3, 14 (None); jogo 1 é a única cotação de 3 vias dos 90 min além da Bolsa.
+POLY = {
+    1: (47.5, 32.5, 20.5), 2: (86.5, 8.5, 4.5), 3: (46.5, 24.5, 27.5), 4: (21.5, 25.5, 53.5),
+    5: (34.5, 27.5, 38.5), 6: (43.0, 30.0, 27.5), 9: (49.5, 25.5, 25.5), 14: (45.5, 26.0, 29.0),
+}
+
 FONTES = [
-    {"nome": "Kalshi", "hora": "24/11 16h14 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Kalshi", "hora": "25/11 12h06 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "25/11 ~12h10 BRT", "tipo": "prob", "dados": POLY},
     {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "22/11 (imagem lida 23/11)", "tipo": "odds", "dados": BOLSA},
 ]
 
