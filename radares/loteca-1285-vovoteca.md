@@ -115,3 +115,9 @@
 
 **Comentários de leitores:** sem evidência. Ricardo: Corinthians seco, Mirassol seco em casa.
 **Pendente:** conferir resultado e escalações do Galo x Corinthians; recoletar Kalshi/Polymarket hoje (efeito nos jogos 10 e 13).
+
+## Quinta 26/11: VovoEnquete com 2.504 votos (print do João; substitui o snapshot de 22/11 com 538)
+- Multidão (1/X/2): 1 Palmeiras 61,7/27,1/11,2 · 2 Real 86,5/11,0/2,5 · 3 Botafogo 44,9/36,6/18,5 · 4 Everton 13,1/21,3/65,6 · 5 Celta 32,4/36,6/31,0 · 6 Valencia 58,6/30,6/10,7 · 7 Coritiba 24,3/27,5/48,2 · 8 Vitória 38,7/28,6/32,7 · 9 Arsenal 55,9/28,6/15,5 · 10 Corinthians 59,0/29,4/11,7 · 11 Mirassol 48,6/30,9/20,5 · 12 Inter 60,2/25,3/14,5 · 13 Galo 56,7/27,1/16,2 · 14 R. Sociedad 60,4/26,8/12,8. Gravada em `ENQUETES` de `scripts/loteca_1285.py`.
+- **Público inflado (> mercado +10 p.p.):** jogo 13 Galo (+21,9), 14 R. Sociedad (+15,4), 4 Liverpool (+14,7), 6 Valencia (+14,5), 12 Inter (+13,7), 1 Palmeiras (+13,4), 3 empate (+11,6).
+- **Valor escondido (lado contrário ao inflado):** 13 Vasco (mercado 37,5 x multidão 16,2), 14 Sevilla (28,9 x 12,8), 6 Osasuna (26,9 x 10,7), 12 Bragantino (27,1 x 14,5), 4 Everton (23,6 x 13,1), 9 City (25,5 x 15,5), 1 Estudiantes (20,5 x 11,2), 3 Bahia (28,4 x 18,5), 11 Athletico (28,2 x 20,5), 7 Flamengo (57,3 x 48,2), 10 Grêmio (16,1 x 11,7). **Não é zebra** (protocolo: precisa de 2 dos 4 sinais). Inflado e valor escondido contam como um sinal só.
+- Fronteira refeita com a multidão nova (arrecadação R$ 3 mi como placeholder, acumulado R$ 1.770.814): retorno estimado 6D 116%, 7D 140%, 5D 49%, 4D 47%. **Contradiz a regra do projeto de que todo EV é negativo**: depende da arrecadação suposta e do acumulado inteiro entrar na faixa de 14/13. Hipótese, não decisão.
