@@ -102,3 +102,16 @@
 - Posts: o mais novo continua o de 23/11, agora com o título "1285: Prognósticos-Pré Loteca-Matriz-**Cronograma Loteca Natal e Ano Novo** / Bolões oficiais" (o Vovô acrescentou o cronograma de fim de ano; conteúdo não lido). Nenhum post novo.
 - Prazo (sábado 28/11, 15h ou 16h, a confirmar no app) e prêmio estimado (R$ 1 milhão; Vovô vê R$ 1,5 milhão) sem mudança.
 - Sem novidades. Nenhum aviso ao João.
+
+## Quarta 25/11 à noite e quinta 26/11 manhã: post do Vovô (colado pelo João; imagens lidas)
+**Fato confirmado (comentário do Vovô, 22h17):** Atlético-MG 1x1 Corinthians (25/11, Galo com um a mais, segundo leitor). Não trouxe fonte; conferir em ge/ESPN antes de usar. Tabela "degola" citada: Corinthians 41 pts (saldo -2), Grêmio 41 (-7), Mirassol 41 (-10), Inter 38. Jogo 10 vale "faísca" para os dois; jogo 11 e 12 são de risco de rebaixamento. Lido como contexto de motivação, **ajuste zero no cartão** (protocolo v1); anotar só em sombra.
+
+**Bolões oficiais (opinião/referência, não entram no cálculo; não comprar):**
+- **Bolão Vovoteca (cupom Caixa de 25/11 13h06):** 3 duplos + 4 triplos (648 combinações), 17 cotas, cota R$ 76,23 + tarifa R$ 26,68 = **R$ 102,91**. Secos: 2, 9, 10, 11, 12, 13 = coluna 1; 1 = 1X; 4 = 12 (Liverpool e Everton); 7 = X2; 5, 8 e 14 = triplo. Jogos 3 e 6 não lidos com certeza na imagem (um deles é o 4º triplo ou duplo).
+- **Bancada, bolão B:** 6 duplos + 2 triplos, 15 cotas, **R$ 103,67**. Secos: 2 = 1, 4 = 2, 7 = 2, 9 = 1, 10 = 1, 12 = 1; duplos: 1, 3, 5, 8, 11, 14; triplos: 6 e 13 (leitura da imagem, conferir).
+- Os dois põem **Corinthians seco** e **Liverpool e Flamengo (jogos 4 e 7) cobertos ou secos no visitante**, contra o mercado só no jogo 4 do Vovô (Everton 23,6%). Concentração na multidão, sem nada novo.
+
+**Túnel do Tempo (último confronto, mesmo mando; sem sinal de probabilidade):** 1 Palmeiras 3x1 (1968) · 2 Real 2x1 · 3 Botafogo 2x1 · 4 Everton 1x2 · 5 Celta 1x1 · 6 Valencia 1x0 · 7 Coritiba 2x3 Flamengo · 8 Vitória 0x1 Santos · 9 Arsenal 3x0 City · 10 Corinthians 2x0 Grêmio · 11 sem histórico · 12 Inter 3x1 Bragantino · 13 Galo 5x0 Vasco · 14 R. Sociedad 2x1. Dica do Vovô: Grêmio empatou 7 das últimas 10 visitas a SP (informação dele, não verificada).
+
+**Comentários de leitores:** sem evidência. Ricardo: Corinthians seco, Mirassol seco em casa.
+**Pendente:** conferir resultado e escalações do Galo x Corinthians; recoletar Kalshi/Polymarket hoje (efeito nos jogos 10 e 13).
