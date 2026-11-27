@@ -149,3 +149,25 @@ Fonte: https://youtu.be/daFwQf_yc80 (https://www.youtube.com/watch?v=daFwQf_yc80
 - **Fato (texto do post):** prazo "até as 16h de sábado" (28/11, inferido); prêmio "parte de 1 milhão", acumulado usado no 1284. **Prazo exato ainda a confirmar no app.**
 - Comentários de leitores (opinião, sem evidência): Bragantino "um dos mais fáceis" (jogo 12); a grade do 1286 teria saído com 7 jogos da última rodada do Brasileirão (não verificado).
 - Nenhuma ficha do volante alterada; sem cota nova, grade alterada ou notícia confirmada.
+
+## Sexta 27/11, ~20h30 (BRT): rodada dos "olheiros" (3 agentes de leitura; resumos de busca, não leitura direta das matérias; tudo a reconfirmar nos relacionados)
+**Odds (script, Kalshi 27/11 20h33-35 BRT e Polymarket ~20h40):** movimento menor que 1,5 p.p. desde 26/11 à noite. Kalshi: 3 Botafogo 47,6/24,4/27,9 · 7 Coritiba 22,0/21,3/56,7 · 8 Vitória 31,0/26,4/42,6 · 9 Arsenal 48,3/26,4/25,4 · 10 Corinthians 59,4/24,3/16,3 · 11 Mirassol 47,5/26,1/26,4 · 12 Inter 48,0/26,0/26,0 · 13 Galo 36,2/27,4/36,4. Polymarket jogo 1: Palmeiras 47,5 / X 32,5 / Estudiantes 21,5 (volume agora ~US$ 1,2 mil no Palmeiras). Os sites de apostas (agente de odds) ainda não voltaram.
+
+**Notícias (fatos por jornal, data/hora não confirmada; reconfirmar nos relacionados de sábado/domingo). Ajuste de probabilidade: zero.**
+- 1 Palmeiras x Estudiantes: Paulinho fora (panturrilha); Murilo e Piquerez voltam, relacionados ou não (fontes divergem); **dúvida/conflito**: Jefté por suspensão preventiva (Gazeta) x "sem suspensos" (outro site). Estudiantes: Baltasar Rodríguez suspenso, Gabriel Neves fora (pulso), Correa dúvida (coxa grau 2).
+- 2 Real x Alavés: Madrid sem Endrick, Rodrygo (cruzado), Asencio, Trent (doente); Mendy diverge. Alavés sem Protesoni, Mikel Rodríguez; Novoa dúvida. Real vem de 5 vitórias.
+- 3 Botafogo x Bahia: Botafogo sem Ferraresi (suspenso) e Marçal (expulso); Barrera contundido. Bahia sem Acevedo (suspenso).
+- 4 Everton x Liverpool: Everton sem Tarkowski (suspenso); Liverpool sem Gakpo, Gravenberch provável fora, Ekitike só em janeiro; Muñoz dúvida.
+- 5 Celta x Villarreal: listas conflitantes (Foyth aparece nos dois times: erro de fonte); só Diatta (Villarreal) é consenso.
+- 6 Valencia x Osasuna: Valencia sem D. López, J. Vázquez, Canós; Gayà volta. Osasuna sem Catena (suspenso) e 3 lesionados.
+- **7 Coritiba x Flamengo:** Alex Sandro suspenso; Plata poupado (acidente doméstico). Segundo as matérias, o técnico do Flamengo **pretende manter os titulares** (contraria a hipótese de poupança em massa); escalação não confirmada. Coletiva original não lida.
+- 8 Vitória x Santos: Vitória (44 pts, "salvo") sem Emmanuel Martínez (suspenso) e técnico no banco suspenso; Santos sem Barreal, Brazão, V. Lira.
+- 9 Arsenal x City: Raya dúvida (ombro); Saka fora; Zubimendi diverge; City sem Semenyo.
+- 10 Corinthians x Grêmio: Grêmio sem Noriega (suspenso); Corinthians com Yuri Alberto e Carrillo de volta; só 3 lesionados.
+- 11 Mirassol x Athletico: Athletico garantido na Libertadores, mas o técnico diz que precisa vencer; **Viveros (artilheiro) suspenso pelo STJD**; nada sobre poupança planejada.
+- 12 Inter x Bragantino: Inter 18º (38 pts), sem Alerrandro (suspenso) e provavelmente sem Mercado (dor muscular; fontes divergem); Alan Patrick volta.
+- 13 Atlético-MG x Vasco (Arena MRV): Atlético sem Borbas (expulso); Vasco sem Robert Renan (expulso) e Paulo Henrique (3º amarelo). Um resumo trouxe um boato sensível sobre um jogador do Vasco que **não foi verificado e não é registrado aqui**.
+- 14 R. Sociedad x Sevilla: Real Sociedad sem Barrenetxea, Odriozola, Y. Herrera; Sevilla sem Carmona, Alfon González.
+- Telegram jornal_br: conteúdo não acessível (só a página de apresentação).
+
+**Vovoteca e afins (fatos e opinião):** nenhum post novo (último 23/11, com a grade do 1286 repostada pelo Vovô em 27/11). Comentário do Vovô (27/11 11h58): enquete com mais de 2.800 votos, percentuais não legíveis. **Prazo: texto do post diz 16h de sábado; Caixa/BNLData não achado; confirmar no app.** Prêmio estimado R$ 1 mi. Imagens (Bolsa, Matriz numérica, Loteclima, Bancada, bolões) **não lidas**. Loteclima em texto: frio na Europa, chuva em 5 jogos, mais forte em Mirassol (opinião, sem número). **Lotequeiros BR (palpite seco / duplo, opinião, 26/11):** 1 1/1X · 2 1/1X · 3 1/1X · 4 2/X2 · 5 X/X2 · 6 X/1X · 7 2/"1 e 2" · 8 1/"1 e 2" · 9 1/1X · 10 1/1X · 11 1/"1 e 2" · 12 1/1X · 13 X/1X · 14 1/1X. Arena do AZ e sites-de-apostas.net: só índices, sem prognóstico lido.
