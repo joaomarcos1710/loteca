@@ -28,18 +28,18 @@ JOGOS = [
 # Jogos brasileiros (3, 7, 8, 10, 11, 12, 13) com spread de 2,5 a 34 p.p.: preço pouco confiável.
 KALSHI = {
     2: (87.1, 8.5, 4.5),  # spread 1.0 p.p.
-    3: (46.7, 24.7, 28.5),  # spread 1.5 p.p.
+    3: (47.9, 24.6, 27.6),  # spread 1.0 p.p.
     4: (20.4, 25.4, 54.2),  # spread 1.0 p.p.
     5: (34.8, 26.9, 38.3),  # spread 2.0 p.p.
-    6: (44.7, 29.6, 25.6),  # spread 1.0 p.p.
-    7: (21.6, 20.9, 57.5),  # spread 1.0 p.p.
-    8: (31.5, 26.4, 42.1),  # spread 1.5 p.p.
-    9: (49.3, 25.4, 25.4),  # spread 1.0 p.p.
-    10: (60.5, 23.2, 16.2),  # spread 2.0 p.p. (antes 7.0)
-    11: (48.0, 26.1, 25.9),  # spread 1.5 p.p.
-    12: (48.4, 25.6, 26.1),  # spread 2.5 p.p.
-    13: (35.5, 28.0, 36.5),  # spread 2.0 p.p. (antes 10.5)
-    14: (45.5, 25.8, 28.8),  # spread 2.0 p.p.
+    6: (44.5, 30.0, 25.5),  # spread 2.0 p.p.
+    7: (21.6, 21.4, 57.0),  # spread 1.0 p.p.
+    8: (30.8, 26.5, 42.7),  # spread 1.5 p.p.
+    9: (48.3, 26.4, 25.4),  # spread 1.0 p.p.
+    10: (59.4, 24.1, 16.5),  # spread 1.5 p.p.
+    11: (47.4, 26.1, 26.6),  # spread 1.5 p.p.
+    12: (47.6, 26.2, 26.2),  # spread 1.5 p.p.
+    13: (36.2, 27.4, 36.4),  # spread 1.5 p.p.
+    14: (45.5, 25.5, 29.0),  # spread 2.0 p.p.
 }
 
 # Polymarket 22/11 ~20h45, só jogos europeus, volume quase zero (US$ 0 a 440): não usado como fonte.
@@ -62,15 +62,15 @@ BOLSA = {
 # Polymarket 25/11 ~12h10 BRT (scripts/polymarket.py adaptado), ponto médio, 3 vias. Volume quase zero nos
 # jogos 1, 3, 14 (None); jogo 1 é a única cotação de 3 vias dos 90 min além da Bolsa.
 POLY = {
-    1: (47.5, 32.0, 21.0), 2: (87.5, 8.5, 4.5), 3: (46.5, 25.0, 28.5), 4: (20.5, 24.5, 55.5),
-    5: (35.0, 27.5, 38.0), 6: (43.5, 30.5, 25.5), 7: (22.0, 22.0, 55.5), 8: (30.5, 27.0, 42.0),
-    9: (49.5, 25.5, 25.5), 10: (60.0, 24.0, 16.0), 11: (48.5, 26.5, 26.5), 12: (49.0, 26.0, 26.0),
+    1: (47.5, 32.5, 21.5), 2: (87.5, 8.5, 4.5), 3: (47.5, 25.5, 27.5), 4: (20.5, 24.5, 55.5),
+    5: (35.0, 27.5, 37.5), 6: (43.5, 30.5, 25.5), 7: (22.0, 21.5, 55.5), 8: (31.0, 27.5, 42.5),
+    9: (48.5, 26.5, 25.5), 10: (59.0, 24.5, 17.0), 11: (48.5, 26.5, 26.5), 12: (48.5, 26.0, 26.0),
     14: (45.5, 26.5, 28.5),
 }
 
 FONTES = [
-    {"nome": "Kalshi", "hora": "26/11 22h12-14 BRT", "tipo": "prob", "dados": KALSHI},
-    {"nome": "Polymarket", "hora": "26/11 ~22h16 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Kalshi", "hora": "27/11 21h06-07 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "27/11 ~21h10 BRT", "tipo": "prob", "dados": POLY},
     {"nome": "Bolsa Vovoteca (cotas médias)", "hora": "22/11 (imagem lida 23/11)", "tipo": "odds", "dados": BOLSA},
 ]
 
