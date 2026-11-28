@@ -21,7 +21,12 @@ Grade, datas, horários e **prazo** (confirmar no app Loterias CAIXA; varia por 
 ## 2. Coletar (com horário e fonte)
 - Odds: `python3 scripts/kalshi.py AAAA-MM-DD` mais as outras fontes do CLAUDE.md. Cada fonte separada em `FONTES` do `scripts/loteca_<N>.py`.
 - Enquete da multidão (VovoEnquete, Guia da Loteria). **Nunca votar** para destravar os percentuais.
-- Notícias de desfalque e rotação, com data e link.
+- Notícias de desfalque, escalação e rotação (coleta, não método; desde 28/11/2026):
+  - **Fonte principal: Exa** (`web_search_exa`, com `objective` pedindo matérias das últimas 48 h; `web_fetch_exa` para ler a página). Ele devolve data e hora de cada matéria. Fallback: WebSearch/Firecrawl, marcando "data/hora não confirmada" no registro.
+  - Registrar por jogo: fato, jornal, **data e hora da matéria**, link. Descartar prévia sem data ou de outra data/rodada. Em conflito entre matérias, vale a **mais recente** e o conflito fica anotado como dúvida.
+  - Dúvidas (relacionados, goleiro, suspensão) voltam a ser checadas na manhã do dia do jogo e na hora dos relacionados oficiais.
+  - Só registrar indisponibilidade de jogador por fato confirmado por veículo reconhecido; boato sobre vida privada ou processo não entra, e quando entra (ex.: prisão confirmada por vários veículos) registrar apenas a indisponibilidade.
+  - Isto **não altera probabilidade**: ajuste por notícia segue zero no cartão (protocolo v1) e só é anotado em sombra.
 - Guardar retrato datado em `dados/odds/` e em `radares/`.
 
 ## 3. Modelo (código, não LLM)
