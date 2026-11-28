@@ -215,3 +215,9 @@ Fonte: https://youtu.be/daFwQf_yc80 (https://www.youtube.com/watch?v=daFwQf_yc80
 - **7 Coritiba x Flamengo:** O Dia: Vitão (reserva de Léo Ortiz e Léo Pereira) fala em 2027; nada sobre a escalação de domingo nas páginas lidas.
 - **Tabela (36ª rodada; Estado de Minas e O Dia):** 1º Flamengo 80, 2º Palmeiras 74, 3º Cruzeiro 69, 4º Fluminense 63, 5º Athletico 57, 6º Bahia 54, 7º Atlético-MG 52, 8º Bragantino 50, 9º Santos 50, 10º Vasco 47, 11º São Paulo 45, 12º Coritiba 45, 13º Vitória 44, 14º Botafogo 43, 15º Corinthians 41, 16º Grêmio 41, 17º Mirassol 41, 18º Inter 38, 19º Remo 32, 20º Chapecoense 24 (Remo e Chapecoense já rebaixados). Em O Dia e Estadão: Cruzeiro 1x0 Fluminense (27/11).
 - Os jornais não trouxeram as partidas europeias (jogos 2, 4, 5, 6, 9, 14) além de uma menção a Real Madrid x Alavés na grade de TV (17h).
+
+## Sábado 28/11, ~19h (BRT): dois jogos encerrados (lançados pelo João no volante; conferidos com matérias datadas)
+- **1 Palmeiras 1 x 0 Estudiantes** (Sosa, 51' do 2º tempo; 90+8' no último registro indexado; resultado no volante: 1). Cobertura dos cartões: todos acertaram (João A "1", B "1", C "1X"; Claude "1X").
+- **2 Real Madrid 1 x 2 Alavés** (Toni Martínez 22', Ángel Pérez 61', Mbappé 69'; laliga.com "Finalizado", Sporting News, Marca; resultado no volante: 2). **Zebra de mercado: o Alavés tinha 4,6% (consenso de 27/11), o Real 86,1%.** Todos os cartões marcaram 1 (João A, B, C e Claude): **morrem para o 14**.
+- Situação: os 4 cartões seguem vivos só para o **13** (precisam acertar os 12 jogos restantes, 3 a 14). P(13 final) pelo consenso de 27/11: João C 0,134% (1 em 748) · João B 0,013% · João A 0,001% · união dos três 0,147% · Claude 0,293% (1 em 341).
+- Em concurso ESPECIAL sem 14, a faixa principal vai para quem fez 13; só acumula se ninguém fizer 13.
