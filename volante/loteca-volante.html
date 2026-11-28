@@ -614,6 +614,7 @@ table.fontes td.ex { min-width: 240px; }
         <input id="premio" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
       </label>
       <p class="lead">A arrecadação define quantas apostas disputam e o prêmio de 13. O prêmio estimado (previsão da Caixa, com acumulado) define o valor do 14. Mexa nos dois separadamente.</p>
+      <p class="lead" id="arrHint"></p>
       <div id="rateioPagamento"></div>
       <div id="rateioVivo"></div>
       <h3 class="sub">Seu cartão contra a multidão</h3>
@@ -1148,8 +1149,8 @@ table.fontes td.ex { min-width: 240px; }
     $("#meuResumo").innerHTML = `
       <div class="stat"><span>Estrutura</span><b>${a.D}D + ${a.T}T</b><span>${a.comb.toLocaleString("pt-BR")} combinações</span></div>
       <div class="stat"><span>Custo</span><b>${reais(a.custo)}</b><span>${dentro ? "dentro do teto de R$ 600" : "ACIMA do teto de R$ 600"}</span></div>
-      <div class="stat"><span>P(14)</span><b>${a.p14 != null ? pctFrac(a.p14) : "—"}</b><span>${a.p14 != null ? "1 em " + Math.round(1 / a.p14).toLocaleString("pt-BR") + " · P(≥13) " + pctFrac(a.p13) : a.temProb ? "complete as marcações" : "sem probabilidades do mercado"}</span></div>
-      <div class="stat"><span>P(14) por real</span><b>${porReal != null ? (porReal * 100000).toFixed(2).replace(".", ",") : "—"}</b><span>em 1 por 100 mil de real${claude && claude.p14 ? " · Claude: " + (claude.p14 / claude.custo * 100000).toFixed(2).replace(".", ",") : ""}</span></div>`;
+      <div class="stat"><span>P(14) deste cartão</span><b>${a.p14 != null ? pctFrac(a.p14) : "—"}</b><span>${a.p14 != null ? "1 em " + Math.round(1 / a.p14).toLocaleString("pt-BR") + " · P(≥13) " + pctFrac(a.p13) : a.temProb ? "complete as marcações" : "sem probabilidades do mercado"}</span></div>
+      <div class="stat"><span>P(14) a cada R$ 100</span><b>${porReal != null ? pctFrac(porReal * 100) : "—"}</b><span>chance de 14 por R$ 100 apostados${claude && claude.p14 ? " · Claude: " + pctFrac(claude.p14 / claude.custo * 100) : ""}</span></div>`;
     const avisos = a.erros.map((e) => `<div class="aviso ruim">${esc(e)}</div>`);
     if (!dentro && !a.erros.length) avisos.push(`<div class="aviso">O custo passa do teto do projeto (R$ 600 por concurso). A decisão é sua, mas o teto só sobe com a sua autorização expressa.</div>`);
     if (!a.erros.length && dentro) avisos.push('<div class="aviso ok">Estrutura válida e dentro do teto.</div>');
@@ -1190,6 +1191,8 @@ table.fontes td.ex { min-width: 240px; }
   // é correlacionada). No 1280 o bruto deu 0,17 ganhador de 14 e 8 de 13; saíram 1 e 54 (≈ ×6).
   const CALIB = 6;           // fator do 1280: um único concurso, ordem de grandeza
   const FRAC_14 = 0.2695;    // prêmio de 14 publicado ≈ 26,95% da arrecadação (líquido)
+  const FRAC_14_ESP = 0.3465; // concurso ESPECIAL: o 14 leva 90% da premiação (em vez de 70%): 0,2695 × 90/70
+  const frac14 = (c) => (c && c.especial ? FRAC_14_ESP : FRAC_14);
   const FRAC_13 = 0.055;     // prêmio de 13 abaixo da isenção de IR ≈ 5,5% da arrecadação
   const FRAC_13_IR = 0.0395; // prêmio de 13 acima da isenção (líquido de 30% de IR) ≈ 3,95%
   const ISENCAO = 2259.2;    // isenção de IR por prêmio individual (verificar a lei vigente)
@@ -1210,8 +1213,14 @@ table.fontes td.ex { min-width: 240px; }
     const alvo = $("#rateioPagamento");
     if (!A) { PREV = null; alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
     const usaCaixa = !!(c && c.premioEstimado && P === c.premioEstimado);
-    PREV = { prev14: P > 0 ? P : Math.round(FRAC_14 * A), usaCaixa, informado: P > 0 };
-    alvo.innerHTML = `<p class="lead"><b>Previsão do prêmio de 14: ${reais(PREV.prev14)}</b> ${PREV.usaCaixa ? "(previsão da Caixa)" : "(26,95% da arrecadação informada)"}. O valor de cada ganhador é a previsão dividida pelo nº de ganhadores.</p>`;
+    const f = frac14(c);
+    const regra = Math.round(f * A);
+    PREV = { prev14: P > 0 ? P : regra, usaCaixa, informado: P > 0 };
+    const pctF = (100 * f).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
+    // Aviso quando o prêmio informado não bate com o que a regra daria para essa arrecadação.
+    const desvio = P > 0 && regra > 0 && Math.abs(P - regra) / regra > 0.25
+      ? `<p class="lead aviso ruim">⚠ O prêmio informado (${reais(P)}) não bate com a arrecadação informada: pela regra (${pctF} da arrecadação), ${reais(A)} daria ${reais(regra)}. Confira qual dos dois está certo.</p>` : "";
+    alvo.innerHTML = `<p class="lead"><b>Previsão do prêmio de 14: ${reais(PREV.prev14)}</b> ${PREV.usaCaixa ? "(previsão da Caixa)" : "(" + pctF + " da arrecadação informada)"}. O valor de cada ganhador é a previsão dividida pelo nº de ganhadores.</p>${desvio}`;
   }
 
   function renderRateioVivo(A, jogos) {
@@ -1282,12 +1291,12 @@ table.fontes td.ex { min-width: 240px; }
         <div class="compare">
           <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
           <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "< 1" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
-          <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção: se os jogos saírem como a multidão e o mercado indicam, ≈ " + fmtN(m14) + " apostas fariam os 14"}</span>`}</div>
+          <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção pelo mercado e pela enquete: ≈ " + fmtN(m14) + " apostas devem acertar os 14"}</span>`}</div>
           <div class="stat"><span>13 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span><b>${reais(Math.round(premio13(fora13 ? Math.max(m13, 1) - 1 : m13)))}</b><span>${decididos.length ? (fora13 ? "você já errou " + erros + " jogos e está fora do 13; ≈ " + fmtN(m13) + " devem acertar sem você" : "≈ " + fmtN(m13) + " devem acertar além de você") : "projeção: ≈ " + fmtN(m13) + " apostas com 13, nenhuma confirmada"}</span></div>
           ${cenFav}
           ${seu}
         </div>
-        <p class="lead">Estimativa pela enquete do Vovoteca (mediana, fator ×${CALIB} do 1280); muda a cada resultado lançado. Quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13. O valor final é o da Caixa.</p>`;
+        <p class="lead">Estimativa pela enquete do Vovoteca (mediana). Multiplico por ${CALIB} porque no concurso 1280 saíram cerca de ${CALIB} vezes mais ganhadores do que a conta simples previa (a multidão aposta em bloco); é um único concurso, serve só de ordem de grandeza. Muda a cada resultado lançado. Quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13. O valor final é o da Caixa.</p>`;
     }
 
     const stats = cen.map(([nome, k]) => {
@@ -1351,9 +1360,13 @@ table.fontes td.ex { min-width: 240px; }
     const c = S.concursos.find((x) => numeroDe(x) === S.sel);
     const input = $("#arrecadacao");
     if (input.dataset.concurso !== String(S.sel)) {
-      input.value = c && c.premioEstimado ? fmtInput(Math.round(c.premioEstimado / 0.2695)) : "";
+      input.value = c && c.premioEstimado ? fmtInput(Math.round(c.premioEstimado / frac14(c))) : "";
       $("#premio").value = c && c.premioEstimado ? fmtInput(c.premioEstimado) : "";
       input.dataset.concurso = String(S.sel);
+      // De onde vem o número: é só ponto de partida, e não a arrecadação real.
+      $("#arrHint").textContent = c && c.premioEstimado
+        ? `A arrecadação sugerida (${reais(Math.round(c.premioEstimado / frac14(c)))}) é só um ponto de partida: prêmio estimado de ${reais(c.premioEstimado)} ÷ ${(100 * frac14(c)).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%${c.especial ? " (especial: o 14 leva 90% da premiação)" : " (concurso regular)"}. Troque pela arrecadação real quando a Caixa ou o app mostrar.`
+        : "";
     }
     // Valor inteiro em reais: "1.855.741" vira 1855741.
     const A = Number(String(input.value).replace(/\D/g, "")) || 0;
@@ -1379,7 +1392,7 @@ table.fontes td.ex { min-width: 240px; }
         cobertura *= soma / 100;
       }
       const esperados = (A / 2) * cobertura;
-      const premioPorGanhador = (P > 0 ? P : 0.2695 * A) / (1 + esperados);
+      const premioPorGanhador = (P > 0 ? P : frac14(c) * A) / (1 + esperados);
       return `<tr><td>${nome}</td><td>${esc(estr(card.estrutura))}</td><td class="num">${comb}</td><td class="num">${(100 * cobertura).toLocaleString("pt-BR", { maximumSignificantDigits: 3 })}%</td><td class="num">${esperados.toFixed(2).replace(".", ",")}</td><td class="num">${reais(premioPorGanhador)}</td></tr>`;
     }).join("");
     $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
