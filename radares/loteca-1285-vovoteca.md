@@ -221,3 +221,7 @@ Fonte: https://youtu.be/daFwQf_yc80 (https://www.youtube.com/watch?v=daFwQf_yc80
 - **2 Real Madrid 1 x 2 Alavés** (Toni Martínez 22', Ángel Pérez 61', Mbappé 69'; laliga.com "Finalizado", Sporting News, Marca; resultado no volante: 2). **Zebra de mercado: o Alavés tinha 4,6% (consenso de 27/11), o Real 86,1%.** Todos os cartões marcaram 1 (João A, B, C e Claude): **morrem para o 14**.
 - Situação: os 4 cartões seguem vivos só para o **13** (precisam acertar os 12 jogos restantes, 3 a 14). P(13 final) pelo consenso de 27/11: João C 0,134% (1 em 748) · João B 0,013% · João A 0,001% · união dos três 0,147% · Claude 0,293% (1 em 341).
 - Em concurso ESPECIAL sem 14, a faixa principal vai para quem fez 13; só acumula se ninguém fizer 13.
+
+## Sábado 28/11, ~23h (BRT): Botafogo x Bahia encerrado (lançado pelo João no volante; conferido por matéria datada)
+- **3 Botafogo 1 x 2 Bahia** (Rodrigo Nestor 7', Alex Telles pênalti 62', Michel Araujo 85'; Diário 24 Horas, Lance, ge). Resultado no volante: 2. O Botafogo (43 pts) **não venceu**: segue com risco de rebaixamento na última rodada (Santos, fora).
+- Cartões: João C ("1X"), A e B ("1") **erraram o jogo 3**, depois do erro no jogo 2: os três cartões do João **saem do 13** (máximo possível: 12). **Claude ("12") acertou o jogo 3**: só errou o jogo 2, segue vivo para o 13 se acertar os 11 jogos que faltam (4 a 14).
