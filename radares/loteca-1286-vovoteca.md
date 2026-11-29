@@ -1,0 +1,36 @@
+# Loteca 1286 MS (meio de semana): radar
+
+## 29/11/2026 01h (BRT): grade e primeira rodada de preparação
+**Fato (informativo VovoTeca, 29/11):** concurso 1286 MS, "a 60ª do ano dourado 2026", **registros de segunda 30/11 até as 14h de quarta 02/12** (a grade traz asterisco: confirmar no app; o primeiro jogo é às 15h). Todos os jogos na quarta 02/12 (horário de Brasília):
+
+| Jogo | Partida | Competição | Hora |
+|---|---|---|---|
+| 1 | Barcelona x Atlético de Madrid | LaLiga, 23ª | 17h45 |
+| 2 | Real Sociedad x Real Madrid | LaLiga, 23ª | 15h |
+| 3 | Brentford x Arsenal | Premier, 13ª | 17h15 |
+| 4 | Newcastle x Manchester United | Premier, 13ª | 17h15 |
+| 5 | Chelsea x Crystal Palace | Premier, 13ª | 16h30 |
+| 6 | Liverpool x Sunderland | Premier, 13ª | 16h30 |
+| 7 | Manchester City x Leeds | Premier, 13ª | 16h30 |
+| 8 | Athletico-PR x São Paulo | Brasileirão, 38ª | 21h30 |
+| 9 | Cruzeiro x Internacional | Brasileirão, 38ª | 21h30 |
+| 10 | Grêmio x Mirassol | Brasileirão, 38ª | 21h30 |
+| 11 | Bragantino x Fluminense | Brasileirão, 38ª | 21h30 |
+| 12 | Remo x Corinthians | Brasileirão, 38ª | 21h30 |
+| 13 | Santos x Botafogo | Brasileirão, 38ª | 21h30 |
+| 14 | Vasco x Vitória | Brasileirão, 38ª | 21h30 |
+
+**Não confirmado:** prêmio estimado, se o concurso é regular ou especial, e o prazo exato (a API pública da Caixa não respondeu nesta consulta).
+
+**Odds (Kalshi 29/11 01h BRT; `scripts/loteca_1286.py`, `dados/odds/kalshi_2026-11-29_0100_BRT.csv`), 1 / X / 2 sem margem:** 1 Barcelona 70,2/16,2/13,6 · 2 R. Sociedad 15,6/17,6/66,8 · 3 Brentford 23,4/25,4/51,2 · 4 Newcastle 41,7/24,6/33,7 · 5 Chelsea 59,6/21,2/19,2 · 6 Liverpool 68,5/19,2/12,3 · 7 City 58,0/22,5/19,5 · 8 Athletico 39,6/32,2/28,3 (**spread 46 p.p.**) · 9 Cruzeiro 61,1/24,4/14,6 (**spread 25,5 p.p.**) · 10 Grêmio 39,7/27,6/32,7 (7,5) · 11 Bragantino 46,3/26,5/27,2 (11) · 12 Remo 25,8/24,4/49,9 (8) · 13 Santos 51,1/24,6/24,3 (10) · 14 Vasco 69,3/19,1/11,6 (11). Os 7 jogos brasileiros têm preço pouco confiável. Fonte única até agora (dispersão não medida).
+
+**Fronteira preliminar (`fronteira.py 1286`, sem prêmio estimado):** grade bem mais concentrada que a do 1285 (vários favoritos de 58% a 70%). P(14) a cada R$ 100: 3T (R$ 54) 0,284% · 4T (R$ 162) 0,569% · 3D+3T (R$ 432) 1,006% · 5T (R$ 486) 1,229%, contra ≈ 0,09% a 0,16% no 1285. Estruturas dominadas: 5D, 6D, 5D+1T, 7D, 6D+1T, 8D, 5D+2T. **Cuidado:** grade com muitos favoritos concentra a multidão; muita gente fará 14 e o prêmio por ganhador cai. P(14) alta não é prêmio alto (ver `vivas.py` e a aba Rateio quando houver enquete).
+
+## Plano até o prazo (cronograma)
+- **Seg 30/11:** confirmar na Caixa/app: prazo, regra (regular ou especial) e prêmio estimado. Recoletar Kalshi e Polymarket; ler a Bolsa do Vovô (`1286-BOLSA.png`) e a enquete.
+- **Ter 01/12:** checklist de escalação e rotação dos 14 (Exa; fatos datados), **última rodada do Brasileirão com rebaixamento e Libertadores em jogo** (Inter, Corinthians, Grêmio, Mirassol, Botafogo; Bahia e Atlético-MG; Vasco) e Premier/LaLiga no meio da semana (rotação). Rodar a fronteira com prêmio e enquete.
+- **Ter 01/12 à noite:** **gravar, antes do corte, a previsão de ganhadores e de arrecadação** (protocolo v1, métrica 2) **e o meu cartão** (aposta principal, dentro do teto de R$ 600, não dominada). Falha do 1285: a previsão não foi gravada a tempo.
+- **Qua 02/12 de manhã:** última coleta de odds, relacionados, cotação de fechamento; o João escolhe a estrutura com a fronteira; prazo 14h.
+
+## Pendências do 1285 (a fechar antes do 1286)
+Terminar os jogos de domingo (4 a 14), apurar (resultados, cartões, prêmio), gravar o rateio oficial na aba (segunda, quando a Caixa publicar), `banco.registrar_resultados` e `registrar_cartao`, `apuracoes/loteca-1285-apuracao.md`, placar da disputa (João × Claude × Vovô), `loteca_1285.py --registrar`, e ler o bolão oficial do Vovô.
