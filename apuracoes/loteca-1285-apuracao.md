@@ -17,12 +17,13 @@ Coluna: `1 2 2 X 2 X X 2 X 1 1 1 2 2` — 4 empates em 14 e 5 empates no total d
 |---|---|---|---|---|
 | Claude | 7D | R$ 256 | **10** | 2, 4, 7, 9 |
 | João C | 7D | R$ 256 (total R$ 296 com A e B) | 6 | 2, 3, 4, 6, 7, 9, 13, 14 |
-| Vovô bolão | — | — | não lido | — |
+| Vovô bolão | 3D + 4T | R$ 1.296 (17 cotas) | 9 | 2, 4, 6, 9, 13 |
 
 Sem 14 nem 13 nos nossos cartões. Prêmio: R$ 0.
 
 ## Disputa (parcial)
-- **Duelo:** Claude vence (10 x 6, menos custo). Placar acumulado e Vovô a atualizar quando o bolão for lido.
+- **Duelo:** Claude 10 x Vovô 9 x João 6. Claude vence.
+- Bolão do Vovô (cupom 25/11): `1X 1 1X2 12 1X2 1 X2 1X2 1 1 1 1 1 1X2`, P(14) 0,401% pelo nosso consenso; eficiência 0,031% por R$ 100 (Claude 0,078%; João C 0,036%).
 - **Eficiência:** Claude (P14 0,1995% / R$ 256) > João C (0,0926% / R$ 256; 0,098% / R$ 296 nos três).
 - **Caixa:** Claude −R$ 256 (não apostado com dinheiro); João −R$ 296.
 
