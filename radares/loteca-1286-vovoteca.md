@@ -62,3 +62,12 @@ Gravada em `ENQUETES` de `loteca_1286.py`. Sinais contra o consenso Kalshi+Polym
 - Jogos 5 e 7 (Chelsea, City): 1 inflado (+18, +22), visitante escondido, mas só 18% e 20% de chance de mercado, não é zebra.
 - Jogo 3 Brentford x Arsenal: multidão 2 inflado +18 (68 vs 51).
 - Jogos 1, 2, 11, 14 sem sinal. Sinais de rateio, não zebra; zebra continua exigindo 2 dos 4 sinais.
+
+## 30/11/2026 — vídeo "Bancada da Loteca" 1286 (youtu.be/fAJYUoAYHG4; transcrição automática lida inteira)
+Opinião de analista, não fonte de probabilidade. Legenda automática: números podem estar errados.
+- **1285 (não oficial):** dizem que a projeção Vovoteca indicou 0 ganhadores de 14 e 0–1 de 13, e depois "confirmado, acumulou para 14 e para 13". Rateio da Caixa ainda não publicado: **não confirmado**.
+- **Prêmio do 1286:** a legenda traz "mais de R$ 25 milhões" e "acima de R milhões" (provável 2,5 milhões; ilegível). Caixa publicou estimativa de R$ 1.000.000 antes da apuração. **Confirmar no app/Caixa.**
+- Bolão da Bancada: 2 triplos + 6 duplos (cartão não lido; imagem `1286-bancada*.png` pendente).
+- Rotação/poupança citada como hipótese (sem fonte, checar na terça): São Paulo (jogo 8, sem objetivo, "pode mesclar"), Cruzeiro (jogo 9, vaga garantida), Fluminense (jogo 11, vaga garantida), Remo (jogo 12, rebaixado).
+- Palpites deles: jogo 9 "mais chance do Inter que do Cruzeiro" (mercado diz o contrário: 40/26/34); jogo 10 "Grêmio tem tudo para vencer"; jogo 11 "1X"; jogo 3 candidato a triplo; jogo 4 duplo; jogo 14 "difícil ir seco".
+- Objetivos citados (conferir): Athletico quer vaga direta na Libertadores; Santos precisa de empate/vitória para pré-Libertadores; Bragantino precisa vencer; Vitória se salva com empate (dizem saldo -12; tabela mostra -13).
