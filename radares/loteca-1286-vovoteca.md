@@ -34,3 +34,8 @@
 
 ## Pendências do 1285 (a fechar antes do 1286)
 Terminar os jogos de domingo (4 a 14), apurar (resultados, cartões, prêmio), gravar o rateio oficial na aba (segunda, quando a Caixa publicar), `banco.registrar_resultados` e `registrar_cartao`, `apuracoes/loteca-1285-apuracao.md`, placar da disputa (João × Claude × Vovô), `loteca_1285.py --registrar`, e ler o bolão oficial do Vovô.
+
+## 30/11/2026 — programação confirmada (ValorFinal, versão da Caixa chegada em 27/11 17h31)
+- Apostas até **quarta 02/12, 14h**; jogos quarta 02/12; prêmio estimado Caixa **R$ 1.000.000** (mesmo valor padrão do 1285, que não prova acúmulo real).
+- Grade confere com a que está em `scripts/loteca_1286.py`: Barcelona x Atlético, R. Sociedad x R. Madrid, Brentford x Arsenal, Newcastle x Man Utd, Chelsea x C. Palace, Liverpool x Sunderland, City x Leeds, Athletico x São Paulo, Cruzeiro x Inter, Grêmio x Mirassol, Bragantino x Fluminense, Remo x Corinthians, Santos x Botafogo, Vasco x Vitória.
+- Regra: concurso regular (Vovô); o regulamento da Caixa só trata como especial quando ela comunica.
