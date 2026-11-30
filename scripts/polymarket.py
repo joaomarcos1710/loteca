@@ -4,7 +4,7 @@ Mostra ponto médio, spread e volume de cada resultado. Spread alto e volume per
 = preço pouco confiável. Uso: python3 scripts/polymarket.py (editar Q com os jogos).
 """
 import json, subprocess, sys, urllib.parse
-Q={1:"Palmeiras Estudiantes",2:"Real Madrid Alaves",3:"Botafogo Bahia",4:"Everton Liverpool",5:"Celta Vigo Villarreal",6:"Valencia Osasuna",7:"Coritiba Flamengo",8:"Vitoria Santos",9:"Arsenal Manchester City",10:"Corinthians Gremio",11:"Mirassol Athletico Paranaense",12:"Internacional Bragantino",13:"Atletico Mineiro Vasco",14:"Real Sociedad Sevilla"}
+Q={1:"Barcelona Atletico Madrid",2:"Real Sociedad Real Madrid",3:"Brentford Arsenal",4:"Newcastle Manchester United",5:"Chelsea Crystal Palace",6:"Liverpool Sunderland",7:"Manchester City Leeds",8:"Athletico Paranaense Sao Paulo",9:"Cruzeiro Internacional",10:"Gremio Mirassol",11:"Bragantino Fluminense",12:"Remo Corinthians",13:"Santos Botafogo",14:"Vasco Vitoria"}
 def get(u):
     r=subprocess.run(["curl","-s","--compressed","--max-time","25",u],capture_output=True,text=True)
     try: return json.loads(r.stdout)

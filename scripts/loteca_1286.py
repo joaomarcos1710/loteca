@@ -31,25 +31,43 @@ JOGOS = [
 # Jogos brasileiros (3, 7, 8, 10, 11, 12, 13) com spread de 2,5 a 34 p.p.: preço pouco confiável.
 # Kalshi 29/11 01h BRT (dados/odds/kalshi_2026-11-29_0100_BRT.csv), meio do spread.
 KALSHI = {
-    1: (70.2, 16.2, 13.6),  # spread 2.0 p.p.
+    1: (69.2, 16.4, 14.4),  # spread 1.0 p.p.
     2: (15.6, 17.6, 66.8),  # spread 1.0 p.p.
-    3: (23.4, 25.4, 51.2),  # spread 1.0 p.p.
-    4: (41.7, 24.6, 33.7),  # spread 1.0 p.p.
-    5: (59.6, 21.2, 19.2),  # spread 1.0 p.p.
-    6: (68.5, 19.2, 12.3),  # spread 1.0 p.p.
-    7: (58.0, 22.5, 19.5),  # spread 2.0 p.p.
-    8: (39.6, 32.2, 28.3),  # spread 46.0 p.p. (inconfiável)
-    9: (61.1, 24.4, 14.6),  # spread 25.5 p.p. (inconfiável)
-    10: (39.7, 27.6, 32.7),  # spread 7.5 p.p.
-    11: (46.3, 26.5, 27.2),  # spread 11.0 p.p.
-    12: (25.8, 24.4, 49.9),  # spread 8.0 p.p.
-    13: (51.1, 24.6, 24.3),  # spread 10.0 p.p.
-    14: (69.3, 19.1, 11.6),  # spread 11.0 p.p.
+    3: (24.0, 25.5, 50.5),  # spread 2.0 p.p.
+    4: (43.3, 24.4, 32.3),  # spread 1.0 p.p.
+    5: (61.2, 21.4, 17.4),  # spread 1.0 p.p.
+    6: (74.9, 15.6, 9.5),  # spread 1.0 p.p.
+    7: (57.8, 22.6, 19.6),  # spread 1.0 p.p.
+    8: (60.6, 23.4, 16.1),  # spread 1.5 p.p.
+    9: (39.2, 26.6, 34.2),  # spread 2.5 p.p.
+    10: (50.5, 25.5, 24.0),  # spread 1.0 p.p.
+    11: (45.9, 26.3, 27.8),  # spread 3.0 p.p.
+    12: (18.5, 24.1, 57.4),  # spread 2.0 p.p.
+    13: (51.9, 23.8, 24.3),  # spread 1.5 p.p.
+    14: (65.8, 20.1, 14.1),  # spread 1.0 p.p.
 }
+# Polymarket 30/11 ~07h30 BRT (jogo 8 sem mercado). Brutos, soma ~101%: a normalização fica por conta do consenso.
+POLY = {
+    1: (69.5, 16.5, 14.5),
+    2: (14.5, 18.5, 66.5),
+    3: (23.5, 25.5, 50.5),
+    4: (43.5, 24.5, 31.5),
+    5: (61.5, 20.5, 18.5),
+    6: (74.5, 16.5, 9.5),
+    7: (58.5, 22.5, 19.5),
+    9: (40.5, 26.5, 34.5),
+    10: (50.0, 25.5, 23.5),
+    11: (44.5, 26.5, 26.0),
+    12: (18.5, 25.0, 55.0),
+    13: (52.0, 24.5, 23.5),
+    14: (66.0, 20.5, 12.0),
+}
+
 ODDS = [[round(100 / x, 2) for x in KALSHI[i]] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
-    {"nome": "Kalshi", "hora": "29/11 01h BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Kalshi", "hora": "30/11 07h22 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "30/11 ~07h30 BRT", "tipo": "prob", "dados": POLY},
 ]
 
 

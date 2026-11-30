@@ -47,3 +47,9 @@ Jogos da 38ª rodada que decidem quem cai: **Grêmio x Mirassol (jogo 10), Cruze
 - **Botafogo:** perder ou empatar o deixa em risco; ganhar e Inter ganhar o salva só se o Grêmio não ganhar por saldo melhor.
 - **Mirassol:** só cai se Grêmio, Inter e Botafogo ganharem (e saldo); empatar ou ganhar basicamente o salva.
 - Contexto de motivação para o checklist de escalação (não altera probabilidade; mercado já embute). Jogos simultâneos a confirmar (tag `rodada-final;simultaneos-21h30`).
+
+## 30/11/2026 07h22 BRT — coleta de odds e classificação
+- Kalshi (07h22) e Polymarket (~07h30, via slug `<liga>-<times>-2026-12-02`; jogo 8 sem mercado) em `scripts/loteca_1286.py`. **Substitui** o Kalshi de 29/11 (mercados do Brasileirão ainda sem liquidez: jogos 8 e 9 tinham spread 25–46 p.p.). Agora spreads ≤3 p.p.
+- Kalshi e Polymarket concordam em até 2 p.p. em todos os jogos: provável mesma liquidez de fundo, **não contar como duas fontes independentes**. Faltam Bolsa Vovoteca e enquete (saem a partir de terça).
+- Classificação 38ª rodada (futebolstats/FM101/ge, 30/11): Mirassol e Corinthians 44 (SG -7 e 0, 11 V), Botafogo 43 (-12), Inter 41 (-7), Grêmio 41 (-9). Os 10 jogos da rodada: quarta 02/12 21h30. UFMG: risco de queda Inter 88,8%, Grêmio 66,4%, Botafogo 35,2%, Mirassol 9,5%, Corinthians 0,03%. Remo e Chapecoense já rebaixados. Flamengo campeão.
+- Jogo 12 (Remo x Corinthians): Corinthians com 44 pontos só cai com derrota e resultados absurdos; Remo já rebaixado. Jogo 8 (Athletico x São Paulo) e 11/14 sem pressão de rebaixamento.
