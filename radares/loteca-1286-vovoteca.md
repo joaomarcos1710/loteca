@@ -53,3 +53,12 @@ Jogos da 38ª rodada que decidem quem cai: **Grêmio x Mirassol (jogo 10), Cruze
 - Kalshi e Polymarket concordam em até 2 p.p. em todos os jogos: provável mesma liquidez de fundo, **não contar como duas fontes independentes**. Faltam Bolsa Vovoteca e enquete (saem a partir de terça).
 - Classificação 38ª rodada (futebolstats/FM101/ge, 30/11): Mirassol e Corinthians 44 (SG -7 e 0, 11 V), Botafogo 43 (-12), Inter 41 (-7), Grêmio 41 (-9). Os 10 jogos da rodada: quarta 02/12 21h30. UFMG: risco de queda Inter 88,8%, Grêmio 66,4%, Botafogo 35,2%, Mirassol 9,5%, Corinthians 0,03%. Remo e Chapecoense já rebaixados. Flamengo campeão.
 - Jogo 12 (Remo x Corinthians): Corinthians com 44 pontos só cai com derrota e resultados absurdos; Remo já rebaixado. Jogo 8 (Athletico x São Paulo) e 11/14 sem pressão de rebaixamento.
+
+## 30/11/2026 — VovoEnquete 1286 (print do João, n=1003; snapshot cedo, tende a mudar até o corte)
+Gravada em `ENQUETES` de `loteca_1286.py`. Sinais contra o consenso Kalshi+Polymarket (regra: inflado = multidão > mercado +10 p.p.; escondido = mercado ≥15% e Lev ≥1,25 ou Δ ≥8 p.p.; os dois contam como um sinal só):
+- **Jogo 9 Cruzeiro x Inter:** multidão 69/16/15 contra mercado 40/26/34. 1 inflado +29, 2 escondido (Δ19).
+- **Jogo 13 Santos x Botafogo:** multidão 73/19/8 contra mercado 52/24/24. 1 inflado +21, 2 escondido (Δ16).
+- **Jogo 10 Grêmio x Mirassol:** multidão 67/25/8 contra mercado 51/26/24. 1 inflado +16, 2 escondido (Δ16).
+- Jogos 5 e 7 (Chelsea, City): 1 inflado (+18, +22), visitante escondido, mas só 18% e 20% de chance de mercado, não é zebra.
+- Jogo 3 Brentford x Arsenal: multidão 2 inflado +18 (68 vs 51).
+- Jogos 1, 2, 11, 14 sem sinal. Sinais de rateio, não zebra; zebra continua exigindo 2 dos 4 sinais.

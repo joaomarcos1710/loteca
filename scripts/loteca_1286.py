@@ -86,7 +86,24 @@ for _i in range(8, 15):
     TAGS[_i] = "rodada-final;simultaneos-21h30"
 
 # Multidão: VovoEnquete 1285, 538 votos (print do João, 22/11).
-ENQUETES = []  # VovoEnquete do 1286 ainda não coletada
+ENQUETES = [
+    {"nome": "VovoEnquete", "n": 1003, "hora": "30/11 (print do João, 1003 votos; snapshot novo substitui o anterior)", "dados": {
+        1: (76.37, 17.65, 5.98),
+        2: (14.56, 20.34, 65.1),
+        3: (14.16, 17.65, 68.2),
+        4: (53.34, 26.42, 20.24),
+        5: (78.86, 15.25, 5.88),
+        6: (86.14, 10.57, 3.29),
+        7: (80.46, 14.36, 5.18),
+        8: (62.91, 28.12, 8.97),
+        9: (68.99, 16.25, 14.76),
+        10: (66.8, 24.83, 8.37),
+        11: (41.28, 34.9, 23.83),
+        12: (14.86, 19.24, 65.9),
+        13: (73.18, 18.64, 8.18),
+        14: (75.27, 17.05, 7.68),
+    }},
+]
 
 SOFASCORE = {"hora": "", "dados": {}}
 
