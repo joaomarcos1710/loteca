@@ -75,3 +75,9 @@ Opinião de analista, não fonte de probabilidade. Legenda automática: números
 ## 30/11/2026 ~20h — programação oficial no portal da Caixa (foto do João)
 - **Período de apostas: 30/11 até as 14h de 02/12/2026.** Jogos todos na quarta 02/12. Grade idêntica à de `loteca_1286.py` (14 de 14 conferidos).
 - Mesmo portal: estimativa R$ 2.500.000, acumulado R$ 1.405.331,62.
+
+## 30/11/2026 17h01 BRT — 2ª coleta do dia (Kalshi + Polymarket)
+Movimento em ~10 h (Kalshi, p.p. no mandante): **jogo 11 Bragantino +8,0** (45,9 → 53,9; Fluminense 27,8 → 21,7), jogo 10 Grêmio +3,9 (50,5 → 54,4), jogo 13 Santos +2,6, jogo 8 Athletico +2,1, jogo 14 Vasco +1,9, jogo 12 Corinthians +1,8. Europa parada (≤1,6). Polymarket acompanha (jogo 11: 44,5 → 53,5).
+- Leitura: dinheiro entrando contra os times "sem objetivo" (Fluminense, São Paulo) e a favor de quem precisa. Jogo 11 passa de "equilibrado" a favorito; movimento ≥3 p.p. = sinal de notícia a checar (rotação do Fluminense?). Não confirmado.
+- Polymarket: volume baixo nos jogos 8 (US$ 17) e 14 (US$ 100).
+- Fronteira (arrec. R$ 2,84 mi, acum. R$ 1,405 mi): 5T (3,4,9,10,11) R$ 486 P14 1,68%; 4T (3,4,9,10) R$ 162 P14 0,91%; 1D+3T R$ 108 0,71%.
