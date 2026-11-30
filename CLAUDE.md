@@ -118,6 +118,8 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 | 1280 | 2T + 4D (R$ 288) | **12** | 9/9 na quarta; caiu em Milan (0x2) e R. Sociedad (1x1) |
 | 1282 | ver volante | **13** | prêmio R$ 35,29; Claude 12 |
 | 1283 | 5T (R$ 486) | **12** | caiu em Gibraltar x Malta (1x1) e Israel x Áustria (1x1); Claude 12, Vovô 12, Bancada 12. Log loss: mercado 0,792 · multidão 0,725 (a multidão ganhou; no 1282 foi o contrário) |
+| 1284 | 5T (R$ 486) | **12** | Claude 12; bolão A do Vovô 13 (R$ 121,22). 111 apostas com 14 |
+| 1285 (esp.) | 7D (R$ 256) + 2 cartões pequenos = R$ 296 | **6** | Claude 10 (7D). Ninguém fez 14 nem 13 no país; arrecadação R$ 3,65 mi; acumulou R$ 1.405.331,62 (= 38,5% da arrecadação) para o 1286 |
 
 Calibração 1280 (de sessão anterior; **não reproduzível pelo banco**, porque os arquivos de cartões e apurações de 1275–1280 não estão no repositório): mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
 

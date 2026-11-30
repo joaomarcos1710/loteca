@@ -1,6 +1,12 @@
-# Loteca 1285 (especial) — apuração parcial (30/11/2026)
+# Loteca 1285 (especial) — apuração (30/11/2026)
 
-**Status:** jogos encerrados e conferidos; **rateio oficial da Caixa só em 01/12**. Pendente: ganhadores de 14/13, arrecadação, eficiência e caixa final.
+**Status:** apurado. Portal da Caixa (foto do João, 30/11): **não houve acertador de 14 nem de 13**. Arrecadação **R$ 3.650.212,00**. Acumulado para o 1286: **R$ 1.405.331,62**. Estimativa do 1286: R$ 2.500.000.
+
+## Rateio e o que ele ensina sobre a regra
+- Acumulado = 38,5% da arrecadação (55% × 70%), valor bruto. Ou seja, só a faixa de 14 "do concurso" aparece como acumulado; os 10% da faixa de 13 (≈ R$ 200,8 mil) não estão nesse número (destino a confirmar no 1286).
+- Minha conta de especial (14 = 90% da premiação, 34,65% líquido) **não bateu** com o que a Caixa publicou. Estimativas de arrecadação que usei (R$ 2,0 mi pelos "vivos" do Vovô; R$ 2,89 mi pelo prêmio) erraram: real R$ 3,65 mi.
+- Projeção do Vovoteca (0 de 14; 0–1 de 13, segundo a Bancada) acertou.
+- Métrica 2 (previsão de nº de ganhadores) não foi gravada antes do corte: sem pontuação neste concurso.
 
 ## Resultados (90 min)
 1 Palmeiras 1x0 Estudiantes (1) · 2 R. Madrid 1x2 Alavés (2) · 3 Botafogo 1x2 Bahia (2) · 4 Everton 1x1 Liverpool (X) · 5 Celta 1x2 Villarreal (2) · 6 Valencia 1x1 Osasuna (X) · 7 Coritiba 2x2 Flamengo (X) · 8 Vitória 2x3 Santos (2) · 9 Arsenal 2x2 City (X) · 10 Corinthians 3x1 Grêmio (1) · 11 Mirassol 3x0 Athletico (1) · 12 Inter 1x0 Bragantino (1) · 13 Atlético-MG 0x1 Vasco (2) · 14 R. Sociedad 2x4 Sevilla (2).
@@ -17,7 +23,8 @@ Sem 14 nem 13 nos nossos cartões. Prêmio: R$ 0.
 
 ## Disputa (parcial)
 - **Duelo:** Claude vence (10 x 6, menos custo). Placar acumulado e Vovô a atualizar quando o bolão for lido.
-- **Eficiência e caixa:** esperar o rateio.
+- **Eficiência:** Claude (P14 0,1995% / R$ 256) > João C (0,0926% / R$ 256; 0,098% / R$ 296 nos três).
+- **Caixa:** Claude −R$ 256 (não apostado com dinheiro); João −R$ 296.
 
 ## Aprendizados (sem mudar método)
 1. Os 4 jogos errados em comum (2, 4, 7, 9) foram empates ou zebra em jogos com favorito fraco; três deles X. Rodada rara de empates: ruído, não padrão.
