@@ -39,3 +39,11 @@ Terminar os jogos de domingo (4 a 14), apurar (resultados, cartões, prêmio), g
 - Apostas até **quarta 02/12, 14h**; jogos quarta 02/12; prêmio estimado Caixa **R$ 1.000.000** (mesmo valor padrão do 1285, que não prova acúmulo real).
 - Grade confere com a que está em `scripts/loteca_1286.py`: Barcelona x Atlético, R. Sociedad x R. Madrid, Brentford x Arsenal, Newcastle x Man Utd, Chelsea x C. Palace, Liverpool x Sunderland, City x Leeds, Athletico x São Paulo, Cruzeiro x Inter, Grêmio x Mirassol, Bragantino x Fluminense, Remo x Corinthians, Santos x Botafogo, Vasco x Vitória.
 - Regra: concurso regular (Vovô); o regulamento da Caixa só trata como especial quando ela comunica.
+
+## 30/11/2026 — imagem "SE" (cenários do rebaixamento, 2 vagas; origem/horário da arte não identificados, enviada pelo João)
+Jogos da 38ª rodada que decidem quem cai: **Grêmio x Mirassol (jogo 10), Cruzeiro x Inter (jogo 9), Santos x Botafogo (jogo 13)**.
+- **Grêmio:** empatar ou perder = cai, em todos os cenários da tabela. Ganhando, ainda pode cair por saldo se Inter e Botafogo também ganharem.
+- **Inter:** se não ganhar (e o Grêmio ganhar), cai ou fica refém do Botafogo; ganhando, só cai pela combinação com saldo.
+- **Botafogo:** perder ou empatar o deixa em risco; ganhar e Inter ganhar o salva só se o Grêmio não ganhar por saldo melhor.
+- **Mirassol:** só cai se Grêmio, Inter e Botafogo ganharem (e saldo); empatar ou ganhar basicamente o salva.
+- Contexto de motivação para o checklist de escalação (não altera probabilidade; mercado já embute). Jogos simultâneos a confirmar (tag `rodada-final;simultaneos-21h30`).
