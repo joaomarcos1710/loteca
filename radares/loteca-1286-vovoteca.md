@@ -71,3 +71,7 @@ Opinião de analista, não fonte de probabilidade. Legenda automática: números
 - Rotação/poupança citada como hipótese (sem fonte, checar na terça): São Paulo (jogo 8, sem objetivo, "pode mesclar"), Cruzeiro (jogo 9, vaga garantida), Fluminense (jogo 11, vaga garantida), Remo (jogo 12, rebaixado).
 - Palpites deles: jogo 9 "mais chance do Inter que do Cruzeiro" (mercado diz o contrário: 40/26/34); jogo 10 "Grêmio tem tudo para vencer"; jogo 11 "1X"; jogo 3 candidato a triplo; jogo 4 duplo; jogo 14 "difícil ir seco".
 - Objetivos citados (conferir): Athletico quer vaga direta na Libertadores; Santos precisa de empate/vitória para pré-Libertadores; Bragantino precisa vencer; Vitória se salva com empate (dizem saldo -12; tabela mostra -13).
+
+## 30/11/2026 ~20h — programação oficial no portal da Caixa (foto do João)
+- **Período de apostas: 30/11 até as 14h de 02/12/2026.** Jogos todos na quarta 02/12. Grade idêntica à de `loteca_1286.py` (14 de 14 conferidos).
+- Mesmo portal: estimativa R$ 2.500.000, acumulado R$ 1.405.331,62.
