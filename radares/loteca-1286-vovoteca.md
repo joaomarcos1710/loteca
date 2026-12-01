@@ -81,3 +81,24 @@ Movimento em ~10 h (Kalshi, p.p. no mandante): **jogo 11 Bragantino +8,0** (45,9
 - Leitura: dinheiro entrando contra os times "sem objetivo" (Fluminense, São Paulo) e a favor de quem precisa. Jogo 11 passa de "equilibrado" a favorito; movimento ≥3 p.p. = sinal de notícia a checar (rotação do Fluminense?). Não confirmado.
 - Polymarket: volume baixo nos jogos 8 (US$ 17) e 14 (US$ 100).
 - Fronteira (arrec. R$ 2,84 mi, acum. R$ 1,405 mi): 5T (3,4,9,10,11) R$ 486 P14 1,68%; 4T (3,4,9,10) R$ 162 P14 0,91%; 1D+3T R$ 108 0,71%.
+
+## 30/11/2026 fim da tarde — notícias dos jogos 12, 13 e 14 (agente de coleta; fatos com veículo, hora e link na fonte original)
+Só leitura. Agregadores automáticos (PredictLix, FotMob, Terfaro, GolMates) descartados: listas incoerentes entre si.
+
+**Jogo 12 Remo x Corinthians**
+- Remo: Tchamba e Edson Fernando suspensos (3º amarelo); Matheus Felipe fora. Voltam Marllon e Jajá. Remo já na 19ª, sem mudança possível de posição. (Itatiaia, 30/11 15h07)
+- Corinthians: sem suspensos. Fora Gabriel Paulista, Labyad e Kayke (DM). Dúvida: Memphis (coxa, saiu no 1º tempo contra o Grêmio, será reavaliado). (ge 29/11 19h50; Sou Timão 30/11 09h43)
+- Seedorf, coletiva 29/11: "Meu foco agora é o Remo"; "não é clima de festa"; quer pontuar para a Sul-Americana. (ge 29/11 21h57)
+- **Hipótese de poupança: sem evidência publicada.** Não há sinal de time reserva. Só existe a dúvida do Memphis.
+
+**Jogo 13 Santos x Botafogo**
+- Santos: Escobar suspenso (3º amarelo contra o Vitória). Fora Gabriel Brazão. Deve ficar fora João Alencar (torção no joelho, aguarda exames). Barreal: fontes conflitam (ge 30/11 14h44 diz que treinou e pode reforçar; Itatiaia e Cartola dizem fora). Tratar como dúvida. Neymar: na provável, gripado no jogo de 29/11 mas sem suspensão ou lesão. (ge 30/11; Band 29/11 21h40)
+- Botafogo: Marçal suspenso (STJD), clube pediu efeito suspensivo em 30/11, resultado não encontrado. Volta Ferraresi. Fora Jordan Barrera (tornozelo). Não há notícia de novos suspensos da 37ª rodada, mas também não há confirmação explícita. (ge 30/11 16h09; FogãoNet 30/11 16h18; Itatiaia 30/11 14h33)
+
+**Jogo 14 Vasco x Vitória**
+- Vasco: voltam Paulo Henrique e Robert Renan. Colidio e Saldivia em dúvida (fontes conflitam; a mais recente, TMC 30/11 16h29 e Terra, mantém dúvida com tendência de jogar). Andrés Gómez e Bruno Duarte preocupam, mas tendência é de relacionados. David fora do resto do campeonato. (Itatiaia 30/11 15h33; TMC; Terra; ge 28/11)
+- Vitória: suspensos Ramon e Zé Vitor (3º amarelo contra o Santos). Voltam Emmanuel Martínez e o técnico Rafael Lacerda. (ge BA 30/11 08h00)
+- Não confirmado: a conta "empate salva o Vitória" não foi conferida em matéria. Provável escalação do Vitória não publicada.
+
+**Pendências:** Memphis (exame), STJD sobre Marçal, exame de João Alencar, Barreal, Colidio/Saldivia, provável escalação dos três jogos. Coletivas e treinos de 01/12 devem resolver.
+Agentes que não rodaram (limite de uso, reset 21h10 UTC): jogos 8–11 e Europa 1–7 e X/Twitter. Refazer depois do reset.
