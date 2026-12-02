@@ -136,3 +136,11 @@ Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogo
 - **Comentário de jogo 8 (leitor):** "Até o momento o 5º garante vaga direto", explicação de por que o Athletico não tem motivo para perder. Opinião de torcedor.
 - **Comentário sobre o Cruzeiro (jogo 9):** dono da SAF garante força máxima (Zero Hora); o Vovô tem a mesma leitura. Não contar como fonte independente.
 - Volante: `jogos/1286-01..14` atualizados (batch atômico): p1/px/p2 consenso 01/12; m1/mx/m2 enquete parcial terça; fontes Kalshi, Polymarket e Bolsa, com horário e observação.
+
+## 01/12 22h — PREVISÃO E APOSTA PRINCIPAL DO CLAUDE (gravadas antes do corte)
+- **Previsão de ganhadores:** premissa de arrecadação R$ 2,84 mi (≈1,42 mi de bilhetes). Bilhete típico escolhe cada jogo conforme a enquete parcial de terça e acerta com a probabilidade do consenso. **E[14] ≈ 36; E[13] ≈ 586.** Ordem de grandeza: 1284 teve 111 com 14 para arrecadação de R$ 6,4 mi. Premissa forte: jogos independentes e multidão correlacionada.
+- **Aposta principal do Claude: 4 triplos (jogos 3, 4, 9 e 10), R$ 162, 81 combinações.** Coberturas: 1 · 2 · 1X2 · 1X2 · 1 · 1 · 1 · 1 · 1X2 · 1X2 · 1 · 2 · 1 · 1.
+- **Métricas:** P(14) 1,045% (1 em 96); P(≥13) 7,16%; E[#13] 0,145 por cartão. Retorno estimado 86% pela fronteira (grosseiro; pesa a acumulação de R$ 1,41 mi).
+- **Por que 4T e não 1D+3T:** 1D+3T tem melhor P(14) por real (0,75 contra 0,64 por R$ 100), mas 4T tem mais P(14) absoluta, mais P(≥13) e mais retorno. Na pontuação da disputa, o duelo (acertos) pesa antes da eficiência, e a chance de acertos é maior no 4T. Decisão registrada aqui e no banco.
+- Estruturas dominadas no fronteira (5D, 6D, 7D+1D, 4T+1T) ficam de fora. 5T (R$ 486) tem P(14) maior, mas retorno de 60% e custo 3 vezes maior.
+- Gravado: `cartoes/1286-claude` (volante), `dados/cartoes.csv` e `concursos/1286.previsao`, e `loteca_1286.py --registrar` (previsões de jogo).
