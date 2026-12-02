@@ -127,3 +127,12 @@ Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogo
 - **Bolões de terça:** Vovoteca 7D+1T (R$ 86,40); Bancada B 6D+2T (R$ 103,67, cota 3/15, impresso 01/12 14h42; imagem "esgotado" traz cabeçalho de 1285, não confirmado). Mega Loterias e Quina de Ouro: tickets de 30/11 e 01/12.
 - **Regra:** concurso regular, com acúmulo; prêmio estimado R$ 2,5 mi (portal da Caixa).
 - Limite: leitura visual de imagens reduzidas. Odds de 29/11 (Bolsa) não estão atualizadas.
+
+## 01/12 22h31 BRT (relógio do container; o `date` do sistema estava em UTC) — Vovoteca na tela
+- **Relógio confirmado:** última mensagem nos comentários do post é de 01/12 22h02. Corte: **quarta 02/12, 14h BRT**.
+- **Enquete parcial terça 14h (>2.100 votos):** gravada no volante e no modelo. Bate com a leitura de imagem do agente (ex.: jogo 6 86/11/3, jogo 12 14/20/66).
+- **Previsão de prêmio na arte da enquete: R$ 2.500.000.** Comentário do próprio Vovô: "mais de 2 milhões e meio".
+- **Planilha de desempenho casa x fora (mesma base de confrontos):** destaques de força do mandante: Barcelona (1º, casa 86%), Manchester City (72%), Brentford (72%), Cruzeiro (69%). Mandantes fracos: Newcastle (33%), Liverpool (44%), Leeds (44%, visitante 44%). Visitantes com forma: Atlético de Madrid (88%), Real Madrid (71%), Arsenal (72%). Não usado no modelo (não é probabilidade de mercado).
+- **Comentário de jogo 8 (leitor):** "Até o momento o 5º garante vaga direto", explicação de por que o Athletico não tem motivo para perder. Opinião de torcedor.
+- **Comentário sobre o Cruzeiro (jogo 9):** dono da SAF garante força máxima (Zero Hora); o Vovô tem a mesma leitura. Não contar como fonte independente.
+- Volante: `jogos/1286-01..14` atualizados (batch atômico): p1/px/p2 consenso 01/12; m1/mx/m2 enquete parcial terça; fontes Kalshi, Polymarket e Bolsa, com horário e observação.
