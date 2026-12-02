@@ -144,3 +144,9 @@ Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogo
 - **Por que 4T e não 1D+3T:** 1D+3T tem melhor P(14) por real (0,75 contra 0,64 por R$ 100), mas 4T tem mais P(14) absoluta, mais P(≥13) e mais retorno. Na pontuação da disputa, o duelo (acertos) pesa antes da eficiência, e a chance de acertos é maior no 4T. Decisão registrada aqui e no banco.
 - Estruturas dominadas no fronteira (5D, 6D, 7D+1D, 4T+1T) ficam de fora. 5T (R$ 486) tem P(14) maior, mas retorno de 60% e custo 3 vezes maior.
 - Gravado: `cartoes/1286-claude` (volante), `dados/cartoes.csv` e `concursos/1286.previsao`, e `loteca_1286.py --registrar` (previsões de jogo).
+
+## 01/12 23h — cartão do João registrado (antes do corte)
+- Estrutura: 4 duplos + 2 triplos, 144 combinações, R$ 288. Marcas no volante (`cartoes/1286-joao`): 1 · 2 · 1X2 · 1X · 1 · 1 · 1 · 1 · 1X2 · 1 · 1X · 2 · 1X · 1X.
+- P(14) pelo consenso de 01/12 22h30: **0,981%** (uma em 102). P(≥13) ≈ 6,67% (valor do volante).
+- Desvio: a estrutura 4D + 2T com a cobertura ótima do modelo tem 1,225%. A diferença vem da cobertura escolhida, não do custo.
+- Gravado em `dados/cartoes.csv` e no volante.
