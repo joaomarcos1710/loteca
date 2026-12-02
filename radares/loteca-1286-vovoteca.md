@@ -109,3 +109,21 @@ Agentes que não rodaram (limite de uso, reset 21h10 UTC): jogos 8–11 e Europa
 **Jogo 10 Grêmio x Mirassol:** FATO: Mirassol sem Igor Formiga e Lucas Oliveira (suspensos); Negueba lesionado; André Luis dúvida. Grêmio sem Wallace (suspenso); Juan Nardoni fora (lesão na coxa). Sem sinal de poupança. Mercado parado (54,5%).
 **Jogo 11 Bragantino x Fluminense:** FATO: Fluminense poupa. Marcão treina dois times e deve usar reservas (ge 01/12 16h15); suspensos Samuel Xavier, Lucho Acosta, Rodrigo Castillo e Riquelme. Bragantino sem Alix Vinícius e Vanderlan (suspensos), Davi Gomes e John Kennedy (lesão). Explica o movimento de +8 p.p. a favor do Bragantino, que o agente de 30/11 não tinha achado. A data do movimento é anterior à notícia, então parte do movimento pode ser de outra causa. Não confirmado.
 Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogos (sai ~1h antes).
+
+## 01–02/12 — team news Europa (agente Haiku; fatos de clube ou técnico marcados; demais de imprensa)
+- **1 Barça x Atlético:** Barça sem Fermín López (suspenso); Frenkie de Jong fora; Bernal, Bardghji e Espart fora (Flick, 01/12). Balde e Christensen dúvidas, sem começar. Atlético sem Pubill (suspenso), Lookman fora, Sørloth dúvida. Julián Álvarez volta.
+- **2 R. Sociedad x Real Madrid:** Sociedad sem Aramburu (suspenso); Herrera fora. Oyarzabal volta. Madrid sem Bellingham (suspenso, recurso pouco provável) e Konaté: conflito (lesão no sóleo, Managing Madrid/Marca, vs suspensão, Flashscore); usada a mais recente com dois veículos, **fora**. Rodrygo, Asencio e Endrick fora. Alexander-Arnold dúvida.
+- **3 Brentford x Arsenal:** Brentford sem Igor Thiago (último jogo de suspensão); Callum Wilson fora segundo comunicado do clube (Flashscore diz dúvida). Arsenal: Arteta cumpre suspensão de banco; Saka e Zubimendi fora; Rice dúvida, Arteta "não é certo".
+- **4 Newcastle x Man Utd:** Fernández-Pardo e Joelinton fora; Jaouen fora; Steur dúvida (Jaissle). Man Utd sem Maguire (5º amarelo, Pochettino confirmou); Baleba, Šeško e Ugarte fora; Rashford e Mazraoui dúvidas.
+- **5 Chelsea x Palace:** Chelsea sem suspensos; João Pedro fora hoje; Lacroix, Reece James, Hato e Gittens fora. Palace sem Disasi (não pode enfrentar o clube de origem), Sarr, Riad e Tomiyasu; Mateta e Pino voltam.
+- **6 Liverpool x Sunderland:** Liverpool fora Gakpo, Gravenberch, Bradley, Leoni e Ekitiké (Iraola, 01/12). **Iraola disse que vai dar descanso a jogadores em dezembro** (fato de técnico, sinal de rotação). Sunderland sem Meunier (suspenso); Le Fée, Xhaka, Diarra, Ballard, Mundle e Brobbey fora; Alderete dúvida.
+- **7 Man City x Leeds:** City sem suspensos; Semenyo conflito (dúvida ou fora); Cherki liberado, Maresca diz 100%. Leeds sem Bogle (suspenso, Farke); Mateo Joseph fora; Farke decide o time em cima da hora.
+- Escalações previstas: opinião, não fonte independente. Não encontrei Sky, Guardian, AS, Mundo Deportivo.
+
+## 02/12 — Vovoteca 1286 (agente Haiku; leitura visual de imagens reduzidas)
+- **Bolsa Vovoteca (29/11, mercado europeu):** 1 71/16/13 · 2 15/18/67 · 3 23/26/51 · 4 41/25/34 · 5 61/21/18 · 6 73/16/11 · 7 60/22/18 · 8 60/24/16 · 9 38/26/36 · 10 51/25/24 · 11 44/27/29 · 12 19/25/56 · 13 52/24/24 · 14 66/20/14. Entra na média (decisão do João, 17/11); não é independente (mesmo mercado).
+- **Enquete parcial (terça 14h, >2.100 votos):** substitui a de 1.003 em `ENQUETES`.
+- **Matriz opinião:** duplos sugeridos 4 (1X), 9 (1-2), 10 (1X), 11 (1X), 12 (X2); triplo 3. Opinião, não fonte.
+- **Bolões de terça:** Vovoteca 7D+1T (R$ 86,40); Bancada B 6D+2T (R$ 103,67, cota 3/15, impresso 01/12 14h42; imagem "esgotado" traz cabeçalho de 1285, não confirmado). Mega Loterias e Quina de Ouro: tickets de 30/11 e 01/12.
+- **Regra:** concurso regular, com acúmulo; prêmio estimado R$ 2,5 mi (portal da Caixa).
+- Limite: leitura visual de imagens reduzidas. Odds de 29/11 (Bolsa) não estão atualizadas.

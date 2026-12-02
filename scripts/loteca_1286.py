@@ -64,11 +64,30 @@ POLY = {  # 01/12 22h30 BRT
     14: (65.5, 20.5, 13.5),
 }
 
+# Bolsa Vovoteca, 'mercado europeu' de 29/11 (odds finais da Bolsa; soma 100 por jogo). Entra na média por decisão do João (17/11).
+BOLSA = {
+    1: (71, 16, 13),
+    2: (15, 18, 67),
+    3: (23, 26, 51),
+    4: (41, 25, 34),
+    5: (61, 21, 18),
+    6: (73, 16, 11),
+    7: (60, 22, 18),
+    8: (60, 24, 16),
+    9: (38, 26, 36),
+    10: (51, 25, 24),
+    11: (44, 27, 29),
+    12: (19, 25, 56),
+    13: (52, 24, 24),
+    14: (66, 20, 14),
+}
+
 ODDS = [[round(100 / x, 2) for x in KALSHI[i]] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
     {"nome": "Kalshi", "hora": "01/12 22h30 BRT", "tipo": "prob", "dados": KALSHI},
     {"nome": "Polymarket", "hora": "01/12 ~22h30 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Bolsa Vovoteca", "hora": "29/11 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
 ]
 
 
@@ -88,21 +107,21 @@ for _i in range(8, 15):
 
 # Multidão: VovoEnquete 1285, 538 votos (print do João, 22/11).
 ENQUETES = [
-    {"nome": "VovoEnquete", "n": 1003, "hora": "30/11 (print do João, 1003 votos; snapshot novo substitui o anterior)", "dados": {
-        1: (76.37, 17.65, 5.98),
-        2: (14.56, 20.34, 65.1),
-        3: (14.16, 17.65, 68.2),
-        4: (53.34, 26.42, 20.24),
-        5: (78.86, 15.25, 5.88),
-        6: (86.14, 10.57, 3.29),
-        7: (80.46, 14.36, 5.18),
-        8: (62.91, 28.12, 8.97),
-        9: (68.99, 16.25, 14.76),
-        10: (66.8, 24.83, 8.37),
-        11: (41.28, 34.9, 23.83),
-        12: (14.86, 19.24, 65.9),
-        13: (73.18, 18.64, 8.18),
-        14: (75.27, 17.05, 7.68),
+    {"nome": "VovoEnquete", "n": 2100, "hora": "terça 02/12 14h, PARCIAL (>2.100 votos; snapshot do agente Vovoteca; substitui a de 1.003)", "dados": {
+        1: (76, 18, 6),
+        2: (13, 19, 68),
+        3: (13, 20, 67),
+        4: (53, 28, 19),
+        5: (78, 16, 6),
+        6: (86, 11, 3),
+        7: (80, 15, 5),
+        8: (62, 29, 9),
+        9: (66, 18, 16),
+        10: (64, 27, 9),
+        11: (42, 36, 22),
+        12: (14, 20, 66),
+        13: (73, 19, 8),
+        14: (76, 17, 7),
     }},
 ]
 
