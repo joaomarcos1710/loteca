@@ -102,3 +102,10 @@ Só leitura. Agregadores automáticos (PredictLix, FotMob, Terfaro, GolMates) de
 
 **Pendências:** Memphis (exame), STJD sobre Marçal, exame de João Alencar, Barreal, Colidio/Saldivia, provável escalação dos três jogos. Coletivas e treinos de 01/12 devem resolver.
 Agentes que não rodaram (limite de uso, reset 21h10 UTC): jogos 8–11 e Europa 1–7 e X/Twitter. Refazer depois do reset.
+
+## 01/12 (relógio do container 22h30 BRT) — notícias jogos 8–11 (agente Haiku, fatos com veículo e data)
+**Jogo 8 Athletico x São Paulo:** FATO: São Paulo poupa seis titulares, incluindo Calleri, Lucas Moura (restrição médica no sintético), Arboleda, Luciano, Bobadilla e Danielzinho (ge 01/12 16h38; Placar 01/12 21h46). Sem Tolói, Domingos Duarte e Sabino (lesões). Athletico: sem sinal de poupança; Kevin Viveros tem informação conflitante. Mercado foi a 70% Athletico (de 62%), consistente com a notícia.
+**Jogo 9 Cruzeiro x Internacional:** FATO: Cruzeiro sem Otávio (3º amarelo) e Jonathan Jesus (expulso). Inter sem Bruno Gomes e Mercado (suspensos); Bernabei com entorse (Sports Mole 01/12). Cruzeiro: força máxima declarada (ge 01/12). Mercado parado (41,5%).
+**Jogo 10 Grêmio x Mirassol:** FATO: Mirassol sem Igor Formiga e Lucas Oliveira (suspensos); Negueba lesionado; André Luis dúvida. Grêmio sem Wallace (suspenso); Juan Nardoni fora (lesão na coxa). Sem sinal de poupança. Mercado parado (54,5%).
+**Jogo 11 Bragantino x Fluminense:** FATO: Fluminense poupa. Marcão treina dois times e deve usar reservas (ge 01/12 16h15); suspensos Samuel Xavier, Lucho Acosta, Rodrigo Castillo e Riquelme. Bragantino sem Alix Vinícius e Vanderlan (suspensos), Davi Gomes e John Kennedy (lesão). Explica o movimento de +8 p.p. a favor do Bragantino, que o agente de 30/11 não tinha achado. A data do movimento é anterior à notícia, então parte do movimento pode ser de outra causa. Não confirmado.
+Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogos (sai ~1h antes).
