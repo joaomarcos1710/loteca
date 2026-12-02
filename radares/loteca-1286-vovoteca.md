@@ -150,3 +150,9 @@ Ponto de atenção: o agente não achou escalação oficial de nenhum dos 4 jogo
 - P(14) pelo consenso de 01/12 22h30: **0,981%** (uma em 102). P(≥13) ≈ 6,67% (valor do volante).
 - Desvio: a estrutura 4D + 2T com a cobertura ótima do modelo tem 1,225%. A diferença vem da cobertura escolhida, não do custo.
 - Gravado em `dados/cartoes.csv` e no volante.
+
+## 02/12 ~19h30 BRT — parciais (placares finais da tarde; fontes: ESPN Deportes, Guardian, Flashscore, LaLiga, Sporting News)
+Jogos 1–7 encerrados: Barcelona 2x1 Atlético (1) · R. Sociedad 0x4 R. Madrid (2) · Brentford 0x1 Arsenal (2) · Newcastle 2x1 Man Utd (1) · Chelsea 2x1 Palace (1) · Liverpool 2x1 Sunderland (1) · City 2x0 Leeds (1).
+Coluna parcial: `1 2 2 1 1 1 1`. João 4D+2T: 7/7. Claude 4T: 7/7. Falta o Brasileirão (jogos 8–14, 21h30).
+Chance condicional de 14 pelo consenso de 01/12 (Brasileirão): João 11,3% · Claude 4T 8,0% · 5T 14,6%. P(13 exato) João ≈ 31%.
+Obs.: tarde de favoritos; a multidão tende a ter muitas apostas vivas, então o prêmio por acertador de 14 sai bem menor que a previsão feita antes do corte (36 ganhadores).
