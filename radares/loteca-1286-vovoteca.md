@@ -174,3 +174,10 @@ Coluna: `1 2 X 1 1 1 1 X 1 1 1 2 1 1`. Dois empates (jogos 3 e 8).
 - **Bolão A oficial (7D+1T, 384 combinações, custo R$ 768, 12 cotas de R$ 86,40; Princesa da Sorte 007088):** 12 · 2 · 1X2 · 1X · 1X · 1 · 1X · 1 · 1 · 1 · 1X · 12 · 12 · 1. **13 acertos** (erro só no jogo 8, seco no Athletico, saiu X). P14 pelo consenso 0,843%, P(≥13) 6,05%. Gravado em `cartoes/1286-vovoteca-bolao` e `dados/cartoes.csv`.
 - **Matriz (14 secos, só referência):** 1 · 2 · 2 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · X · 2 · 1 · 1. 11 acertos (erros 3, 8 e 11). Sugestões de duplo: 4 (1X), 9 (1-2), 10 (1X), 11 (1X), 12 (X2); triplo no jogo 3 (que saiu X); "zebra destruidora": Botafogo (não saiu).
 - **Disputa 1286:** João 13 (R$ 288), Claude 13 (R$ 162), Vovô 13 (R$ 768). Os três erraram o mesmo jogo.
+
+## 03/12 — VovoPrevisão (Vovô, após os 14 jogos; "previsão matemática, pode não significar o rateio oficial")
+- **14 acertos: entre 900 e 1.200 apostas ("prêmio diminuto"). 13 acertos: acima de 20 mil apostas ("meramente simbólico").**
+- Cruzamento com o modelo (multidão independente, resultados reais): ~790 apostas com 14 e ~9.800 com 13. O Vovô fica acima nos dois. Nossa previsão gravada antes do corte (36 e 586) estava longe, porque era anterior aos resultados; o "palpite" de 50–400 para o 14 (03/12) estava baixo.
+- Histórico do Vovô: 1284 previu 59–73 (14) e 2.500+ (13); oficial foi 111 e 5.810 (previsão baixa). 1285 previu 0 de 14 e 0–1 de 13; oficial foi 0 e 0 (acertou).
+- Prêmio implícito: 14 ≈ R$ 2.100 a R$ 2.800 por aposta (pote R$ 2,5 mi); 13 ≈ R$ 6 a R$ 10 (5,5% da arrecadação / 20 mil+), bem abaixo do chute de R$ 15–60.
+- Aguardando rateio oficial da Caixa (quinta 03/12).
