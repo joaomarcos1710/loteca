@@ -156,3 +156,11 @@ Jogos 1–7 encerrados: Barcelona 2x1 Atlético (1) · R. Sociedad 0x4 R. Madrid
 Coluna parcial: `1 2 2 1 1 1 1`. João 4D+2T: 7/7. Claude 4T: 7/7. Falta o Brasileirão (jogos 8–14, 21h30).
 Chance condicional de 14 pelo consenso de 01/12 (Brasileirão): João 11,3% · Claude 4T 8,0% · 5T 14,6%. P(13 exato) João ≈ 31%.
 Obs.: tarde de favoritos; a multidão tende a ter muitas apostas vivas, então o prêmio por acertador de 14 sai bem menor que a previsão feita antes do corte (36 ganhadores).
+
+## 02–03/12 — apuração dos jogos (rateio oficial pendente; sorteio 03/12)
+Resultados: 1 Barcelona 2x1 Atlético (1) · 2 R. Sociedad 0x4 R. Madrid (2) · 3 Brentford 1x1 Arsenal (X; gol do Ouattara aos 88') · 4 Newcastle 2x1 Man Utd (1) · 5 Chelsea 2x1 Palace (1) · 6 Liverpool 2x1 Sunderland (1) · 7 City 2x0 Leeds (1) · 8 Athletico 1x1 São Paulo (X) · 9 Cruzeiro 3x2 Inter (1) · 10 Grêmio 1x0 Mirassol (1) · 11 Bragantino 2x1 Fluminense (1) · 12 Remo 0x3 Corinthians (2) · 13 Santos 4x0 Botafogo (1) · 14 Vasco 3x0 Vitória (1).
+Coluna: `1 2 X 1 1 1 1 X 1 1 1 2 1 1`. Dois empates (jogos 3 e 8).
+- **João 4D+2T (R$ 288): 13 acertos.** Erro só no jogo 8 (seco no Athletico). O triplo no jogo 3 salvou o 14.
+- **Claude 4T (R$ 162): 13 acertos.** Mesmo erro. **5T recomendada (R$ 486): 13 acertos**, mesmo erro.
+- Erro em seco = 1 combinação de 13 por cartão. Prêmio de 13 em concurso regular ≈ pequeno (R$ 60 nos últimos); confirmar no rateio.
+- **Correção:** na tarde de 02/12 eu tratei Brentford 0x1 Arsenal (88') como final. O jogo terminou 1x1. O cartão do João cobria com triplo. O "7/7 hits" que informei estava errado: eram 6/7 antes do jogo 8, com o jogo 3 salvo pelo triplo.
