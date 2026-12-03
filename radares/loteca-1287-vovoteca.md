@@ -28,3 +28,10 @@ Consenso 1/X/2: 1 24,5/24,0/51,5* · 2 28,8/24,1/47,1 · 3 86,3/8,5/5,2 · 4 42,
 
 ## Pendências
 Bolsa e enquete do Vovoteca (saem a partir de quinta), prêmio estimado e regra (regular?), rateio do 1286 (sai quinta), notícias e escalações (Copa do Brasil: relacionados; Premier/LaLiga/Serie A: team news), horário do jogo 10. **Gravar a previsão de ganhadores e a aposta principal do Claude antes do prazo (sáb 16h).**
+
+## 03/12 — Jogo 1 Grêmio x Palmeiras, final da Copa do Brasil (agente Haiku; fatos com veículo e link no relatório)
+- **FATO:** jogo único, dom 06/12 16h, Mané Garrincha (Brasília), campo neutro, torcidas 50/50, ingressos esgotados (CBF 23/11; ge 01/12). Primeira final da competição em jogo único.
+- **Prorrogação/pênaltis:** uma fonte (O Bairrista, 09/11) diz "sem prorrogação, pênaltis em caso de empate". **Não confirmado no regulamento da CBF.** Para a Loteca vale só o tempo regulamentar: empate = X, mesmo que alguém leve o título nos pênaltis.
+- **Palmeiras:** campeão da Libertadores em 28/11 (1x0 Estudiantes). Poupou os 11 titulares em 02/12. Provável (CNN/Itatiaia e Lance, 03/12): time titular da Libertadores. Piquerez deve ficar fora (coxa); Paulinho lesionado; Jefté indisponível (motivo divergente entre fontes; registrar só a indisponibilidade). Sem suspensos.
+- **Grêmio:** escapou do rebaixamento em 02/12 (1x0 Mirassol); Renato: foco na Copa do Brasil (Gazeta, 03/12). Wallace foi suspenso no Brasileirão; **não confirmado** se a suspensão vale para a final (em regra é por competição; conferir). Nardoni: conflito (lesão na coxa no FotMob sem data x "pendurado" no ge 02/12). Provável escalação da final: não publicada até 03/12.
+- Preço do jogo 1 segue sem mercado confiável (Polymarket ~US$ 220). Prioridade de recoleta.
