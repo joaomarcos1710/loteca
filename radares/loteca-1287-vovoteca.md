@@ -1,0 +1,30 @@
+# Loteca 1287 FS — radar (criado em 02/12/2026 23h45 BRT)
+
+## Grade (Vovoteca, 61º do ano dourado; sujeita a alterações antes da abertura de registros)
+Registro: **quinta 03/12 (8h30) até as 16h de sábado 05/12**. Confirmar no app.
+
+| # | Jogo | Competição | Dia/hora |
+|---|---|---|---|
+| 1 | Grêmio x Palmeiras | Copa do Brasil (final, Mané Garrincha) | dom 16h |
+| 2 | Brentford x Man. City | Premier 14ª | sáb 17h |
+| 3 | Barcelona x Celta | LaLiga 15ª | sáb 17h |
+| 4 | Genoa x Torino | Serie A 14ª | dom 8h30 |
+| 5 | Osasuna x Elche | LaLiga 15ª | dom 10h |
+| 6 | Everton x Fulham | Premier 14ª | dom 11h |
+| 7 | Newcastle x Sunderland | Premier 14ª | dom 11h |
+| 8 | Lazio x Atalanta | Serie A 14ª | dom 11h |
+| 9 | Athletic Bilbao x Real Madrid | LaLiga 15ª | dom 12h15 |
+| 10 | Tottenham x Arsenal | Premier 14ª | dom 17h na grade (Kalshi: 13h30; conferir) |
+| 11 | Juventus x Udinese | Serie A 14ª | dom 14h |
+| 12 | Getafe x Valencia | LaLiga 15ª | dom 14h30 |
+| 13 | Milan x Parma | Serie A 14ª | dom 16h45 |
+| 14 | Atlético de Madrid x Betis | LaLiga 15ª | dom 17h |
+
+## Odds preliminares (Kalshi + Polymarket, 02/12 23h42 BRT; `scripts/loteca_1287.py`)
+Consenso 1/X/2: 1 24,5/24,0/51,5* · 2 28,8/24,1/47,1 · 3 86,3/8,5/5,2 · 4 42,6/30,9/26,6 · 5 46,5/27,5/26,0 · 6 40,4/28,4/31,2 · 7 55,7/24,9/19,4 · 8 48,4/24,2/27,4 · 9 18,5/20,0/61,5 · 10 26,0/27,5/46,5 · 11 67,9/20,6/11,5 · 12 38,7/32,7/28,6 · 13 80,1/13,4/6,5 · 14 58,8/21,6/19,6.
+- ***Jogo 1 (final da Copa do Brasil): INCONFIÁVEL.** Sem Kalshi; Polymarket com volume de US$ 220 e soma de 116,5%, normalizado. Coletar de novo antes do prazo.
+- Jogos 9 e 14: só Kalshi (Polymarket não achado). Jogos 5, 6 e 11: Polymarket com volume baixo.
+- Jogos de zebra potencial na faixa 0–12%: nenhum no base. Mais equilibrados: 2, 4, 5, 6, 8, 10, 12.
+
+## Pendências
+Bolsa e enquete do Vovoteca (saem a partir de quinta), prêmio estimado e regra (regular?), rateio do 1286 (sai quinta), notícias e escalações (Copa do Brasil: relacionados; Premier/LaLiga/Serie A: team news), horário do jogo 10. **Gravar a previsão de ganhadores e a aposta principal do Claude antes do prazo (sáb 16h).**
