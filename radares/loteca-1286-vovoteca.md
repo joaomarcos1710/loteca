@@ -164,3 +164,8 @@ Coluna: `1 2 X 1 1 1 1 X 1 1 1 2 1 1`. Dois empates (jogos 3 e 8).
 - **Claude 4T (R$ 162): 13 acertos.** Mesmo erro. **5T recomendada (R$ 486): 13 acertos**, mesmo erro.
 - Erro em seco = 1 combinação de 13 por cartão. Prêmio de 13 em concurso regular ≈ pequeno (R$ 60 nos últimos); confirmar no rateio.
 - **Correção:** na tarde de 02/12 eu tratei Brentford 0x1 Arsenal (88') como final. O jogo terminou 1x1. O cartão do João cobria com triplo. O "7/7 hits" que informei estava errado: eram 6/7 antes do jogo 8, com o jogo 3 salvo pelo triplo.
+
+## 02/12 23h–23h37 BRT — comentários do post do Vovô (leitores; opinião, não fonte)
+- Vários leitores relatam 13 pontos ("confirmei meus 13", "não aguento mais 13 pontos, nem vai pagar o valor apostado"). Sugere muitas apostas com 13 e possivelmente poucas ou nenhuma com 14, mas **não confirmado**: rateio oficial ainda não publicado nas fontes consultadas (apuração em 03/12, quinta; fonte avulsa falava em 07/12, conflito sem confirmação).
+- Jogo 8: leitor torcendo pela virada do Athletico; terminou 1x1 (empate decide o 13 de muitos).
+- Contexto de tabela (fora do escopo da Loteca): Botafogo e Inter rebaixados, Grêmio se salva.
