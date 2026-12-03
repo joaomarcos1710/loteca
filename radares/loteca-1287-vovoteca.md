@@ -49,3 +49,10 @@ Bolsa e enquete do Vovoteca (saem a partir de quinta), prêmio estimado e regra 
 - **6 Everton x Fulham:** Everton sem Tarkowski (último jogo de suspensão) e Nørgaard. Fulham sem Bobb e Lecomte; Smith Rowe e Andersen dúvidas; Fulham joga em Tottenham na quinta 03/12, 3 dias antes.
 - **7 Newcastle x Sunderland (clássico):** Newcastle sem Fernández-Pardo e Jaouen; Steur e Joelinton dúvidas; Livramento poupado na quarta. Sunderland sem Meunier (suspenso), Ballard, Le Fée e Mundle; Mukiele, Alderete, Xhaka, Brobbey e Diarra dúvidas. Defesa do Sunderland improvisada.
 - **10 Tottenham x Arsenal (clássico):** Spurs sem Savio, Mudryk, Tel, Xavi Simons, Odobert e Kulusevski; Maddison dúvida; jogam com o Fulham na quinta. Arsenal: Arteta volta ao banco; sem suspensos; Saka e Zubimendi fora; Rice voltou ao banco em 02/12 (titularidade não confirmada).
+
+## 03/12 — team news Serie A (agente Haiku; links no relatório do agente)
+- **Horários:** a "divergência" das fontes é só fuso. 12h30/15h/18h/20h45 da Itália = 8h30/11h/14h/16h45 de Brasília, como na grade.
+- **4 Genoa x Torino:** Genoa sem Ostigard e Colombo (cirurgias), Nuredini (conflito, mais recente: fora); Baldanzi dúvida; Genoa jogou sáb (0x4 Inter) e ter (Coppa, eliminado). Torino sem Cacciamani (comunicado), Ismajli e Israel; Belghali e Rodriguez dúvidas.
+- **8 Lazio x Atalanta:** Lazio sem Marusic e Sutalo; Taylor e Tavares em forte dúvida; Gattuso pensa no derby com a Roma (13/12). Atalanta sem Carnesecchi (goleiro titular; Sportiello joga), Hien, Kossounou e Pompei; Raspadori fora ou dúvida forte; Krstovic joga de máscara; De Ketelaere dúvida. **Atalanta com vários desfalques defensivos.**
+- **11 Juventus x Udinese:** Juve sem Kolo Muani (suspenso, 2 jogos), Thuram, Locatelli, Grabara e Yildiz; Nico Gonzalez e Milik em conflito. Udinese sem Piotrowski, Davis (conflito; mais recente fora), Gueye, Bertola e Ebosse; Alaba pode voltar.
+- **13 Milan x Parma:** Milan sem Gabbia, Saelemaekers, Chukwueze, Loftus-Cheek e Bartesaghi; Modric e Pavlovic voltando (dúvida); Terracciano dúvida. Parma sem Britschgi e Romero; Drobnic e Diego Carlos dúvidas; Parma com três derrotas seguidas.
