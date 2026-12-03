@@ -64,3 +64,10 @@ Sinais contra o consenso Kalshi+Polymarket de 02/12 (inflado = multidão > merca
 - 4 Genoa x Torino: multidão no empate (44 x 31); Torino escondido (27 x 15).
 - Sem sinal: 3 Barcelona, 12 Getafe x Valencia, 13 Milan.
 Leitura de rateio: a multidão concentra em mandantes de jogos que o mercado vê equilibrados (5, 6, 8). Se o mandante vencer, divide com muita gente.
+
+## 03/12 12h52 — cartão do João registrado (comprovante)
+- **8 duplos, 256 combinações, R$ 512.** Marcas: X2 · X2 · 1 · 1X · 1X · 12 · 1 · 1X · 2 · 2 · 1X · 1X · 1 · 1.
+- **P(14) 0,620%** (1 em 161), P(≥13) 4,61%, pelo consenso preliminar de 02/12 23h42.
+- **Estrutura dominada:** 4D+2T (R$ 288) tem 0,645%; 1D+4T (R$ 324) tem 0,832%; 5T (R$ 486) tem 1,096%. A 8D com a cobertura ótima teria 0,850% (duplo no jogo 10 em vez do 11).
+- Cobertura mais frágil: jogo 10 seco no Arsenal (46%). Duplo menos eficiente: jogo 11 (Juventus 68% → 88%).
+- **Aviso do protocolo (regra de parada):** aposta subiu de R$ 288 (1286, saldo −R$ 276,82) para R$ 512, com prêmio estimado de R$ 600 mil e antes da recoleta de odds e das coletivas de sexta. Dentro do teto de R$ 600.
