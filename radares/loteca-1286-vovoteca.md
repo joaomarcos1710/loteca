@@ -169,3 +169,8 @@ Coluna: `1 2 X 1 1 1 1 X 1 1 1 2 1 1`. Dois empates (jogos 3 e 8).
 - Vários leitores relatam 13 pontos ("confirmei meus 13", "não aguento mais 13 pontos, nem vai pagar o valor apostado"). Sugere muitas apostas com 13 e possivelmente poucas ou nenhuma com 14, mas **não confirmado**: rateio oficial ainda não publicado nas fontes consultadas (apuração em 03/12, quinta; fonte avulsa falava em 07/12, conflito sem confirmação).
 - Jogo 8: leitor torcendo pela virada do Athletico; terminou 1x1 (empate decide o 13 de muitos).
 - Contexto de tabela (fora do escopo da Loteca): Botafogo e Inter rebaixados, Grêmio se salva.
+
+## 03/12 — bolão do Vovô e matriz (leitura das imagens `1286-VOVOTECA-CORRIGIDO.png` e `1286-SUGESTOES-D-T-Z.png`)
+- **Bolão A oficial (7D+1T, 384 combinações, custo R$ 768, 12 cotas de R$ 86,40; Princesa da Sorte 007088):** 12 · 2 · 1X2 · 1X · 1X · 1 · 1X · 1 · 1 · 1 · 1X · 12 · 12 · 1. **13 acertos** (erro só no jogo 8, seco no Athletico, saiu X). P14 pelo consenso 0,843%, P(≥13) 6,05%. Gravado em `cartoes/1286-vovoteca-bolao` e `dados/cartoes.csv`.
+- **Matriz (14 secos, só referência):** 1 · 2 · 2 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · X · 2 · 1 · 1. 11 acertos (erros 3, 8 e 11). Sugestões de duplo: 4 (1X), 9 (1-2), 10 (1X), 11 (1X), 12 (X2); triplo no jogo 3 (que saiu X); "zebra destruidora": Botafogo (não saiu).
+- **Disputa 1286:** João 13 (R$ 288), Claude 13 (R$ 162), Vovô 13 (R$ 768). Os três erraram o mesmo jogo.
