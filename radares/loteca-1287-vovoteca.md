@@ -56,3 +56,11 @@ Bolsa e enquete do Vovoteca (saem a partir de quinta), prêmio estimado e regra 
 - **8 Lazio x Atalanta:** Lazio sem Marusic e Sutalo; Taylor e Tavares em forte dúvida; Gattuso pensa no derby com a Roma (13/12). Atalanta sem Carnesecchi (goleiro titular; Sportiello joga), Hien, Kossounou e Pompei; Raspadori fora ou dúvida forte; Krstovic joga de máscara; De Ketelaere dúvida. **Atalanta com vários desfalques defensivos.**
 - **11 Juventus x Udinese:** Juve sem Kolo Muani (suspenso, 2 jogos), Thuram, Locatelli, Grabara e Yildiz; Nico Gonzalez e Milik em conflito. Udinese sem Piotrowski, Davis (conflito; mais recente fora), Gueye, Bertola e Ebosse; Alaba pode voltar.
 - **13 Milan x Parma:** Milan sem Gabbia, Saelemaekers, Chukwueze, Loftus-Cheek e Bartesaghi; Modric e Pavlovic voltando (dúvida); Terracciano dúvida. Parma sem Britschgi e Romero; Drobnic e Diego Carlos dúvidas; Parma com três derrotas seguidas.
+
+## 03/12 — VovoEnquete 1287 (692 votos, parcial; print do João) — gravada em `ENQUETES` e no volante
+Sinais contra o consenso Kalshi+Polymarket de 02/12 (inflado = multidão > mercado +10 p.p.; escondido = mercado ≥15% e Lev ≥1,25 ou Δ ≥8; contam como um sinal só; **não são zebra**):
+- **Multidão bem acima do mercado no mandante:** 6 Everton (67 x 40), 5 Osasuna (70 x 47), 14 Atlético (80 x 59), 7 Newcastle (74 x 56), 8 Lazio (64 x 48), 11 Juventus (84 x 68). Visitantes escondidos: Fulham 31%, Elche 26%, Betis 20%, Sunderland 19%, Atalanta 27%.
+- **Favorito visitante inflado:** 1 Palmeiras (63 x 52), 9 Real Madrid (77 x 62), 10 Arsenal (57 x 46), 2 City (55 x 47).
+- 4 Genoa x Torino: multidão no empate (44 x 31); Torino escondido (27 x 15).
+- Sem sinal: 3 Barcelona, 12 Getafe x Valencia, 13 Milan.
+Leitura de rateio: a multidão concentra em mandantes de jogos que o mercado vê equilibrados (5, 6, 8). Se o mandante vencer, divide com muita gente.
