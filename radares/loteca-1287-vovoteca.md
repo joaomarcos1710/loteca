@@ -71,3 +71,10 @@ Leitura de rateio: a multidão concentra em mandantes de jogos que o mercado vê
 - **Estrutura dominada:** 4D+2T (R$ 288) tem 0,645%; 1D+4T (R$ 324) tem 0,832%; 5T (R$ 486) tem 1,096%. A 8D com a cobertura ótima teria 0,850% (duplo no jogo 10 em vez do 11).
 - Cobertura mais frágil: jogo 10 seco no Arsenal (46%). Duplo menos eficiente: jogo 11 (Juventus 68% → 88%).
 - **Aviso do protocolo (regra de parada):** aposta subiu de R$ 288 (1286, saldo −R$ 276,82) para R$ 512, com prêmio estimado de R$ 600 mil e antes da recoleta de odds e das coletivas de sexta. Dentro do teto de R$ 600.
+
+## 04/12 — vídeo Vovoteca TV 1287 (youtu.be/wbS6tueb2po; legenda automática lida inteira; opinião de analista)
+- **Matriz (14 secos):** 2 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 2 · 2 · 1 · 2 · 1 · 1. Duplos sugeridos: 1 (X2), 4 (1X), 6 (1X), 10 (12, "que não empatem"), 12 (X2). Triplo: jogo 2 (Brentford x City; "seco pode matar logo de cara"). Zebra: Sunderland (jogo 7, histórico de clássico favorável). Atenção no jogo 5 (Elche bom visitante: 10 dos 11 pontos fora). Gravado em `cartoes/1287-vovoteca` (referência).
+- **Bolão do Vovô 1287:** "pai e filho" (JP e Mateus), 15 cotas de R$ 77,76, registro na Arena da Sorte. Estrutura e marcas não aparecem na legenda: ler a imagem do post.
+- **Fatos citados:** 1286 teve 1.931.876 apostas (= R$ 3.863.752 / 2, confere). "Loteca em dobro": concursos de fim de semana e de meio de semana enquanto houver agenda.
+- **Opiniões de jogo (não mudam probabilidade):** Grêmio "mais leve" depois de escapar, empate possível no tempo normal; Brentford forte em casa (3º melhor mandante), City com 3 saídas ruins; Genoa 3 vitórias nas últimas 5, Torino 5 sem vencer, histórico de empates; Everton só perdeu em casa para o Chelsea, Fulham fechado fora; Tottenham com 4 vitórias em 5; Getafe x Valencia "o mais equilibrado da Bolsa".
+- **Comparação com o cartão do João:** coincidem 1 (X2), 4 (1X), 3, 7, 9, 13, 14. Divergem: 2 (João X2; Vovô triplo com matriz 1), 6 (João 12; Vovô 1X), 10 (João seco 2; Vovô 12), 12 (João 1X; Vovô X2), 5, 8 e 11 (João 1X; Vovô seco 1).
