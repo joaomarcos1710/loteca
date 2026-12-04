@@ -41,6 +41,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
   | Claude (teórico, não apostado) | 1281–1286 | R$ 2.362 | R$ 11,18 (1286) | −R$ 2.350,82 |
   | Vovô (bolão inteiro) | 1282–1286 | R$ 4.816 | R$ 202,98 (1282: 70,58; 1284: 121,22; 1286: 11,18) | −R$ 4.613,02 |
 
+  **Bolão do trabalho (desde o 1287):** quando o cartão do João é um bolão com colegas, o duelo e a eficiência usam o cartão inteiro (custo e P(14) do cartão), e o caixa usa só a parte dele (no 1287: 9 de 20 cotas = R$ 230,40 e 45% do prêmio).
   Gasto por concurso (1281–1286): João 256 / 432 / 486 / 486 / 296 / 288; Claude 486 / 486 / 486 / 486 / 256 / 162; Vovô — / 1.024 / 864 / 864 / 1.296 / 768. Atualizar esta tabela a cada apuração.
 - **Vovoteca na disputa (17/11/2026, pedido do João):** o bolão oficial do Vovoteca (cartões `<N>-vovoteca-bolao`, autor `vovoteca_bolao`) entra como 3º jogador nos três placares. Custo = bolão inteiro; P(14) calculado com as nossas probabilidades de mercado. Matriz do Vovô (`vovoteca`) e Bancada (`bancada`) ficam só como referência. Ler os cartões nas imagens `<N>-bolao-vovoteca.png`, `<N>-matriz.png` e `<N>-bancada*.png` do post do concurso.
 - Referências antigas, só para histórico: A = 6 duplos (R$ 128), B = 5 triplos (R$ 486), C = 2T + 4D (R$ 288, usada no 1279 e no 1280).
