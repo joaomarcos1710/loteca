@@ -78,3 +78,10 @@ Leitura de rateio: a multidão concentra em mandantes de jogos que o mercado vê
 - **Fatos citados:** 1286 teve 1.931.876 apostas (= R$ 3.863.752 / 2, confere). "Loteca em dobro": concursos de fim de semana e de meio de semana enquanto houver agenda.
 - **Opiniões de jogo (não mudam probabilidade):** Grêmio "mais leve" depois de escapar, empate possível no tempo normal; Brentford forte em casa (3º melhor mandante), City com 3 saídas ruins; Genoa 3 vitórias nas últimas 5, Torino 5 sem vencer, histórico de empates; Everton só perdeu em casa para o Chelsea, Fulham fechado fora; Tottenham com 4 vitórias em 5; Getafe x Valencia "o mais equilibrado da Bolsa".
 - **Comparação com o cartão do João:** coincidem 1 (X2), 4 (1X), 3, 7, 9, 13, 14. Divergem: 2 (João X2; Vovô triplo com matriz 1), 6 (João 12; Vovô 1X), 10 (João seco 2; Vovô 12), 12 (João 1X; Vovô X2), 5, 8 e 11 (João 1X; Vovô seco 1).
+
+## 04/12 13h — atualização (Kalshi 13h04, Polymarket ~13h10, Bolsa Vovoteca de 02/12)
+- **Jogo 1 com preço melhor:** Bolsa (cotas 6,25/3,60/1,57) + Polymarket (US$ ~700) → **Grêmio 13,0 / X 26,7 / Palmeiras 60,4**. Ainda sem Kalshi. Fontes discordam 3,4 p.p. no X.
+- Movimento desde 02/12: jogo 10 Arsenal 46,5 → 48,0; jogo 9 Real 61,5 → 60,4 (Bolsa 57 puxa para baixo; dispersão 6,8 p.p. no 2); jogo 5 Osasuna 46,5 → 47,6; jogo 14 Atlético 58,8 → 59,4. Resto estável.
+- **Bolão do Vovô (pai e filho, 4D+3T, 432 comb., R$ 864):** X2 · 1X2 · 1 · 1 · 1X · 1X · 12 · 1 · 2 · 1X2 · 1 · 1X2 · 1 · 1. P(14) 1,17%. Gravado em `cartoes/1287-vovoteca-bolao`.
+- **Cartão do João (8D, R$ 512) com as odds novas:** P(14) 0,713% (era 0,620%).
+- **Fronteira (04/12):** 4T (2, 4, 6, 12) R$ 162 0,60% · 1D+4T R$ 324 0,96% · 5T (2, 4, 6, 10, 12) R$ 486 1,26%. 8D dominada.

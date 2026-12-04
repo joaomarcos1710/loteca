@@ -28,42 +28,61 @@ JOGOS = [
 # Kalshi 25/11 12h04-12h06 (dados/odds/kalshi_2026-11-25_1204 e _1206_BRT.csv), meio do spread.
 # Jogos brasileiros (3, 7, 8, 10, 11, 12, 13) com spread de 2,5 a 34 p.p.: preço pouco confiável.
 # Kalshi 29/11 01h BRT (dados/odds/kalshi_2026-11-29_0100_BRT.csv), meio do spread.
-KALSHI = {  # 02/12 23h42 BRT (jogo 1 sem mercado no Kalshi; jogos 9 e 14 só no Kalshi)
-    2: (28.9, 23.9, 47.2),
-    3: (86.1, 8.5, 5.5),
+KALSHI = {  # 04/12 13h04 BRT (jogo 1 sem mercado no Kalshi)
+    2: (28.0, 23.5, 48.5),
+    3: (84.9, 9.5, 5.5),
     4: (42.7, 30.7, 26.6),
-    5: (46.7, 27.6, 25.6),
-    6: (40.5, 28.5, 31.0),
-    7: (55.2, 25.4, 19.4),
-    8: (48.5, 24.0, 27.5),
-    9: (18.5, 20.0, 61.5),
-    10: (26.0, 27.5, 46.5),
+    5: (48.5, 27.0, 24.5),
+    6: (41.3, 28.4, 30.3),
+    7: (54.7, 25.1, 20.2),
+    8: (48.5, 24.5, 27.0),
+    9: (16.6, 19.6, 63.8),
+    10: (23.4, 27.4, 49.3),
     11: (67.8, 20.6, 11.6),
-    12: (38.7, 32.7, 28.6),
-    13: (80.1, 13.4, 6.5),
-    14: (58.8, 21.6, 19.6),
+    12: (38.2, 33.2, 28.6),
+    13: (79.9, 13.6, 6.5),
+    14: (60.8, 20.6, 18.6),
 }
 # Polymarket 30/11 ~07h30 BRT (jogo 8 sem mercado). Brutos, soma ~101%: a normalização fica por conta do consenso.
-POLY = {  # 02/12 ~23h45 BRT; jogo 1 (US$ 220) normalizado de 116,5% para 100% = INCONFIÁVEL; jogos 5, 6 e 11 com volume < US$ 60
-    1: (24.5, 24.0, 51.5),
-    2: (28.5, 24.0, 46.5),
-    3: (86.5, 8.5, 4.9),
-    4: (42.5, 31.0, 26.5),
-    5: (46.5, 27.5, 26.5),
-    6: (40.5, 28.5, 31.5),
-    7: (56.5, 24.5, 19.5),
-    8: (48.5, 24.5, 27.5),
-    10: (26.0, 27.5, 46.5),
-    11: (68.0, 20.5, 11.5),
-    12: (38.5, 32.5, 28.5),
+POLY = {  # 04/12 ~13h10 BRT; normalizado quando a soma passa de 103%; jogo 1 com volume baixo
+    1: (12.0, 28.5, 60.0),
+    2: (27.5, 24.5, 48.5),
+    3: (84.5, 9.5, 5.9),
+    4: (42.5, 30.5, 26.5),
+    5: (48.5, 27.5, 24.5),
+    6: (41.5, 28.5, 30.5),
+    7: (54.5, 25.5, 20.5),
+    8: (48.5, 24.5, 26.5),
+    10: (22.5, 27.5, 49.5),
+    11: (67.5, 20.5, 12.5),
+    12: (37.5, 33.5, 29.5),
     13: (80.5, 13.5, 6.5),
+}
+
+# Bolsa Vovoteca 1287 (mercado europeu 02/12; cotas médias). Entra na média por decisão do João (17/11); mesmo mercado, não independente.
+BOLSA = {
+    1: (14, 25, 61),
+    2: (30, 24, 46),
+    3: (88, 8, 4),
+    4: (43, 31, 26),
+    5: (46, 27, 27),
+    6: (40, 29, 31),
+    7: (53, 25, 22),
+    8: (48, 25, 27),
+    9: (19, 24, 57),
+    10: (27, 28, 45),
+    11: (68, 20, 12),
+    12: (38, 32, 30),
+    13: (81, 13, 6),
+    14: (58, 22, 20),
 }
 
 ODDS = [[round(100 / x, 2) for x in (KALSHI.get(i) or POLY[i])] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
-    {"nome": "Kalshi", "hora": "02/12 23h42 BRT", "tipo": "prob", "dados": KALSHI},
-    {"nome": "Polymarket", "hora": "02/12 ~23h45 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Kalshi", "hora": "04/12 13h04 BRT", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "04/12 ~13h10 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Bolsa Vovoteca", "hora": "02/12 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
 ]
 
 
