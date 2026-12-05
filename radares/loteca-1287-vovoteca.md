@@ -85,3 +85,9 @@ Leitura de rateio: a multidão concentra em mandantes de jogos que o mercado vê
 - **Bolão do Vovô (pai e filho, 4D+3T, 432 comb., R$ 864):** X2 · 1X2 · 1 · 1 · 1X · 1X · 12 · 1 · 2 · 1X2 · 1 · 1X2 · 1 · 1. P(14) 1,17%. Gravado em `cartoes/1287-vovoteca-bolao`.
 - **Cartão do João (8D, R$ 512) com as odds novas:** P(14) 0,713% (era 0,620%).
 - **Fronteira (04/12):** 4T (2, 4, 6, 12) R$ 162 0,60% · 1D+4T R$ 324 0,96% · 5T (2, 4, 6, 10, 12) R$ 486 1,26%. 8D dominada.
+
+## 05/12 12h — coleta final, aposta principal do Claude e previsão de ganhadores (antes do corte das 16h)
+- Kalshi 12h01 e Polymarket ~12h05. Pouco movimento desde 04/12: Getafe 38 → 35 (jogo 12 mais aberto), Barcelona 85 → 84, Atlético 59 → 60. Jogo 1 continua sem Kalshi (Polymarket US$ 1,3 mil + Bolsa): Palmeiras 60,5%.
+- **Aposta principal do Claude: 4 triplos (jogos 2, 4, 6, 12), R$ 162, 81 combinações.** Marcas: 2 · 1X2 · 1 · 1X2 · 1 · 1X2 · 1 · 1 · 2 · 2 · 1 · 1X2 · 1 · 1. P(14) 0,595% (1 em 168); P(≥13) 4,77%. Escolhida entre as estruturas do volante do Claude (1D+3T 0,449%; 4T 0,595%; 5T 1,245%), não dominada, mesmo critério do 1286 (duelo pesa antes da eficiência). Retorno estimado de todas fica entre 11% e 14% (prêmio estimado R$ 600 mil).
+- **Previsão de ganhadores (métrica 2), agora com faixa:** simulação de 200 mil resultados pelo consenso, multidão = VovoEnquete (692 votos), arrecadação R$ 2,4 mi. **14 acertos: mediana 1; 10–90% de 0 a 34; 99% até ~400; chance de ninguém acertar ≈ 45%.** 13 acertos: mediana 33; 10–90% de 1 a 850.
+- **Ressalva medida:** aplicando o mesmo método ao 1286, o real (1.328) ficou no percentil 99. A cauda alta é subestimada (multidão correlacionada). Numa rodada de favoritos, o número de ganhadores pode passar muito do percentil 90.
