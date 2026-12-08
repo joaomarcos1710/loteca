@@ -25,17 +25,17 @@ JOGOS = [
     "Liverpool x Porto", "PSV x Atlético de Madrid",
 ]
 
-# Polymarket 06/12 23h40 BRT (dados/odds/polymarket_1288_2026-12-06_2340_BRT.csv). Brutos (soma ~100%); jogo 1 sem mercado.
+# Polymarket 07/12 23h50 BRT (dados/odds/polymarket_1288_2026-12-07_2350_BRT.csv; antes 06/12 23h40). Brutos (soma ~100%); jogo 1 sem mercado.
 POLY = {
-    2: (39.5, 23.5, 36.5),
-    3: (65.5, 19.5, 15.5),
-    4: (25.5, 23.5, 51.5),
-    5: (48.5, 21.5, 29.5),
-    6: (85.5, 9.5, 4.5),
-    7: (48.5, 22.5, 29.5),
-    8: (55.5, 21.5, 23.5),   # volume US$ 583: frágil
-    9: (35.5, 25.5, 40.5),   # volume US$ 642: frágil
-    10: (43.5, 23.5, 33.5),
+    2: (42.5, 23.5, 33.5),
+    3: (66.5, 19.5, 14.5),
+    4: (26.5, 23.5, 50.5),
+    5: (49.5, 21.5, 29.5),
+    6: (86.5, 8.5, 4.5),
+    7: (48.5, 22.5, 28.5),
+    8: (53.5, 22.5, 24.5),
+    9: (36.5, 25.5, 38.5),
+    10: (44.5, 23.5, 31.5),
     11: (38.5, 24.5, 36.5),
     12: (33.5, 24.5, 41.5),
     13: (65.5, 19.5, 14.5),
@@ -63,7 +63,7 @@ BOLSA = {
 ODDS = [[round(100 / x, 2) for x in (POLY.get(i) or BOLSA[i])] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
-    {"nome": "Polymarket", "hora": "06/12 23h40 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Polymarket", "hora": "07/12 23h50 BRT", "tipo": "prob", "dados": POLY},
     {"nome": "Bolsa Vovoteca", "hora": "06/12 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
 ]
 
@@ -148,7 +148,7 @@ if __name__ == "__main__":
         odds_justas = [[round(1 / x, 3) for x in p] for p in base]
         info = {i: {"data": "2026-12-08" if 2 <= i <= 8 else "2026-12-09", "competicao": COMP[i], "tags": TAGS[i],
                     "fonte_odds": "consenso: " + " + ".join(f["nome"] for f in FONTES if i in f["dados"]) + " (odds justas = 1/p)",
-                    "hora_odds": "2026-12-06 23h40 BRT (Polymarket + Bolsa)",
+                    "hora_odds": "2026-12-07 23h50 BRT (Polymarket + Bolsa)",
                     "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
                 for i in range(1, 15)}
         banco.registrar_previsoes(N, JOGOS, odds_justas, cens, AJ, MOTIVOS_AJ, info)
