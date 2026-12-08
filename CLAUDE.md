@@ -131,7 +131,7 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 | 1284 | 5T (R$ 486) | **12** | Claude 12; bolão A do Vovô 13 (R$ 121,22). 111 apostas com 14 |
 | 1285 (esp.) | 7D (R$ 256) + 2 cartões pequenos = R$ 296 | **6** | Claude 10 (7D). Ninguém fez 14 nem 13 no país; arrecadação R$ 3,65 mi; acumulou R$ 1.405.331,62 (= 38,5% da arrecadação) para o 1286 |
 | 1286 | 4D+2T (R$ 288) | **13** | Claude 13 (4T, R$ 162), Vovô 13; os três caíram só no jogo 8 (Athletico 1x1). Rateio: 1.328 com 14 (R$ 1.842,33), 19.000 com 13 (R$ 11,18); arrecadação R$ 3,86 mi. 14 = acumulado + 26,95% da arrecadação (conferido). Previsão pré-corte de ganhadores errou ~37x (36 vs 1.328) |
-| 1287 | 8D (R$ 512; João com 9 de 20 cotas = R$ 230,40) | **8** | Claude 9 (4T, R$ 162), Vovô 10 (4D+3T, R$ 864). Rodada dura: 6 empates, Sunderland ganhou em Newcastle, Betis 6x5 no Atlético; favoritos do mercado acertaram só 5 de 14. Ninguém chegou a 13: prêmio zero. Rateio oficial pendente (07/12) |
+| 1287 | 8D (R$ 512; João com 9 de 20 cotas = R$ 230,40) | **8** | Claude 9 (4T, R$ 162), Vovô 10 (4D+3T, R$ 864). Rodada dura: 6 empates, Sunderland ganhou em Newcastle, Betis 6x5 no Atlético; favoritos do mercado acertaram só 5 de 14. Ninguém chegou a 13: prêmio zero. Rateio oficial: 14 acumulou (R$ 680.031 para o 1288); 13 = 6 × R$ 16.191,23; arrecadação R$ 2.523.308 |
 
 Calibração 1280 (de sessão anterior; **não reproduzível pelo banco**, porque os arquivos de cartões e apurações de 1275–1280 não estão no repositório): mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
 

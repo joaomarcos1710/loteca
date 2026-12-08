@@ -1,6 +1,6 @@
 # Loteca 1287 FS — apuração (06–07/12/2026)
 
-**Status:** jogos encerrados e conferidos; **rateio oficial da Caixa pendente** (apuração 07/12). Como nenhum dos três cartões chegou a 13 acertos, o **prêmio é zero** para todos.
+**Status:** jogos encerrados e conferidos; **rateio oficial (07/12): 14 acumulou; 13 = 6 apostas × R$ 16.191,23; arrecadação R$ 2.523.308,00 (1.261.654 apostas)**. Como nenhum dos três cartões chegou a 13 acertos, o **prêmio é zero** para todos.
 
 ## Resultados (tempo regulamentar; placares conferidos em 3+ fontes)
 `2 X 1 X 1 X 2 X X X 1 2 1 2` — Grêmio 1x2 Palmeiras (gols aos 25', 39' e 78'; jogo único, sem prorrogação) · Brentford 1x1 City · Barcelona 4x1 Celta · Genoa 2x2 Torino · Osasuna 2x0 Elche · Everton 2x2 Fulham · Newcastle 0x1 Sunderland · Lazio 2x2 Atalanta · Athletic 1x1 R. Madrid · Tottenham 1x1 Arsenal · Juventus 4x0 Udinese · Getafe 0x3 Valencia · Milan 1x0 Parma · **Atlético 5x6 Betis** (gol do Betis aos 99').
@@ -29,3 +29,10 @@ Estimativa com os resultados reais e a enquete (692 votos, parcial), só para or
 2. Seco em jogo de mandante favorito sem vantagem clara (jogos 8, 9, 10) caiu em empate: 3 dos 6 empates foram em jogos onde algum cartão estava seco.
 3. Cobrir o X nos jogos "equilibrados" (4, 6) valeu ao Vovô e ao Claude; o seco do João no 10 e no 9 custou.
 4. Erro de processo corrigido: placar parcial lançado como final (já havia ocorrido em 02/12, no 1286).
+
+
+## Rateio oficial (07/12/2026; Vovoteca e Jovem Pan, a partir da Caixa)
+- **14 acertos:** sem ganhador. O fundo acumulou: 26,95% × R$ 2.523.308 = **R$ 680.031** (conferido com a conta de um leitor; o site da Caixa ainda não trazia o valor).
+- **13 acertos:** 6 apostas × R$ 16.191,23 (3,85% da arrecadação, líquido de IR).
+- **Estimativa do 1288:** R$ 1,2 milhão (app).
+- **Previsão x real:** 14 mediana 1, P(ninguém) ≈ 45% → real 0 (acertou o lado). 13 mediana 33 (p10–p90: 1 a 853) → real 6 (dentro da faixa, perto do p10; rodada com 6 empates). Uma amostra: nada muda no método.
