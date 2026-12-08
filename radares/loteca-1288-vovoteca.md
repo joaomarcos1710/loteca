@@ -92,3 +92,13 @@ Fontes citadas: Trivela, ESPN, Olhar Digital (afiliado de apostas), tips.gg, ogo
 | 14 | PSV x Atlético | PSV sem Pléa, Nagalo, Schouten, Junior, Ouaissa; Atlético sem Lookman, Sørloth, G. Simeone | equilibrado |
 
 Conflitos na própria resposta: Svensson (suspenso x titular), Rashford, Konaté/Asencio (fora x dúvida), Yoro/L. Martínez, Tings. Sem declaração de técnico sobre poupança em nenhum jogo.
+
+## Forma recente dos times de quarta (IA com fontes, colada pelo João em 08/12). Não verificada; contexto, não probabilidade.
+Confere com o nosso banco: Real 1x1 Athletic, Arsenal 1x1 Tottenham, Atlético 5x6 Betis (06/12, 1287).
+- Arsenal: **4 empates seguidos** (Tottenham, Brentford, City, Dortmund) + V 1-0 Hull (07/11). Real: E Athletic, V 4-0 Sociedad, D 1-2 Alavés, V 5-1 PSV, V 2-1 Celta.
+- Atlético: D 5-6 Betis, D 1-2 Barcelona, D 2-3, V 2-0, V 0-3. Betis: V 6-5 Atlético, V 3-1 Extremadura; 3 jogos sem adversário.
+- Liverpool: D 0-3 Chelsea (05/12), V Sunderland, E Everton, V 3-0 Brugge, V 4-0 United. Porto: E 2-2 Santa Clara, V Sporting, V Feyenoord.
+- Dortmund: V Schalke, D 2-5 Frankfurt, D Leverkusen, E Arsenal, D. Inter: E 4-4 Frosinone (**duvidoso: conferir competição**), V Genoa, V 4-0.
+- Palmeiras: V 2-1 Grêmio (06/12), E Coritiba, V Estudiantes, D 0-3 Chapecoense, E Flamengo. Toluca: D 0-2 Cruz Azul, V 2-1 Cruz Azul, E Atlas, V Atlas, D Pachuca.
+- PSV: V 2-1 AZ, V 4-0, V 5-1 (adversários não localizados). Como: D Monza, D Cremonese, V Parma, V, V Cagliari. LASK: V, E, D, V, V. Fenerbahçe: E, V 3-0, D, E, D 0-5.
+Lacunas: PSV, Porto, Inter, Betis e Dortmund sem os 5 jogos completos; Viking, Feyenoord, Roma, Sporting, Villa, PSG, Barça, City, Bayern, Slavia, United, Leipzig, Napoli e Brugge (jogos de terça) não foram pedidos.
