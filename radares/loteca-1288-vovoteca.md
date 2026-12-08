@@ -70,3 +70,25 @@ Rateio oficial do 1287 e o novo prêmio estimado do 1288; Bolsa e enquete do Vov
 **Comentários (opinião, não entra no modelo):** Barcelona sem De Jong, Pedri e Lamine Yamal (leitor, não conferido; checar). Real Madrid já classificado (rotação?). Arsenal vem de 5 empates seguidos. Muitos bolões vão de Atlético seco no 14 (PSV 30º, mas Atlético perdeu 6x5 no Betis).
 
 **Confirmação Jovem Pan (07/12, 08h31, a partir da Caixa):** placares do 1287 idênticos aos do nosso banco (3 = 4x1, 14 = 5x6). 14 acertos: sem ganhador; 13: 6 × R$ 16.191,23. **Prêmio estimado do 1288: R$ 1,2 milhão** (valor do app confere; o do portal, R$ 1 mi, era o desatualizado).
+
+## Notícias por jogo (resposta de IA com fontes, colada pelo João em 08/12). NÃO verificado por mim. Opinião/contexto, não probabilidade.
+Fontes citadas: Trivela, ESPN, Olhar Digital (afiliado de apostas), tips.gg, ogol, Sports Mole, Terra, Flashscore. Escalações = projeção da imprensa. O corte (13h) vem ANTES de qualquer escalação oficial.
+
+| # | Jogo | Fatos (a confirmar) | Pesa em |
+|---|---|---|---|
+| 1 | Palmeiras x Toluca | Palm sem Jefté e Paulinho, Piquerez dúvida; Toluca sem Marcel Ruiz; Palm veio da final da Copa do Brasil (06/12) e viajou a Doha; jogo em Doha | cansaço/rotação |
+| 2 | Viking x Feyenoord | sem lista de desfalques | sem informação |
+| 3 | Roma x Sporting | Roma 25ª precisa vencer; Sporting 9º | motivação |
+| 4 | Aston Villa x PSG | Villa sem Onana, Ruggeri (Mings?); PSG sem Doué, Kvaratskhelia, F. Ruiz | os dois desfalcados |
+| 5 | Barcelona x City | Barça sem Yamal (até 2027), Pedri, De Jong, Christensen; City sem baixas confirmadas | contra o Barça (49% no mercado) |
+| 6 | Bayern x Slavia | Bayern sem Kane, Neuer, Musiala, Gnabry, Laimer; Slavia com 4 baixas | contra o Bayern (85%) |
+| 7 | Man United x Leipzig | United sem Baleba, Sesko, Ugarte, Tielemans (susp.); Leipzig sem Guiu, Ouédraogo, Zingerle (susp.) | equilibrado |
+| 8 | Napoli x Brugge | Napoli sem Meret, Buongiorno, Lobotka, Vergara, A. Santos, Marianucci (susp.); De Bruyne dúvida | contra o Napoli (55%) |
+| 9 | Betis x Como | **jogo em La Cartuja (não no Villamarín)**; Betis sem Ceballos; Como sem Kean, Nico Paz dúvida | mando alterado |
+| 10 | Arsenal x Real | Arsenal sem Saka e Zubimendi; Real sem Konaté, Asencio, Rodrygo; Mbappé dúvida | os dois desfalcados |
+| 11 | Dortmund x Inter | Dortmund sem Can, Konstantelias; Svensson (conflito); Inter sem C. Augusto, Bastoni, Calhanoglu | os dois desfalcados |
+| 12 | LASK x Fenerbahçe | LASK sem 5, Fener sem Asensio, Oosterwolde, Diouf | sem informação de contexto |
+| 13 | Liverpool x Porto | Liverpool sem Gakpo, Gravenberch, Leoni, Bradley, Ekitiké; Endo e Chiesa suspensos; Porto sem Smalling, V. Sousa, Prpić (susp.) | contra o Liverpool (65%) |
+| 14 | PSV x Atlético | PSV sem Pléa, Nagalo, Schouten, Junior, Ouaissa; Atlético sem Lookman, Sørloth, G. Simeone | equilibrado |
+
+Conflitos na própria resposta: Svensson (suspenso x titular), Rashford, Konaté/Asencio (fora x dúvida), Yoro/L. Martínez, Tings. Sem declaração de técnico sobre poupança em nenhum jogo.
