@@ -82,7 +82,13 @@ TAGS = {i: "" for i in range(1, 15)}
 TAGS[1] = "campo-neutro;so-90-minutos;semifinal-intercontinental"
 
 # Multidão: VovoEnquete do 1288 ainda não saiu (sai a partir de segunda/terça).
-ENQUETES = []
+ENQUETES = [
+    {"nome": "VovoEnquete", "n": 1600, "hora": "07/12 17h (parcial; 'mais de 1.600 votos', print do João 23h32)", "dados": {
+        1: (72, 19, 9), 2: (34, 35, 31), 3: (71, 18, 11), 4: (12, 15, 73), 5: (77, 18, 5),
+        6: (86, 11, 3), 7: (53, 29, 18), 8: (72, 17, 11), 9: (41, 31, 28), 10: (34, 40, 26),
+        11: (45, 30, 25), 12: (21, 33, 46), 13: (81, 14, 5), 14: (23, 27, 50),
+    }},
+]
 
 SOFASCORE = {"hora": "", "dados": {}}
 
