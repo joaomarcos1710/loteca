@@ -102,3 +102,9 @@ Confere com o nosso banco: Real 1x1 Athletic, Arsenal 1x1 Tottenham, Atlético 5
 - Palmeiras: V 2-1 Grêmio (06/12), E Coritiba, V Estudiantes, D 0-3 Chapecoense, E Flamengo. Toluca: D 0-2 Cruz Azul, V 2-1 Cruz Azul, E Atlas, V Atlas, D Pachuca.
 - PSV: V 2-1 AZ, V 4-0, V 5-1 (adversários não localizados). Como: D Monza, D Cremonese, V Parma, V, V Cagliari. LASK: V, E, D, V, V. Fenerbahçe: E, V 3-0, D, E, D 0-5.
 Lacunas: PSV, Porto, Inter, Betis e Dortmund sem os 5 jogos completos; Viking, Feyenoord, Roma, Sporting, Villa, PSG, Barça, City, Bayern, Slavia, United, Leipzig, Napoli e Brugge (jogos de terça) não foram pedidos.
+
+## Confronto direto, jogos de quarta (IA com fontes, colada pelo João em 08/12). Amostras minúsculas; contexto, não sinal.
+- Palmeiras x Toluca: 1 jogo (1959, amistoso, 1x0 Palmeiras). Betis x Como: só amistoso (06/08/2025, Como 3x2). LASK x Fenerbahçe: só amistoso (14/07/2026, Fener 2x1). **Sem histórico oficial nos 3.**
+- Arsenal x Real: 4 oficiais, Arsenal 3V 1E 0D (2025: 3x0 e 2x1 no Bernabéu). Dortmund x Inter: 3 jogos, Inter 2V Dortmund 1V (último 0x2 Inter, 28/01/2026).
+- Liverpool x Porto: 10 jogos, Liverpool 7V 3E 0D (últimos 2x0, 5x1, 4x1). PSV x Atlético: 7 jogos, Atlético 5V 2E 0D (último 3x2 Atlético, 09/12/2025).
+Não conferi; times e técnicos mudaram desde a maioria desses jogos.
