@@ -50,3 +50,21 @@ O Kalshi **não tem** a Champions por jogo (o script `kalshi.py` não cobre; sé
 
 ## Pendências (prazo terça 08/12 13h)
 Rateio oficial do 1287 e o novo prêmio estimado do 1288; Bolsa e enquete do Vovoteca; preço do jogo 1; notícias/escalações dos 14 jogos (poupança no meio da semana de Champions); coleta final de odds na terça de manhã; previsão de ganhadores COM faixa e aposta principal do Claude antes do corte.
+
+## Atualização 08/12 (madrugada): rateio oficial 1287, bolão e matriz do Vovô
+
+**Rateio oficial do 1287 (divulgado pelo Vovoteca; o site da Caixa ainda não mostrava):** 14 acertos: acumulou. 13 acertos: 6 apostas × R$ 16.191,23. Arrecadação R$ 2.523.308,00 (1.261.654 apostas).
+- Conferência: 26,95% × 2.523.308 = **R$ 680.031** = acumulado calculado por um leitor (Pascoal). Os 6 de 13 pagaram 3,85% da arrecadação (líquido, acima da isenção), na linha do histórico (3,95%).
+- Previsão pré-corte do 1287: 14 mediana 1 (P(ninguém) ≈ 45%): **acertou o lado** (ninguém). 13 mediana 33: **real 6**, abaixo da faixa. Uma amostra, com rodada de 6 empates; não mexer no método (anti-tilt).
+- **Prêmio estimado do 1288:** portal diz R$ 1 mi, app R$ 1,2 mi (divergência não resolvida). Leitor: 10% da arrecadação passou a ser reservado para uma próxima Loteca Especial.
+- Prazo do 1288 confirmado: terça 08/12, 13h (jogo 2 às 14h45; Palmeiras na quarta).
+
+**Bolão A do Vovô (Caça Zebras, Arena da Sorte 019265), 7D + 1T, "12 cotas R$ 86,40":**
+`1 | 1X2 | 1X | X2 | 1 | 1 | 1X | 1 | 1X | 1X | 1 | 1X | 1 | 12`
+- Custo calculado: 2^7 × 3 × R$ 2 = **R$ 768**. Mas 12 × 86,40 = R$ 1.036,80: não bate (taxa de cota? número de cotas?). Conferir antes de gravar o custo.
+- Aposta no empate (X) em 3, 4, 7, 9, 10, 12; contra o mercado só no jogo 4 (cobre Aston Villa por X2, já que PSG é favorito: bate com o mercado) e sem Toluca nem Slavia.
+- Jogo 4: marcou **X2** (sem 1), bate com o mercado (Villa 25%).
+
+**Matriz do Vovô (14 secos):** `1 1 1 2 1 1 1 1 X X 1 X 1 2`. Duplos sugeridos: 2, 7 (1X), 9 (1X), 11 (1X), 12 (1X). Triplo: Arsenal x Real. Zebra da rodada: Sporting. Opinião, não é fonte.
+
+**Comentários (opinião, não entra no modelo):** Barcelona sem De Jong, Pedri e Lamine Yamal (leitor, não conferido; checar). Real Madrid já classificado (rotação?). Arsenal vem de 5 empates seguidos. Muitos bolões vão de Atlético seco no 14 (PSV 30º, mas Atlético perdeu 6x5 no Betis).
