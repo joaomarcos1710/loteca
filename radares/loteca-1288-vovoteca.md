@@ -68,3 +68,5 @@ Rateio oficial do 1287 e o novo prêmio estimado do 1288; Bolsa e enquete do Vov
 **Matriz do Vovô (14 secos):** `1 1 1 2 1 1 1 1 X X 1 X 1 2`. Duplos sugeridos: 2, 7 (1X), 9 (1X), 11 (1X), 12 (1X). Triplo: Arsenal x Real. Zebra da rodada: Sporting. Opinião, não é fonte.
 
 **Comentários (opinião, não entra no modelo):** Barcelona sem De Jong, Pedri e Lamine Yamal (leitor, não conferido; checar). Real Madrid já classificado (rotação?). Arsenal vem de 5 empates seguidos. Muitos bolões vão de Atlético seco no 14 (PSV 30º, mas Atlético perdeu 6x5 no Betis).
+
+**Confirmação Jovem Pan (07/12, 08h31, a partir da Caixa):** placares do 1287 idênticos aos do nosso banco (3 = 4x1, 14 = 5x6). 14 acertos: sem ganhador; 13: 6 × R$ 16.191,23. **Prêmio estimado do 1288: R$ 1,2 milhão** (valor do app confere; o do portal, R$ 1 mi, era o desatualizado).
