@@ -119,3 +119,7 @@ Fatos novos ou confirmados com fonte (ge, ESPN, AP, sites oficiais dos clubes): 
 - Escalações prováveis diferem entre as duas IAs em quase todos os jogos: não são informação.
 - Muse termina dizendo que "criou um agendamento para terça às 9h": é dela; eu não criei nenhum.
 Odds (Polymarket 07/12 23h50 BRT, dados/odds/polymarket_1288_2026-12-07_2350_BRT.csv): movimento ≤ 3 p.p. em todos os jogos. Jogo 2: Viking 39,5→42,5, Feyenoord 36,5→33,5. Jogo 10: Real 33,5→31,5. Jogo 8: Napoli 55,5→53,5. Volume cresceu (Barça US$ 210 mil, Villa US$ 97 mil; jogos 9, 12, 14 ainda < US$ 2,5 mil).
+
+## Casas de apostas (coleta da Muse, 07/12 23h50-23h52 BRT), com casa e link por cotação
+Entrou como 3ª fonte do consenso ("Casas (comparadores)"): média das odds de casas distintas por jogo. Retiradas as duplicatas da família 1xBet (Betwinner/Megapari/Melbet, odds idênticas), linhas "melhor preço", médias de comparadores, OddsBrio (casa não identificada), Polymarket e Kalshi (já entram à parte). Jogos 11 e 14 têm só 1 casa identificada. Jogo 1: pela primeira vez há preço além da Bolsa (Palmeiras 43,8% no consenso, antes 45%).
+Efeito: consenso quase não mexe (≤ 2,4 p.p.). Fontes discordam ≥ 3 p.p. nos jogos 10 (Real, 3,3) e 11 (empate, 3,4). 6D continua sendo o ótimo dos 6 duplos (P(14) 0,210%); 5T ótimo passou a ser 1T 2T 9T 11T 12T (retorno estimado 37%).

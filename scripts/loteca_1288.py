@@ -60,10 +60,32 @@ BOLSA = {
     14: (29, 22, 49),
 }
 
+# Casas de apostas (comparadores públicos; coleta do Muse, 07/12 23h50-23h52 BRT, com casa e link por cotação).
+# Média das odds das casas DISTINTAS por jogo. Retirados: duplicatas da família 1xBet (Betwinner/Megapari/Melbet com odds idênticas),
+# linhas "melhor preço", médias de comparadores, OddsBrio (casa não identificada), Polymarket e Kalshi (já entram à parte).
+_CASAS = {
+    1: [(2.23, 3.44, 3.03), (2.21, 3.38, 3.21), (2.20, 3.35, 3.20), (2.25, 3.30, 3.10)],
+    2: [(2.38, 4.00, 2.89), (2.27, 3.94, 2.84), (2.25, 3.80, 2.88)],
+    3: [(1.53, 4.93, 6.26), (1.49, 4.72, 6.20), (1.47, 4.85, 5.75), (1.48, 4.50, 6.50)],
+    4: [(3.75, 4.11, 1.98), (3.60, 4.00, 1.84), (3.60, 4.00, 1.85), (3.50, 4.00, 1.91)],
+    5: [(2.02, 4.42, 3.40), (1.96, 4.39, 3.31), (1.93, 4.30, 3.20), (1.91, 4.50, 3.25), (1.86, 4.30, 3.35)],
+    6: [(1.16, 9.75, 19.5), (1.14, 8.5, 17.0), (1.11, 9.4, 16.0), (1.16, 10.0, 12.0), (1.13, 8.0, 17.0), (1.14, 9.5, 15.0)],
+    7: [(2.02, 4.37, 3.43), (1.95, 4.33, 3.25), (1.92, 4.20, 3.20), (1.98, 4.27, 3.41), (1.95, 3.90, 3.10), (2.00, 4.10, 3.25), (1.87, 4.33, 3.00)],
+    8: [(1.84, 4.21, 4.26), (1.81, 4.16, 3.96), (1.80, 4.30, 3.90), (1.80, 4.20, 4.00)],
+    9: [(2.75, 3.88, 2.54), (2.61, 3.79, 2.51), (2.66, 3.74, 2.45), (2.70, 3.95, 2.35), (2.60, 3.70, 2.50)],
+    10: [(2.25, 3.95, 2.90), (2.20, 3.90, 2.85), (2.15, 4.20, 2.88), (2.20, 3.80, 2.90), (2.16, 3.80, 3.10)],
+    11: [(2.58, 4.00, 2.70)],
+    12: [(2.94, 3.78, 2.44), (2.86, 3.74, 2.35), (2.65, 3.90, 2.25), (2.93, 3.80, 2.35)],
+    13: [(1.54, 4.93, 6.11), (1.50, 4.69, 6.00)],
+    14: [(3.57, 4.21, 2.01)],
+}
+CASAS = {j: tuple(round(sum(x[k] for x in v) / len(v), 3) for k in range(3)) for j, v in _CASAS.items()}
+
 ODDS = [[round(100 / x, 2) for x in (POLY.get(i) or BOLSA[i])] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
     {"nome": "Polymarket", "hora": "07/12 23h50 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Casas (comparadores)", "hora": "07/12 23h50 BRT", "tipo": "odds", "dados": CASAS},
     {"nome": "Bolsa Vovoteca", "hora": "06/12 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
 ]
 
