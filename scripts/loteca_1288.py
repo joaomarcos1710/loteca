@@ -25,20 +25,20 @@ JOGOS = [
     "Liverpool x Porto", "PSV x Atlético de Madrid",
 ]
 
-# Polymarket 07/12 23h50 BRT (dados/odds/polymarket_1288_2026-12-07_2350_BRT.csv; antes 06/12 23h40). Brutos (soma ~100%); jogo 1 sem mercado.
+# Polymarket 08/12 12h10 BRT (dados/odds/polymarket_1288_2026-12-08_1210_BRT.csv; antes 07/12 23h50). Brutos (soma ~100%); jogo 1 sem mercado.
 POLY = {
-    2: (42.5, 23.5, 33.5),
-    3: (66.5, 19.5, 14.5),
-    4: (26.5, 23.5, 50.5),
-    5: (49.5, 21.5, 29.5),
-    6: (86.5, 8.5, 4.5),
-    7: (48.5, 22.5, 28.5),
-    8: (53.5, 22.5, 24.5),
-    9: (36.5, 25.5, 38.5),
-    10: (44.5, 23.5, 31.5),
-    11: (38.5, 24.5, 36.5),
+    2: (46.5, 23.5, 30.5),
+    3: (63.5, 20.5, 16.5),
+    4: (26.5, 24.5, 49.5),
+    5: (47.5, 22.5, 30.5),
+    6: (82.5, 11.5, 6.5),
+    7: (47.5, 22.5, 29.5),
+    8: (52.5, 22.5, 25.5),
+    9: (37.5, 25.5, 38.5),
+    10: (43.5, 23.5, 32.5),
+    11: (38.5, 24.5, 37.5),
     12: (33.5, 24.5, 41.5),
-    13: (65.5, 19.5, 14.5),
+    13: (65.5, 19.5, 15.5),
     14: (28.5, 22.5, 49.5),
 }
 
@@ -84,7 +84,7 @@ CASAS = {j: tuple(round(sum(x[k] for x in v) / len(v), 3) for k in range(3)) for
 ODDS = [[round(100 / x, 2) for x in (POLY.get(i) or BOLSA[i])] for i in range(1, 15)]  # só para o relatório; o consenso usa FONTES
 
 FONTES = [
-    {"nome": "Polymarket", "hora": "07/12 23h50 BRT", "tipo": "prob", "dados": POLY},
+    {"nome": "Polymarket", "hora": "08/12 12h10 BRT", "tipo": "prob", "dados": POLY},
     {"nome": "Casas (comparadores)", "hora": "07/12 23h50 BRT", "tipo": "odds", "dados": CASAS},
     {"nome": "Bolsa Vovoteca", "hora": "06/12 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
 ]
