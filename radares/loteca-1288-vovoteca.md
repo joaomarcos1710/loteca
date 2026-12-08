@@ -108,3 +108,14 @@ Lacunas: PSV, Porto, Inter, Betis e Dortmund sem os 5 jogos completos; Viking, F
 - Arsenal x Real: 4 oficiais, Arsenal 3V 1E 0D (2025: 3x0 e 2x1 no Bernabéu). Dortmund x Inter: 3 jogos, Inter 2V Dortmund 1V (último 0x2 Inter, 28/01/2026).
 - Liverpool x Porto: 10 jogos, Liverpool 7V 3E 0D (últimos 2x0, 5x1, 4x1). PSV x Atlético: 7 jogos, Atlético 5V 2E 0D (último 3x2 Atlético, 09/12/2025).
 Não conferi; times e técnicos mudaram desde a maioria desses jogos.
+
+## Resposta da Muse (08/12; colada pelo João). IA, não verificada. Mais completa que a do Perplexity: traz data e link por fato.
+Fatos novos ou confirmados com fonte (ge, ESPN, AP, sites oficiais dos clubes): **Mbappé dúvida** (Mourinho: "não posso dar garantias"; jogou 20 min no domingo); **Pedri fora** (confirmado pelo clube); Bayern: 6 ausências oficiais (Gnabry, Kane, Laimer, Musiala, Neuer, Saibari), Urbig dúvida (rumor Bild); Roma: Wesley fora até 2027, Pellegrini e Rensch fora, Gasperini "precisamos vencer"; Feyenoord: Beelen, Bos, Nieuwkoop, St. Juste, Wessels, Zechiël fora e Hadj Moussa fora; Viking: Falchener suspenso; Villa: Onana, Ruggeri fora, Mings dúvida; PSG: Doué, Kvara fora, F. Ruiz dúvida; Napoli: perdeu 0x1 em casa para o Lecce (06/12), Neres duvidoso, De Bruyne dúvida; Betis: Lo Celso fora; Como: Kean e Milla fora; PSV: Mijnans fora; Atlético: Lookman e Sørloth fora; Dortmund: Anton e Ryerson com doença; Liverpool: Frimpong dúvida.
+**Divergências com o Perplexity (resolver na coleta final):**
+- Jogo 1: Muse diz que NÃO é semifinal e que o vencedor enfrenta o Mamelodi Sundowns em 12/12 (Copa Challenger); Perplexity disse "semifinal". Conferir regra: ver se é mata-mata único (só 90 min vale).
+- Inter: Muse diz E 4-4 Atalanta; Perplexity disse Frosinone. Muse cita dois jogos "contra o Genoa" com placares diferentes (erro de dados). Forma do Inter não confiável.
+- Real Madrid: Muse não lista a derrota 1-2 para o Alavés (29/11) nem os jogos de 02/12 e 06/12. Sequência da Muse está defasada.
+- Bayern forma: "D 1-1 Köln; D 0-0 Hamburgo; D 2-1 Lille (derrota)": texto confuso, não usar.
+- Escalações prováveis diferem entre as duas IAs em quase todos os jogos: não são informação.
+- Muse termina dizendo que "criou um agendamento para terça às 9h": é dela; eu não criei nenhum.
+Odds (Polymarket 07/12 23h50 BRT, dados/odds/polymarket_1288_2026-12-07_2350_BRT.csv): movimento ≤ 3 p.p. em todos os jogos. Jogo 2: Viking 39,5→42,5, Feyenoord 36,5→33,5. Jogo 10: Real 33,5→31,5. Jogo 8: Napoli 55,5→53,5. Volume cresceu (Barça US$ 210 mil, Villa US$ 97 mil; jogos 9, 12, 14 ainda < US$ 2,5 mil).
