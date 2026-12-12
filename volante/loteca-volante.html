@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Loteca Volante</title>
+<meta name="claude:search" content="Painel semanal da Loteca com os 14 jogos de cada concurso, probabilidades de mercado, cartões apostados, apuração e disputa entre cartões. Troque o concurso no seletor do topo. Também conhecido como volante, planilha da Loteca ou acompanhamento de apostas.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -829,7 +830,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
   }
 
   function blocoMultidao(j) {
-    if (j.m1 == null) return "";
+    if (j.m1 == null) return '<p class="muted">A multidão (enquete do Vovoteca) só é gravada depois dos jogos. Os percentuais só aparecem para quem vota, e a regra do projeto é não votar, para não contaminar o dado. Por isso este jogo ainda não mostra a multidão nem a estimativa de ganhadores.</p>';
     let h = `<p>Média ponderada pelos votos: <b>${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}</b></p>`;
     if (j.enquetes && j.enquetes.length) h += "<ul>" + j.enquetes.map((e) => `<li>${esc(e.nome)} (n=${esc(e.n)}): ${e.p.map(pct).join(" · ")}</li>`).join("") + "</ul>";
     if (j.bolsa && j.bolsa.p) h += `<p class="muted">Checagem: ${esc(j.bolsa.fonte || "Bolsa Vovoteca")} (mesmo mercado europeu, não é fonte independente): ${j.bolsa.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.bolsa.cotas ? ` · cotas ${j.bolsa.cotas.map((x) => esc(String(x).replace(".", ","))).join(" · ")}` : ""}</p>`;
