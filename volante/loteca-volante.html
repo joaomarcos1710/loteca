@@ -763,7 +763,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
   const rotuloTipo = (c) => c.autor === "claude" || c.teorico ? "teórico" : (c.autor === "joao" ? "real" : "referência");
   const ITENS = [["mercado", "Mercado", (j) => j.p1 != null && j.px != null && j.p2 != null],
     ["fontes", "2+ fontes", (j) => Array.isArray(j.fontes) && j.fontes.length >= 2],
-    ["multidao", "Multidão", (j) => j.m1 != null],
+    ["multidao", "Multidão", (j) => j.m1 != null || j.mRes != null],
     ["enquete", "Enquete", (j) => Array.isArray(j.enquetes) && j.enquetes.length > 0],
     ["noticias", "Notícias", (j) => (Array.isArray(j.noticias) && j.noticias.length > 0) || (j.desfalques && ((j.desfalques.mandante || []).length || (j.desfalques.visitante || []).length))],
     ["ficha", "Ficha", (j) => !!(j.tabela || j.forma || j.h2h || j.contexto)]];
@@ -830,6 +830,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
   }
 
   function blocoMultidao(j) {
+    if (j.m1 == null && j.mRes != null) return `<p>No resultado que saiu (${esc(j.resultado || "")}): <b>${pct(j.mRes)}</b> da multidão. <span class="muted">${esc(j.mResFonte || "Enquete do Vovoteca")}. Depois do jogo o placar só divulga o resultado que saiu.</span></p>`;
     if (j.m1 == null) return '<p class="muted">A multidão (enquete do Vovoteca) só é gravada depois dos jogos. Os percentuais só aparecem para quem vota, e a regra do projeto é não votar, para não contaminar o dado. Por isso este jogo ainda não mostra a multidão nem a estimativa de ganhadores.</p>';
     let h = `<p>Média ponderada pelos votos: <b>${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}</b></p>`;
     if (j.enquetes && j.enquetes.length) h += "<ul>" + j.enquetes.map((e) => `<li>${esc(e.nome)} (n=${esc(e.n)}): ${e.p.map(pct).join(" · ")}</li>`).join("") + "</ul>";
@@ -1281,7 +1282,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     if (!A) { PREV = null; alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
     const usaCaixa = !!(c && c.premioEstimado && P === c.premioEstimado);
     const f = frac14(c);
-    const regra = Math.round(f * A);
+    const regra = Math.round(f * A + ((c && Number(c.acumulado)) || 0));
     PREV = { prev14: P > 0 ? P : regra, usaCaixa, informado: P > 0 };
     const pctF = (100 * f).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
     // Aviso quando o prêmio informado não bate com o que a regra daria para essa arrecadação.
@@ -1292,13 +1293,13 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
 
   function renderRateioVivo(A, jogos) {
     const alvo = $("#rateioVivo");
-    if (!jogos.length || !jogos.every((j) => [j.m1, j.mx, j.m2, j.p1, j.px, j.p2].every((x) => x != null))) {
+    if (!jogos.length || !jogos.every((j) => [j.p1, j.px, j.p2].every((x) => x != null) && ((j.resultado && j.mRes != null) || [j.m1, j.mx, j.m2].every((x) => x != null)))) {
       alvo.innerHTML = '<p class="lead">Falta a enquete da multidão ou a probabilidade de mercado deste concurso. Sem elas não dá para estimar o rateio.</p>';
       return;
     }
     if (!A) { alvo.innerHTML = '<p class="lead">Informe a arrecadação para estimar quantas apostas estão na disputa.</p>'; return; }
     const C = A / 2;
-    const w = (j, r) => Math.max((r === "1" ? j.m1 : r === "X" ? j.mx : j.m2) / 100, 0.001);
+    const w = (j, r) => Math.max((j.m1 == null && j.resultado === r && j.mRes != null ? j.mRes : r === "1" ? j.m1 : r === "X" ? j.mx : j.m2) / 100, 0.001);
     const decididos = jogos.filter((j) => j.resultado)
       .sort((a, b) => String(a.resultadoEm || "").localeCompare(String(b.resultadoEm || "")) || a.n - b.n);
     const pendentes = jogos.filter((j) => !j.resultado);
@@ -1427,12 +1428,12 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     const c = S.concursos.find((x) => numeroDe(x) === S.sel);
     const input = $("#arrecadacao");
     if (input.dataset.concurso !== String(S.sel)) {
-      input.value = c && c.premioEstimado ? fmtInput(Math.round(c.premioEstimado / frac14(c))) : "";
+      input.value = c && c.premioEstimado ? fmtInput(Math.round((c.premioEstimado - (Number(c.acumulado) || 0)) / frac14(c))) : "";
       $("#premio").value = c && c.premioEstimado ? fmtInput(c.premioEstimado) : "";
       input.dataset.concurso = String(S.sel);
       // De onde vem o número: é só ponto de partida, e não a arrecadação real.
       $("#arrHint").textContent = c && c.premioEstimado
-        ? `A arrecadação sugerida (${reais(Math.round(c.premioEstimado / frac14(c)))}) é só um ponto de partida: prêmio estimado de ${reais(c.premioEstimado)} ÷ ${(100 * frac14(c)).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%${c.especial ? " (especial: o 14 leva 90% da premiação)" : " (concurso regular)"}. Troque pela arrecadação real quando a Caixa ou o app mostrar.`
+        ? `A arrecadação sugerida (${reais(Math.round((c.premioEstimado - (Number(c.acumulado) || 0)) / frac14(c)))}) é só um ponto de partida: (prêmio estimado de ${reais(c.premioEstimado)}${c.acumulado ? " − acumulado de " + reais(c.acumulado) : ""}) ÷ ${(100 * frac14(c)).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%${c.especial ? " (especial: o 14 leva 90% da premiação)" : " (concurso regular)"}. Troque pela arrecadação real quando a Caixa ou o app mostrar.`
         : "";
     }
     // Valor inteiro em reais: "1.855.741" vira 1855741.

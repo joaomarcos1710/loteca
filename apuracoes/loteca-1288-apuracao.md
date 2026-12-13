@@ -46,3 +46,11 @@ Log loss do consenso 1,335 contra multidão 1,363 (enquete parcial) nos 14 jogos
 2. Secos de ~50% (jogos 4, 7, 14) caíram todos. Chance de os 7 secos do cartão passarem juntos era 2,3%, como avisado.
 3. **Prazo:** o João só escolheu a estrutura depois do fechamento (13h de terça). Para o 1289 (prazo sábado 11h), decidir na sexta.
 4. A zebra do Slavia (5,5%) estava na regra 0–12%, mas sem evidência de 2 sinais; o preço era "loteria", como previsto.
+
+
+## Rateio oficial (conferido em 13/12/2026)
+- Fonte: API oficial da Caixa (campos lidos por busca), Loto Calculada e Terra, publicados em 10/12.
+- Arrecadação: **R$ 1.685.832,00** (≈ 842.916 apostas). Ganhadores de 14: **0**. Ganhadores de 13: **0**. O 14 acumulou.
+- Acumulado para o 1289: **R$ 1.199.267,77** (era R$ 680.031,50 no 1287; diferença R$ 519.236,27 = 30,8% da arrecadação = 26,95% do 14 + 3,85% do fundo do 13 sem ganhador). Reservas: final 0/5 R$ 310.806,35; especial R$ 310.806,35.
+- Estimativa da Caixa para o 1289: R$ 2.000.000.
+- Previsão x real: mediana de ganhadores de 14 = 0 (real 0); de 13 = 15 (real 0, no p10 da simulação). Arrecadação real 23% abaixo do ponto central da premissa (R$ 2,2 mi).
