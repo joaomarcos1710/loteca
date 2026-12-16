@@ -679,9 +679,9 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
       <div class="ofgrid">
         <label class="picker">Arrecadação real (R$)<input id="ofArr" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
         <label class="picker">Ganhadores de 14<input id="ofG14" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
-        <label class="picker">Prêmio de cada 14 (R$)<input id="ofP14" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 14 (R$)<input id="ofP14" class="of" type="text" inputmode="decimal" autocomplete="off"></label>
         <label class="picker">Ganhadores de 13<input id="ofG13" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
-        <label class="picker">Prêmio de cada 13 (R$)<input id="ofP13" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 13 (R$)<input id="ofP13" class="of" type="text" inputmode="decimal" autocomplete="off"></label>
       </div>
       <p><button type="button" id="ofGravar" class="primario">Gravar rateio oficial</button></p>
       <div id="rateioOficial"></div>
@@ -690,7 +690,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
 
   <footer class="foot">
     <span>Probabilidades: média das fontes de mercado sem a margem (método de Shin). Estimativa, não promessa.</span>
-    <span>Regulamento: em concurso regular, sem acertador de 14 o prêmio acumula; os de 13 levam só o deles. Rateios publicados já saem líquidos de IR.</span>
+    <span>Regulamento: em concurso regular, sem acertador de 14 o prêmio acumula; os de 13 levam só o deles e, sem ganhador no 13, o fundo do 13 também vai para o acumulado do 14 (confirmado no 1288). Rateios publicados já saem líquidos de IR.</span>
   </footer>
 </div>
 
@@ -701,8 +701,9 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (x) => (x == null || isNaN(x) ? "—" : Number(x).toFixed(1).replace(".", ",") + "%");
   const pctFrac = (x) => (x == null || isNaN(x) ? "—" : (100 * x).toFixed(3).replace(".", ",") + "%");
-  const reais = (x) => (x == null || isNaN(x) ? "—" : "R$ " + Number(x).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+  const reais = (x) => (x == null || isNaN(x) ? "—" : "R$ " + Number(x).toLocaleString("pt-BR", { minimumFractionDigits: Number.isInteger(Number(x)) ? 0 : 2, maximumFractionDigits: 2 }));
   const fmtInput = (n) => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  const fmtDec = (n) => Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const setStatus = (t, alerta) => { const el = $("#status"); el.textContent = t; el.classList.toggle("alert", !!alerta); };
 
   // Faixas da Bolsa do Vovoteca (probabilidade de mercado, em %). Sem probabilidade = "".
@@ -1389,9 +1390,10 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
         <thead><tr><th class="c">Ordem</th><th>Jogo</th><th class="c">Deu</th><th class="num">Multidão nesse resultado</th><th class="num">Apostas vivas</th><th class="num">% vivas</th></tr></thead>
         <tbody>${linhas || '<tr><td colspan="6">Nenhum resultado lançado ainda. Lance na aba Ao vivo e a conta anda sozinha.</td></tr>'}</tbody>
       </table></div>
-      <p class="lead">Premissas: jogos que faltam sorteados pelo mercado (20 mil cenários; mostra a mediana, não a média). A fração de apostas em cada resultado vem da enquete (${esc((jogos[0].enquetes || []).map((e) => e.nome + " n=" + e.n).join(" + ") || "multidão registrada")}); jogos independentes, o que subestima ganhadores, porque quem crava favorito crava todos. O ajuste ×${CALIB} vem de um único concurso (1280): é ordem de grandeza, não medida. Concurso regular sem 14 acumula; os de 13 levam só o deles.</p>`;
+      <p class="lead">Premissas: jogos que faltam sorteados pelo mercado (20 mil cenários; mostra a mediana, não a média). A fração de apostas em cada resultado vem da enquete (${esc((jogos[0].enquetes || []).map((e) => e.nome + " n=" + e.n).join(" + ") || "multidão registrada")}); jogos independentes, o que subestima ganhadores, porque quem crava favorito crava todos. O ajuste ×${CALIB} vem de um único concurso (1280): é ordem de grandeza, não medida. Concurso regular sem 14 acumula; os de 13 levam só o deles, e sem ganhador no 13 o fundo dele também acumula para o 14.</p>`;
   }
 
+  const numDec = (id) => { const v = String($(id).value).trim().replace(/\./g, "").replace(",", ".").replace(/[^0-9.]/g, ""); return v === "" || isNaN(Number(v)) ? null : Number(v); };
   const numIn = (id) => { const v = String($(id).value).replace(/\D/g, ""); return v === "" ? null : Number(v); };
   function renderOficial(c) {
     const o = (c && c.oficial) || null;
@@ -1399,7 +1401,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     if ($("#ofArr").dataset.concurso !== String(S.sel) || $("#ofArr").dataset.em !== marca) {
       ["ofArr", "ofG14", "ofP14", "ofG13", "ofP13"].forEach((id, i) => {
         const k = ["arrecadacao", "g14", "p14", "g13", "p13"][i];
-        $("#" + id).value = o && o[k] != null ? fmtInput(o[k]) : "";
+        $("#" + id).value = o && o[k] != null ? ((id === "ofP14" || id === "ofP13") ? fmtDec(o[k]) : fmtInput(o[k])) : "";
         $("#" + id).dataset.concurso = String(S.sel); $("#" + id).dataset.em = marca;
       });
     }
@@ -1410,12 +1412,12 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
       ${cmp("Ganhadores de 13 (oficial)", o.g13, o.proj13, (x) => fmtN(x))}
       ${cmp("Prêmio de cada 14", o.p14, o.proj_p14, (x) => reais(Math.round(x)))}
       ${cmp("Prêmio de cada 13", o.p13, null, (x) => reais(Math.round(x)))}
-      </div><p class="lead">Gravado em ${esc(new Date(o.em).toLocaleString("pt-BR"))}. A razão real ÷ projeção é o que calibra o ajuste ×${CALIB}: só vale a partir de vários concursos.</p>`;
+      </div><p class="lead">Gravado em ${esc(o.em ? new Date(o.em).toLocaleString("pt-BR") : "data não registrada")}. A razão real ÷ projeção é o que calibra o ajuste ×${CALIB}: só vale a partir de vários concursos.</p>`;
   }
 
   async function gravarOficial() {
     const c = concursoSel(); if (!c || !db) { setStatus("Sem banco conectado.", true); return; }
-    const dados = { arrecadacao: numIn("#ofArr"), g14: numIn("#ofG14"), p14: numIn("#ofP14"), g13: numIn("#ofG13"), p13: numIn("#ofP13"),
+    const dados = { arrecadacao: numIn("#ofArr"), g14: numIn("#ofG14"), p14: numDec("#ofP14"), g13: numIn("#ofG13"), p13: numDec("#ofP13"),
       em: new Date().toISOString(), proj14: PROJ ? PROJ.m14 : null, proj13: PROJ ? PROJ.m13 : null,
       proj_p14: PROJ && PREV ? PREV.prev14 / (1 + PROJ.m14) : null, proj_apuracao: PROJ ? PROJ.decididos : null };
     if ([dados.arrecadacao, dados.g14, dados.p14, dados.g13, dados.p13].every((x) => x == null)) { setStatus("Preencha pelo menos um número oficial.", true); return; }
@@ -1783,7 +1785,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     if ($("#vivoDesfaz")) $("#vivoDesfaz").disabled = false;
   }
   async function desfazerUltima() {
-    const d = S.desfazer; if (!d || !db) return;
+    const d = S.desfazer; if (!d || !db || !liberado()) return;
     setStatus("Desfazendo…");
     try { await db.doc("jogos/" + d.id).update(d.antes); setStatus("Jogo " + d.n + " voltou ao valor anterior."); S.desfazer = null; $("#vivoDesfaz").disabled = true; }
     catch (e) { setStatus("Não foi possível desfazer: " + (e && e.message ? e.message : "erro desconhecido"), true); }
@@ -1843,6 +1845,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     $("#vivoLibera").addEventListener("change", (e) => { $("#vivoAviso").textContent = e.target.checked ? "Liberado: cada gravação pode ser desfeita uma vez." : "Travado: marque a caixa para gravar placares no banco compartilhado."; });
     $("#decForm").addEventListener("submit", (e) => { e.preventDefault(); gravarDecisao(); });
     document.querySelectorAll(".of").forEach((el) => el.addEventListener("input", (e) => {
+      if (e.target.id === "ofP14" || e.target.id === "ofP13") { e.target.value = e.target.value.replace(/[^0-9.,]/g, ""); return; }
       const v = e.target.value.replace(/\D/g, ""); e.target.value = v ? fmtInput(Number(v)) : "";
     }));
     $("#premio").addEventListener("input", (e) => {
