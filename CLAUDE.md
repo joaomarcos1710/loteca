@@ -68,7 +68,7 @@ Classificações: favorito forte · favorito vulnerável · jogo equilibrado · 
 
 Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de analista**. Não contar como independentes fontes que copiam a mesma previsão.
 
-## Método (resumo — detalhes em `metodologia/loteca-metodologia-v2.md`)
+## Método (resumo — detalhes em `docs/protocolo-v1.md` e `metodologia/estudos-2026-11-05.md`; o arquivo `loteca-metodologia-v2.md` não existe no repositório)
 
 1. **Probabilidades:** **média de várias fontes de mercado**, cada uma registrada separadamente em `FONTES` no `loteca_<N>.py`: Kalshi, média de casas (SportyTrader), casa única (SportPesa / bet365 via Arena do AZ) e Bolsa Vovoteca. Odds viram probabilidade removendo a margem (Shin como base; proporcional e potência como sensibilidade). Mostrar a **dispersão** entre as fontes; se for ≥ 3 p.p., é sinal de notícia ou de mercado pouco líquido.
 2. **Ajustes por notícia** só com critérios registrados (fonte, data, p.p. e motivo). Zebra candidata exige ≥ 2 de: divergência ≥ 3 p.p. vs mercado; notícia confirmada que enfraquece o favorito; contexto estrutural medido; movimento de odds.
@@ -135,6 +135,7 @@ Sempre separar **fato confirmado**, **estimativa estatística** e **opinião de 
 | 1286 | 4D+2T (R$ 288) | **13** | Claude 13 (4T, R$ 162), Vovô 13; os três caíram só no jogo 8 (Athletico 1x1). Rateio: 1.328 com 14 (R$ 1.842,33), 19.000 com 13 (R$ 11,18); arrecadação R$ 3,86 mi. 14 = acumulado + 26,95% da arrecadação (conferido). Previsão pré-corte de ganhadores errou ~37x (36 vs 1.328) |
 | 1287 | 8D (R$ 512; João com 9 de 20 cotas = R$ 230,40) | **8** | Claude 9 (4T, R$ 162), Vovô 10 (4D+3T, R$ 864). Rodada dura: 6 empates, Sunderland ganhou em Newcastle, Betis 6x5 no Atlético; favoritos do mercado acertaram só 5 de 14. Ninguém chegou a 13: prêmio zero. Rateio oficial: 14 acumulou (R$ 680.031 para o 1288); 13 = 6 × R$ 16.191,23; arrecadação R$ 2.523.308 |
 | 1288 (MS) | não apostou (7D R$ 256 escolhido pelo Claude depois do prazo, teórico) | **6** | Claude 6 (6D, R$ 128), Vovô 10 (bolão A 7D+1T, R$ 768). Segunda rodada seguida com 6 empates; Bayern 3x5 Slavia (5,5%), Liverpool 1x2 Porto (15,3%); favoritos do mercado acertaram só 5 de 14. Sem 13 nem 14 nos nossos cartões. Rateio oficial (Caixa, 10/12): **ninguém fez 14 nem 13**; arrecadação R$ 1.685.832; o 14 acumulou: R$ 1.199.267,77 para o 1289 |
+| 1289 | 4D+1T (R$ 96, apostado 11/12 17h52) | **11** | Claude 10 (4D+2T, R$ 288, teórico), Bancada 11. Erros do João: jogos 1 (City 3x3 Chelsea), 9 (Atlético 2x2 Valencia) e 10 (Inter 3x3 Torino); 5 empates na rodada. Rateio oficial (Caixa, 14/12): **ninguém fez 14; 13 apostas com 13 acertos, R$ 9.377,62 cada**; arrecadação R$ 3.166.470; o 14 acumulou (estimativa do 1290: R$ 3,5 mi). Previsão de ganhadores: Vovoprevisões 14 = 0–2 (real 0), 13 = 30–50 (real 13); o ×6 do volante daria 168–346 no 13, ordem de grandeza acima do real. Vovô (bolão) ainda não lido |
 
 Calibração 1280 (de sessão anterior; **não reproduzível pelo banco**, porque os arquivos de cartões e apurações de 1275–1280 não estão no repositório): mercado puro log loss 0,901 · ajustado 0,879 · taxas-base 1,104. Diferença do ajuste (−0,02) é ruído com 14 jogos.
 
@@ -154,7 +155,7 @@ relatorios/     relatório pré-concurso por concurso (formato A–H)
 cartoes/        cartões efetivamente apostados (print do app → tabela)
 apuracoes/      resultados, comparação entre cartões, calibração, aprendizados
 radares/        notícias e adendos entre o relatório e o prazo
-metodologia/    loteca-metodologia-v2.md (protocolo completo)
+metodologia/    estudos-2026-11-05.md (estudos); o protocolo completo está em docs/protocolo-v1.md
 scripts/        loteca_model.py (modelo), banco.py (banco + avaliação), loteca_<N>.py
 dados/          jogos.csv e cartoes.csv — banco de dados de todos os concursos
 volante/        loteca-volante.html: o volante único de todos os concursos (artifact "Loteca Volante")
