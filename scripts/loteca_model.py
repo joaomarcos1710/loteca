@@ -363,6 +363,21 @@ def previsao_rateio(pct_multidao_no_resultado, combinacoes_totais):
             "E14": combinacoes_totais * p14, "E13": combinacoes_totais * p13}
 
 
+def multidao_em_fracao(multidao, n_jogos=14):
+    """MULTIDAO de um loteca_<N>.py ({jogo: (p1, pX, p2)} em %) -> lista n x 3 em fração.
+    Devolve None quando a enquete ainda não existe (o script grava ("", "", "") nos 14 jogos)
+    ou está incompleta, em vez de quebrar com TypeError."""
+    if not multidao:
+        return None
+    out = []
+    for j in range(1, n_jogos + 1):
+        v = multidao.get(j)
+        if not v or any(not isinstance(x, (int, float)) for x in v):
+            return None
+        out.append([x / 100 for x in v])
+    return out
+
+
 # ---------------------------------------------------------------------------
 # 9. Consenso entre fontes de mercado
 # ---------------------------------------------------------------------------
