@@ -136,7 +136,7 @@ def main():
     cens = L.cenarios()
     base = cens["base (Shin+AJ)"]
     par = getattr(L, "PAR", {})
-    mult = [[x / 100 for x in L.MULTIDAO[i + 1]] for i in range(14)] if getattr(L, "MULTIDAO", None) else None
+    mult = m.multidao_em_fracao(getattr(L, "MULTIDAO", None))  # None se a enquete ainda não saiu
     Y = simular(np.array(base))
     linhas = [cartao_unico(cens, base, D, T, par, mult, a.arrecadacao) for D, T in ESTRUTURAS]
     linhas += [desdobre(base, Y, 7, "D", fixos_d=1), desdobre(base, Y, 4, "T", fixos_t=1),
