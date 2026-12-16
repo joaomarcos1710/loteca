@@ -487,7 +487,8 @@ def premio_esperado(probs, multidao, coberturas, arrecadacao, acumulado14=0.0,
     Q14 = np.exp(np.log(qy).sum(axis=1))
     Q13 = Q14 * ((1 - qy) / qy).sum(axis=1)
     lam14, lam13 = M * Q14, M * Q13
-    f14 = 0.55 * 0.70 * arrecadacao + acumulado14
+    # IR de 30% só sobre o fundo NOVO: o acumulado já entra líquido (1288: +30,8% = 0,7 × 38,5% + 0,7 × 5,5%)
+    f14 = 0.55 * 0.70 * arrecadacao * (1 - ir) + acumulado14
     f13 = 0.55 * 0.10 * arrecadacao
 
     # 14: dividimos o fundo com W14 ~ Poisson(lam14): E[1/(1+W)] = (1 - e^-λ)/λ
@@ -500,11 +501,8 @@ def premio_esperado(probs, multidao, coberturas, arrecadacao, acumulado14=0.0,
     g13_extra = np.where(c14 == 0, f14 * np.exp(-lam14) * frac13, 0.0) if distribui_sem_14 else 0.0
     # IR de 30% (aprox.): sobre o 14 sempre (prêmio grande); sobre o 13 quando o prêmio
     # por combinação (fundo / (c13 + λ13)) passa da isenção.
-    g14 = g14 * (1 - ir)
     por13 = np.where(c13 > 0, f13 / np.maximum(c13 + lam13, 1e-9), 0.0)
     g13 = np.where(por13 > isencao_ir, g13 * (1 - ir), g13)
-    if distribui_sem_14:
-        g13_extra = g13_extra * (1 - ir)
     total = g14 + g13 + g13_extra
     custo = math.prod(len(c) for c in coberturas) * preco
     return {"E_premio": float(total.mean()), "custo": custo,
