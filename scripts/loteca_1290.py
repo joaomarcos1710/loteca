@@ -8,7 +8,7 @@ jogo a jogo, mando incluído. Horários conferidos contra o horário em GMT de c
 conferidos na fonte oficial. Prazo: Vovoteca diz 15h45 de sábado 19/12 (mudou das 10h); BNLData e Jornalheiros
 dizem 15h. CONFIRMAR NO APP. Sorteio/apuração: terça 22/12 (BNLData). Prêmio estimado R$ 3,5 mi (BNLData, Vovoteca).
 
-Fontes de mercado (Kalshi e Polymarket não acessíveis nesta sessão: bloqueados):
+Fontes de mercado (Kalshi e Polymarket não acessíveis nesta sessão; vieram da sessão antiga, ver abaixo):
   - Casas (Oddslot): média das odds de BC.Game, Mostbet, BetWinner e 22Bet, cópias de 15/12 21h a 16/12 08h UTC.
     Jogo 14 sem tabela no Oddslot: melhores odds do comparador do Oddspedia (15/12; BetMGM e bet365).
   - Bolsa Vovoteca (mercado europeu 14/12, imagem 1290-BOLSA.png). Entra na média por decisão do João (17/11);
@@ -63,9 +63,28 @@ BOLSA = {1: (87, 9, 4), 2: (48, 27, 25), 3: (41, 29, 30), 4: (60, 22, 18), 5: (7
          7: (41, 28, 31), 8: (49, 30, 21), 9: (23, 27, 50), 10: (72, 17, 11), 11: (42, 30, 28), 12: (35, 24, 41),
          13: (47, 26, 27), 14: (49, 25, 26)}
 
+
+# Kalshi e Polymarket: coletados pela sessão antiga "Loteca" em 16/12, 13h35–13h40 BRT, a pedido do João
+# (este ambiente não alcança os dois). Dados repassados pelo canal, não conferidos aqui na fonte.
+KALSHI = {1: (87.1, 7.5, 5.5), 2: (51.2, 26.4, 22.4), 3: (42.5, 29.0, 28.5), 4: (61.5, 22.0, 16.5),
+          5: (74.1, 16.4, 9.5), 6: (45.3, 28.4, 26.4), 7: (40.8, 28.9, 30.3), 8: (47.7, 29.6, 22.6),
+          9: (22.0, 26.5, 51.5), 10: (70.9, 16.6, 12.6), 11: (42.5, 31.0, 26.5), 12: (35.5, 24.5, 40.0),
+          13: (47.3, 25.4, 27.4), 14: (48.0, 25.5, 26.5)}
+# Polymarket: volume em US$ no comentário. Jogos 3 (US$ 159) e 11 (US$ 57) ficam FORA da média
+# (liquidez muito baixa, < US$ 200); no jogo 3 o preço é idêntico ao do Kalshi.
+POLY_VOL = {1: 17726, 2: 1054, 3: 159, 4: 930, 5: 1195, 6: 939, 7: 989, 8: 565, 9: 2187, 10: 33079, 11: 57,
+            12: 1644, 13: 2289, 14: 440}
+_POLY = {1: (87.5, 7.5, 5.5), 2: (50.5, 26.5, 22.5), 3: (42.5, 29.0, 28.5), 4: (61.5, 22.5, 16.5),
+         5: (74.5, 16.5, 9.5), 6: (45.5, 28.5, 26.5), 7: (41.0, 29.5, 30.5), 8: (47.5, 29.5, 23.0),
+         9: (22.5, 26.5, 51.5), 10: (71.5, 16.5, 12.5), 11: (42.5, 31.5, 26.5), 12: (35.5, 24.5, 40.0),
+         13: (47.5, 25.5, 27.5), 14: (48.5, 25.5, 26.5)}
+POLY = {j: v for j, v in _POLY.items() if POLY_VOL[j] >= 200}
+
 FONTES = [
     {"nome": "Casas (Oddslot; jogo 14 Oddspedia)", "hora": "15/12 18h a 16/12 05h BRT", "tipo": "odds", "dados": CASAS},
     {"nome": "Bolsa Vovoteca", "hora": "14/12 (mercado europeu)", "tipo": "prob", "dados": BOLSA},
+    {"nome": "Kalshi", "hora": "16/12 13h35–13h40 BRT (via sessão Loteca)", "tipo": "prob", "dados": KALSHI},
+    {"nome": "Polymarket", "hora": "16/12 13h35–13h40 BRT (via sessão Loteca)", "tipo": "prob", "dados": POLY},
 ]
 
 ODDS = [list(CASAS[i]) for i in range(1, 15)]
