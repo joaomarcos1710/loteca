@@ -125,7 +125,7 @@ if __name__ == "__main__":
         odds_justas = [[round(1 / x, 3) for x in p] for p in base]
         info = {i: {"data": "2026-12-12" if i <= 5 else "2026-12-13", "competicao": COMP[i], "tags": TAGS[i],
                     "fonte_odds": "consenso: " + " + ".join(f["nome"] for f in FONTES if i in f["dados"]) + " (odds justas = 1/p)",
-                    "hora_odds": "2026-12-08 21h57 BRT (Kalshi)",
+                    "hora_odds": "2026-12-11 (Kalshi 15h01, Polymarket 15h05, casas e Bolsa; ver FONTES)",
                     "multidao1": MULTIDAO[i][0], "multidaoX": MULTIDAO[i][1], "multidao2": MULTIDAO[i][2]}
                 for i in range(1, 15)}
         banco.registrar_previsoes(N, JOGOS, odds_justas, cens, AJ, MOTIVOS_AJ, info)
