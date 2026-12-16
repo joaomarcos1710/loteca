@@ -30,3 +30,28 @@
 ## Limitações
 - Fontes agregadoras de lesões; nenhuma coletiva de técnico lida. Reler na sexta e no sábado de manhã.
 - Ajuste por notícia no cartão: zero (regra do João, 17/11). Esta coleta só serve para par do duplo e jogos de alta incerteza.
+
+## Atualização (16/12 à noite): post do Vovoteca (47 comentários), imagens e jogos de meio de semana
+
+### Fato confirmado (resultados de 16/12, ESPN, Sky Sport, ANSA, Lega Serie A)
+- **Crystal Palace 1x0 Sunderland** (Carabao Cup, gol de Timber, 42'). Os dois voltam a se enfrentar no **jogo 7** em 20/12 (4 dias depois). Palace foi às semifinais.
+- **Napoli 1x1 Fiorentina, Fiorentina vence nos pênaltis** (Coppa Italia, 16/12). Dois expulsos aos 90'+6: McTominay (Napoli) e Viery (Fiorentina). Fiorentina (**jogo 3**, em casa contra o Bologna) joga de novo em 20/12; Napoli (**jogo 12**) está fora da Copa.
+- **Bologna 1x1 Palermo, Bologna avança nos pênaltis** (Coppa Italia, 15/12). Bologna é visitante no **jogo 3**.
+- Placar de pênaltis divergente entre fontes (5-4 e 6-5): não afeta nada aqui.
+
+### Dado do Vovoteca (opinião de analista; a Bolsa já está na média por decisão do João em 17/11)
+- A Bolsa 1290 (14/12) da imagem **bate com o `BOLSA` do `loteca_1290.py` nos 14 jogos**. Odd total 5.408.
+- "Analisando a bolsa": jogos "dignos de triplo" = **3 Fiorentina x Bologna, 7 Sunderland x Palace, 11 Genoa x Udinese**; maior tendência de empate = 8 Torino x Cagliari e 11 Genoa x Udinese; melhores favoritos = Barcelona, Arsenal, Brighton, Vallecano; "surpresas de respeito" = vitória da Juve e empate no jogo 14 (Bilbao x Betis).
+- Prazo: o Vovô diz 15h45 de sábado; a **página oficial da Caixa diz 15h**. Vale 15h.
+- Bolões do Vovô e de lotéricas parceiras: a partir de quarta 16/12; os do Matheus entram na quinta.
+- Planilha de desempenho (lida da imagem; conferir antes de usar): aproveitamento em casa/fora do mandante/visitante. Barcelona 88% em casa, Sociedad 37% fora; Roma 90%, Juventus 38%; Fiorentina 29%, Bologna 54%; Vallecano 54%, Málaga 8%; Brighton 76%, Ipswich 17%; Arsenal 90%, Man United 12%; Genoa 46%, Udinese 24%; Atalanta 58%, Napoli 38%; Chelsea 67%, Aston Villa 57%; Athletic 50%, Betis 62%; Celta 37%, Atlético 78%.
+
+### Comentários de leitores (relato, não confirmado)
+- Barça jogou a Copa do Rei com reservas e venceu o Zaragoza por 3x0 (15/12). Leitor diz que "a Juventus perdeu hoje": o PSG 1x0 Juventus de 16/12 que aparece na ESPN é da Champions **feminina**, então não vale para o jogo 2.
+- Pascoal (comentário 5): reclama que a Caixa reduziu o fundo de 13 para 10% e o acumulado final 0/5 para 10%. Bate com o regulamento atual e com o rateio do 1289 (13 apostas × R$ 9.377,62 = 3,85% da arrecadação).
+- Sobre o acumulado de R$ 2.485.346,87: o Vovô diz "acúmulo natural final zero somado ao acúmulo do 1289"; minha conta bate o número com 1ª faixa acumulada + reserva do especial. **Não resolvido.** A estimativa da Caixa (R$ 3,5 mi) é compatível com a minha leitura, não com uma reserva separada de R$ 2,49 mi.
+
+### Implicações para a decisão (sem ajuste de probabilidade; ajuste por notícia segue zero)
+- Os jogos 3, 7 e 11 são os de três vias no nosso modelo (X e 2 a ≤ 3 p.p.); coincide com "digno de triplo" do Vovô. A fronteira por maximin já coloca triplos nos jogos 3 e 7.
+- Fiorentina (jogo 3) e Palace/Sunderland (jogo 7) jogaram no meio da semana; tag `desgaste`, a medir depois (aprendizado 4 do 1280).
+- **Nenhuma zebra com evidência** (exige 2 de 4 sinais): Barcelona tem desfalques, mas o mercado já os incorpora (86,7% no mandante); sem divergência vs mercado nem movimento de odds medido.
