@@ -64,3 +64,27 @@ Não é fonte independente do mercado: usa a Bolsa e a planilha de desempenho ca
 - **Conflito de interesse a lembrar:** ele recomenda bolões de lotéricas "parceiras" que patrocinam o canal (Arena da Sorte, código 019265). A recomendação não é independente.
 - **Bolões do Vovô no 1290:** "caçador moderado" (A) e "caçador total": 9 duplos, 14 cotas de R$ 98,74. Conta: 9D = 512 combinações = R$ 1.024; ÷ 14 × 1,35 = R$ 98,74, ou seja, o cartaz inclui tarifa de 35%.
 - Prazo: ele repete 15h45 de sábado. A página oficial da Caixa diz 15h. Vale 15h.
+
+## Segunda opinião do vídeo Vovoteca TV (17/12/2026) — análise
+
+**Fato × opinião.** O vídeo usa a mesma Bolsa e a mesma planilha casa/fora que já líamos, então **não é fonte independente do mercado**. O que ele traz de novo é contexto (sequências recentes, escalação de calendário). É **opinião de analista**; ajuste por notícia no cartão segue **zero**.
+
+**Onde o vídeo apoia o nosso 4D+2T:** triplo no 7 (Sunderland x Palace) e duplo 1X no 6 coincidem; duplos 1X no 8 e 11 e 12 no 12 combinam com Cagliari fraco fora, Udinese lanterna e Napoli em má fase.
+
+**Onde diverge:** jogos **2 (Roma)** e **13 (Chelsea x Villa)**, que ele cobre e nós deixamos secos (nossos secos mais frágeis, 50,2% e 47,6%), e o **Cagliari como zebra** no 8 (nosso 1X deixa o 2 de fora).
+
+**Custo de cada troca (cenário base e pior caso/maximin, jogos independentes):**
+
+| Cartão | Custo | P(14) base | P(14) pior |
+|---|---|---|---|
+| Nosso 4D+2T (padrão) | R$ 288 | 0,506% | 0,313% |
+| Matriz do Vovô (5D+1T) | R$ 192 | 0,233% | 0,159% |
+| Nosso, duplo do 12 trocado pelo 13 (1X) | R$ 288 | 0,359% | 0,237% |
+| Nosso, duplo do 8 trocado pelo 13 (1X) | R$ 288 | 0,480% | 0,300% |
+| Nosso, duplo do 8 trocado pelo 13 (2X) | R$ 288 | 0,479% | 0,300% |
+| Nosso, duplo do 11 trocado por 12 | R$ 288 | 0,487% | 0,306% |
+| Nosso, duplo do 8 trocado por 12 (cobre Cagliari) | R$ 288 | 0,461% | 0,293% |
+
+Nenhuma troca bate o padrão no modelo; as alternativas custam de 2% a 30% de P(14). **Conclusão: nenhuma marca muda agora.** Decidir de novo no refresh de sexta.
+
+**Calendário de copas que o vídeo não citou (fato, fontes: Twenty Clubs, Xinhua, Marca, 17/12):** Carabao: Palace 1x0 Sunderland, Liverpool 4x2 Bournemouth, City 5x0 Bradford. Copa del Rey: Barcelona 3x0 Zaragoza (15/12), Atlético 5x0 Arosa, Betis 3x0 Zamora, Real Sociedad 2x1 Reus, Osasuna 1x2 Rayo Majadahonda (eliminado pelo time da 3ª divisão); **Athletic joga em Granada em 17/12 à noite** (jogo 14 do cartão: Athletic seco, 48,4%), Real Madrid em Ávila. Rotação/desgaste só se confirma nas escalações de sábado; não vira ajuste.
