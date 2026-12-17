@@ -55,3 +55,12 @@
 - Os jogos 3, 7 e 11 são os de três vias no nosso modelo (X e 2 a ≤ 3 p.p.); coincide com "digno de triplo" do Vovô. A fronteira por maximin já coloca triplos nos jogos 3 e 7.
 - Fiorentina (jogo 3) e Palace/Sunderland (jogo 7) jogaram no meio da semana; tag `desgaste`, a medir depois (aprendizado 4 do 1280).
 - **Nenhuma zebra com evidência** (exige 2 de 4 sinais): Barcelona tem desfalques, mas o mercado já os incorpora (86,7% no mandante); sem divergência vs mercado nem movimento de odds medido.
+
+## Vídeo Vovoteca TV do 1290 (17/12, "Mega acumulado de 3,5 milhões", transcrição automática; opinião de analista)
+Não é fonte independente do mercado: usa a Bolsa e a planilha de desempenho casa/fora. Registrado só para comparar com o nosso cartão.
+- **Matriz do Vovô** (14 secos + 5 duplos + 1 triplo): jogo 1 Barcelona (1); 2 Roma, duplo **1X** (diz que a Juve é "boa surpresa"); 3 Fiorentina x Bologna, duplo **1 2**; 4 Vallecano (1); 5 Brighton (1); 6 Forest, duplo **1X**; 7 Sunderland x Palace, matriz X e **triplo** sugerido; 8 Torino (1), com **Cagliari como zebra da rodada**; 9 Atlético (2); 10 Arsenal (1); 11 Genoa, duplo **1 2**; 12 Atalanta (1); 13 Chelsea x Aston Villa, duplo **1X** ("duplo de valor"); 14 Athletic x Betis sem marca explícita, tende ao empate.
+- **Nosso 4D+2T** (triplos 3 e 7; duplos 6 1X, 8 1X, 11 1X, 12 12). Coincidem: triplo no 7 e duplo 1X no 6. Diferem nos jogos **2 e 13** (ele cobre, nós ficamos secos no mandante): são justamente os secos mais frágeis do nosso cartão (Roma 50,2%, Chelsea 47,6%). Ele deixa seco o 8 e o 12, onde o modelo põe duplo.
+- **Aviso de jogo:** o vídeo cita que Palace x Sunderland (16/12) foi "FA Cup"; foi a **Carabao Cup** (Palace 1x0). Diz que o Everton não perde em Forest desde 1996: **não verificado**.
+- **Conflito de interesse a lembrar:** ele recomenda bolões de lotéricas "parceiras" que patrocinam o canal (Arena da Sorte, código 019265). A recomendação não é independente.
+- **Bolões do Vovô no 1290:** "caçador moderado" (A) e "caçador total": 9 duplos, 14 cotas de R$ 98,74. Conta: 9D = 512 combinações = R$ 1.024; ÷ 14 × 1,35 = R$ 98,74, ou seja, o cartaz inclui tarifa de 35%.
+- Prazo: ele repete 15h45 de sábado. A página oficial da Caixa diz 15h. Vale 15h.
