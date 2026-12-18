@@ -100,3 +100,13 @@ Nenhuma troca bate o padrão no modelo; as alternativas custam de 2% a 30% de P(
 **Contra o nosso 4D+2T:** só o jogo 9 (eles cobrem X2, nós seco 2 a 50,8%). Custo no modelo de cobrir o 9 mantendo R$ 288: tirar o duplo do 8 = −5,7% de P(14); do 6 = −6,5%; do 11 = −10,8%; do 12 = −18,1%. Passar para 5D+2T (R$ 576, teto de R$ 600) = +52,4% (0,770%), mas fora da estrutura padrão e com retorno por real menor.
 
 **Inconsistências no texto:** Cagliari aparece como 12º, 13º e 14º; "super favorito traz zebra" é narrativa (favoritos fortes são bem calibrados no histórico do projeto); o jogo Napoli x Fiorentina da Copa da Itália (16/12, 1x1, Napoli eliminado nos pênaltis) é posterior à gravação. Taxas de empate por time (Celta 8 em 16) **não verificadas** por nós; o teste de "tendência de empate" fica para a avaliação dos 30 concursos.
+
+## Refresh de sexta 18/12/2026, 16h BRT (Kalshi 19/20/21, desfalques)
+
+**Kalshi** (CSVs `dados/odds/kalshi_1290_{sab19,dom20,seg21}_2026-12-18_16xx_BRT.csv`) contra a coleta de 16/12: sem mudança em 11 dos 14 jogos. Mudanças ≥ 1,5 p.p.: jogo 9 Celta +1,9 / Atlético −2,2; jogo 12 Atalanta +3,0 / Napoli −3,0 (dispersão entre fontes foi a 4,8 p.p.: sinal de notícia); jogo 14 Athletic +2,0. Polymarket **não** refrescado (o `polymarket.py` está fixo nas consultas do 1281 e quase todos os mercados têm volume baixo).
+
+**Consenso novo (Shin, 4 fontes):** P(14) do cartão atual 0,501% (era 0,506%). A melhor 4D+2T continua sendo a nossa: triplos 3 e 7, duplos 6, 8, 11, 12. Nenhuma marca muda.
+
+**Notícias confirmadas (fato):** Barcelona: Pedri e Espart disponíveis para poucos minutos; Lamine Yamal, De Jong e Christensen fora (Flick, 18/12). Napoli: Giovane com lesão de alto grau (fora até fev/2027), Beukema, Buongiorno, Meret, Vergara e Neres fora; De Bruyne improvável, Anguissa em dúvida/disponível conforme a fonte (Goal.com, Sky Sport, Sports Mole). Atlético: sem Julián Álvarez (provável), Sørloth, Baena, Lookman e Hjulmand (lesão no jogo da Copa); Grimaldo e Romero voltam (AS, Mundo Deportivo, 18/12). Atlético tem 3 jogos de liga sem vencer e 8 dos últimos 9 pontos perdidos.
+
+**Jogo 9 (Celta x Atlético):** continua seco no 2 (50,3%, gap 2º–3º = 3,6 p.p.). Dois sinais fracos a favor do X/1 (desfalques já precificados desde 13/12, movimento de 2 p.p.), nenhum com divergência ≥ 3 p.p. Não entra como zebra com evidência. **Prazo:** conferir no app (Caixa diz sábado 19/12 às 15h).
