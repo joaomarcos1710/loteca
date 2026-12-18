@@ -88,3 +88,15 @@ Não é fonte independente do mercado: usa a Bolsa e a planilha de desempenho ca
 Nenhuma troca bate o padrão no modelo; as alternativas custam de 2% a 30% de P(14). **Conclusão: nenhuma marca muda agora.** Decidir de novo no refresh de sexta.
 
 **Calendário de copas que o vídeo não citou (fato, fontes: Twenty Clubs, Xinhua, Marca, 17/12):** Carabao: Palace 1x0 Sunderland, Liverpool 4x2 Bournemouth, City 5x0 Bradford. Copa del Rey: Barcelona 3x0 Zaragoza (15/12), Atlético 5x0 Arosa, Betis 3x0 Zamora, Real Sociedad 2x1 Reus, Osasuna 1x2 Rayo Majadahonda (eliminado pelo time da 3ª divisão); **Athletic joga em Granada em 17/12 à noite** (jogo 14 do cartão: Athletic seco, 48,4%), Real Madrid em Ávila. Rotação/desgaste só se confirma nas escalações de sábado; não vira ajuste.
+
+## Bancada da Loteca #28 (YouTube, 17/12/2026, 29 min) — leitura integral
+
+**Natureza:** opinião de analista de um canal que vende bolões (Arena da Sorte, lotérica 019265). Não é fonte independente do mercado. Transcrição veio traduzida para o inglês; o original é em português. Ajuste por notícia no cartão: zero.
+
+**Bolões deles:** dois, cada um com 6 duplos e 2 triplos (aprox. R$ 1.152 por cartão). O bolão A põe triplo nos jogos 13 e 14 (segunda-feira) para "decidir no sábado e domingo". Isso é conforto de calendário, não probabilidade. O bolão B caça zebras (pagar mais, regra que o projeto proíbe como critério).
+
+**Marcas citadas (opinião):** travas no 1 (Barcelona), 4 (Rayo), 5 (Brighton), 10 (Arsenal); jogo 3 e 7 duplo/triplo; jogo 6 "coluna do empate pode ser interessante" (Forest 3 empates seguidos); jogo 8 "parece empate"; jogo 9 **duplo no Atlético** (Celta com 8 empates em 16 jogos, o maior número da liga, 5+ jogos sem vencer; Atlético 3 jogos sem vencer); jogo 11 Genoa trava, empate possível; jogo 12 sem marca; jogos 13 e 14 triplo.
+
+**Contra o nosso 4D+2T:** só o jogo 9 (eles cobrem X2, nós seco 2 a 50,8%). Custo no modelo de cobrir o 9 mantendo R$ 288: tirar o duplo do 8 = −5,7% de P(14); do 6 = −6,5%; do 11 = −10,8%; do 12 = −18,1%. Passar para 5D+2T (R$ 576, teto de R$ 600) = +52,4% (0,770%), mas fora da estrutura padrão e com retorno por real menor.
+
+**Inconsistências no texto:** Cagliari aparece como 12º, 13º e 14º; "super favorito traz zebra" é narrativa (favoritos fortes são bem calibrados no histórico do projeto); o jogo Napoli x Fiorentina da Copa da Itália (16/12, 1x1, Napoli eliminado nos pênaltis) é posterior à gravação. Taxas de empate por time (Celta 8 em 16) **não verificadas** por nós; o teste de "tendência de empate" fica para a avaliação dos 30 concursos.
