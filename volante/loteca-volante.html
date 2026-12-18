@@ -1,0 +1,1943 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>Loteca Volante</title>
+<meta name="claude:search" content="Painel semanal da Loteca com os 14 jogos de cada concurso, probabilidades de mercado, cartões apostados, apuração e disputa entre cartões. Troque o concurso no seletor do topo. Também conhecido como volante, planilha da Loteca ou acompanhamento de apostas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Volante no modelo da Caixa: tabela com cabeçalho azul, linhas alternadas e a escolha em vermelho.
+   Um só artefato para todos os concursos: o seletor no topo escolhe o concurso. */
+:root {
+  color-scheme: light;
+  --paper: #f3f5f8;
+  --sheet: #ffffff;
+  --ink: #1d2733;
+  --muted: #5f6b7a;
+  --rule: #d5dde7;
+  --stripe: #eef3f9;
+  --caixa: #1f5fa8;
+  --caixa-ink: #ffffff;
+  --pick: #e0392b;
+  --pick-ink: #ffffff;
+  --pen: #1f46c9;
+  --warn: #a15c00;
+  --warn-soft: #f6e7cc;
+  --vx: #7a2fd1;
+  --b-sf: #15643f; --b-sf-bg: #d6ecdf;
+  --b-fv: #3f7a22; --b-fv-bg: #e4f1d6;
+  --b-nr: #2f5f7f; --b-nr-bg: #dfeaf3;
+  --b-su: #8a5e00; --b-su-bg: #f8edc8;
+  --b-zb: #a2322a; --b-zb-bg: #f7dcd8;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111820; --sheet: #18212b; --ink: #e6edf5; --muted: #98a6b6; --rule: #2c3947; --stripe: #1d2934;
+    --caixa: #2b6fc0; --pick: #e8554a; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
+    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111820; --sheet: #18212b; --ink: #e6edf5; --muted: #98a6b6; --rule: #2c3947; --stripe: #1d2934;
+  --caixa: #2b6fc0; --pick: #e8554a; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
+  --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+  --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; min-width: 0; }
+
+/* Cabeçalho */
+.eyebrow { font: 500 12px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.head-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; }
+h1 { font: 700 clamp(34px, 6vw, 50px)/0.95 var(--f-display); margin: 4px 0 0; letter-spacing: .01em; }
+h1 .num { color: var(--caixa); }
+.picker { display: grid; gap: 4px; font: 600 12px var(--f-data); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.picker select, .picker input {
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px;
+  font: 600 16px var(--f-body); color: var(--ink); min-width: 200px;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+.status { font: 12px var(--f-data); color: var(--muted); min-height: 1.2em; }
+.status.alert { color: var(--warn); }
+
+/* Abas */
+.tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; width: fit-content; max-width: 100%; }
+.tabs button { background: transparent; border: 0; padding: 7px 13px; font: 600 14px var(--f-body); cursor: pointer; color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+
+/* Legenda e filtros */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.bands { display: flex; flex-wrap: wrap; border-radius: 4px; overflow: hidden; font: 600 11.5px var(--f-data); width: fit-content; max-width: 100%; }
+.bands span { padding: 4px 9px; }
+.bands .sf { background: var(--b-sf-bg); color: var(--b-sf); }
+.bands .fv { background: var(--b-fv-bg); color: var(--b-fv); }
+.bands .nr { background: var(--b-nr-bg); color: var(--b-nr); }
+.bands .su { background: var(--b-su-bg); color: var(--b-su); }
+.bands .zb { background: var(--b-zb-bg); color: var(--b-zb); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button {
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px;
+  font: 600 13px var(--f-body); cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+
+/* Tabela no modelo da Caixa */
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+th { font: 600 12px var(--f-body); letter-spacing: .02em; color: var(--caixa-ink); background: var(--caixa); padding: 10px 10px; text-align: left; white-space: nowrap; }
+th.c, td.c { text-align: center; }
+th.num, td.num { text-align: right; }
+td { padding: 9px 10px; border-top: 1px solid var(--rule); vertical-align: middle; }
+table:not(.caixa):not(.mini) tbody tr:nth-child(even) { background: var(--stripe); }
+table.caixa tr.jogo.par td { background: var(--stripe); }
+
+/* Volante: uma linha por jogo */
+table.caixa { min-width: 680px; }
+table.caixa td.jg { font: 700 18px var(--f-display); color: var(--caixa); width: 56px; text-align: center; }
+table.caixa td.time { font: 600 17px/1.2 var(--f-display); word-break: keep-all; }
+table.caixa td.time small { display: block; font: 400 11px var(--f-body); color: var(--muted); }
+table.caixa td.pickcell { width: 84px; text-align: center; padding-left: 3px; padding-right: 3px; }
+@media (min-width: 641px) { table.caixa td.jg { width: 112px; } table.caixa td.jg .resfinal { white-space: nowrap; font-size: 11px; } }
+table.caixa td.tm, table.caixa th.tm { text-align: right; }
+table.caixa td.tv, table.caixa th.tv { text-align: left; }
+table.caixa td.tm .time, table.caixa td.tv .time { font: 600 16px/1.2 var(--f-display); }
+table.caixa td.alertas { min-width: 180px; }
+table.caixa tr.jogo { cursor: pointer; }
+table.caixa tr.jogo:hover td { filter: brightness(.98); }
+table.caixa tr.jogo[aria-expanded="true"] td { background: color-mix(in srgb, var(--caixa) 10%, var(--sheet)); }
+.pc {
+  display: inline-block; min-width: 68px; padding: 5px 6px; border-radius: 3px;
+  font: 600 13px var(--f-data); text-align: center; border: 1px solid var(--rule); background: var(--sheet);
+}
+.pc.sf { color: var(--b-sf); background: var(--b-sf-bg); border-color: transparent; }
+.pc.fv { color: var(--b-fv); background: var(--b-fv-bg); border-color: transparent; }
+.pc.nr { color: var(--b-nr); background: var(--b-nr-bg); border-color: transparent; }
+.pc.su { color: var(--b-su); background: var(--b-su-bg); border-color: transparent; }
+.pc.zb { color: var(--b-zb); background: var(--b-zb-bg); border-color: transparent; }
+.pc.fav { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
+.pc.marcado { outline: 2px solid var(--pen); outline-offset: 2px; }
+/* Depois do resultado: verde = acertou, vermelho = resultado fora da marcação, cinza = cobertura que não saiu.
+   Cor + texto (✓ / ✗) para não depender só da cor. */
+.pc.marcado.acertou { outline: 3px solid var(--b-fv); }
+.pc.marcado.acertou::before { content: "✓ "; font-weight: 700; color: var(--b-fv); }
+.pc.marcado.errou { outline: 3px solid var(--b-zb); }
+.pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: var(--b-zb); }
+/* 'sobra' (cobertura que não saiu) sem contorno: deixa a tela limpa. Só ✓ e ✗ aparecem. */
+.pc .z { margin-left: 4px; }
+.pc small.bols { font: 600 12px var(--f-data); color: var(--muted); }
+.resfinal { display: block; color: var(--ink); font: 600 12px var(--f-data); margin-top: 3px; }
+.resfinal b { background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 5px; }
+.res { font: 700 11px var(--f-data); background: var(--ink); color: var(--sheet); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+.chip { font: 600 11px var(--f-data); padding: 2px 6px; border-radius: 3px; background: var(--b-fv-bg); color: var(--b-fv); white-space: nowrap; display: inline-block; margin: 2px 3px 2px 0; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--b-zb-bg); color: var(--b-zb); }
+.chip.vx { background: transparent; color: var(--vx); box-shadow: inset 0 0 0 1.5px var(--vx); }
+table.caixa td.jg small { display: block; font: 500 11px var(--f-data); color: var(--muted); }
+tr.ficha td { background: var(--paper); padding: 12px 14px 16px; font-size: 14px; }
+.ficha-top { font: 600 13px var(--f-data); color: var(--muted); margin-bottom: 10px; }
+.blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.bl { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; min-width: 0; display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.bl h4 { margin: 0; font: 600 12px var(--f-data); letter-spacing: .06em; text-transform: uppercase; color: var(--caixa); }
+.bl h5 { margin: 4px 0 0; font: 600 14px var(--f-body); }
+.bl p { margin: 0; }
+.bl ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.bl a { color: var(--caixa); }
+.muted { color: var(--muted); font-size: 12.5px; }
+.alerta { color: var(--warn); font-weight: 600; }
+.bl .scroll { overflow-x: auto; }
+table.mini { font-size: 13px; }
+table.mini th { background: transparent; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--rule); }
+table.mini td { padding: 4px 6px; }
+table.mini tr.tot td { font-weight: 700; border-top: 2px solid var(--caixa); }
+.st, .tp, .r { font: 600 10.5px var(--f-data); padding: 1px 5px; border-radius: 3px; text-transform: uppercase; white-space: nowrap; }
+.st.fora, .st.suspenso, .r.d { background: var(--b-zb-bg); color: var(--b-zb); }
+.st.duvida, .tp.duvida { background: var(--warn-soft); color: var(--warn); }
+.st.volta, .tp.fato, .r.v { background: var(--b-fv-bg); color: var(--b-fv); }
+.tp.opiniao { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+.r.e { background: var(--b-nr-bg); color: var(--b-nr); }
+h3.sub { font: 700 18px var(--f-display); margin: 8px 0 0; }
+tr.ficha dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+tr.ficha dt { color: var(--muted); font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; align-self: center; }
+tr.ficha dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Telas: volante do Claude, histórico, radar, ao vivo, rateio */
+.panel { display: grid; gap: 12px; }
+.panel h2 { font: 700 22px var(--f-display); margin: 0; }
+.panel .lead { color: var(--muted); font-size: 14px; margin: 0; }
+td.jogo { font: 600 16px var(--f-display); }
+.pill { font: 600 12px var(--f-data); padding: 2px 6px; border-radius: 3px; }
+.pill.hit { background: var(--b-fv-bg); color: var(--b-fv); }
+.pill.miss { background: var(--b-zb-bg); color: var(--b-zb); }
+.pill.wait { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+.graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.graf { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.graf h4 { margin: 0 0 2px; font-family: var(--f-display); font-size: 1.1rem; }
+.graf .sub { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
+.graf svg { width: 100%; height: auto; display: block; }
+.graf svg text { fill: var(--muted); font: 11px var(--f-data); }
+.graf .leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: .85rem; margin-top: 4px; }
+.graf .leg i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+.sinal { border-top: 1px solid var(--rule); padding: 8px 0; }
+.sinal .st { display: flex; justify-content: space-between; gap: 8px; }
+.sinal .st span { color: var(--muted); font-size: .85rem; }
+.mb { display: grid; grid-template-columns: 8.5em 1fr 2.6em; gap: 8px; align-items: center; font-size: .88rem; margin: 3px 0; }
+.mb .trilho { background: var(--stripe); border-radius: 4px; height: 10px; overflow: hidden; }
+.mb .trilho i { display: block; height: 100%; border-radius: 4px; }
+.mb b { text-align: right; font-family: var(--f-data); font-weight: 500; } .mb b.forte { font-weight: 700; }
+.sinal .veredito { margin: 4px 0 0; font-size: .88rem; }
+.graf table { width: 100%; font-size: .9rem; border-collapse: collapse; }
+.graf td, .graf th { padding: 4px 6px; border-bottom: 1px solid var(--rule); text-align: right; }
+.graf td:first-child, .graf th:first-child { text-align: left; }
+.notaform { display: grid; grid-template-columns: 140px 220px 1fr auto; gap: 8px; align-items: end; margin-bottom: 10px; }
+.notaform label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 3px; }
+.notaform input, .notaform select, .notaform textarea, .notafiltro select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.notafiltro { margin: 6px 0 10px; }
+.notas { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.notas li { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--caixa); border-radius: 6px; padding: 8px 10px; }
+.notas li.t-erro { border-left-color: var(--pick); } .notas li.t-ideia { border-left-color: var(--vx); } .notas li.t-decisao { border-left-color: var(--b-fv); } .notas li.t-regra { border-left-color: var(--warn); }
+.notas .cab { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--muted); align-items: center; }
+.notas .cab button { margin-left: auto; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: .85rem; }
+.notas p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .notaform { grid-template-columns: 1fr 1fr; } .notaform .largo, .notaform button { grid-column: 1 / -1; } }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.stat { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; display: grid; gap: 2px; }
+.stat b { font: 700 26px var(--f-display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+.resbtns { display: inline-flex; gap: 4px; }
+/* No Ao vivo, .resbtns está na própria célula: ela precisa continuar sendo célula de tabela (senão a grade quebra no iPad e no PC) */
+@media (min-width: 641px) { table.lin5.vivo td.resbtns { display: table-cell; text-align: center; vertical-align: middle; } }
+.resbtns button {
+  min-width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--caixa); background: transparent;
+  color: var(--caixa); font: 700 14px var(--f-data); cursor: pointer;
+}
+.resbtns button[aria-pressed="true"] { background: var(--caixa); color: var(--caixa-ink); }
+.resbtns button:disabled { opacity: .5; cursor: default; }
+.gol { width: 56px; height: 44px; text-align: center; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 14px var(--f-data); }
+.ofgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.gols { display: inline-flex; gap: 6px; align-items: center; }
+.mk { min-width: 62px; padding: 6px 4px; border-radius: 4px; border: 1.5px solid var(--rule); background: var(--sheet); cursor: pointer; display: grid; gap: 1px; justify-items: center; }
+.mk b { font: 700 16px var(--f-data); }
+.mk small { font: 500 11px var(--f-data); color: var(--muted); }
+.mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.mk[aria-pressed="true"] small { color: var(--sheet); opacity: .85; }
+.mk.acertou[aria-pressed="true"] { background: var(--b-fv); border-color: var(--b-fv); color: var(--sheet); }
+.mk.acertou b::after { content: " ✓"; }
+.mk.errou[aria-pressed="true"] { background: var(--b-zb); border-color: var(--b-zb); color: var(--sheet); }
+.mk.errou b::after { content: " ✗"; }
+.mk.sobra[aria-pressed="true"] { background: var(--muted); border-color: var(--muted); color: var(--sheet); }
+.barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.primario, .sec { padding: 9px 16px; border-radius: 6px; font: 600 14px var(--f-body); cursor: pointer; border: 1.5px solid var(--caixa); }
+.primario { background: var(--caixa); color: var(--caixa-ink); }
+.primario:disabled { opacity: .45; cursor: default; }
+.sec { background: transparent; color: var(--caixa); }
+.aviso { border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 14px; }
+.aviso.ok { border-color: var(--b-fv); background: var(--b-fv-bg); }
+.aviso.ruim { border-color: var(--b-zb); background: var(--b-zb-bg); }
+.empty { background: var(--sheet); border: 1px dashed var(--rule); border-radius: 6px; padding: 24px; display: grid; gap: 8px; }
+.empty h2 { font: 700 22px var(--f-display); margin: 0; }
+.empty p { margin: 0; color: var(--muted); }
+.foot { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+
+/* Celular: o volante vira uma lista de cartões (um por jogo), sem arrastar a tabela para o lado. */
+@media (max-width: 640px) {
+  #conteudo, .panel, .tablewrap { min-width: 0; max-width: 100%; }
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .ofgrid { grid-template-columns: 1fr 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex: 0 0 auto; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+  .filters button { min-height: 40px; padding: 0 14px; }
+  input, select { font-size: 16px; }   /* evita o zoom automático do iPhone ao tocar no campo */
+  .picker input, .picker select { min-height: 44px; min-width: 0; width: 100%; box-sizing: border-box; }
+  .compare { grid-template-columns: 1fr 1fr; }
+  .compare > * { min-width: 0; }
+  .stat { overflow-wrap: anywhere; }
+  .tablewrap table { max-width: none; }
+  .gol { width: 64px; }
+  .stat b { font-size: 22px; }
+
+  table.caixa { min-width: 0; }
+  table.caixa thead { display: none; }
+  table.caixa, table.caixa tbody { display: block; }
+  table.caixa tr.jogo { display: grid; grid-template-columns: minmax(0,1fr) repeat(3, 56px) minmax(0,1fr); grid-template-areas: "jg jg jg jg jg" "m p1 px p2 v" "al al al al al"; gap: 6px 4px; padding: 10px 6px; border-top: 1px solid var(--rule); align-items: center; }
+  table.caixa tr.jogo td { display: block; padding: 0; border: 0; background: transparent !important; min-width: 0; width: auto; }
+  table.caixa tr.jogo td.jg { grid-area: jg; display: flex; align-items: baseline; gap: 8px; text-align: left; width: auto; }
+  table.caixa tr.jogo td.jg small { display: inline; }
+  table.caixa tr.jogo td.tm { grid-area: m; text-align: right; }
+  table.caixa tr.jogo td.p1 { grid-area: p1; }
+  table.caixa tr.jogo td.px { grid-area: px; }
+  table.caixa tr.jogo td.p2 { grid-area: p2; }
+  table.caixa tr.jogo td.tv { grid-area: v; text-align: left; }
+  table.caixa tr.jogo td.alertas { grid-area: al; }
+  table.caixa tr.jogo td.alertas:has(> span:only-child[style]) { display: none; }
+  table.caixa .time { font: 600 13px/1.15 var(--f-display); overflow-wrap: anywhere; hyphens: auto; }
+  .pc { min-width: 0; width: 100%; padding: 8px 2px; font-size: 12.5px; box-sizing: border-box; }
+  .pc .z { display: none; }
+  table.caixa tr.jogo.par { background: var(--stripe); }
+  table.caixa tr.ficha, table.caixa tr.ficha td { display: block; }
+  table.caixa tr.ficha td { padding: 12px 10px 16px; }
+  tr.ficha dl { grid-template-columns: 1fr; }
+  .blocos { grid-template-columns: 1fr !important; }
+  .resbtns button { min-width: 48px; }
+  td.jogo { min-width: 120px; }
+}
+.glossario { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; background: var(--sheet); font-size: 14px; }
+.glossario summary { cursor: pointer; font: 600 14px var(--f-body); }
+.glossario dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 10px 0; }
+.glossario dt { font: 600 13px var(--f-data); white-space: nowrap; }
+.glossario dd { margin: 0; }
+@media (max-width: 640px) { .glossario dl { grid-template-columns: 1fr; gap: 2px; } .glossario dd { margin-bottom: 8px; } }
+
+/* Tablet (iPad retrato e paisagem): menos aperto nas tabelas largas */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .resfinal { white-space: nowrap; font-size: 11px; }
+  #fontesLinhas td small { white-space: nowrap; }
+  #fontesLinhas td, #fontesCab th { padding-left: 8px; padding-right: 8px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs button { white-space: nowrap; flex: 0 0 auto; }
+}
+/* Telas de toque: alvos de pelo menos 44 px e sem zoom automático em campos */
+@media (hover: none) and (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+  .tabs button, .chip-filtro, button { min-height: 44px; }
+}
+#fontesLinhas td small { white-space: nowrap; }
+
+td.num, th.num { white-space: nowrap; }
+/* Linha padrão "Time (1)(X)(2) Time" nas abas Meu volante, Volante do Claude, Radar e Ao vivo */
+table.lin5 td.tm, table.lin5 th.tm { text-align: right; }
+table.lin5 td.tv, table.lin5 th.tv { text-align: left; }
+table.lin5 .time { font: 600 16px/1.2 var(--f-display); }
+table.lin5 td.c1, table.lin5 td.c2, table.lin5 td.c3 { width: 76px; padding-left: 3px; padding-right: 3px; }
+table.lin5 td.n small.hora { display: block; font: 400 11px var(--f-data); }
+table.lin5 span.mk { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; min-height: 44px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--rule); background: var(--sheet); box-sizing: border-box; }
+table.lin5 span.mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+table.lin5 span.mk.acertou { background: var(--b-fv); border-color: var(--b-fv); color: #fff; }
+table.lin5 span.mk.errou { background: var(--b-zb); border-color: var(--b-zb); color: #fff; }
+table.lin5 span.mk.sobra { background: var(--muted); border-color: var(--muted); color: #fff; }
+table.lin5 span.mk small { font: 400 11px var(--f-data); }
+table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
+@media (max-width: 640px) {
+  table.lin5 { min-width: 0; }
+  table.lin5 thead { display: none; }
+  table.lin5, table.lin5 tbody { display: block; }
+  table.lin5 tbody tr { display: grid; grid-template-columns: minmax(0,1fr) repeat(3, 56px) minmax(0,1fr); grid-template-areas: "n n n ex ex" "m a b c v"; gap: 6px 4px; padding: 10px 6px; border-top: 1px solid var(--rule); align-items: center; }
+  table.lin5 tbody td { display: block; padding: 0; border: 0; min-width: 0; width: auto; background: transparent; }
+  table.lin5 td.n { grid-area: n; text-align: left; font-weight: 700; color: var(--caixa); }
+  table.lin5 td.n small.hora { display: inline; margin-left: 8px; color: var(--muted); font-weight: 400; }
+  table.lin5 td.tm { grid-area: m; }
+  table.lin5 td.c1 { grid-area: a; width: auto; } table.lin5 td.c2 { grid-area: b; width: auto; } table.lin5 td.c3 { grid-area: c; width: auto; }
+  table.lin5 td.tv { grid-area: v; }
+  table.lin5 td.ex { grid-area: ex; text-align: right; font-size: 13px; }
+  table.lin5 .time { font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
+  table.lin5 td.c1 > *, table.lin5 td.c2 > *, table.lin5 td.c3 > * { width: 100%; min-width: 0; box-sizing: border-box; }
+  table.lin5.vivo tbody tr { grid-template-areas: "n n n n n" "m a b c v" ". ex ex ex ."; }
+  table.lin5.vivo td.ex { text-align: center; }
+  table.lin5.vivo .resbtns button { min-width: 0; width: 100%; }
+}
+
+/* Celular: tabelas largas (Fontes, Rateio, Avaliação, Histórico) viram cartões "rótulo: valor" */
+@media (max-width: 640px) {
+  table.cards { min-width: 0 !important; border: 0; }
+  table.cards thead { display: none; }
+  table.cards, table.cards tbody { display: block; }
+  table.cards tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px 10px; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 10px; background: var(--sheet); }
+  table.cards tbody tr:nth-child(even) { background: var(--stripe); }
+  table.cards tbody td { display: block; padding: 0; border: 0; text-align: left !important; min-width: 0; white-space: normal; background: transparent !important; }
+  table.cards tbody td::before { content: attr(data-label); display: block; font: 600 10.5px var(--f-data); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  table.cards tbody td.cab { grid-column: 1 / -1; font: 700 15px/1.25 var(--f-display); }
+  table.cards tbody td.cab::before { display: none; }
+  table.cards tbody td.cab + td.cab { margin-top: -4px; }
+  table.cards tbody td.so { grid-column: 1 / -1; }
+  table.cards tbody td.so::before { display: none; }
+  table.cards tbody td[data-label=""]::before { display: none; }
+  .tablewrap:has(> table.cards) { overflow: visible; border: 0; box-shadow: none; background: transparent; }
+}
+
+/* Fontes: lista compacta por site */
+table.fontes ul.flist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font: 500 12.5px var(--f-data); }
+table.fontes ul.flist li { display: flex; justify-content: space-between; gap: 10px; }
+table.fontes ul.flist li .nm { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.fontes ul.flist li .vs { white-space: nowrap; color: var(--muted); }
+table.fontes ul.flist li .vs i { font-style: normal; opacity: .5; margin: 0 2px; }
+table.fontes ul.flist li .vs .fv { color: var(--ink); font-weight: 700; }
+table.fontes ul.flist li .vs .rok { color: var(--b-fv); font-weight: 700; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+table.fontes ul.flist li.publico .nm { color: var(--muted); }
+table.fontes ul.flist li.sep { font: 600 10.5px var(--f-data); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 4px; border-top: 1px dashed var(--rule); padding-top: 3px; }
+table.fontes td.ex { min-width: 240px; }
+.pub-ex { font-weight: 600; }
+@media (max-width: 640px) {
+  table.lin5.fontes tbody tr { grid-template-areas: "n n n n n" "m a b c v" "ex ex ex ex ex"; }
+  table.lin5.fontes td.ex { text-align: left; min-width: 0; background: var(--paper) !important; border-radius: 6px; padding: 6px 8px; margin-top: 4px; }
+}
+
+/* dicas de rolagem horizontal nas tabelas largas (sombra nas bordas que escondem conteúdo) */
+.tablewrap { background:
+  linear-gradient(to right, var(--sheet) 30%, transparent) left / 28px 100% no-repeat local,
+  linear-gradient(to left, var(--sheet) 30%, transparent) right / 28px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.28), transparent) left / 12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.28), transparent) right / 12px 100% no-repeat scroll,
+  var(--sheet); }
+.tablewrap:has(> table.cards) { background: transparent; }
+.barra { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; margin: 8px 0 4px; }
+.barra > i { display: block; height: 100%; background: var(--pick); }
+.dec-acao { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--sheet); margin: 10px 0; }
+.dec-acao b.grande { display: block; font-size: 1.15rem; margin: 2px 0; }
+.dec-acao.vencido { border-color: var(--warn); }
+.dots { letter-spacing: 2px; white-space: nowrap; }
+.dots .off { opacity: .28; }
+sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
+.tag-teorico { font-size: .72rem; border: 1px solid var(--muted); border-radius: 4px; padding: 0 4px; color: var(--muted); }
+.decform { display: grid; gap: 8px; max-width: 460px; }
+.decform label { display: grid; gap: 2px; }
+.trava { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">Loteca · análise jogo a jogo</div>
+    <div class="head-row">
+      <div>
+        <h1>Loteca <span class="num" id="numero">—</span></h1>
+      </div>
+      <label class="picker">Concurso
+        <select id="concurso" aria-label="Escolher concurso"></select>
+      </label>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="status" id="status" role="status">Carregando os concursos…</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Telas">
+    <button role="tab" data-tab="decisao" aria-selected="false">Decisão</button>
+    <button role="tab" data-tab="volante" aria-selected="true">Volante oficial</button>
+    <button role="tab" data-tab="meu" aria-selected="false">Meu cartão</button>
+    <button role="tab" data-tab="claude" aria-selected="false">Palpite do Claude</button>
+    <button role="tab" data-tab="historico" aria-selected="false">Histórico</button>
+    <button role="tab" data-tab="radar" aria-selected="false">Radar de zebras</button>
+    <button role="tab" data-tab="vivo" aria-selected="false">Ao vivo</button>
+    <button role="tab" data-tab="rateio" aria-selected="false">Rateio</button>
+    <button role="tab" data-tab="fontes" aria-selected="false">Fontes</button>
+    <button role="tab" data-tab="avaliacao" aria-selected="false">Avaliação</button>
+    <button role="tab" data-tab="diario" aria-selected="false">📒 Diário</button>
+  </nav>
+
+  <section class="empty" id="vazio" hidden>
+    <h2>Nenhum concurso cadastrado ainda</h2>
+    <p>Quando o próximo concurso for montado, os jogos, as probabilidades e os cartões aparecem aqui. Peça ao Claude para cadastrá-los.</p>
+  </section>
+
+  <div id="conteudo">
+    <!-- DECISÃO -->
+    <section class="panel" data-view="decisao">
+      <h2>Decisão do concurso</h2>
+      <div id="decAcao"></div>
+      <h3>Cartão que vale</h3>
+      <div id="decCartao"></div>
+      <h3>Estruturas candidatas (teto R$ 600, sem dominadas)</h3>
+      <div class="tablewrap"><table><thead><tr><th>Estrutura</th><th class="num">Custo</th><th class="num">P(14)</th><th class="num">P(14) por R$ 1.000</th><th>Nota</th></tr></thead><tbody id="decCand"></tbody></table></div>
+      <h3>Registrar a decisão do João</h3>
+      <form class="decform" id="decForm">
+        <label>Estrutura apostada <input id="decEstr" type="text" placeholder="ex.: 4D+2T" maxlength="40"></label>
+        <label>Custo do cartão (R$) <input id="decCusto" type="number" min="0" max="600" step="0.01" inputmode="decimal"></label>
+        <label class="trava"><input id="decBolao" type="checkbox"> É bolão (cotas)</label>
+        <label>Cotas do João / total <span><input id="decCotasJ" type="number" min="1" style="width:5rem"> / <input id="decCotasT" type="number" min="1" style="width:5rem"></span></label>
+        <label>Valor pago pelo João (R$, sem tarifa se não pagou) <input id="decPago" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="trava"><input id="decOk" type="checkbox"> Confirmo que é isto que apostei ou vou apostar</label>
+        <button type="submit" class="btn" id="decSalvar">Registrar decisão</button>
+      </form>
+      <p class="lead muted" id="decMsg"></p>
+      <h3>Completude dos dados</h3>
+      <div class="tablewrap"><table><thead><tr><th class="c">Jogo</th><th>Partida</th><th>Mercado</th><th>2+ fontes</th><th>Multidão</th><th>Enquete</th><th>Notícias</th><th>Ficha</th></tr></thead><tbody id="decCompleto"></tbody></table></div>
+      <p class="lead muted">● tem o dado · ○ falta. Jogo com * no Volante oficial tem menos de 5 dos 6 itens.</p>
+    </section>
+
+    <!-- VOLANTE -->
+    <section class="panel" data-view="volante" hidden>
+      <div class="legend">
+        <span class="bands" aria-label="Faixas de probabilidade">
+          <span class="sf">super favorito 70%+</span><span class="fv">favorito 45–69%</span><span class="nr">normal 26–44%</span><span class="su">surpresa 13–25%</span><span class="zb">zebra até 12%</span>
+        </span>
+      </div>
+      <div id="volanteSituacao"></div>
+      <details class="glossario">
+        <summary>Legenda dos alertas e marcações</summary>
+        <dl>
+          <dt>Negrito e contorno</dt><dd>favorito do mercado (a opção mais provável do jogo).</dd>
+          <dt>🦓 zebra</dt><dd>o mercado dá até 12% para algum resultado do jogo. Zebra só entra no cartão com dois sinais de evidência.</dd>
+          <dt>👥↓ valor escondido</dt><dd>a multidão aposta bem menos que o mercado num resultado com pelo menos 15%. Vale se o mercado for 1,25 vez a multidão ou 8 pontos acima dela. O número ao lado é o resultado (1, X ou 2).</dd>
+          <dt>⚠️ inflado</dt><dd>a multidão aposta mais de 10 pontos acima do mercado no resultado. Muita gente no mesmo lugar: é alerta de público, não de probabilidade.</dd>
+          <dt>par-moeda</dt><dd>os dois resultados mais prováveis estão a menos de 2 pontos um do outro.</dd>
+          <dt>✓ / ✗</dt><dd>depois do resultado: ✓ verde = sua marcação acertou; ✗ vermelho = o resultado saiu fora da sua marcação.</dd>
+          <dt>contorno azul</dt><dd>cartão do Claude (a cor da borda identifica a aposta na tabela).</dd>
+        </dl>
+        <p class="muted">Todos esses alertas são estimativas e sinais de público, não garantia. A regra do projeto: zebra e valor escondido precisam de evidência antes de entrar no cartão, e o registro só serve para medir depois de 30 concursos.</p>
+      </details>
+      <div class="filters" role="group" aria-label="Filtrar jogos">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="moeda" aria-pressed="false">Par-moeda</button>
+        <button type="button" data-f="incerto" aria-pressed="false">Favorito &lt; 45%</button>
+        <button type="button" data-f="zebras" aria-pressed="false">🦓 Zebras</button>
+        <button type="button" data-f="sub" aria-pressed="false">👥↓ Valor escondido</button>
+      </div>
+      <div class="tablewrap">
+        <table class="caixa">
+          <thead>
+            <tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Alertas</th></tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MEU VOLANTE -->
+    <section class="panel" data-view="meu" hidden>
+      <h2>Meu cartão</h2>
+      <p class="lead">Marque 1, X ou 2 em cada jogo (dois resultados = duplo, três = triplo). Aqui você <b>registra e confere</b> a aposta. A aposta valendo é feita no app Loterias CAIXA.</p>
+      <div id="meuSituacao"></div>
+      <div class="compare" id="meuResumo"></div>
+      <div id="meuAvisos"></div>
+      <div class="tablewrap">
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Tipo</th></tr></thead>
+          <tbody id="meuLinhas"></tbody>
+        </table>
+      </div>
+      <div class="barra">
+        <button type="button" id="meuSalvar" class="primario">Salvar minha aposta</button>
+        <button type="button" id="meuDesfazer" class="sec">Desfazer alterações</button>
+        <span class="muted" id="meuEstado"></span>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÃO -->
+    <section class="panel" data-view="fontes" hidden>
+      <h2>Fontes · o que cada site diz</h2>
+      <p class="lead">Os quadros 1 · X · 2 são a <b>média do mercado</b>, o número usado no cartão. Embaixo de cada jogo, o que cada site diz (1 / X / 2). <span class="pub-ex">Público</span> = Sofascore e enquete: servem só para comparar, porque inflam o favorito e quase ignoram o empate.</p>
+      <div class="tablewrap">
+        <table class="lin5 fontes">
+          <thead id="fontesCab"><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>O que cada site diz (1 / X / 2)</th></tr></thead>
+          <tbody id="fontesLinhas"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Nota de cada fonte neste concurso</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Fonte</th><th class="num">Jogos com resultado</th><th class="num">Log loss</th><th class="num">Acertos do favorito</th></tr></thead>
+          <tbody id="fontesNota"></tbody>
+        </table>
+      </div>
+      <p class="lead">Um concurso não diz qual fonte é melhor: são 14 jogos. A comparação séria é a da aba Avaliação, depois de 30 concursos.</p>
+    </section>
+
+    <section class="panel" data-view="avaliacao" hidden>
+      <h2>Avaliação do método</h2>
+      <p class="lead">Mede se as probabilidades do mercado acertam mais do que o chute por taxa-base (45/26/29) e do que a multidão. Quanto menor o log loss e o Brier, melhor. Só entram concursos com os 14 resultados lançados.</p>
+      <div id="avalResumo"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Concurso</th><th class="num">Jogos</th><th class="num">Log loss · mercado</th><th class="num">Log loss · multidão</th><th class="num">Log loss · taxa-base</th><th class="num">Brier · mercado</th></tr></thead>
+          <tbody id="avalLinhas"></tbody>
+        </table>
+      </div>
+      <p class="lead muted">Estimativa com um ou poucos concursos é ruído. A regra do projeto: nenhuma conclusão antes de 30 concursos apurados. Os jogos sem probabilidade de multidão ficam fora da coluna da multidão.</p>
+    </section>
+
+    <!-- DIÁRIO -->
+    <section class="panel" data-view="diario" hidden>
+      <h2>📒 Diário</h2>
+      <p class="lead">Gráficos que se atualizam a cada concurso apurado e as anotações importantes. <b>Amostra pequena: nenhuma conclusão antes de 30 concursos.</b></p>
+      <div id="diarioCaixa"></div>
+      <div class="graficos" id="diarioGraficos"></div>
+      <h3>Anotações</h3>
+      <form class="notaform" id="notaForm">
+        <label>Concurso <input type="number" id="notaConc" min="1000" max="9999" inputmode="numeric"></label>
+        <label>Tipo <select id="notaTipo"></select></label>
+        <label class="largo">Texto <textarea id="notaTexto" rows="2" maxlength="1000" placeholder="O que aprendemos, decidimos ou queremos testar"></textarea></label>
+        <button type="submit" class="btn">Salvar anotação</button>
+      </form>
+      <div class="notafiltro"><label>Mostrar <select id="notaFiltro"></select></label> <span class="muted" id="notaConta"></span></div>
+      <ul class="notas" id="notaLista"></ul>
+      <p class="lead muted">As anotações 🎯 "ideia para testar" entram na pauta da revisão a cada 10 concursos. Não mudam o método antes disso (contrato anti-tilt).</p>
+    </section>
+
+    <!-- VOLANTE DO CLAUDE -->
+    <section class="panel" data-view="claude" hidden>
+      <h2>Palpite do Claude</h2>
+      <p class="lead" id="claudeLead"></p>
+      <div id="claudeSituacao"></div>
+      <div id="claudeEstruturas"></div>
+      <div class="tablewrap">
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Marcado</th></tr></thead>
+          <tbody id="claudeLinhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section class="panel" data-view="historico" hidden>
+      <h2>Histórico · João × Claude</h2>
+      <p class="lead">Os acertos são calculados contra o resultado oficial de cada jogo. Enquanto um jogo não tiver resultado, o cartão fica como pendente.</p>
+      <div class="compare" id="comparacao"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Autor</th><th>Estrutura</th><th class="num">Custo</th><th class="num">P(14) prevista</th><th class="num">Acertos</th><th class="num">Prêmio</th></tr></thead>
+          <tbody id="historicoLinhas"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Disputa João × Claude × Vovoteca · três placares</h3>
+      <div class="compare" id="placarGeral"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Concurso</th><th class="num">João</th><th class="num">Claude</th><th class="num">Vovô (bolão)</th><th>Duelo</th><th class="num">P(14) por R$ 10 mil · J / C / V</th><th>Eficiência</th><th class="num">Caixa</th><th>Outras referências</th></tr></thead>
+          <tbody id="placarLinhas"></tbody>
+        </table>
+      </div>
+      <p class="lead"><b>Duelo:</b> mais acertos leva 1 ponto e empate vale ½; com acertos iguais, ganha quem gastou menos. <b>Eficiência:</b> ganha quem comprou mais P(14) por real. <b>Caixa:</b> prêmio recebido menos o custo, acumulado; deve ficar negativo para todos, porque o valor esperado da Loteca é negativo. O Vovoteca entra com o bolão oficial dele (custo do bolão inteiro; P(14) calculado com as nossas probabilidades de mercado). Só entram concursos apurados e com os cartões de João e Claude. Com poucos concursos os placares são ruído; o mínimo para concluir algo é 30.</p>
+      <h3 class="sub">Concursos anteriores</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th class="c">Concurso</th><th>Cartão</th><th class="num">Custo</th><th class="num">Acertos</th><th class="num">Prêmio</th><th>Observação</th></tr></thead>
+          <tbody id="historicoAntigo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RADAR -->
+    <section class="panel" data-view="radar" hidden>
+      <h2>Radar de zebras</h2>
+      <p class="lead">Jogos com algum resultado em até 12% no mercado (regra do Vovoteca). Zebra só entra no cartão com dois critérios de evidência, decidida junto com você.</p>
+      <div id="radarAnalise"></div>
+      <div class="tablewrap">
+        <table class="lin5">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Multidão 1 · X · 2</th></tr></thead>
+          <tbody id="radarLinhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AO VIVO -->
+    <section class="panel" data-view="vivo" hidden>
+      <h2>Ao vivo · resultados</h2>
+      <p class="lead">Marque o resultado de cada jogo assim que ele terminar. Cada cartão mostra se ainda está vivo para os 14, quantos acertos tem e quantos jogos faltam.</p>
+      <div class="trava"><label><input type="checkbox" id="vivoLibera"> Liberar edição de resultados</label> <button type="button" class="btn" id="vivoDesfaz" disabled>Desfazer a última gravação</button> <span class="muted" id="vivoAviso">Travado: marque a caixa para gravar placares no banco compartilhado.</span></div>
+      <div class="compare" id="vivoStatus"></div>
+      <div class="tablewrap">
+        <table class="lin5 vivo">
+          <thead><tr><th class="c">Jogo</th><th class="tm">Mandante</th><th class="c">1</th><th class="c">X</th><th class="c">2</th><th class="tv">Visitante</th><th>Placar (90 min)</th></tr></thead>
+          <tbody id="apuracaoLinhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RATEIO -->
+    <section class="panel" data-view="rateio" hidden>
+      <h2>Rateio ao vivo</h2>
+      <p class="lead">Quantas apostas ainda disputam o prêmio conforme os jogos terminam, e quantas pessoas devem dividir o 14 e o 13 no final. Estimativa com a enquete da multidão e o mercado; não é o rateio oficial da Caixa.</p>
+      <label class="picker">Arrecadação estimada (R$)
+        <input id="arrecadacao" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </label>
+      <label class="picker">Prêmio estimado de 14 (R$)
+        <input id="premio" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </label>
+      <p class="lead">A arrecadação define quantas apostas disputam e o prêmio de 13. O prêmio estimado (previsão da Caixa, com acumulado) define o valor do 14. Mexa nos dois separadamente.</p>
+      <p class="lead" id="arrHint"></p>
+      <div id="rateioPagamento"></div>
+      <div id="rateioVivo"></div>
+      <h3 class="sub">Seu cartão contra a multidão</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Autor</th><th>Estrutura</th><th class="num">Combinações</th><th class="num">Multidão cravaria</th><th class="num">Ganhadores de 14 esperados</th><th class="num">Prêmio se sair sozinho</th></tr></thead>
+          <tbody id="rateioLinhas"></tbody>
+        </table>
+      </div>
+      <p class="lead">Prêmio de 14 = 26,95% da arrecadação (líquido de IR, como publicado pela Caixa). Ganhadores esperados = combinações da multidão × probabilidade de cravar as mesmas leituras. Enquete com dado incompleto mostra "—".</p>
+
+      <h3 class="sub">Rateio oficial da Caixa</h3>
+      <p class="lead">Quando a Caixa publicar o resultado, digite os números oficiais e grave. Eles ficam no banco do concurso e servem para calibrar a projeção (hoje o ajuste ×6 vem de um só concurso).</p>
+      <div class="ofgrid">
+        <label class="picker">Arrecadação real (R$)<input id="ofArr" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Ganhadores de 14<input id="ofG14" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 14 (R$)<input id="ofP14" class="of" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="picker">Ganhadores de 13<input id="ofG13" class="of" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="picker">Prêmio de cada 13 (R$)<input id="ofP13" class="of" type="text" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p><button type="button" id="ofGravar" class="primario">Gravar rateio oficial</button></p>
+      <div id="rateioOficial"></div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>Probabilidades: média das fontes de mercado sem a margem (método de Shin). Estimativa, não promessa.</span>
+    <span>Regulamento: em concurso regular, sem acertador de 14 o prêmio acumula; os de 13 levam só o deles e, sem ganhador no 13, o fundo do 13 também vai para o acumulado do 14 (confirmado no 1288). Rateios publicados já saem líquidos de IR.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (x) => (x == null || isNaN(x) ? "—" : Number(x).toFixed(1).replace(".", ",") + "%");
+  const pctFrac = (x) => (x == null || isNaN(x) ? "—" : (100 * x).toFixed(3).replace(".", ",") + "%");
+  const reais = (x) => (x == null || isNaN(x) ? "—" : "R$ " + Number(x).toLocaleString("pt-BR", { minimumFractionDigits: Number.isInteger(Number(x)) ? 0 : 2, maximumFractionDigits: 2 }));
+  const fmtInput = (n) => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  const fmtDec = (n) => Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const setStatus = (t, alerta) => { const el = $("#status"); el.textContent = t; el.classList.toggle("alert", !!alerta); };
+
+  // Faixas da Bolsa do Vovoteca (probabilidade de mercado, em %). Sem probabilidade = "".
+  const faixa = (p) => (p == null ? "" : p >= 70 ? "sf" : p >= 45 ? "fv" : p >= 26 ? "nr" : p >= 13 ? "su" : "zb");
+  const NOME_FAIXA = { sf: "super favorito", fv: "favorito", nr: "normal", su: "surpresa", zb: "zebra" };
+  const RES = ["1", "X", "2"];
+
+  const S = { concursos: [], jogos: [], cartoes: [], historico: [], notas: [], sel: null, tab: "decisao", filtro: "todos", aberto: null, ocupado: {} };
+  const concursoSel = () => S.concursos.find((x) => numeroDe(x) === S.sel);
+
+  const numeroDe = (d) => Number(d.numero ?? d.concurso ?? d.id);
+  const jogosDoSel = () => S.jogos.filter((j) => j.concurso === S.sel).sort((a, b) => a.n - b.n);
+  const cartoesDoSel = () => S.cartoes.filter((c) => c.concurso === S.sel);
+
+  // Marcas do cartão: {"1":"2", "6":"1X2", ...}.
+  function marcasDe(c) {
+    if (!c || !c.marcas) return null;
+    if (typeof c.marcas === "object") return c.marcas;
+    try { return Object.fromEntries(String(c.marcas).split(",").map((x) => x.split(":").map((y) => y.trim()))); }
+    catch (e) { return null; }
+  }
+
+  // Acertos contra o resultado oficial. Jogos sem resultado contam como pendentes.
+  // "0 duplo(s), 5 triplo(s)" -> "5T"; "3 duplos e 2 triplos" -> "3D+2T"; textos já curtos ficam iguais.
+  const estr = (t) => {
+    const s0 = String(t || ""); const d = s0.match(/(\d+)\s*duplo/i), tr = s0.match(/(\d+)\s*triplo/i);
+    if (!d && !tr) return s0;
+    const D = d ? +d[1] : 0, T = tr ? +tr[1] : 0;
+    return [D ? D + "D" : "", T ? T + "T" : ""].filter(Boolean).join("+") || s0;
+  };
+  function acertosDe(cartao, jogos) {
+    const m = marcasDe(cartao);
+    if (!m || !jogos.length) return { acertos: null, pendentes: null, erros: null };  // sem marcas ou sem jogos: não apura
+    let acertos = 0, pendentes = 0, erros = 0;
+    for (const j of jogos) {
+      const marca = m[String(j.n)];
+      if (!marca) continue;
+      if (!j.resultado) { pendentes++; continue; }
+      if (String(marca).includes(j.resultado)) acertos++; else erros++;
+    }
+    return { acertos, pendentes, erros };
+  }
+
+  // Alertas do jogo: valor escondido (mercado alto, multidão baixa) e público inflado (multidão 10+ p.p. acima).
+  function subapostados(j) {
+    const p = [j.p1, j.px, j.p2], m = [j.m1, j.mx, j.m2];
+    return [0, 1, 2].filter((i) => p[i] != null && m[i] > 0 && p[i] >= 15 && (p[i] / m[i] >= 1.25 || p[i] - m[i] >= 8));
+  }
+  function inflados(j) {
+    const p = [j.p1, j.px, j.p2], m = [j.m1, j.mx, j.m2];
+    return [0, 1, 2].filter((i) => p[i] != null && m[i] != null && m[i] - p[i] > 10);
+  }
+
+  // Tipos de cartão: real (aposta com dinheiro), teórico (Claude, ou cartão marcado teorico:true) e referência (Vovô etc.).
+  const ehTeorico = (c) => c.autor === "claude" || c.teorico === true;
+  const custoReal = (c) => (c.bolao && c.bolao.custoJoao != null ? Number(c.bolao.custoJoao) : Number(c.custo || 0));
+  const premioReal = (c) => (Number(c.premio) || 0) * (c.bolao && c.bolao.parteDoPremio != null ? Number(c.bolao.parteDoPremio) : 1);
+  const rotuloTipo = (c) => c.autor === "claude" || c.teorico ? "teórico" : (c.autor === "joao" ? "real" : "referência");
+  const ITENS = [["mercado", "Mercado", (j) => j.p1 != null && j.px != null && j.p2 != null],
+    ["fontes", "2+ fontes", (j) => Array.isArray(j.fontes) && j.fontes.length >= 2],
+    ["multidao", "Multidão", (j) => j.m1 != null || j.mRes != null],
+    ["enquete", "Enquete", (j) => Array.isArray(j.enquetes) && j.enquetes.length > 0],
+    ["noticias", "Notícias", (j) => (Array.isArray(j.noticias) && j.noticias.length > 0) || (j.desfalques && ((j.desfalques.mandante || []).length || (j.desfalques.visitante || []).length))],
+    ["ficha", "Ficha", (j) => !!(j.tabela || j.forma || j.h2h || j.contexto)]];
+  const completudeDe = (j) => { const f = ITENS.map(([k, , t]) => [k, !!t(j)]); return { itens: f, n: f.filter((x) => x[1]).length, total: ITENS.length }; };
+  const dots = (c) => `<span class="dots">${c.itens.map(([, ok]) => ok ? "●" : '<span class="off">○</span>').join("")}</span>`;
+  const horaBR = (iso) => { try { return new Date(iso).toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }); } catch (e) { return String(iso); } };
+
+  function cabecalho() {
+    const c = S.concursos.find((x) => numeroDe(x) === S.sel);
+    $("#numero").textContent = S.sel ?? "—";
+    if (!c) { $("#meta").innerHTML = ""; return; }
+    const itens = [
+      c.dataJogos && `Jogos: <b>${esc(c.dataJogos)}</b>`,
+      (c.decisao && c.decisao.prazoApp) ? `Fechamento: <b>${esc(horaBR(c.decisao.prazoApp))}</b>${c.decisao.corte ? ` · decidir até <b>${esc(horaBR(c.decisao.corte))}</b>` : ""}` : (c.prazo && `Prazo: <b>${esc(String(c.prazo).split(/[.(]/)[0].trim())}</b>`),
+      (() => { const js = jogosDoSel(); if (!js.length) return null; const inc = js.filter((j) => completudeDe(j).n < 5).length; return inc ? `Dados: <b>${js.length - inc}/${js.length} jogos completos*</b>` : `Dados: <b>${js.length}/${js.length} completos</b>`; })(),
+      c.premioEstimado != null && `Prêmio estimado: <b>${reais(c.premioEstimado)}</b>`,
+      c.status && `Situação: <b>${esc(c.status)}</b>`,
+    ].filter(Boolean);
+    $("#meta").innerHTML = itens.map((i) => `<span>${i}</span>`).join("");
+    // * = quadro incompleto: o detalhe por jogo está na aba Decisão
+  }
+
+  // Uma célula de probabilidade: a escolha (favorito do mercado) vai em vermelho.
+  function celulaPick(valor, cls, marcado, resultado, letra, fallback) {
+    const z = valor != null && valor <= 12 ? '<span class="z" title="zebra: até 12% no mercado">🦓</span>' : "";
+    const r = resultado === letra ? `<span class="res">${letra}</span>` : "";
+    // Sem consenso de mercado ainda: mostra a probabilidade da bolsa Vovoteca como checagem (texto menor).
+    const txt = valor != null ? pct(valor) : fallback != null ? `<small class="bols" title="Bolsa Vovoteca (checagem, uma fonte)">bolsa ${fallback}%</small>` : pct(valor);
+    return `<span class="pc ${cls}${marcado ? " " + marcado : ""}">${txt}${z}${r}</span>`;
+  }
+
+  // Ficha do jogo ----------------------------------------------------------
+  const STATUS = { fora: "fora", suspenso: "suspenso", duvida: "dúvida", volta: "volta" };
+  const TIPO = { fato: "fato", duvida: "dúvida", opiniao: "opinião" };
+  const bloco = (titulo, corpo) => (corpo ? `<section class="bl"><h4>${titulo}</h4>${corpo}</section>` : "");
+
+  // Campo que pode ser texto único ou {mandante, visitante, geral}.
+  function porLado(v, j) {
+    if (v == null || v === "") return "";
+    if (typeof v === "string") return `<p>${esc(v)}</p>`;
+    const partes = [];
+    if (v.mandante) partes.push(`<p><b>${esc(j.mandante)}:</b> ${esc(v.mandante)}</p>`);
+    if (v.visitante) partes.push(`<p><b>${esc(j.visitante)}:</b> ${esc(v.visitante)}</p>`);
+    if (v.geral) partes.push(`<p>${esc(v.geral)}</p>`);
+    return partes.join("");
+  }
+
+  function listaDesfalques(lista) {
+    if (!lista || !lista.length) return '<p class="muted">nenhum registrado</p>';
+    return "<ul>" + lista.map((d) => `<li><span class="st ${esc(d.status)}">${esc(STATUS[d.status] || d.status)}</span> ${esc(d.nome)}${d.motivo ? ` · ${esc(d.motivo)}` : ""}${d.fonte ? ` <span class="muted">(${esc(d.fonte)})</span>` : ""}</li>`).join("") + "</ul>";
+  }
+
+  function blocoMercado(j) {
+    if (!j.fontes || !j.fontes.length) return j.p1 != null ? `<p>${pct(j.p1)} · ${pct(j.px)} · ${pct(j.p2)}</p>` : "";
+    const disp = [0, 1, 2].map((i) => { const v = j.fontes.map((f) => f.p[i]); return Math.max(...v) - Math.min(...v); });
+    const linhas = j.fontes.map((f) => `<tr><td>${esc(f.nome)} <span class="muted">${esc(f.hora || "")}</span></td>${f.p.map((x) => `<td class="num">${pct(x)}</td>`).join("")}</tr>`).join("");
+    const odds = j.odds && j.odds.v ? `<p class="muted">Odds de referência (${esc(j.odds.fonte)}, ${esc(j.odds.hora)}): ${j.odds.v.map((x) => esc(String(x).replace(".", ","))).join(" · ")}</p>` : "";
+    const nota = Math.max(...disp) >= 3
+      ? '<p class="alerta">As fontes discordam 3 p.p. ou mais: sinal de notícia ou de mercado pouco líquido.</p>'
+      : '<p class="muted">As fontes concordam (menos de 3 p.p.). Odds sem margem (Shin); casas copiam umas às outras, então não são fontes totalmente independentes.</p>';
+    return `<div class="scroll"><table class="mini"><thead><tr><th>Fonte</th><th class="num">1</th><th class="num">X</th><th class="num">2</th></tr></thead><tbody>${linhas}
+      <tr class="tot"><td>Média (base do modelo)</td><td class="num">${pct(j.p1)}</td><td class="num">${pct(j.px)}</td><td class="num">${pct(j.p2)}</td></tr>
+      <tr><td>Dispersão (p.p.)</td>${disp.map((d) => `<td class="num${d >= 3 ? " alerta" : ""}">${d.toFixed(1).replace(".", ",")}</td>`).join("")}</tr></tbody></table></div>${nota}${odds}`;
+  }
+
+  function blocoMultidao(j) {
+    if (j.m1 == null && j.mRes != null) return `<p>No resultado que saiu (${esc(j.resultado || "")}): <b>${pct(j.mRes)}</b> da multidão. <span class="muted">${esc(j.mResFonte || "Enquete do Vovoteca")}. Depois do jogo o placar só divulga o resultado que saiu.</span></p>`;
+    if (j.m1 == null) return '<p class="muted">A multidão (enquete do Vovoteca) só é gravada depois dos jogos. Os percentuais só aparecem para quem vota, e a regra do projeto é não votar, para não contaminar o dado. Por isso este jogo ainda não mostra a multidão nem a estimativa de ganhadores.</p>';
+    let h = `<p>Média ponderada pelos votos: <b>${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}</b></p>`;
+    if (j.enquetes && j.enquetes.length) h += "<ul>" + j.enquetes.map((e) => `<li>${esc(e.nome)} (n=${esc(e.n)}): ${e.p.map(pct).join(" · ")}</li>`).join("") + "</ul>";
+    if (j.bolsa && j.bolsa.p) h += `<p class="muted">Checagem: ${esc(j.bolsa.fonte || "Bolsa Vovoteca")} (mesmo mercado europeu, não é fonte independente): ${j.bolsa.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.bolsa.cotas ? ` · cotas ${j.bolsa.cotas.map((x) => esc(String(x).replace(".", ","))).join(" · ")}` : ""}</p>`;
+    if (j.sofascore && j.sofascore.p) h += `<p class="muted">Sofascore, torcida global (fora da média): ${j.sofascore.p.map((x) => esc(String(x)) + "%").join(" · ")}${j.sofascore.votos ? ` · ${esc(j.sofascore.votos)} votos` : ""}</p>`;
+    return h;
+  }
+
+  function blocoH2H(j) {
+    const h = j.h2h;
+    if (!h) return "";
+    const jogos = (h.jogos || []).map((g) => `<tr><td class="muted">${esc(g.data)}</td><td>${esc(g.casa)} <b>${esc(g.gc)} x ${esc(g.gf)}</b> ${esc(g.fora)}</td><td><span class="r ${esc(String(g.r).toLowerCase())}">${esc(g.r)}</span></td></tr>`).join("");
+    return `<p>Últimos ${esc(h.n || (h.jogos || []).length)} confrontos, para o ${esc(h.mandante)}: <b>${esc(h.v)}V ${esc(h.e)}E ${esc(h.d)}D</b></p>
+      <p class="muted">Média de ${String(h.media_gols).replace(".", ",")} gols · mais de 2,5 gols em ${esc(h.over25)} · ambos marcam em ${esc(h.btts)}</p>
+      ${jogos ? `<div class="scroll"><table class="mini"><tbody>${jogos}</tbody></table></div>` : ""}
+      ${h.obs ? `<p>${esc(h.obs)}</p>` : ""}
+      <p class="muted">Fonte: ${esc(h.fonte || "")}. V/E/D para o mandante deste concurso.</p>`;
+  }
+
+  function blocoNoticias(j) {
+    if (!j.noticias || !j.noticias.length) return "";
+    return "<ul>" + j.noticias.map((n) => `<li><span class="tp ${esc(n.tipo)}">${esc(TIPO[n.tipo] || n.tipo)}</span> <span class="muted">${esc(n.data)} · ${esc(n.fonte)}</span><br>${esc(n.texto)}${n.url ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener">abrir</a>` : ""}</li>`).join("") + "</ul>";
+  }
+
+  function fichaHTML(j) {
+    const cab = [j.competicao, j.quando || j.dia, j.classificacao].filter(Boolean).map(esc).join(" · ");
+    const vv = j.video_vovo;
+    const blocos = [
+      bloco("Mercado", blocoMercado(j)),
+      bloco("Multidão", blocoMultidao(j)),
+      j.desfalques ? bloco("Desfalques", `<h5>${esc(j.mandante)}</h5>${listaDesfalques(j.desfalques.mandante)}<h5>${esc(j.visitante)}</h5>${listaDesfalques(j.desfalques.visitante)}`) : "",
+      bloco("Tabela", porLado(j.tabela, j)),
+      bloco("Forma", porLado(j.forma, j)),
+      bloco("Defesa", porLado(j.defesa, j)),
+      bloco("Elenco e calendário", porLado(j.elenco, j)),
+      bloco("Confronto direto", blocoH2H(j)),
+      bloco("Clima", j.clima ? `<p>${esc(j.clima)}</p>` : ""),
+      bloco("Contexto", porLado(j.contexto, j)),
+      bloco("Notícias", blocoNoticias(j)),
+      vv && (vv.marca || vv.nota) ? bloco("Vídeo do Vovoteca (opinião)", `<p><b>${esc(vv.marca || "sem marca")}</b>${vv.nota ? ` · ${esc(vv.nota)}` : ""}</p>`) : "",
+      bloco("Resultado oficial", `<p>${j.resultado ? esc(j.resultado) : "pendente"}</p>`),
+    ].filter(Boolean).join("");
+    return `${cab ? `<div class="ficha-top">${cab}</div>` : ""}<div class="blocos">${blocos}</div>`;
+  }
+
+  function linhaJogo(j, marca, idx) {
+    const p = [j.p1, j.px, j.p2];
+    const completo = p.every((x) => x != null);
+    const favIdx = completo ? p.indexOf(Math.max(...p)) : -1;
+    const marcadoEm = (i) => {
+      if (!marca || !String(marca).includes(RES[i])) return "";
+      if (!j.resultado) return "marcado";                       // jogo sem resultado: pendente
+      if (!String(marca).includes(j.resultado)) return "marcado errou";   // resultado fora da marcação
+      return RES[i] === j.resultado ? "marcado acertou" : "marcado sobra"; // acertou / cobertura que não saiu
+    };
+    const bp = j.bolsa && j.bolsa.p ? j.bolsa.p : null;
+    const pc = (i) => celulaPick(p[i], (favIdx === i ? faixa(p[i]) + " fav" : faixa(p[i])), marcadoEm(i), j.resultado, RES[i], bp && p[i] == null ? bp[i] : null);
+    const alertas = [];
+    const ord = completo ? [...p].sort((a, b) => b - a) : null;
+    if (ord && ord[1] - ord[2] < 2) alertas.push('<span class="chip warn">par-moeda</span>');
+    if (p.some((x) => x != null && x <= 12)) alertas.push('<span class="chip bad">🦓 zebra</span>');
+    const sb = subapostados(j);
+    if (sb.length) alertas.push(`<span class="chip vx">👥↓ ${sb.map((i) => RES[i]).join("·")}</span>`);
+    const inf = inflados(j);
+    if (inf.length) alertas.push(`<span class="chip warn">⚠️ inflado ${inf.map((i) => RES[i]).join("·")}</span>`);
+    // tags pode vir como lista ou como texto separado por ";" (dado gravado à mão): aceita os dois.
+    (Array.isArray(j.tags) ? j.tags : String(j.tags || "").split(";").filter(Boolean)).forEach((t) => alertas.push(`<span class="chip">${esc(String(t).replace(/-/g, " "))}</span>`));
+    const aberto = S.aberto === j.id;
+    // "dom 08/11 · 17h" vira "dom 17h"; "quinta 16h45" fica igual.
+    const hora = String(j.quando || j.dia || "").replace(/^(\S+)\s+\d{2}\/\d{2}\s*·\s*/, "$1 ");
+    const linha = `
+      <tr class="jogo${idx % 2 ? " par" : ""}" data-id="${esc(j.id)}" tabindex="0" aria-expanded="${aberto}">
+        <td class="jg">${esc(j.n)}${hora ? `<small>${esc(hora)}</small>` : ""}${j.resultado ? `<small class="resfinal"><b>Resultado: ${esc(j.resultado)}</b>${j.golsM != null && j.golsV != null ? ` (${esc(j.golsM)}x${esc(j.golsV)})` : ""}</small>` : ""}</td>
+        <td class="tm"><span class="time">${esc(j.mandante)}</span>${(() => { const k = completudeDe(j); return k.n < 5 ? `<sup class="inc" title="Dados incompletos: ${k.n} de ${k.total} itens. Detalhe na aba Decisão.">*</sup>` : ""; })()}</td>
+        <td class="pickcell p1">${pc(0)}</td>
+        <td class="pickcell px">${pc(1)}</td>
+        <td class="pickcell p2">${pc(2)}</td>
+        <td class="tv"><span class="time">${esc(j.visitante)}</span></td>
+        <td class="alertas">${alertas.join("") || '<span style="color:var(--muted)">—</span>'}</td>
+      </tr>`;
+    if (!aberto) return linha;
+    return linha + `<tr class="ficha"><td colspan="7">${fichaHTML(j)}</td></tr>`;
+  }
+
+  function renderVolante() {
+    const jogos = jogosDoSel();
+    const claude = marcasDe(cartoesDoSel().find((c) => c.autor === "claude"));
+    const f = S.filtro;
+    const visiveis = jogos.filter((j) => {
+      const p = [j.p1, j.px, j.p2];
+      if (p.some((x) => x == null)) return f === "todos";
+      const ord = [...p].sort((a, b) => b - a);
+      if (f === "moeda") return ord[1] - ord[2] < 2;
+      if (f === "incerto") return ord[0] < 45;
+      if (f === "zebras") return p.some((x) => x <= 12);
+      if (f === "sub") return subapostados(j).length > 0;
+      return true;
+    });
+    if (!visiveis.length) { $("#linhas").innerHTML = '<tr><td colspan="7">Nenhum jogo com este filtro.</td></tr>'; return; }
+    $("#linhas").innerHTML = visiveis.map((j, idx) => linhaJogo(j, claude ? claude[String(j.n)] : null, idx)).join("");
+  }
+
+  // Situação do cartão em uma frase, igual nas três abas (Volante, Meu volante, Volante do Claude).
+  function situacaoHTML(nome, c, jogos) {
+    if (!c) return `<div class="aviso"><b>${nome}:</b> sem cartão registrado neste concurso.</div>`;
+    const a = acertosDe(c, jogos);
+    if (a.acertos == null) return `<div class="aviso"><b>${nome}:</b> sem marcações registradas.</div>`;
+    const tot = jogos.filter((j) => j.resultado).length;
+    let txt, cls = "";
+    if (a.erros >= 2) { txt = `fora do 13 e do 14 · ${a.erros} erros`; cls = " ruim"; }
+    else if (a.erros === 1) { txt = `fora do 14 (1 erro) · ainda vivo para o 13`; cls = " ruim"; }
+    else if (a.pendentes) { txt = `vivo para o 14 · faltam ${a.pendentes} jogo(s)`; cls = " ok"; }
+    else { txt = `14 acertos`; cls = " ok"; }
+    return `<div class="aviso${cls}"><b>${nome}:</b> <b>${a.acertos} acertos</b> e ${a.erros || 0} erros em ${tot} jogos com resultado · ${txt}</div>`;
+  }
+
+  function renderSituacoes() {
+    const jogos = jogosDoSel();
+    const cs = cartoesDoSel();
+    const jo = cs.find((x) => x.autor === "joao"), cl = cs.find((x) => x.autor === "claude");
+    const v = $("#volanteSituacao"); if (v) v.innerHTML = situacaoHTML("João", jo, jogos) + situacaoHTML("Claude", cl, jogos);
+    const m = $("#meuSituacao"); if (m) m.innerHTML = situacaoHTML("João (seu cartão)", jo, jogos);
+    const c = $("#claudeSituacao"); if (c) c.innerHTML = situacaoHTML("Claude", cl, jogos);
+  }
+
+  function renderClaude() {
+    const jogos = jogosDoSel();
+    const c = cartoesDoSel().find((x) => x.autor === "claude");
+    const m = marcasDe(c);
+    $("#claudeLead").innerHTML = c ? `${esc(estr(c.estrutura))}${c.custo != null ? " · " + reais(c.custo) : ""}${c.p14 != null ? " · P(14) " + pctFrac(c.p14) : ""}` : `Ainda não há palpite do Claude para o concurso ${S.sel}. A aposta principal do Claude é gravada aqui na véspera do corte (sexta, antes de o João dormir) e fica registrada antes dos jogos. Até lá, veja as estruturas candidatas na aba Decisão.`;
+    renderEstruturas();
+    if (!c || !m) { $("#claudeLinhas").innerHTML = '<tr><td colspan="7">Nenhuma marcação registrada.</td></tr>'; return; }
+    $("#claudeLinhas").innerHTML = jogos.map((j) => {
+      const marca = m[String(j.n)] || "";
+      const cel = (i) => {
+        const r = RES[i], p = [j.p1, j.px, j.p2][i], sel = marca.includes(r);
+        const est = !sel || !j.resultado ? "" : !marca.includes(j.resultado) ? " errou" : r === j.resultado ? " acertou" : " sobra";
+        return `<td class="c c${i + 1}"><span class="mk${est}" aria-pressed="${sel}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></span></td>`;
+      };
+      const tipo = marca.length === 3 ? "triplo" : marca.length === 2 ? "duplo" : marca.length === 1 ? "seco" : "—";
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${cel(0)}${cel(1)}${cel(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${tipo}</td></tr>`;
+    }).join("");
+  }
+
+  // Estruturas comparadas na véspera (coleção concursos, campo sugestoes).
+  function renderEstruturas() {
+    const sug = (concursoSel() || {}).sugestoes;
+    if (!sug || !sug.estruturas) { $("#claudeEstruturas").innerHTML = ""; return; }
+    const principal = sug.principal || {};
+    const linhas = sug.estruturas.map((e) => {
+      const obs = e.estrutura === principal.estrutura ? "aposta principal" : e.dominada ? "dominada" : "";
+      return `<tr><td><b>${esc(e.estrutura)}</b></td><td class="num">${reais(e.custo)}</td><td class="num">${pctFrac(e.p14)}</td><td class="num">${e.p14 > 0 ? "1 em " + Math.round(1 / e.p14).toLocaleString("pt-BR") : "—"}</td><td class="num">${pctFrac(e.p13)}</td><td>${obs}</td></tr>`;
+    }).join("");
+    $("#claudeEstruturas").innerHTML = `
+      ${principal.porque ? `<p class="lead"><b>Por que ${esc(principal.estrutura)}:</b> ${esc(principal.porque)}</p>` : ""}
+      <div class="tablewrap"><table>
+        <thead><tr><th>Estrutura</th><th class="num">Custo</th><th class="num">P(14)</th><th class="num">Chance</th><th class="num">P(≥13)</th><th>Observação</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table></div>
+      <p class="lead">Teto do projeto: R$ 600 por concurso. Probabilidades do mercado, com jogos tratados como independentes. ${esc(sug.atualizado ? "Cálculo de " + sug.atualizado.slice(0, 10).split("-").reverse().join("/") + "." : "")}</p>`;
+  }
+
+  // Concursos anteriores (coleção historico).
+  function renderHistoricoAntigo() {
+    const linhas = [...S.historico].sort((a, b) => b.concurso - a.concurso).map((h) =>
+      `<tr><td class="c">${esc(h.concurso)}</td><td>${esc(h.cartao || "—")}</td><td class="num">${reais(h.custo)}</td><td class="num">${h.acertos ?? "—"}</td><td class="num">${reais(h.premio)}</td><td>${esc(h.obs || "")}</td></tr>`).join("");
+    $("#historicoAntigo").innerHTML = linhas || '<tr><td colspan="6">Nenhum concurso anterior registrado.</td></tr>';
+  }
+
+  // Leitura do radar do concurso (registro de 06/11, coleção concursos, campo radar).
+  function renderRadarAnalise() {
+    const radar = (concursoSel() || {}).radar;
+    if (!radar) { $("#radarAnalise").innerHTML = ""; return; }
+    const rank = (radar.ranking || []).map((r) => bloco(`Jogo ${esc(r.jogo)} · ${esc(r.favorito)}`,
+      `<p>${esc(r.resumo)}</p><p><b>Onde a quebra mora:</b> ${esc(r.onde)}</p><p><b>Cobertura:</b> ${esc(r.fruto)}</p><p class="muted">Lev da quebra ${String(r.lev_quebra).replace(".", ",")} · ${esc(r.score)} gatilho(s)</p>`)).join("");
+    const blind = (radar.blindados || []).map((b) => `<li><b>Jogo ${esc(b.jogo)}:</b> ${esc(b.porque)}</li>`).join("");
+    const sob = radar.sobrevivencia && radar.sobrevivencia.frase ? `<p class="lead">${esc(radar.sobrevivencia.frase)}</p>` : "";
+    $("#radarAnalise").innerHTML = `${sob}
+      ${rank ? `<h3 class="sub">Favoritos mais frágeis</h3><div class="blocos">${rank}</div>` : ""}
+      ${blind ? `<h3 class="sub">Blindados</h3><div class="bl"><ul>${blind}</ul></div>` : ""}
+      <p class="muted">Registro da análise de 06/11. A regra continua: zebra só entra no cartão com dois sinais de evidência.</p>
+      <h3 class="sub">Resultados com até 12% no mercado</h3>`;
+  }
+
+  // Nomes dos autores de cartões. Vovoteca = referência para comparar (não apostado por nós).
+  const NOMES = { joao: "João", claude: "Claude", vovoteca: "Vovoteca (matriz, secos)", vovoteca_sug: "Vovoteca (sugestão)", vovoteca_bolao: "Vovoteca (bolão oficial)", bancada: "Bancada da Loteca (bolão)" };
+  const REFS = ["vovoteca", "vovoteca_sug", "vovoteca_bolao", "bancada"];
+  const CURTO = { vovoteca: "Matriz", vovoteca_sug: "Sugestão", vovoteca_bolao: "Bolão Vovô", bancada: "Bancada" };
+
+  // Disputa João × Claude × Vovoteca (bolão oficial), em três placares (combinado com o João em 14/11 e 17/11/2026):
+  //  1. Duelo: mais acertos leva 1 ponto; com acertos iguais, ganha quem gastou menos; empate total divide o ponto.
+  //  2. Eficiência: P(14) ÷ custo; ganha quem comprou mais chance por real.
+  //  3. Caixa: saldo acumulado (prêmio recebido − custo). Vovoteca: custo do bolão inteiro.
+  // Entram concursos totalmente apurados com os cartões de João e Claude; o Vovoteca entra onde tiver cartão.
+  const DISP = [["joao", "João"], ["claude", "Claude"], ["vovoteca_bolao", "Vovô"]];
+  function p14De(c, jogos) {
+    if (c && c.p14 > 0) return c.p14;
+    const m = marcasDe(c); if (!m || jogos.length !== 14) return null;
+    let p = 1;
+    for (const j of jogos) {
+      const pr = [j.p1, j.px, j.p2]; if (pr.some((x) => x == null)) return null;
+      const mk = String(m[String(j.n)] || ""); if (!mk) return null;
+      p *= [...mk].reduce((s, r) => s + pr[RES.indexOf(r)], 0) / 100;
+    }
+    return p;
+  }
+  // Caixa do jogador: João = valor pago de fato e sua parte do prêmio (bolão); cartão teórico não entra. Claude = teórico; Vovô = bolão inteiro (referência).
+  const caixaDe = (x) => x.k === "joao" ? premioReal(x.c) - custoReal(x.c) : (Number(x.c.premio) || 0) - Number(x.c.custo);
+  function renderPlacarGeral() {
+    const nums = [...new Set(S.cartoes.map((c) => Number(c.concurso)))].sort((a, b) => b - a);
+    const pt = Object.fromEntries(DISP.map(([k]) => [k, { duelo: 0, efic: 0, caixa: 0, soma: 0, n: 0 }]));
+    let n = 0;
+    const fmtE = (x) => x == null ? "—" : (1e4 * x).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+    const linhas = nums.map((num) => {
+      const jogos = S.jogos.filter((j) => j.concurso === num);
+      const achar = (autor) => S.cartoes.find((c) => Number(c.concurso) === num && c.autor === autor);
+      const refsTxt = ["vovoteca", "vovoteca_sug", "bancada"].map((a) => { const c = achar(a); if (!c) return ""; const r = acertosDe(c, jogos); return r.acertos == null ? "" : `${CURTO[a]} ${r.pendentes ? r.acertos + "<small>+" + r.pendentes + "</small>" : "<b>" + r.acertos + "</b>"}`; }).filter(Boolean).join(" · ") || "—";
+      const jog = DISP.map(([k, nome]) => { const c = achar(k); return c ? { k, nome, c, a: acertosDe(c, jogos), ef: (() => { const p = p14De(c, jogos); return p != null && c.custo > 0 ? p / c.custo : null; })() } : null; }).filter(Boolean);
+      const cel = (k) => { const x = jog.find((y) => y.k === k); if (!x || x.a.acertos == null) return "—"; return x.a.pendentes ? `${x.a.acertos} <small>(${x.a.pendentes} pend.)</small>` : `<b>${x.a.acertos}</b>`; };
+      const apurado = jog.length && jog.every((x) => x.a.acertos != null && !x.a.pendentes);
+      let duelo = "em andamento", efic = "—", caixaTxt = jog.map((x) => x.nome[0] + " " + (x.k === "joao" && ehTeorico(x.c) ? "teórico" : reais(caixaDe(x)))).join(" · ");
+      if (!jog.find((x) => x.k === "joao") || !jog.find((x) => x.k === "claude")) { duelo = "falta cartão de João ou Claude"; caixaTxt = "—"; }
+      else if (!apurado) caixaTxt = "—";
+      else {
+        n++;
+        jog.forEach((x) => { pt[x.k].soma += x.a.acertos; pt[x.k].n++; pt[x.k].caixa += (x.k === "joao" && ehTeorico(x.c)) ? 0 : caixaDe(x); });
+        const ord = [...jog].sort((p, q) => q.a.acertos - p.a.acertos || Number(p.c.custo) - Number(q.c.custo));
+        const top = ord.filter((x) => x.a.acertos === ord[0].a.acertos && Number(x.c.custo) === Number(ord[0].c.custo));
+        top.forEach((x) => { pt[x.k].duelo += 1 / top.length; });
+        duelo = top.map((x) => x.nome).join(" e ") + (top.length === 1 && ord[1] && ord[1].a.acertos === ord[0].a.acertos ? " <small>(gastou menos)</small>" : "");
+        const comEf = jog.filter((x) => x.ef != null);
+        if (comEf.length) { const mx = Math.max(...comEf.map((x) => x.ef)); const tops = comEf.filter((x) => x.ef === mx); tops.forEach((x) => { pt[x.k].efic += 1 / tops.length; }); efic = tops.map((x) => x.nome).join(" e "); }
+      }
+      const efTxt = DISP.map(([k]) => { const x = jog.find((y) => y.k === k); return x ? fmtE(x.ef) : "—"; }).join(" / ");
+      return `<tr><td class="c">${num}</td><td class="num">${cel("joao")}</td><td class="num">${cel("claude")}</td><td class="num">${cel("vovoteca_bolao")}</td><td>${duelo}</td><td class="num">${efTxt}</td><td>${efic}</td><td class="num">${caixaTxt}</td><td>${refsTxt}</td></tr>`;
+    }).join("");
+    $("#placarLinhas").innerHTML = linhas || '<tr><td colspan="9">Nenhum cartão registrado.</td></tr>';
+    const meio = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+    const placar = (campo) => DISP.map(([k]) => meio(pt[k][campo])).join(" x ");
+    const medias = DISP.map(([k, nome]) => pt[k].n ? nome + " " + (pt[k].soma / pt[k].n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "").filter(Boolean).join(" · ");
+    $("#placarGeral").innerHTML = `
+      <div class="stat"><span>1 · Duelo (acertos)</span><b>${placar("duelo")}</b><span>João x Claude x Vovô · média de acertos: ${medias || "—"}</span></div>
+      <div class="stat"><span>2 · Eficiência (P(14) por real)</span><b>${placar("efic")}</b><span>João x Claude x Vovô</span></div>
+      <div class="stat"><span>3 · Caixa (recebido − gasto)</span><b>${reais(pt.joao.caixa)}</b><span>João <b>real</b> (só o que pagou; 1288 não apostado fica fora) · Claude ${reais(pt.claude.caixa)} <span class="tag-teorico">teórico</span> · Vovô ${reais(pt.vovoteca_bolao.caixa)} <span class="tag-teorico">bolão inteiro</span></span></div>
+      <div class="stat"><span>Concursos apurados</span><b>${n}</b><span>de ${nums.length} com cartão · mínimo 30 para concluir</span></div>`;
+  }
+
+  function renderHistorico() {
+    renderHistoricoAntigo();
+    renderPlacarGeral();
+    const jogos = jogosDoSel();
+    const cs = cartoesDoSel();
+    const nomes = NOMES;
+    const ordem = ["joao", "claude", ...REFS.filter((a) => cs.some((x) => x.autor === a))];
+    $("#comparacao").innerHTML = ordem.map((a) => {
+      const c = cs.find((x) => x.autor === a);
+      if (!c) return `<div class="stat"><span>${nomes[a]}</span><b>—</b><span>sem cartão registrado</span></div>`;
+      const ac = acertosDe(c, jogos);
+      const nota = ac.pendentes ? `${ac.pendentes} jogo(s) pendente(s)` : "cartão apurado";
+      return `<div class="stat"><span>${nomes[a]} · ${esc(estr(c.estrutura))}</span><b>${ac.acertos ?? "—"}</b><span>${nota} · custo ${reais(c.custo)}</span></div>`;
+    }).join("");
+    const linhas = ordem.map((a) => {
+      const c = cs.find((x) => x.autor === a);
+      if (!c) return "";
+      const ac = acertosDe(c, jogos);
+      const pill = ac.acertos == null ? '<span class="pill wait">—</span>' : ac.pendentes ? `<span class="pill wait">${ac.acertos} · ${ac.pendentes} pend.</span>` : `<span class="pill ${ac.acertos >= 13 ? "hit" : "miss"}">${ac.acertos}</span>`;
+      return `<tr><td>${nomes[a]}</td><td>${esc(estr(c.estrutura))}</td><td class="num">${reais(c.custo)}</td><td class="num">${pctFrac(c.p14)}</td><td class="num">${pill}</td><td class="num">${reais(c.premio)}</td></tr>`;
+    }).join("");
+    $("#historicoLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão registrado neste concurso.</td></tr>';
+  }
+
+  function renderRadar() {
+    renderRadarAnalise();
+    const jogos = jogosDoSel().filter((j) => [j.p1, j.px, j.p2].some((x) => x != null && x <= 12));
+    if (!jogos.length) { $("#radarLinhas").innerHTML = '<tr><td colspan="7">Nenhum jogo com resultado de até 12% neste concurso.</td></tr>'; return; }
+    $("#radarLinhas").innerHTML = jogos.map((j) => {
+      const zb = [j.p1, j.px, j.p2].map((x, i) => (x != null && x <= 12 ? RES[i] : null)).filter(Boolean).join(" · ");
+      const multidao = j.m1 != null ? `${pct(j.m1)} · ${pct(j.mx)} · ${pct(j.m2)}` : "—";
+      const cel = (i) => { const x = [j.p1, j.px, j.p2][i]; return `<td class="c c${i + 1}">${x == null ? "—" : `<span class="pc ${faixa(x)}">${pct(x)}${x <= 12 ? " 🦓" : ""}</span>`}</td>`; };
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${cel(0)}${cel(1)}${cel(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex"><small class="muted">zebra: ${zb} · multidão</small> ${multidao}</td></tr>`;
+    }).join("");
+  }
+
+  function renderVivo() {
+    const jogos = jogosDoSel();
+    const cs = cartoesDoSel();
+    $("#vivoStatus").innerHTML = ["joao", "claude", ...REFS.filter((a) => cs.some((x) => x.autor === a))].map((a) => {
+      const nome = NOMES[a];
+      const c = cs.find((x) => x.autor === a);
+      if (!c) return `<div class="stat"><span>${nome}</span><b>—</b><span>sem cartão cadastrado</span></div>`;
+      const m = marcasDe(c);
+      if (!m) return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>—</b><span>sem marcas registradas</span></div>`;
+      const ac = acertosDe(c, jogos);
+      const morto = jogos.some((j) => m[String(j.n)] && j.resultado && !String(m[String(j.n)]).includes(j.resultado));
+      // Situação nos dois prêmios: vivo/fora para o 14 e para o 13 (o 13 aceita 1 erro).
+      const err = ac.erros || 0, pend = ac.pendentes || 0, falta = pend ? ` · faltam ${pend} jogo(s)` : "";
+      const estado = err === 0 ? (pend ? `vivo para o 14 e o 13${falta}` : "🏆 fez 14!")
+        : err === 1 ? (pend ? `fora do 14 · vivo para o 13${falta}` : "🎉 fez 13!")
+        : `fora do 14 e do 13 (${err} erros)`;
+      return `<div class="stat"><span>${nome} · ${esc(estr(c.estrutura))}</span><b>${ac.acertos ?? "—"}</b><span>${estado}</span></div>`;
+    }).join("");
+  }
+
+  function renderResultados() {
+    // Não recria a tabela enquanto você digita um placar (o valor sumiria no meio da digitação).
+    const foco = document.activeElement;
+    if (foco && foco.classList && foco.classList.contains("gol") && foco.closest("#apuracaoLinhas")) {
+      const j = S.jogos.find((x) => x.id === foco.dataset.id);
+      const salvo = j ? (foco.dataset.g === "m" ? j.golsM : j.golsV) : null;
+      if (String(foco.value) !== String(salvo ?? "")) return;
+    }
+    $("#apuracaoLinhas").innerHTML = jogosDoSel().map((j) => {
+      const busy = !!S.ocupado[j.id];
+      const btn = (r) => `<button type="button" data-res="${r}" data-id="${esc(j.id)}" aria-pressed="${j.resultado === r}" aria-label="Jogo ${esc(j.n)}, ${esc(j.mandante)} x ${esc(j.visitante)}: resultado ${r}" ${busy ? "disabled" : ""}>${r}</button>`;
+      return `<tr><td class="c n">${esc(j.n)}<small class="muted hora">${esc(j.quando || "")}</small></td><td class="tm"><span class="time">${esc(j.mandante)}</span></td><td class="c c1 resbtns">${btn("1")}</td><td class="c c2 resbtns">${btn("X")}</td><td class="c c3 resbtns">${btn("2")}</td><td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex"><span class="gols"><input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="m" data-id="${esc(j.id)}" value="${j.golsM ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.mandante)}" ${busy ? "disabled" : ""}> x <input class="gol" type="number" min="0" max="30" inputmode="numeric" data-g="v" data-id="${esc(j.id)}" value="${j.golsV ?? ""}" aria-label="Jogo ${esc(j.n)}: gols do ${esc(j.visitante)}" ${busy ? "disabled" : ""}></span></td></tr>`;
+    }).join("") || '<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>';
+  }
+
+  // Meu volante ---------------------------------------------------------------
+  // Máximo de duplos por número de triplos (tabela de preços da Caixa); mínimo R$ 4 (1 duplo).
+  const MAX_DUPLOS = { 0: 9, 1: 8, 2: 6, 3: 5, 4: 3, 5: 1, 6: 0 };
+  const TETO = 600, PRECO = 2;
+  const meu = { concurso: null, marcas: {}, base: "" }; // marcas: {jogo: "1X"}
+
+  const marcasTexto = (mk) => JSON.stringify(Object.keys(mk).sort((a, b) => a - b).map((k) => [k, mk[k]]));
+  const ordenar = (s) => RES.filter((r) => s.includes(r)).join("");
+
+  function carregarMeu() {
+    const c = cartoesDoSel().find((x) => x.autor === "joao");
+    const salvo = marcasDe(c) || {};
+    if (meu.concurso !== S.sel) {
+      meu.concurso = S.sel; meu.marcas = { ...salvo }; meu.base = marcasTexto(salvo);
+    } else if (meu.aguardando) {
+      // acabei de gravar: mantém as marcas locais até o banco devolver o mesmo conteúdo
+      if (marcasTexto(salvo) === meu.base) meu.aguardando = false;
+    } else if (marcasTexto(meu.marcas) === meu.base) {
+      // sem alteração pendente: acompanha o banco
+      meu.marcas = { ...salvo }; meu.base = marcasTexto(salvo);
+    }
+  }
+
+  function analiseMeu(jogos) {
+    const contagem = jogos.map((j) => (meu.marcas[String(j.n)] || "").length);
+    const vazios = jogos.filter((j) => !(meu.marcas[String(j.n)] || "")).map((j) => j.n);
+    const D = contagem.filter((x) => x === 2).length, T = contagem.filter((x) => x === 3).length;
+    const comb = contagem.reduce((a, x) => a * Math.max(x, 1), 1);
+    const custo = comb * PRECO;
+    const probs = jogos.map((j) => [j.p1, j.px, j.p2]);
+    const temProb = probs.every((p) => p.every((x) => x != null));
+    let p14 = null, p13 = null;
+    if (temProb && !vazios.length) {
+      const cob = jogos.map((j, i) => [...(meu.marcas[String(j.n)] || "")].reduce((a, r) => a + probs[i][RES.indexOf(r)], 0) / 100);
+      p14 = cob.reduce((a, x) => a * x, 1);
+      p13 = p14 * (1 + cob.reduce((a, x) => a + (1 - x) / x, 0)); // P(≥13), jogos independentes
+    }
+    const erros = [];
+    if (vazios.length) erros.push(`Faltam marcações nos jogos: ${vazios.join(", ")}.`);
+    if (T > 6 || D > (MAX_DUPLOS[T] ?? -1)) erros.push(`Estrutura fora da tabela da Caixa: ${D} duplo(s) e ${T} triplo(s). Máximo de duplos com ${T} triplo(s): ${MAX_DUPLOS[T] ?? 0}.`);
+    if (!vazios.length && comb < 2) erros.push("A aposta mínima é R$ 4,00, com pelo menos 1 duplo.");
+    return { D, T, comb, custo, p14, p13, vazios, erros, temProb };
+  }
+
+  function renderMeu() {
+    const jogos = jogosDoSel();
+    if (!jogos.length) { $("#meuLinhas").innerHTML = '<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>'; $("#meuResumo").innerHTML = ""; $("#meuAvisos").innerHTML = ""; return; }
+    carregarMeu();
+    $("#meuLinhas").innerHTML = jogos.map((j) => {
+      const mk = meu.marcas[String(j.n)] || "";
+      const btns = RES.map((r, i) => {
+        const p = [j.p1, j.px, j.p2][i];
+        const sel = mk.includes(r);
+        const est = !sel || !j.resultado ? "" : !mk.includes(j.resultado) ? " errou" : r === j.resultado ? " acertou" : " sobra";
+        return `<td class="c c${i + 1}"><button type="button" class="mk${est}" data-n="${esc(j.n)}" data-r="${r}" aria-pressed="${sel}"><b>${r}</b><small>${p != null ? pct(p) : "—"}</small></button></td>`;
+      }).join("");
+      const tipo = mk.length === 3 ? "triplo" : mk.length === 2 ? "duplo" : mk.length === 1 ? "seco" : '<span class="alerta">falta marcar</span>';
+      const [b1, bx, b2] = btns.split("</td>").filter(Boolean).map((x) => x + "</td>");
+      return `<tr><td class="c n">${esc(j.n)}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${b1}${bx}${b2}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${tipo}</td></tr>`;
+    }).join("");
+
+    const a = analiseMeu(jogos);
+    const claude = cartoesDoSel().find((x) => x.autor === "claude");
+    const dentro = a.custo <= TETO;
+    const porReal = a.p14 != null && a.custo ? a.p14 / a.custo : null;
+    $("#meuResumo").innerHTML = `
+      <div class="stat"><span>Estrutura</span><b>${a.D}D + ${a.T}T</b><span>${a.comb.toLocaleString("pt-BR")} combinações</span></div>
+      <div class="stat"><span>Custo</span><b>${reais(a.custo)}</b><span>${dentro ? "dentro do teto de R$ 600" : "ACIMA do teto de R$ 600"}</span></div>
+      <div class="stat"><span>P(14) deste cartão</span><b>${a.p14 != null ? pctFrac(a.p14) : "—"}</b><span>${a.p14 != null ? "1 em " + Math.round(1 / a.p14).toLocaleString("pt-BR") + " · P(≥13) " + pctFrac(a.p13) : a.temProb ? "complete as marcações" : "sem probabilidades do mercado"}</span></div>
+      <div class="stat"><span>P(14) a cada R$ 100</span><b>${porReal != null ? pctFrac(porReal * 100) : "—"}</b><span>chance de 14 por R$ 100 apostados${claude && claude.p14 ? " · Claude: " + pctFrac(claude.p14 / claude.custo * 100) : ""}</span></div>`;
+    const avisos = a.erros.map((e) => `<div class="aviso ruim">${esc(e)}</div>`);
+    if (!dentro && !a.erros.length) avisos.push(`<div class="aviso">O custo passa do teto do projeto (R$ 600 por concurso). A decisão é sua, mas o teto só sobe com a sua autorização expressa.</div>`);
+    if (!a.erros.length && dentro) avisos.push('<div class="aviso ok">Estrutura válida e dentro do teto.</div>');
+    if (claude && claude.p14 != null && a.p14 != null && a.custo <= claude.custo && a.p14 < claude.p14)
+      avisos.push(`<div class="aviso">Com custo igual ou menor, o cartão do Claude (${esc(claude.estrutura || "")}, ${reais(claude.custo)}) tem P(14) maior: ${pctFrac(claude.p14)} contra ${pctFrac(a.p14)}.</div>`);
+    $("#meuAvisos").innerHTML = avisos.join("");
+
+    const sujo = marcasTexto(meu.marcas) !== meu.base;
+    $("#meuSalvar").disabled = !sujo || a.erros.length > 0 || !!S.ocupado.meu;
+    $("#meuDesfazer").disabled = !sujo;
+    $("#meuEstado").textContent = S.ocupado.meu ? "Salvando…" : sujo ? "Alterações não salvas." : meu.base !== "[]" ? "Salvo." : "";
+  }
+
+  async function salvarMeu() {
+    const jogos = jogosDoSel();
+    const a = analiseMeu(jogos);
+    if (a.erros.length || S.ocupado.meu) return;
+    S.ocupado.meu = true; renderMeu(); setStatus("Salvando a sua aposta…");
+    const atual = cartoesDoSel().find((x) => x.autor === "joao") || {};
+    const { id, ...resto } = atual; // o id não é campo do documento
+    const dados = { ...resto, concurso: S.sel, autor: "joao", estrutura: `${a.D} duplo(s), ${a.T} triplo(s)`, custo: a.custo,
+      p14: a.p14, p13: a.p13, marcas: { ...meu.marcas }, premio: atual.premio ?? null };
+    try {
+      await db.doc("cartoes/" + S.sel + "-joao").set(dados);
+      meu.base = marcasTexto(meu.marcas); meu.aguardando = true;
+      setStatus("Aposta salva.");
+    } catch (e) {
+      setStatus("Não foi possível salvar: " + (e && e.message ? e.message : "erro desconhecido"), true);
+    } finally {
+      delete S.ocupado.meu; renderTudo();
+    }
+  }
+
+  // Rateio ao vivo (mesma lógica de scripts/vivas.py) ------------------------
+  // Cada combinação apostada marca, em cada jogo, um resultado com a frequência da enquete.
+  // Vivas após k resultados = combinações × Π w(resultado). Jogos pendentes: média do mercado
+  // ponderando a enquete. Jogos tratados como independentes: subestima ganhadores (a multidão
+  // é correlacionada). No 1280 o bruto deu 0,17 ganhador de 14 e 8 de 13; saíram 1 e 54 (≈ ×6).
+  const CALIB = 6;           // fator do 1280: um único concurso, ordem de grandeza
+  const FRAC_14 = 0.2695;    // prêmio de 14 publicado ≈ 26,95% da arrecadação (líquido)
+  const FRAC_14_ESP = 0.3465; // concurso ESPECIAL: o 14 leva 90% da premiação (em vez de 70%): 0,2695 × 90/70
+  const frac14 = (c) => (c && c.especial ? FRAC_14_ESP : FRAC_14);
+  const FRAC_13 = 0.055;     // prêmio de 13 abaixo da isenção de IR ≈ 5,5% da arrecadação
+  const FRAC_13_IR = 0.0395; // prêmio de 13 acima da isenção (líquido de 30% de IR) ≈ 3,95%
+  const ISENCAO = 2259.2;    // isenção de IR por prêmio individual (verificar a lei vigente)
+  const fmtN = (x) => (x == null || !isFinite(x) ? "—" : x >= 100 ? Math.round(x).toLocaleString("pt-BR") : x.toLocaleString("pt-BR", { maximumFractionDigits: x < 1 ? 2 : 1 }));
+  // Valores minúsculos viravam dezenas de zeros; abaixo de 0,01% mostramos "< 0,01%".
+  const pctTxt = (x) => {
+    const p = 100 * x;
+    if (p > 0 && p < 0.01) return "< 0,01%";
+    if (p < 0.005) return "0%";
+    return p.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }) + "%";
+  };
+
+  // Uma linha só: quanto cada ganhador recebe, atualizada a cada resultado lançado.
+  // renderRateioPagamento grava a base (previsão); renderRateioVivo completa com o nº estimado de ganhadores.
+  let PREV = null;
+  let PROJ = null;   // última projeção de ganhadores (mediana ajustada), gravada junto do rateio oficial
+  function renderRateioPagamento(A, c, P) {
+    const alvo = $("#rateioPagamento");
+    if (!A) { PREV = null; alvo.innerHTML = '<p class="lead">Informe a arrecadação (ou cadastre a previsão da Caixa no concurso) para ver quanto cada ganhador recebe.</p>'; return; }
+    const usaCaixa = !!(c && c.premioEstimado && P === c.premioEstimado);
+    const f = frac14(c);
+    const regra = Math.round(f * A + ((c && Number(c.acumulado)) || 0));
+    PREV = { prev14: P > 0 ? P : regra, usaCaixa, informado: P > 0 };
+    const pctF = (100 * f).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
+    // Aviso quando o prêmio informado não bate com o que a regra daria para essa arrecadação.
+    const desvio = P > 0 && regra > 0 && Math.abs(P - regra) / regra > 0.25
+      ? `<p class="lead aviso ruim">⚠ O prêmio informado (${reais(P)}) não bate com a arrecadação informada: pela regra (${pctF} da arrecadação), ${reais(A)} daria ${reais(regra)}. Confira qual dos dois está certo.</p>` : "";
+    alvo.innerHTML = `<p class="lead"><b>Previsão do prêmio de 14: ${reais(PREV.prev14)}</b> ${PREV.usaCaixa ? "(previsão da Caixa)" : "(" + pctF + " da arrecadação informada)"}. O valor de cada ganhador é a previsão dividida pelo nº de ganhadores.</p>${desvio}`;
+  }
+
+  function renderRateioVivo(A, jogos) {
+    const alvo = $("#rateioVivo");
+    if (!jogos.length || !jogos.every((j) => [j.p1, j.px, j.p2].every((x) => x != null) && ((j.resultado && j.mRes != null) || [j.m1, j.mx, j.m2].every((x) => x != null)))) {
+      alvo.innerHTML = '<p class="lead">Falta a enquete da multidão ou a probabilidade de mercado deste concurso. Sem elas não dá para estimar o rateio.</p>';
+      return;
+    }
+    if (!A) { alvo.innerHTML = '<p class="lead">Informe a arrecadação para estimar quantas apostas estão na disputa.</p>'; return; }
+    const C = A / 2;
+    const w = (j, r) => Math.max((j.m1 == null && j.resultado === r && j.mRes != null ? j.mRes : r === "1" ? j.m1 : r === "X" ? j.mx : j.m2) / 100, 0.001);
+    const decididos = jogos.filter((j) => j.resultado)
+      .sort((a, b) => String(a.resultadoEm || "").localeCompare(String(b.resultadoEm || "")) || a.n - b.n);
+    const pendentes = jogos.filter((j) => !j.resultado);
+
+    let frac = 1;
+    const passos = decididos.map((j) => { const wr = w(j, j.resultado); frac *= wr; return { j, wr, vivas: C * frac }; });
+    // Jogos que faltam: sorteia os resultados pelo mercado (20 mil cenários, semente fixa para o
+    // número não pular a cada tela). A média engana: os cenários "todos os favoritos" geram milhares
+    // de ganhadores e puxam a média para cima; por isso mediana, faixa de 80% e chance de acumular.
+    let semente = 1281 + 17 * decididos.length;
+    const rng = () => { semente = (semente + 0x6d2b79f5) | 0; let t = Math.imul(semente ^ (semente >>> 15), 1 | semente); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const N = 20000;
+    const erroBase = decididos.reduce((s, j) => s + (1 - w(j, j.resultado)) / w(j, j.resultado), 0);
+    const g14 = new Float64Array(N), g13 = new Float64Array(N);
+    for (let s = 0; s < N; s++) {
+      let prod = 1, erro = erroBase;
+      for (const j of pendentes) {
+        const u = rng() * (j.p1 + j.px + j.p2);
+        const wk = Math.max((u < j.p1 ? j.m1 : u < j.p1 + j.px ? j.mx : j.m2) / 100, 0.001);
+        prod *= wk; erro += (1 - wk) / wk;
+      }
+      g14[s] = C * frac * prod; g13[s] = g14[s] * erro;
+    }
+    const q = (arr, p) => { const o = Float64Array.from(arr).sort(); return o[Math.min(o.length - 1, Math.floor(p * o.length))]; };
+    const acumula = (k) => g14.reduce((a, x) => a + Math.exp(-k * x), 0) / N;
+    const cen = [["bruto (independência)", 1], [`ajustado ×${CALIB} (1280)`, CALIB]];
+    // 13: 5,5% da arrecadação abaixo da isenção de IR; acima dela o líquido cai para 3,95% (histórico).
+    const premio13 = (ganh) => { const b = (FRAC_13 * A) / (1 + ganh); return b > ISENCAO ? (FRAC_13_IR * A) / (1 + ganh) : b; };
+
+    // Resumo do valor por ganhador: 3 cartões curtos, atualizados a cada resultado (cenário ajustado ×CALIB, mediana).
+    if (PREV) {
+      const m14 = CALIB * q(g14, 0.5), m13 = CALIB * q(g13, 0.5);
+      PROJ = { m14, m13, decididos: decididos.length, A };
+      const fim = decididos.length === jogos.length;
+      const acum = m14 < 1;
+      const joao = cartoesDoSel().find((c) => c.autor === "joao");
+      const aj = joao ? acertosDe(joao, jogos) : null;
+      // Erros do seu cartão até agora: 1 erro tira você do 14; 2 erros tiram você do 13.
+      const erros = aj && aj.acertos != null ? aj.erros : 0;
+      const fora14 = erros >= 1, fora13 = erros >= 2;
+      const dv = fora14 ? 0 : 1;   // o "+1" (você) só entra na divisão se você ainda está vivo
+      // Cenário "só favoritos": se todos os jogos que faltam derem o favorito do mercado.
+      let cenFav = "";
+      if (pendentes.length) {
+        const favR = (j) => { const p = [j.p1, j.px, j.p2]; return RES[p.indexOf(Math.max(...p))]; };
+        let prodF = 1, erroF = erroBase;
+        pendentes.forEach((j) => { const wk = w(j, favR(j)); prodF *= wk; erroF += (1 - wk) / wk; });
+        const f14 = CALIB * C * frac * prodF, f13 = f14 * erroF;
+        const lista = pendentes.map((j) => `${j.n}: ${favR(j)}`).join(" · ");
+        cenFav = `<div class="stat"><span>Se der favorito em todos os ${pendentes.length} jogo(s) que faltam</span>
+          <b>14: ${f14 < 1 ? "acumula" : reais(Math.round(PREV.prev14 / (1 + f14)))}</b>
+          <span>13: ~${reais(Math.round(premio13(f13)))} · ≈ ${fmtN(f14)} ganhadores de 14 e ${fmtN(f13)} de 13</span>
+          <span class="muted">${esc(lista)} · é o cenário que mais divide o prêmio</span></div>`;
+      }
+      const seu = !aj || aj.acertos == null ? "" : `<div class="stat"><span>Seu cartão (João)</span><b>${aj.acertos} acerto(s)</b><span>${aj.pendentes ? "faltam " + aj.pendentes + " jogo(s)" : aj.acertos >= 14 ? "14 acertos" : aj.acertos === 13 ? "13 acertos" : "fora da premiação"}</span></div>`;
+      $("#rateioPagamento").innerHTML = `
+        <div class="compare">
+          <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
+          <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "< 1" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
+          <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção pelo mercado e pela enquete: ≈ " + fmtN(m14) + " apostas devem acertar os 14"}</span>`}</div>
+          <div class="stat"><span>13 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span><b>${reais(Math.round(premio13(fora13 ? Math.max(m13, 1) - 1 : m13)))}</b><span>${decididos.length ? (fora13 ? "você já errou " + erros + " jogos e está fora do 13; ≈ " + fmtN(m13) + " devem acertar sem você" : "≈ " + fmtN(m13) + " devem acertar além de você") : "projeção: ≈ " + fmtN(m13) + " apostas com 13, nenhuma confirmada"}</span></div>
+          ${cenFav}
+          ${seu}
+        </div>
+        <p class="lead">Estimativa pela enquete do Vovoteca (mediana). Multiplico por ${CALIB} porque no concurso 1280 saíram cerca de ${CALIB} vezes mais ganhadores do que a conta simples previa (a multidão aposta em bloco); é um único concurso, serve só de ordem de grandeza. Muda a cada resultado lançado. Quem faz 14 num cartão com duplos ou triplos também leva prêmios de 13. O valor final é o da Caixa.</p>`;
+    }
+
+    const stats = cen.map(([nome, k]) => {
+      const med14 = k * q(g14, 0.5), med13 = k * q(g13, 0.5);
+      return `
+      <div class="stat"><span>Ganhadores de 14 · ${nome}</span><b>${fmtN(med14)}</b>
+        <span>mediana · 1 em 10 cenários passa de ${fmtN(k * q(g14, 0.9))} · chance de acumular ${pctTxt(acumula(k))}</span>
+        <span>se você fizer 14 e sair a mediana: ~${reais(Math.round((PREV ? PREV.prev14 : FRAC_14 * A) / (1 + med14)))}</span></div>
+      <div class="stat"><span>Ganhadores de 13 · ${nome}</span><b>${fmtN(med13)}</b>
+        <span>mediana · faixa de 80%: ${fmtN(k * q(g13, 0.1))} a ${fmtN(k * q(g13, 0.9))}</span>
+        <span>se você fizer 13 e sair a mediana: ~${reais(Math.round(premio13(med13)))}</span></div>`;
+    }).join("");
+
+    const linhas = passos.map((p, i) => `<tr><td class="c">${i + 1}º</td><td class="jogo">${esc(p.j.n)} · ${esc(p.j.mandante)} x ${esc(p.j.visitante)}</td><td class="c"><b>${esc(p.j.resultado)}</b></td><td class="num">${pctTxt(p.wr)}</td><td class="num">${fmtN(p.vivas)}</td><td class="num">${pctTxt(p.vivas / C)}</td></tr>`).join("");
+
+    alvo.innerHTML = `
+      <div class="compare">
+        <div class="stat"><span>Apostas na disputa</span><b>${fmtN(C)}</b><span>combinações de R$ 2 (arrecadação ÷ 2)</span></div>
+      </div>
+      <div class="compare">${stats}</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th class="c">Ordem</th><th>Jogo</th><th class="c">Deu</th><th class="num">Multidão nesse resultado</th><th class="num">Apostas vivas</th><th class="num">% vivas</th></tr></thead>
+        <tbody>${linhas || '<tr><td colspan="6">Nenhum resultado lançado ainda. Lance na aba Ao vivo e a conta anda sozinha.</td></tr>'}</tbody>
+      </table></div>
+      <p class="lead">Premissas: jogos que faltam sorteados pelo mercado (20 mil cenários; mostra a mediana, não a média). A fração de apostas em cada resultado vem da enquete (${esc((jogos[0].enquetes || []).map((e) => e.nome + " n=" + e.n).join(" + ") || "multidão registrada")}); jogos independentes, o que subestima ganhadores, porque quem crava favorito crava todos. O ajuste ×${CALIB} vem de um único concurso (1280): é ordem de grandeza, não medida. Concurso regular sem 14 acumula; os de 13 levam só o deles, e sem ganhador no 13 o fundo dele também acumula para o 14.</p>`;
+  }
+
+  const numDec = (id) => { const v = String($(id).value).trim().replace(/\./g, "").replace(",", ".").replace(/[^0-9.]/g, ""); return v === "" || isNaN(Number(v)) ? null : Number(v); };
+  const numIn = (id) => { const v = String($(id).value).replace(/\D/g, ""); return v === "" ? null : Number(v); };
+  function renderOficial(c) {
+    const o = (c && c.oficial) || null;
+    const marca = o ? String(o.em) : "";
+    if ($("#ofArr").dataset.concurso !== String(S.sel) || $("#ofArr").dataset.em !== marca) {
+      ["ofArr", "ofG14", "ofP14", "ofG13", "ofP13"].forEach((id, i) => {
+        const k = ["arrecadacao", "g14", "p14", "g13", "p13"][i];
+        $("#" + id).value = o && o[k] != null ? ((id === "ofP14" || id === "ofP13") ? fmtDec(o[k]) : fmtInput(o[k])) : "";
+        $("#" + id).dataset.concurso = String(S.sel); $("#" + id).dataset.em = marca;
+      });
+    }
+    if (!o) { $("#rateioOficial").innerHTML = '<p class="lead">Rateio oficial ainda não gravado para este concurso.</p>'; return; }
+    const cmp = (rotulo, real, proj, fmt) => `<div class="stat"><span>${rotulo}</span><b>${real == null ? "—" : fmt(real)}</b><span>${proj == null ? "sem projeção gravada" : "projeção: " + fmt(proj) + (real > 0 && proj > 0 ? " · real ÷ projeção = " + (real / proj).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×" : "")}</span></div>`;
+    $("#rateioOficial").innerHTML = `<div class="compare">
+      ${cmp("Ganhadores de 14 (oficial)", o.g14, o.proj14, (x) => fmtN(x))}
+      ${cmp("Ganhadores de 13 (oficial)", o.g13, o.proj13, (x) => fmtN(x))}
+      ${cmp("Prêmio de cada 14", o.p14, o.proj_p14, (x) => reais(Math.round(x)))}
+      ${cmp("Prêmio de cada 13", o.p13, null, (x) => reais(Math.round(x)))}
+      </div><p class="lead">Gravado em ${esc(o.em ? new Date(o.em).toLocaleString("pt-BR") : "data não registrada")}. A razão real ÷ projeção é o que calibra o ajuste ×${CALIB}: só vale a partir de vários concursos.</p>`;
+  }
+
+  async function gravarOficial() {
+    const c = concursoSel(); if (!c || !db) { setStatus("Sem banco conectado.", true); return; }
+    const dados = { arrecadacao: numIn("#ofArr"), g14: numIn("#ofG14"), p14: numDec("#ofP14"), g13: numIn("#ofG13"), p13: numDec("#ofP13"),
+      em: new Date().toISOString(), proj14: PROJ ? PROJ.m14 : null, proj13: PROJ ? PROJ.m13 : null,
+      proj_p14: PROJ && PREV ? PREV.prev14 / (1 + PROJ.m14) : null, proj_apuracao: PROJ ? PROJ.decididos : null };
+    if ([dados.arrecadacao, dados.g14, dados.p14, dados.g13, dados.p13].every((x) => x == null)) { setStatus("Preencha pelo menos um número oficial.", true); return; }
+    setStatus("Gravando rateio oficial…");
+    try { await db.doc("concursos/" + (c.id || S.sel)).update({ oficial: dados }); setStatus("Rateio oficial gravado."); }
+    catch (e) { setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true); }
+  }
+
+  function renderRateio() {
+    const c = S.concursos.find((x) => numeroDe(x) === S.sel);
+    const input = $("#arrecadacao");
+    if (input.dataset.concurso !== String(S.sel)) {
+      input.value = c && c.premioEstimado ? fmtInput(Math.round((c.premioEstimado - (Number(c.acumulado) || 0)) / frac14(c))) : "";
+      $("#premio").value = c && c.premioEstimado ? fmtInput(c.premioEstimado) : "";
+      input.dataset.concurso = String(S.sel);
+      // De onde vem o número: é só ponto de partida, e não a arrecadação real.
+      $("#arrHint").textContent = c && c.premioEstimado
+        ? `A arrecadação sugerida (${reais(Math.round((c.premioEstimado - (Number(c.acumulado) || 0)) / frac14(c)))}) é só um ponto de partida: (prêmio estimado de ${reais(c.premioEstimado)}${c.acumulado ? " − acumulado de " + reais(c.acumulado) : ""}) ÷ ${(100 * frac14(c)).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%${c.especial ? " (especial: o 14 leva 90% da premiação)" : " (concurso regular)"}. Troque pela arrecadação real quando a Caixa ou o app mostrar.`
+        : "";
+    }
+    // Valor inteiro em reais: "1.855.741" vira 1855741.
+    const A = Number(String(input.value).replace(/\D/g, "")) || 0;
+    const jogos = jogosDoSel();
+    const P = Number(String($("#premio").value).replace(/\D/g, "")) || 0;
+    renderRateioPagamento(A, c, P);
+    renderRateioVivo(A, jogos);
+    renderOficial(c);
+    const enquete = jogos.length > 0 && jogos.every((j) => j.m1 != null && j.mx != null && j.m2 != null);
+    const linhas = cartoesDoSel().map((card) => {
+      const nome = NOMES[card.autor] || esc(card.autor);
+      const m = marcasDe(card);
+      const comb = card.custo != null ? `${Math.round(card.custo / 2)}` : "—";
+      const semDados = (msg) => `<tr><td>${nome}</td><td>${esc(estr(card.estrutura))}</td><td class="num">${comb}</td><td colspan="3">${msg}</td></tr>`;
+      if (!m) return semDados("sem marcas registradas");
+      if (jogos.some((j) => !m[String(j.n)])) return semDados("marcas incompletas");
+      if (!enquete) return semDados("sem enquete da multidão para este concurso");
+      if (!A) return semDados("informe a arrecadação");
+      let cobertura = 1;
+      for (const j of jogos) {
+        const marca = String(m[String(j.n)]);
+        const soma = [...marca].reduce((acc, r) => acc + (r === "1" ? j.m1 : r === "X" ? j.mx : j.m2), 0);
+        cobertura *= soma / 100;
+      }
+      const esperados = (A / 2) * cobertura;
+      const premioPorGanhador = (P > 0 ? P : frac14(c) * A) / (1 + esperados);
+      return `<tr><td>${nome}</td><td>${esc(estr(card.estrutura))}</td><td class="num">${comb}</td><td class="num">${(100 * cobertura).toLocaleString("pt-BR", { maximumSignificantDigits: 3 })}%</td><td class="num">${esperados.toFixed(2).replace(".", ",")}</td><td class="num">${reais(premioPorGanhador)}</td></tr>`;
+    }).join("");
+    $("#rateioLinhas").innerHTML = linhas || '<tr><td colspan="6">Nenhum cartão neste concurso.</td></tr>';
+  }
+
+  // Fontes: cada site em colunas (mercado e público), média do mercado (consenso) e média de todas.
+  function renderFontes() {
+    const jogos = jogosDoSel();
+    const norm = (v) => { if (!v || v.length !== 3 || v.some((x) => x == null || isNaN(x))) return null; const t = v[0] + v[1] + v[2]; return t > 0 ? v.map((x) => x / t) : null; };
+    const fontesDe = (j) => {
+      const out = [];
+      (j.fontes || []).forEach((f) => { const p = norm(f.p); if (p) out.push({ nome: f.nome, tipo: "mercado", p }); });
+      const so = j.sofascore && norm(j.sofascore.p); if (so) out.push({ nome: "Sofascore (público)", tipo: "publico", p: so });
+      const mu = norm([j.m1, j.mx, j.m2]); if (mu) out.push({ nome: "Enquete (multidão)", tipo: "publico", p: mu });
+      return out;
+    };
+    const nomes = [];
+    ["mercado", "publico"].forEach((t) => jogos.forEach((j) => fontesDe(j).forEach((f) => { if (f.tipo === t && !nomes.includes(f.nome)) nomes.push(f.nome); })));
+    const R = ["1", "X", "2"], pct = (x) => Math.round(100 * x) + "%";
+    const media = (ps) => { if (!ps.length) return null; const m = [0, 1, 2].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length); return norm(m); };
+    const cel = (p) => { if (!p) return '<td class="num">—</td>'; const k = p.indexOf(Math.max(...p)); return `<td class="num" title="${R.map((r, i) => r + " " + pct(p[i])).join(" · ")}"><b>${R[k]}</b> ${pct(p[k])}<br><small>${p.map(pct).join(" / ")}</small></td>`; };
+    const notas = {};
+    const ll = (p, r) => -Math.log(Math.max(p[R.indexOf(r)], 1e-6));
+    const somar = (nome, p, r) => { if (!p || !r) return; const a = (notas[nome] = notas[nome] || { n: 0, ll: 0, fav: 0 }); a.n++; a.ll += ll(p, r); if (R[p.indexOf(Math.max(...p))] === r) a.fav++; };
+    const curto = (n) => String(n).replace(/\s*\((via |cotas|público|multidão)[^)]*\)/i, "").replace(" (Arena do AZ)", "");
+    const linhaFonte = (f, res) => {
+      const k = f.p.indexOf(Math.max(...f.p));
+      const vals = f.p.map((x, i) => `<span class="${i === k ? "fv" : ""}${res && R[i] === res ? " rok" : ""}">${Math.round(100 * x)}</span>`).join("<i>/</i>");
+      return `<li class="${f.tipo}"><span class="nm">${esc(curto(f.nome))}</span><span class="vs">${vals}</span></li>`;
+    };
+    $("#fontesLinhas").innerHTML = jogos.map((j) => {
+      const fs = fontesDe(j);
+      const consenso = norm([j.p1, j.px, j.p2]) || media(fs.filter((f) => f.tipo === "mercado").map((f) => f.p));
+      const todas = media(fs.map((f) => f.p));
+      fs.forEach((f) => somar(f.nome, f.p, j.resultado)); somar("Média do mercado", consenso, j.resultado); somar("Média de todas", todas, j.resultado);
+      const fav = consenso ? consenso.indexOf(Math.max(...consenso)) : -1;
+      const box = (i) => {
+        if (!consenso) return `<td class="c c${i + 1}">—</td>`;
+        const x = 100 * consenso[i], ok = j.resultado ? (R[i] === j.resultado ? " acertou" : "") : "";
+        return `<td class="c c${i + 1}"><span class="pc ${faixa(x)}${i === fav ? " fav" : ""}${ok ? " marcado acertou" : ""}">${Math.round(x)}%</span></td>`;
+      };
+      const merc = fs.filter((f) => f.tipo === "mercado"), pub = fs.filter((f) => f.tipo === "publico");
+      const lista = `<ul class="flist">${merc.map((f) => linhaFonte(f, j.resultado)).join("")}${pub.length ? `<li class="sep">Público</li>${pub.map((f) => linhaFonte(f, j.resultado)).join("")}` : ""}</ul>`;
+      const hora = j.resultado ? `<small class="muted hora">Resultado: <b>${esc(j.resultado)}</b>${j.golsM != null ? ` (${esc(j.golsM)}x${esc(j.golsV)})` : ""}</small>` : "";
+      return `<tr><td class="c n">${j.n}${hora}</td><td class="tm"><span class="time">${esc(j.mandante)}</span></td>${box(0)}${box(1)}${box(2)}<td class="tv"><span class="time">${esc(j.visitante)}</span></td><td class="ex">${fs.length ? lista : '<span class="muted">sem fontes</span>'}</td></tr>`;
+    }).join("") || `<tr><td colspan="7">Nenhum jogo neste concurso.</td></tr>`;
+    const ordem = [...nomes, "Média do mercado", "Média de todas"].filter((n) => notas[n]).sort((a, b) => notas[a].ll / notas[a].n - notas[b].ll / notas[b].n);
+    $("#fontesNota").innerHTML = ordem.map((n) => { const a = notas[n]; return `<tr><td>${esc(n)}</td><td class="num">${a.n}</td><td class="num"><b>${(a.ll / a.n).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</b></td><td class="num">${a.fav} de ${a.n}</td></tr>`; }).join("")
+      || '<tr><td colspan="4">Sem resultados lançados ainda: a nota sai depois dos jogos.</td></tr>';
+  }
+
+  // Avaliação: log loss e Brier por concurso, do mercado, da multidão e da taxa-base (45/26/29).
+  function renderAvaliacao() {
+    const base = [0.45, 0.26, 0.29];
+    const idx = { "1": 0, "X": 1, "2": 2 };
+    const porConc = {};
+    S.jogos.forEach((j) => { (porConc[Number(j.concurso)] = porConc[Number(j.concurso)] || []).push(j); });
+    const ll = (p, r) => -Math.log(Math.max(p[idx[r]], 1e-6));
+    const brier = (p, r) => [0, 1, 2].reduce((s, k) => s + (p[k] - (k === idx[r] ? 1 : 0)) ** 2, 0);
+    const linhas = [], acumA = { mercado: [], multidao: [], base: [], brier: [] };
+    Object.keys(porConc).map(Number).sort((a, b) => b - a).forEach((c) => {
+      const js = porConc[c];
+      if (js.length < 14 || !js.every((j) => j.resultado && j.p1 != null)) return;
+      const soma = { mercado: 0, base: 0, brier: 0 }, somaM = { s: 0, n: 0 };
+      js.forEach((j) => {
+        const pm = [j.p1, j.px, j.p2].map((x) => x / 100);
+        soma.mercado += ll(pm, j.resultado); soma.base += ll(base, j.resultado); soma.brier += brier(pm, j.resultado);
+        if (j.m1 != null && j.mx != null && j.m2 != null) { somaM.s += ll([j.m1, j.mx, j.m2].map((x) => x / 100), j.resultado); somaM.n++; }
+      });
+      const n = js.length, mercado = soma.mercado / n, base14 = soma.base / n, bri = soma.brier / n;
+      const multidao = somaM.n === n ? somaM.s / n : null;
+      acumA.mercado.push(mercado); acumA.base.push(base14); acumA.brier.push(bri); if (multidao != null) acumA.multidao.push(multidao);
+      const f = (x) => (x == null ? "—" : x.toLocaleString("pt-BR", { maximumFractionDigits: 3 }));
+      linhas.push(`<tr><td class="c">${c}</td><td class="num">${n}</td><td class="num"><b>${f(mercado)}</b></td><td class="num">${f(multidao)}</td><td class="num">${f(base14)}</td><td class="num">${f(bri)}</td></tr>`);
+    });
+    $("#avalLinhas").innerHTML = linhas.join("") || '<tr><td colspan="6">Nenhum concurso com os 14 resultados lançados ainda.</td></tr>';
+    const media = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    const n = acumA.mercado.length, minimo = 30;
+    const mm = media(acumA.mercado), mb = media(acumA.base), mu = media(acumA.multidao);
+    const f = (x) => (x == null ? "—" : x.toLocaleString("pt-BR", { maximumFractionDigits: 3 }));
+    const veredito = n < minimo ? `Faltam ${minimo - n} de ${minimo} concursos apurados: não concluir nada.`
+      : (mm < mb ? "Mercado melhor que a taxa-base, em média." : "Mercado não bate a taxa-base, em média.");
+    $("#avalResumo").innerHTML = `<div class="compare">
+      <div class="stat"><span>Concursos apurados</span><b>${n} de ${minimo}</b><div class="barra" role="img" aria-label="${n} de ${minimo} concursos"><i style="width:${Math.min(100, 100 * n / minimo)}%"></i></div><span>faltam ${Math.max(0, minimo - n)} para concluir · só efeito grande aparece com 30 (poder_amostra.py)</span></div>
+      <div class="stat"><span>Log loss médio · mercado</span><b>${f(mm)}</b><span>taxa-base ${f(mb)} · multidão ${f(mu)}</span></div></div>
+      <p class="lead"><b>${veredito}</b></p>`;
+  }
+
+
+  // Tabelas largas viram cartões no celular: copia o título de cada coluna para o atributo data-label
+  // das células (o CSS mostra "rótulo: valor"). Roda sempre que o conteúdo muda.
+  function rotularTabelas() {
+    document.querySelectorAll("section.panel table:not(.caixa):not(.lin5)").forEach((t) => {
+      t.classList.add("cards");
+      const ths = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+      if (!ths.length) return;
+      t.querySelectorAll("tbody tr").forEach((tr) => {
+        const tds = [...tr.children];
+        if (tds.length === 1) { tds[0].classList.add("so"); return; }
+        tds.forEach((td, i) => {
+          const rot = ths[i] || "";
+          if (td.dataset.label !== rot) td.dataset.label = rot;
+          td.classList.toggle("cab", i === 0 || (i === 1 && /^(confronto|jogo|estrutura|cart[aã]o)$/i.test(rot)));
+        });
+      });
+    });
+  }
+  let rotPend = false;
+  new MutationObserver(() => { if (rotPend) return; rotPend = true; requestAnimationFrame(() => { rotPend = false; rotularTabelas(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  // DIÁRIO ---------------------------------------------------------------
+  const TIPOS = { aprendizado: "💡 Aprendizado", decisao: "⚖️ Decisão", erro: "⚠️ Erro", ideia: "🎯 Ideia para testar", regra: "📌 Regra nova" };
+  const CORES = { joao: "var(--pen)", claude: "var(--pick)", vovoteca_bolao: "var(--b-fv)", mercado: "var(--caixa)", multidao: "var(--warn)", base: "var(--muted)" };
+  function grafLinha(titulo, sub, series, fmt) {
+    const pts = series.flatMap((s) => s.pts);
+    if (!pts.length) return `<div class="graf"><h4>${titulo}</h4><p class="sub">${sub}</p><p class="muted">Sem concurso apurado ainda.</p></div>`;
+    const xs = [...new Set(pts.map((p) => p[0]))].sort((a, b) => a - b);
+    let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
+    if (lo === hi) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+    const W = 600, H = 220, L = 52, R = 12, T = 10, B = 26;
+    const X = (x) => xs.length === 1 ? (L + W - R) / 2 : L + (W - L - R) * xs.indexOf(x) / (xs.length - 1);
+    const Y = (y) => T + (H - T - B) * (1 - (y - lo) / (hi - lo));
+    const ticks = [0, 0.5, 1].map((t) => lo + pad + (hi - lo - 2 * pad) * t);
+    const grade = ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join("");
+    const passo = Math.ceil(xs.length / 8);
+    const rotX = xs.filter((_, i) => i % passo === 0).map((x) => `<text x="${X(x)}" y="${H - 6}" text-anchor="middle">${x}</text>`).join("");
+    const linhas = series.map((s) => s.pts.length ? `<polyline fill="none" stroke="${s.cor}" stroke-width="2.5" points="${s.pts.map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}"/>` +
+      s.pts.map((p) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${s.cor}"><title>${s.nome} · ${p[0]}: ${fmt(p[1])}</title></circle>`).join("") : "").join("");
+    const leg = series.map((s) => `<span><i style="background:${s.cor}"></i>${s.nome}</span>`).join("");
+    return `<div class="graf"><h4>${titulo}</h4><p class="sub">${sub}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titulo)}">${grade}${rotX}${linhas}</svg><div class="leg">${leg}</div></div>`;
+  }
+  function renderDiario() {
+    // 1 e 2. Acertos e caixa acumulado por jogador (só concursos apurados)
+    const nums = [...new Set(S.cartoes.map((c) => Number(c.concurso)))].sort((a, b) => a - b);
+    const ac = {}, cx = {}, soma = {};
+    DISP.forEach(([k]) => { ac[k] = []; cx[k] = []; soma[k] = 0; });
+    nums.forEach((num) => {
+      const jogos = S.jogos.filter((j) => Number(j.concurso) === num);
+      DISP.forEach(([k]) => {
+        const c = S.cartoes.find((x) => Number(x.concurso) === num && x.autor === k); if (!c) return;
+        const r = acertosDe(c, jogos); if (r.acertos == null || r.pendentes) return;
+        ac[k].push([num, r.acertos]);
+        soma[k] += (Number(c.premio) || 0) - Number(c.custo || 0); cx[k].push([num, soma[k]]);
+      });
+    });
+    const ser = (o) => DISP.map(([k, nome]) => ({ nome, cor: CORES[k], pts: o[k] }));
+    const nAp = Math.max(0, ...DISP.map(([k]) => ac[k].length));
+    // 3. Log loss por concurso
+    const idx = { "1": 0, "X": 1, "2": 2 }, ll = (p, r) => -Math.log(Math.max(p[idx[r]], 1e-6));
+    const llM = [], llU = [], llB = [];
+    [...new Set(S.jogos.map((j) => Number(j.concurso)))].sort((a, b) => a - b).forEach((c) => {
+      const js = S.jogos.filter((j) => Number(j.concurso) === c);
+      if (js.length < 14 || !js.every((j) => j.resultado && j.p1 != null)) return;
+      llM.push([c, js.reduce((s, j) => s + ll([j.p1, j.px, j.p2].map((x) => x / 100), j.resultado), 0) / js.length]);
+      llB.push([c, js.reduce((s, j) => s + ll([0.45, 0.26, 0.29], j.resultado), 0) / js.length]);
+      if (js.every((j) => j.m1 != null)) llU.push([c, js.reduce((s, j) => s + ll([j.m1, j.mx, j.m2].map((x) => x / 100), j.resultado), 0) / js.length]);
+    });
+    // 4. Mercado x multidão nos sinais (todos os jogos com resultado e enquete)
+    const sin = { inflado: { n: 0, saiu: 0, em: 0, eu: 0 }, valor: { n: 0, saiu: 0, em: 0, eu: 0 } };
+    S.jogos.forEach((j) => {
+      if (!j.resultado || j.p1 == null || j.m1 == null) return;
+      [["1", j.p1, j.m1], ["X", j.px, j.mx], ["2", j.p2, j.m2]].forEach(([r, p, m]) => {
+        const t = m > p + 10 ? "inflado" : (p >= 15 && (p / Math.max(m, 0.1) >= 1.25 || p - m >= 8)) ? "valor" : null;
+        if (!t) return;
+        const o = sin[t]; o.n++; o.saiu += j.resultado === r ? 1 : 0; o.em += p / 100; o.eu += m / 100;
+      });
+    });
+    const f1 = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+    const quem = (o) => !o.n ? "—" : Math.abs(o.saiu - o.em) < Math.abs(o.saiu - o.eu) ? "mercado" : Math.abs(o.saiu - o.em) > Math.abs(o.saiu - o.eu) ? "multidão" : "empate";
+    const bloco = (rot, expl, o) => {
+      const max = Math.max(o.saiu, o.em, o.eu, 1);
+      const barra = (nome, v, cor, forte) => `<div class="mb"><span>${nome}</span><div class="trilho"><i style="width:${(100 * v / max).toFixed(1)}%;background:${cor}"></i></div><b${forte ? ' class="forte"' : ""}>${f1(v)}</b></div>`;
+      return `<div class="sinal"><div class="st"><b>${rot}</b><span>${o.n} caso(s)</span></div><p class="sub">${expl}</p>
+        ${barra("Saíram", o.saiu, "var(--ink)", true)}${barra("Mercado esperava", o.em, CORES.mercado)}${barra("Multidão esperava", o.eu, CORES.multidao)}
+        <p class="veredito">Mais perto: <b>${quem(o)}</b></p></div>`;
+    };
+    const tabSin = `<div class="graf"><h4>Mercado × multidão</h4><p class="sub">Quando discordam, quem chega mais perto do que saiu?</p>
+      ${bloco("⚠️ Público inflado", "multidão ≥ 10 p.p. acima do mercado", sin.inflado)}
+      ${bloco("👥↓ Valor escondido", "mercado ≥ 15% e multidão bem abaixo", sin.valor)}
+      <p class="sub">${sin.inflado.n + sin.valor.n} casos no total. Com menos de ~100, é ruído.</p></div>`;
+    const f3 = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+    $("#diarioGraficos").innerHTML =
+      grafLinha("Acertos por concurso", `n = ${nAp} concurso(s) apurado(s)`, ser(ac), (v) => f1(v)) +
+      grafLinha("Caixa acumulado (prêmio − custo)", "Vovô = bolão inteiro", ser(cx), (v) => "R$ " + Math.round(v).toLocaleString("pt-BR")) +
+      grafLinha("Calibração · log loss médio (menor = melhor)", `n = ${llM.length} concurso(s) com os 14 resultados`, [{ nome: "Mercado", cor: CORES.mercado, pts: llM }, { nome: "Multidão", cor: CORES.multidao, pts: llU }, { nome: "Taxa-base 45/26/29", cor: CORES.base, pts: llB }], f3) +
+      tabSin;
+    // Gasto real do João (cartões + concursos antigos) contra a perda esperada pelo histórico da Caixa.
+    // RETORNO = prêmios pagos ÷ arrecadação, líquido de IR, ponderado pelo dinheiro, concursos 1200–1279
+    // (todos já com 55% da arrecadação em prêmios). Com a regra antiga (37,61%), 1000–1199 deu 0,30.
+    const RETORNO = 0.39;
+    const meus = S.cartoes.filter((c) => c.autor === "joao" && !ehTeorico(c));
+    const hist = S.historico.filter((h) => Number(h.custo || 0) > 0);
+    const gasto = meus.reduce((t, c) => t + custoReal(c), 0) + hist.reduce((t, h) => t + Number(h.custo || 0), 0);
+    const recebido = meus.reduce((t, c) => t + premioReal(c), 0) + hist.reduce((t, h) => t + Number(h.premio || 0), 0);
+    const nConc = meus.length + hist.length;
+    const desde = Math.min(...meus.map((c) => Number(c.concurso)), ...hist.map((h) => Number(h.concurso ?? h.numero ?? h.id)).filter((x) => x > 0));
+    $("#diarioCaixa").innerHTML = `<div class="compare">
+      <div class="stat"><span>Gasto acumulado (João)</span><b>${reais(gasto)}</b><span>${nConc} concurso(s) com aposta real${isFinite(desde) ? " desde o " + desde : ""} · média ${reais(nConc ? gasto / nConc : null)} · só o que o João pagou (bolão = a parte dele)</span></div>
+      <div class="stat"><span>Recebido em prêmios</span><b>${reais(recebido)}</b><span>resultado ${reais(recebido - gasto)}</span></div>
+      <div class="stat"><span>Perda esperada pelo histórico</span><b>${reais(-gasto * (1 - RETORNO))}</b><span>a Loteca devolveu R$ 0,39 por real nos concursos 1200 a 1279</span></div>
+      <div class="stat"><span>Nesse ritmo, em 52 concursos</span><b>${reais(nConc ? 52 * gasto / nConc : null)}</b><span>perda esperada ${reais(nConc ? -52 * gasto / nConc * (1 - RETORNO) : null)}</span></div></div>`;
+    // Anotações
+    const tipoSel = $("#notaTipo"), filtro = $("#notaFiltro");
+    if (!tipoSel.options.length) {
+      tipoSel.innerHTML = Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+      filtro.innerHTML = `<option value="">Todos os tipos</option>` + Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+    }
+    if (!$("#notaConc").value && S.sel) $("#notaConc").value = S.sel;
+    const fv = filtro.value;
+    const lista = [...S.notas].filter((n) => !fv || n.tipo === fv).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+    $("#notaConta").textContent = `${lista.length} anotação(ões)`;
+    $("#notaLista").innerHTML = lista.map((n) => `<li class="t-${esc(n.tipo)}"><div class="cab"><b>${TIPOS[n.tipo] || esc(n.tipo)}</b>${n.concurso ? `<span>Concurso ${esc(n.concurso)}</span>` : ""}<span>${n.data ? new Date(n.data).toLocaleDateString("pt-BR") : ""}</span><span>${esc(NOMES[n.autor] || n.autor || "")}</span><button type="button" data-apagar="${esc(n.id)}" aria-label="Apagar anotação">apagar</button></div><p>${esc(n.texto)}</p></li>`).join("") || '<li>Nenhuma anotação ainda.</li>';
+  }
+  function ligarDiario() {
+    $("#notaFiltro").addEventListener("change", renderDiario);
+    $("#notaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const texto = $("#notaTexto").value.trim(); if (!texto || !db) return;
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const conc = parseInt($("#notaConc").value, 10);
+      try {
+        await db.doc("notas/" + id).set({ data: new Date().toISOString(), concurso: isNaN(conc) ? null : conc, tipo: $("#notaTipo").value, texto, autor: "joao" });
+        $("#notaTexto").value = ""; setStatus("Anotação salva.");
+      } catch (err) { setStatus("Não foi possível salvar: " + (err && err.message ? err.message : ""), true); }
+    });
+    $("#notaLista").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-apagar]"); if (!b || !db) return;
+      if (!confirm("Apagar esta anotação?")) return;
+      try { await db.doc("notas/" + b.dataset.apagar).delete(); setStatus("Anotação apagada."); }
+      catch (err) { setStatus("Não foi possível apagar: " + (err && err.message ? err.message : ""), true); }
+    });
+  }
+
+  // ---- Decisão -----------------------------------------------------------
+  function tabelaMarcas(marcas, jogos) {
+    const linhas = jogos.map((j) => { const m = marcas[String(j.n)] || ""; const tipo = m.length === 3 ? "triplo" : m.length === 2 ? "duplo" : m.length === 1 ? "seco" : "—";
+      return `<tr><td class="c n">${esc(j.n)}</td><td>${esc(j.mandante)} x ${esc(j.visitante)}</td><td class="c"><b>${esc(m.split("").join(" "))}</b></td><td>${tipo}</td></tr>`; }).join("");
+    return `<div class="tablewrap"><table><thead><tr><th class="c">Jogo</th><th>Partida</th><th class="c">Marcar</th><th>Tipo</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  }
+  function renderDecisao() {
+    const c = S.concursos.find((x) => numeroDe(x) === S.sel);
+    const d = c && c.decisao;
+    const jogos = jogosDoSel();
+    if (!c || !d) {
+      $("#decAcao").innerHTML = `<div class="dec-acao"><b class="grande">Sem decisão registrada para o concurso ${esc(S.sel ?? "—")}.</b><span class="muted">A decisão aparece aqui quando o Claude grava o corte, o prazo do app e as estruturas candidatas.</span></div>`;
+      $("#decCartao").innerHTML = ""; $("#decCand").innerHTML = '<tr><td colspan="5">—</td></tr>';
+    } else {
+      const agora = Date.now(), corte = d.corte ? Date.parse(d.corte) : null, prazo = d.prazoApp ? Date.parse(d.prazoApp) : null;
+      const falta = (t) => { const m = Math.max(0, Math.round((t - agora) / 60000)); const dd = Math.floor(m / 1440), hh = Math.floor((m % 1440) / 60), mm = m % 60; return (dd ? dd + "d " : "") + hh + "h " + mm + "min"; };
+      const teto = d.padraoTeto ?? 300;
+      let titulo, nota, cls = "";
+      if (d.escolha) { titulo = `Decisão registrada: ${esc(d.escolha.estrutura)} · ${reais(d.escolha.custo)}`; nota = d.escolha.bolao ? `Bolão: João com ${esc(d.escolha.cotasJoao)} de ${esc(d.escolha.cotasTotal)} cotas, pagou ${reais(d.escolha.pago)}.` : "Aposta própria."; }
+      else if (corte && agora < corte) { titulo = `Decidir até ${horaBR(d.corte)} · faltam ${falta(corte)}`; nota = `Sem resposta do João até lá, vale o padrão: ${esc(d.padrao ? d.padrao.estrutura + " · " + reais(d.padrao.custo) : "aposta principal do Claude")} (teto ${reais(teto)}). O João marca e paga no sábado de manhã, antes do fechamento.`; }
+      else if (prazo && agora < prazo) { titulo = `Corte passou · marcar e pagar até ${horaBR(d.prazoApp)} · faltam ${falta(prazo)}`; nota = d.padrao ? `Vale o padrão ${esc(d.padrao.estrutura)} (${reais(d.padrao.custo)}), salvo decisão registrada.` : ""; }
+      else { titulo = "Fechado: o prazo do app já passou"; nota = "Cartão fica só como registro (teórico) se não foi apostado."; cls = " vencido"; }
+      $("#decAcao").innerHTML = `<div class="dec-acao${cls}"><span class="muted">Fechamento no app: ${esc(d.prazoApp ? horaBR(d.prazoApp) : "—")} · confirmar no app Loterias CAIXA</span><b class="grande">${titulo}</b><span>${nota}</span></div>`;
+      const marcas = d.escolha && d.escolha.marcas ? d.escolha.marcas : d.padrao && d.padrao.marcas;
+      $("#decCartao").innerHTML = marcas ? `<p class="lead">${d.escolha ? "Cartão escolhido." : "Cartão padrão (aposta principal do Claude), probabilidades de " + esc(d.probsEm || "última coleta") + ". Muda se as odds mudarem até sexta."}${d.padrao && !d.escolha ? ` P(14) ${pctFrac(d.padrao.p14)} · ${reais(d.padrao.custo)}` : ""}</p>` + tabelaMarcas(marcas, jogos) : '<p class="lead muted">Sem marcações registradas.</p>';
+      const cand = d.candidatas || [];
+      $("#decCand").innerHTML = cand.length ? cand.map((r) => `<tr><td><b>${esc(r.estrutura)}</b></td><td class="num">${reais(r.custo)}</td><td class="num">${pctFrac(r.p14)}</td><td class="num">${r.custo ? (1000 * r.p14 / r.custo * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + " pp" : "—"}</td><td>${esc(r.nota || (d.padrao && r.estrutura === d.padrao.estrutura ? "padrão (≤ R$ 300)" : r.custo > teto ? "acima do padrão: só com decisão do João" : ""))}</td></tr>`).join("") : '<tr><td colspan="5">Sem candidatas registradas.</td></tr>';
+    }
+    // painel de completude por jogo
+    $("#decCompleto").innerHTML = jogos.map((j) => { const k = completudeDe(j); const cel = (key) => { const x = k.itens.find((y) => y[0] === key); return `<td class="c">${x && x[1] ? "●" : '<span class="muted">○</span>'}</td>`; };
+      return `<tr><td class="c n">${esc(j.n)}${k.n < 5 ? '<sup class="inc">*</sup>' : ""}</td><td>${esc(j.mandante)} x ${esc(j.visitante)}</td>${["mercado","fontes","multidao","enquete","noticias","ficha"].map(cel).join("")}</tr>`; }).join("") || '<tr><td colspan="8">Nenhum jogo neste concurso.</td></tr>';
+  }
+  async function gravarDecisao() {
+    const c = concursoSel(); if (!c || !db) { $("#decMsg").textContent = "Sem banco conectado."; return; }
+    if (!$("#decOk").checked) { $("#decMsg").textContent = "Marque a confirmação antes de registrar."; return; }
+    const estrutura = $("#decEstr").value.trim(), custo = Number($("#decCusto").value);
+    if (!estrutura || !(custo > 0) || custo > 600) { $("#decMsg").textContent = "Informe a estrutura e um custo entre R$ 0 e R$ 600 (teto do projeto)."; return; }
+    const bolao = $("#decBolao").checked;
+    const escolha = { estrutura, custo, bolao, em: new Date().toISOString() };
+    if (bolao) { escolha.cotasJoao = Number($("#decCotasJ").value) || null; escolha.cotasTotal = Number($("#decCotasT").value) || null; escolha.pago = Number($("#decPago").value) || null; }
+    $("#decMsg").textContent = "Gravando…";
+    try { await db.doc("concursos/" + (c.id || S.sel)).update({ decisao: { ...(c.decisao || {}), escolha } }); $("#decMsg").textContent = "Decisão registrada. O cartão ainda precisa ser gravado em cartoes/" + S.sel + "-joao com as marcas."; $("#decOk").checked = false; }
+    catch (e) { $("#decMsg").textContent = "Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"); }
+  }
+
+  function renderTudo() {
+    renderSituacoes();
+    renderAvaliacao();
+    renderDiario();
+    const temConcurso = S.concursos.length > 0;
+    $("#vazio").hidden = temConcurso;
+    $("#conteudo").hidden = !temConcurso;
+    $("#concurso").disabled = !temConcurso;
+    if (!temConcurso) { $("#numero").textContent = "—"; $("#meta").innerHTML = ""; return; }
+
+    const opcoes = [...S.concursos].sort((a, b) => numeroDe(b) - numeroDe(a));
+    if (!S.sel || !opcoes.some((c) => numeroDe(c) === S.sel)) S.sel = numeroDe(opcoes[0]);
+    $("#concurso").innerHTML = opcoes.map((c) => `<option value="${numeroDe(c)}" ${numeroDe(c) === S.sel ? "selected" : ""}>Concurso ${numeroDe(c)}</option>`).join("");
+
+    cabecalho();
+    renderDecisao();
+    renderVolante();
+    renderMeu();
+    renderClaude();
+    renderHistorico();
+    renderRadar();
+    renderVivo();
+    renderResultados();
+    renderRateio();
+    renderFontes();
+    mostrarAba();
+  }
+
+  function mostrarAba() {
+    document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
+    document.querySelectorAll("[data-view]").forEach((v) => { v.hidden = v.dataset.view !== S.tab; });
+  }
+
+  // Ações ---------------------------------------------------------------
+  let db = null;
+  // Placar dos 90 minutos: grava os gols e deriva o 1/X/2 (a base guarda o placar para análise depois).
+  function liberado() { if ($("#vivoLibera") && $("#vivoLibera").checked) return true; setStatus("Edição travada: marque “Liberar edição de resultados” na aba Ao vivo.", true); return false; }
+  function guardarDesfazer(id) {
+    const j = S.jogos.find((x) => x.id === id); if (!j) return;
+    S.desfazer = { id, n: j.n, antes: { golsM: j.golsM ?? null, golsV: j.golsV ?? null, resultado: j.resultado ?? null, resultadoEm: j.resultadoEm ?? null } };
+    if ($("#vivoDesfaz")) $("#vivoDesfaz").disabled = false;
+  }
+  async function desfazerUltima() {
+    const d = S.desfazer; if (!d || !db || !liberado()) return;
+    setStatus("Desfazendo…");
+    try { await db.doc("jogos/" + d.id).update(d.antes); setStatus("Jogo " + d.n + " voltou ao valor anterior."); S.desfazer = null; $("#vivoDesfaz").disabled = true; }
+    catch (e) { setStatus("Não foi possível desfazer: " + (e && e.message ? e.message : "erro desconhecido"), true); }
+    renderTudo();
+  }
+  async function gravarPlacar(id, gm, gv) {
+    if (S.ocupado[id]) return;
+    if (!liberado()) { renderTudo(); return; }
+    guardarDesfazer(id);
+    const atual = S.jogos.find((j) => j.id === id);
+    S.ocupado[id] = true; setStatus("Gravando placar…");
+    try {
+      if (gm == null && gv == null) {
+        await db.doc("jogos/" + id).update({ golsM: null, golsV: null });
+      } else {
+        const r = gm > gv ? "1" : gm < gv ? "2" : "X";
+        const dados = { golsM: gm, golsV: gv, resultado: r };
+        if (!atual || atual.resultado !== r || !atual.resultadoEm) dados.resultadoEm = new Date().toISOString();
+        await db.doc("jogos/" + id).update(dados);
+      }
+      setStatus("Jogo " + (atual ? atual.n : "") + " gravado: " + (gm == null ? "placar limpo" : gm + " x " + gv + " (resultado " + (gm > gv ? "1" : gm < gv ? "2" : "X") + ")") + ".");
+    } catch (e) {
+      setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true);
+    } finally { delete S.ocupado[id]; renderTudo(); }
+  }
+  async function gravarResultado(id, valor) {
+    if (S.ocupado[id]) return;
+    if (!liberado()) { renderTudo(); return; }
+    guardarDesfazer(id);
+    S.ocupado[id] = true; renderResultados(); setStatus("Gravando resultado…");
+    try {
+      const dados = { resultado: valor, resultadoEm: valor ? new Date().toISOString() : null };
+      if (!valor) { dados.golsM = null; dados.golsV = null; }  // limpar o resultado limpa o placar também
+      await db.doc("jogos/" + id).update(dados);
+      setStatus("Jogo " + (S.jogos.find((x) => x.id === id) || {}).n + " gravado: " + (valor || "resultado limpo") + ".");
+    } catch (e) {
+      setStatus("Não foi possível gravar: " + (e && e.message ? e.message : "erro desconhecido"), true);
+    } finally {
+      delete S.ocupado[id];
+      renderTudo();
+    }
+  }
+
+  function alternarFicha(id) {
+    S.aberto = S.aberto === id ? null : id;
+    renderVolante();
+  }
+
+  function ligarEventos() {
+    $("#arrecadacao").addEventListener("input", (e) => {
+      const inteiro = e.target.value.replace(/\D/g, "");
+      e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
+      renderRateio();
+    });
+    $("#ofGravar").addEventListener("click", gravarOficial);
+    $("#vivoDesfaz").addEventListener("click", desfazerUltima);
+    $("#vivoLibera").addEventListener("change", (e) => { $("#vivoAviso").textContent = e.target.checked ? "Liberado: cada gravação pode ser desfeita uma vez." : "Travado: marque a caixa para gravar placares no banco compartilhado."; });
+    $("#decForm").addEventListener("submit", (e) => { e.preventDefault(); gravarDecisao(); });
+    document.querySelectorAll(".of").forEach((el) => el.addEventListener("input", (e) => {
+      if (e.target.id === "ofP14" || e.target.id === "ofP13") { e.target.value = e.target.value.replace(/[^0-9.,]/g, ""); return; }
+      const v = e.target.value.replace(/\D/g, ""); e.target.value = v ? fmtInput(Number(v)) : "";
+    }));
+    $("#premio").addEventListener("input", (e) => {
+      const inteiro = e.target.value.replace(/\D/g, "");
+      e.target.value = inteiro ? fmtInput(Number(inteiro)) : "";
+      renderRateio();
+    });
+    $("#concurso").addEventListener("change", (e) => { S.sel = Number(e.target.value); S.aberto = null; renderTudo(); });
+    document.querySelector(".tabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tab]"); if (!b) return;
+      S.tab = b.dataset.tab; mostrarAba();
+    });
+    document.querySelector(".filters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-f]"); if (!b) return;
+      S.filtro = b.dataset.f;
+      document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderVolante();
+    });
+    $("#linhas").addEventListener("click", (e) => {
+      const r = e.target.closest("tr.jogo[data-id]"); if (!r) return;
+      alternarFicha(r.dataset.id);
+    });
+    $("#linhas").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const r = e.target.closest("tr.jogo[data-id]"); if (!r) return;
+      e.preventDefault(); alternarFicha(r.dataset.id);
+    });
+    $("#meuLinhas").addEventListener("click", (e) => {
+      const b = e.target.closest(".mk"); if (!b) return;
+      const n = b.dataset.n, r = b.dataset.r;
+      const atual = meu.marcas[n] || "";
+      const novo = atual.includes(r) ? atual.replace(r, "") : ordenar(atual + r);
+      if (novo) meu.marcas[n] = novo; else delete meu.marcas[n];
+      renderMeu();
+    });
+    $("#meuSalvar").addEventListener("click", salvarMeu);
+    $("#meuDesfazer").addEventListener("click", () => {
+      const c = cartoesDoSel().find((x) => x.autor === "joao");
+      meu.marcas = { ...(marcasDe(c) || {}) }; meu.base = marcasTexto(meu.marcas); renderMeu();
+    });
+    $("#apuracaoLinhas").addEventListener("change", (e) => {
+      const inp = e.target.closest(".gol"); if (!inp) return;
+      const par = [...inp.closest("tr").querySelectorAll(".gol")];
+      const [a, b] = par.map((x) => (x.value === "" ? null : Math.max(0, Math.min(30, parseInt(x.value, 10)))));
+      if (a == null && b == null) gravarPlacar(inp.dataset.id, null, null);
+      else if (a != null && b != null && !isNaN(a) && !isNaN(b)) gravarPlacar(inp.dataset.id, a, b);   // só grava com os dois lados
+      else setStatus("Preencha os gols dos dois times para gravar o placar.", true);
+    });
+    $("#apuracaoLinhas").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-res]"); if (!b || b.disabled) return;
+      const atual = S.jogos.find((j) => j.id === b.dataset.id);
+      // Clicar no resultado que já está marcado limpa o resultado.
+      gravarResultado(b.dataset.id, atual && atual.resultado === b.dataset.res ? null : b.dataset.res);
+    });
+  }
+
+  // Inicialização -------------------------------------------------------
+  async function iniciar() {
+    ligarEventos();
+    let capacidade = null;
+    try { capacidade = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { capacidade = null; }
+    if (!capacidade) {
+      setStatus("Dados indisponíveis nesta visualização. Abra o link do artefato para ver os concursos.", true);
+      $("#vazio").hidden = false; $("#conteudo").hidden = true; $("#concurso").disabled = true;
+      return;
+    }
+    db = capacidade;
+    ligarDiario();
+    const primeiro = { concursos: true, jogos: true, cartoes: true, historico: true, notas: true };
+    const aindaCarregando = () => Object.values(primeiro).some(Boolean);
+    const aviso = setTimeout(() => {
+      if (aindaCarregando()) setStatus("Ainda não consegui ler o banco. Os dados podem estar desatualizados.", true);
+    }, 10000);
+
+    const ouvir = (nome, chave) => db.collection(nome).onSnapshot(
+      (snap) => {
+        S[chave] = snap.docs.filter((d) => d.exists).map((d) => ({ ...d.data(), id: d.id }));
+        if (!snap.metadata.fromCache) primeiro[chave] = false;
+        if (!aindaCarregando()) { clearTimeout(aviso); setStatus(""); }
+        renderTudo();
+      },
+      (err) => setStatus("Erro ao ler " + nome + ": " + (err && err.message ? err.message : ""), true)
+    );
+    ouvir("concursos", "concursos");
+    ouvir("jogos", "jogos");
+    ouvir("cartoes", "cartoes");
+    ouvir("historico", "historico");
+    ouvir("notas", "notas");
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>
