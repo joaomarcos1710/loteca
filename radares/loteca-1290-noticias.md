@@ -110,3 +110,25 @@ Nenhuma troca bate o padrão no modelo; as alternativas custam de 2% a 30% de P(
 **Notícias confirmadas (fato):** Barcelona: Pedri e Espart disponíveis para poucos minutos; Lamine Yamal, De Jong e Christensen fora (Flick, 18/12). Napoli: Giovane com lesão de alto grau (fora até fev/2027), Beukema, Buongiorno, Meret, Vergara e Neres fora; De Bruyne improvável, Anguissa em dúvida/disponível conforme a fonte (Goal.com, Sky Sport, Sports Mole). Atlético: sem Julián Álvarez (provável), Sørloth, Baena, Lookman e Hjulmand (lesão no jogo da Copa); Grimaldo e Romero voltam (AS, Mundo Deportivo, 18/12). Atlético tem 3 jogos de liga sem vencer e 8 dos últimos 9 pontos perdidos.
 
 **Jogo 9 (Celta x Atlético):** continua seco no 2 (50,3%, gap 2º–3º = 3,6 p.p.). Dois sinais fracos a favor do X/1 (desfalques já precificados desde 13/12, movimento de 2 p.p.), nenhum com divergência ≥ 3 p.p. Não entra como zebra com evidência. **Prazo:** conferir no app (Caixa diz sábado 19/12 às 15h).
+
+## VovoEnquete 1290 "FS" (print postado pelo Vovoteca, 18/12, 2.724 votos) — leitura
+
+**Fato:** parcial de sexta, divulgada pelo Vovoteca (não votamos). Parcial costuma inflar favoritos e, aqui, também o X (linhas somam 100%). Não é o fechamento (só sai na imagem `PLACAR-14` depois dos jogos).
+
+**Multidão × mercado (consenso 18/12), resultados com sinal:**
+- Público inflado (multidão > mercado + 10 p.p.): jogo 6 X (50,1 × 28,4), 9 Atlético (66,7 × 50,3), 10 Arsenal (81,1 × 71,0), 11 Genoa (67,0 × 42,4), 12 X (43,5 × 24,5), 13 Chelsea (61,5 × 47,5), 14 X (36,6 × 24,9).
+- Valor escondido (mercado ≥ 15% e Lev ≥ 1,25 ou Δ ≥ 8 p.p.): jogo 3 Fiorentina, 6 Forest e Everton, 7 Palace, 8 Cagliari, 9 Celta e X, 11 Udinese, 12 Napoli (39,9 × 14,1), 13 Aston Villa, 14 Athletic (48,9 × 29,0), 2 Juventus, 4 Málaga. **Não são zebra**; contam como um sinal só.
+
+**Par do duplo (regra do passo 5/6):** jogo 6 tem 2º e 3º a 1,9 p.p. (X 28,4 × 2 26,5), logo decide-se por evidência ou pela menor concentração com a multidão. A multidão tem 50,1% no X e 15,8% no 2. Pela concentração o duplo seria **12**, não 1X. Evidência de jogo é mista (Forest com 3 empates seguidos; Everton 5 jogos sem vencer, 3 derrotas seguidas fora).
+
+**Estimativa de E[prêmio]** (`premio_esperado`, multidão independente, arrecadação R$ 3 mi, acumulado R$ 2,05 mi, 200 mil simulações; só ranking, o nível absoluto não é confiável):
+
+| Multidão usada | Atual (6=1X) | 6=12 | 6=12 + 9=X2 + 8 seco |
+|---|---|---|---|
+| 100% enquete | R$ 312 | R$ 459 | R$ 711 |
+| 50% enquete + 50% mercado | R$ 229 | R$ 271 | R$ 332 |
+| 0% enquete (multidão = mercado) | R$ 316 | R$ 293 | R$ 284 |
+
+P(14): atual 0,501% · 6=12 0,488% (−2,6%) · terceira opção 0,463% (−7,6%). Pior cenário (maximin): 0,310% · 0,306% · 0,301%.
+
+**Limites:** o modelo trata a multidão como independente (no 1280 saíram ~6× mais ganhadores que a conta simples; no 1286 a cauda foi subestimada), então retornos acima de 100% são otimismo do modelo, não vantagem. A parcial muda até o fechamento. Mudar a escolha de **quais jogos levam duplo** com base em E[prêmio] é troca de objetivo do otimizador (item 3 da auditoria, ainda pendente); só o par do jogo 6 cabe na regra atual.
