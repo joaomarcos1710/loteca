@@ -132,3 +132,7 @@ Nenhuma troca bate o padrão no modelo; as alternativas custam de 2% a 30% de P(
 P(14): atual 0,501% · 6=12 0,488% (−2,6%) · terceira opção 0,463% (−7,6%). Pior cenário (maximin): 0,310% · 0,306% · 0,301%.
 
 **Limites:** o modelo trata a multidão como independente (no 1280 saíram ~6× mais ganhadores que a conta simples; no 1286 a cauda foi subestimada), então retornos acima de 100% são otimismo do modelo, não vantagem. A parcial muda até o fechamento. Mudar a escolha de **quais jogos levam duplo** com base em E[prêmio] é troca de objetivo do otimizador (item 3 da auditoria, ainda pendente); só o par do jogo 6 cabe na regra atual.
+
+## Comentários do Vovoteca (18/12, parciais da enquete) — leitura
+
+Opinião de leitores e do Vovô, não verificada, nenhuma como fonte independente. **Vovô (11h47):** bolões esgotando, prêmio deve passar de R$ 3,5 mi; concurso "atípico" e provavelmente o último de 2026, com pausa de uma semana. **Leitor (13h10):** 90% dos bolões vão secos no Brighton, muitos secos no Torino e 1X no Nottingham; empate do Brighton + vitória do Everton + empate do Torino derrubaria ~80% (número do leitor, sem fonte). **Confere com nossos dados:** os jogos 5, 6, 7 e 8 começam juntos às 11h de domingo (Kalshi); no 1289 os empates de Atlético (2x2 Valencia) e Inter (3x3 Torino) pesaram nos erros. Qualitativamente reforça a concentração da multidão no 1X do jogo 6 vista na enquete, sem mudar nenhum número. A decisão sobre o par do jogo 6 segue com o João.
