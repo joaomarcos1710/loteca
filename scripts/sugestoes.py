@@ -63,11 +63,11 @@ def marcas(covs):
     return {str(i + 1): "".join(R_[k] for k in sorted(cv)) for i, cv in enumerate(covs)}
 
 
-def cartao_unico(cens, base, D, T, par, mult, arrec):
+def cartao_unico(cens, base, D, T, par, mult, arrec, acum=0.0):
     r = m.otimizar(cens, D, T, par, top=1)[0]
     covs = [m.cobertura(base[i], r.tipos[i], par.get(i + 1)) for i in range(14)]
     mt = m.metricas_cartao(base, covs)
-    ev = m.premio_esperado(base, mult, covs, arrec, 0.0, n_sims=120_000) if mult else None
+    ev = m.premio_esperado(base, mult, covs, arrec, acum, n_sims=120_000) if mult else None
     comb = 2 ** D * 3 ** T
     return {"tipo": "cartao", "estrutura": f"{D}D+{T}T" if D and T else (f"{D}D" if D else f"{T}T"),
             "D": D, "T": T, "cartelas": 1, "comb": comb, "custo": comb * m.PRECO,
@@ -129,7 +129,8 @@ def desdobre(base, Y, n_des, tipo, fixos_t=0, fixos_d=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("concurso", type=int)
-    ap.add_argument("--arrecadacao", type=float, default=500_000 / 0.2695)
+    ap.add_argument("--arrecadacao", type=float, default=2_000_000, help="arrecadação estimada (R$); mesmo padrão do fronteira.py")
+    ap.add_argument("--acumulado", type=float, default=0.0, help="acumulado do 14 (R$), já líquido de IR")
     ap.add_argument("--json")
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
@@ -138,7 +139,7 @@ def main():
     par = getattr(L, "PAR", {})
     mult = m.multidao_em_fracao(getattr(L, "MULTIDAO", None))  # None se a enquete ainda não saiu
     Y = simular(np.array(base))
-    linhas = [cartao_unico(cens, base, D, T, par, mult, a.arrecadacao) for D, T in ESTRUTURAS]
+    linhas = [cartao_unico(cens, base, D, T, par, mult, a.arrecadacao, a.acumulado) for D, T in ESTRUTURAS]
     linhas += [desdobre(base, Y, 7, "D", fixos_d=1), desdobre(base, Y, 4, "T", fixos_t=1),
                desdobre(base, Y, 4, "T", fixos_t=1, fixos_d=2)]
     for l in linhas:
