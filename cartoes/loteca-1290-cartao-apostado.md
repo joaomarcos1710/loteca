@@ -1,6 +1,6 @@
 # Loteca 1290 — cartão apostado (João)
 
-- **Apostado:** sexta 18/12/2026, 17h48 (antes do corte da sexta). Recibo: Combinada 22, terminal 017476, lotérico 19.000390-1.
+- **Apostado:** sexta 18/12/2026 (antes do corte da sexta).
 - **Estrutura:** 4D + 2T, **R$ 288,00** (aposta padrão do Claude, teto R$ 300, não dominada).
 - **Jogos:** 19 a 21/12/2026. Fechamento sábado 19/12 às 15h (confirmar no app).
 
