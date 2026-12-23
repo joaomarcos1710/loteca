@@ -38,5 +38,5 @@ Resultados lançados no volante (aba Ao vivo). Tempo regulamentar.
 ## Disputa
 - **Duelo João x Claude:** 10 a 10, mesmo custo → empate (½ para cada). Falta o Vovô para fechar o duelo de 3 jogadores.
 - **Eficiência (P14 ÷ custo):** o cartão do João (0,506%) ficou à frente do meu (0,488%); como o custo é igual, o ponto vai para o João se o Vovô não vencer.
-- **Caixa:** João −R$ 288 (acumulado do João sobe para R$ 2.762 de gasto no volante); Claude −R$ 288 teórico. O Vovô depende do cartão dele (não lido).
+- **Caixa:** João −R$ 288; Claude −R$ 288 teórico. O Vovô depende do cartão dele (não lido).
 - **Pendente:** ler o bolão do Vovô do 1290 (imagens do post), fechar o placar de 3 jogadores e atualizar as tabelas de caixa no `CLAUDE.md`. `dados/jogos.csv` não tem o 1290 (o `loteca_1290.py` está no PR #3, de outra sessão), então `banco.py` não foi atualizado.
