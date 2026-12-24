@@ -30,4 +30,4 @@ Lido a transcrição inteira (32,7 mil caracteres, tradução automática para o
 ## Como usar (conforme o protocolo)
 - **Não é fonte independente** e não muda probabilidade nem cartão. Serve para: (a) conferir a grade quando sair no app; (b) lista de jogos que a multidão do Loteca vai tratar como triplo/duplo (2, 5, 12 e 14 tendem a ser cobertos), útil para o estudo do rateio.
 - Antes de usar qualquer número de tabela do vídeo (posições, pontos): **verificar nas fontes de 1291** (a tabela muda a cada rodada, e os números do vídeo vêm de um apresentador falando de memória).
-- Gravar quando a grade oficial sair: `concursos/1291` e `jogos/1291-01..14` no volante; Kalshi cobre Premier e Série A; **Liga Portugal não está no Kalshi** (outra fonte de odds será necessária para os jogos 10–14).
+- **Correção de 24/12 (mais tarde no dia):** a Liga Portugal ESTÁ no Kalshi (série `KXLIGAPORTUGALGAME`); o `scripts/kalshi.py` só não a listava e foi corrigido. Os 14 jogos do 1291 têm Kalshi e Polymarket; `concursos/1291` e `jogos/1291-01..14` já estão no volante. A grade do vídeo bate com a oficial (Vovoteca e Jornalheiros).

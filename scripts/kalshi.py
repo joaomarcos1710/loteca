@@ -33,6 +33,7 @@ SERIES = {
     "KXEPLGAME": "Premier", "KXLALIGAGAME": "LaLiga", "KXSERIEAGAME": "Serie A",
     "KXLIGUE1GAME": "Ligue 1", "KXBUNDESLIGAGAME": "Bundesliga", "KXBRASILEIROGAME": "Brasileirão",
     "KXBRASILEIROBGAME": "Série B", "KXCOPADOBRASILGAME": "Copa do Brasil",
+    "KXLIGAPORTUGALGAME": "Liga Portugal",  # incluída em 24/12/2026 (1291)
 }
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(RAIZ, "dados", "odds")
