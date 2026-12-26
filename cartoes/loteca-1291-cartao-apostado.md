@@ -29,3 +29,5 @@ Só o **jogo 14**: o João cobriu 1X2 em vez de seco no 1. Isso triplicou o cust
 - **Probabilidades:** consenso de 25/12 (Kalshi, Polymarket e Bolsa Vovoteca), jogos independentes.
 
 *Os dados pessoais do comprovante (nome, CPF, código) não foram copiados para o repositório.*
+
+**Confirmado pelo João em 26/12/2026:** a cobertura 1X2 no jogo 14 foi decisão dele. Decisão registrada, sem mudar a regra do teto de R$ 600.
