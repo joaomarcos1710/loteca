@@ -32,6 +32,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import loteca_model as m  # noqa: E402
 
 R_ = "1X2"
 CALIB = 6.0          # fator do 1280 (1 concurso!) para a correlação da multidão
@@ -80,7 +81,10 @@ def main():
     a = ap.parse_args()
     L = importlib.import_module(f"loteca_{a.concurso}")
     P = np.array(L.cenarios()["base (Shin+AJ)"])
-    W = np.array([[x / 100 for x in L.MULTIDAO[i + 1]] for i in range(14)])
+    W = m.multidao_em_fracao(getattr(L, "MULTIDAO", None))
+    if W is None:
+        sys.exit(f"Concurso {a.concurso}: enquete da multidão ausente ou incompleta em loteca_{a.concurso}.py (ENQUETES).")
+    W = np.array(W)
     R = a.arrecadacao or a.premio_estimado / FRAC_14
     C = R / 2.0
     res = parse_pares(a.res)

@@ -83,6 +83,9 @@ def resumo(nome, d, base):
 
 def main():
     js = pares_fd()
+    if not any("media" in x for x in js):
+        print("Sem dados do football-data em dados/fd/ (ficam fora do git). Rode scripts/dados_fd.py antes.")
+        return
     base = st.mean(x["media"] for x in js if "media" in x)
     print(f"Jogos europeus: {len(js)} · log loss médio do mercado (média das casas): {base:.3f}")
 
