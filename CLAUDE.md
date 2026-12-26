@@ -220,3 +220,7 @@ Regras definidas **antes** dos resultados, para o Claude cobrar quando a emoçã
 - Não ajustar o método retroativamente para justificar resultado conhecido.
 - Não passar do teto do orçamento sem autorização.
 - Não contornar sites que bloqueiam acesso automatizado.
+
+## Sábado após o fechamento (desde o 1291)
+- Gravar no volante a parcial de `<concurso>-PLACAR.png` do Vovoteca (`m1/mx/m2` e `enquetes`): sem ela a aba Rateio não mostra as apostas vivas.
+- Pedido do João (26/12/2026): agendar conferências do placar cerca de 20 min após o fim dos jogos e lançar o resultado oficial no volante.
