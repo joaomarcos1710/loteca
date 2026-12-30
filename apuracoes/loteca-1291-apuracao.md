@@ -1,6 +1,6 @@
 # Apuração Loteca 1291 (26–29/12/2026)
 
-Tempo regulamentar. Fontes: placar do Vovoteca, cruzado com uma segunda fonte (imprensa, ligas, ESPN) a cada jogo. **Não conferido na Caixa** (API responde 403).
+Tempo regulamentar. Fontes: placar do Vovoteca, cruzado com uma segunda fonte (imprensa, ligas, ESPN) a cada jogo. Sequência conferida em 30/12 com G1 e com uma cópia da resposta da API da Caixa indexada pela busca (o acesso direto à API responde 403).
 
 | # | Jogo | Placar | Res. | João | Claude |
 |---|---|---|---|---|---|
@@ -33,7 +33,19 @@ O triplo do jogo 14 (R$ 576 a mais) não mudou o placar: saiu o 1, já coberto p
 - **Duelo:** 10 a 10, menor custo leva: Claude.
 - **Eficiência (P14 ÷ custo):** Claude (0,258 x 0,149 p.p. por R$ 100).
 
+## Rateio oficial (30/12; G1, Jovem Pan e Agência Sertão, atribuído à Caixa)
+- Arrecadação: **R$ 2.049.502,00**.
+- **14 acertos: 5 apostas, R$ 110.468,16 cada** (R$ 552.340,80 = 26,95% da arrecadação, como no modelo).
+- **13 acertos: 65 apostas, R$ 1.734,19 cada** (5,50% da arrecadação).
+
+## Previsão de ganhadores (antes dos jogos, arrecadação suposta de R$ 2,23 mi)
+| Faixa | Bruta (mediana) | Ajustada ×6 | Real |
+|---|---|---|---|
+| 14 | ~1 | ~7 | **5** |
+| 13 | ~39 | ~233 | **65** |
+
+No 13, o ×6 superestimou 3,6 vezes e a conta bruta subestimou 1,7 vez. Um concurso não recalibra o fator; a decisão sobre o ×6 segue pendente.
+
 ## Falta
-- Rateio oficial (previsto para 30/12).
 - Ler o bolão do Vovô e fechar os três placares.
 - Tabela de caixa e histórico do CLAUDE.md (pendentes desde o 1289).
