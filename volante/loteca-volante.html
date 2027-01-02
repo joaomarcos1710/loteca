@@ -9,29 +9,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Volante no modelo da Caixa: tabela com cabeçalho azul, linhas alternadas e a escolha em vermelho.
+/* Volante no modelo da Caixa: tabela com cabeçalho azul-marinho e linhas alternadas.
    Um só artefato para todos os concursos: o seletor no topo escolhe o concurso. */
 :root {
   color-scheme: light;
-  --paper: #f3f5f8;
-  --sheet: #ffffff;
-  --ink: #1d2733;
-  --muted: #5f6b7a;
-  --rule: #d5dde7;
-  --stripe: #eef3f9;
-  --caixa: #1f5fa8;
-  --caixa-ink: #ffffff;
-  --pick: #e0392b;
-  --pick-ink: #ffffff;
-  --pen: #1f46c9;
-  --warn: #a15c00;
-  --warn-soft: #f6e7cc;
-  --vx: #7a2fd1;
-  --b-sf: #15643f; --b-sf-bg: #d6ecdf;
-  --b-fv: #3f7a22; --b-fv-bg: #e4f1d6;
-  --b-nr: #2f5f7f; --b-nr-bg: #dfeaf3;
-  --b-su: #8a5e00; --b-su-bg: #f8edc8;
-  --b-zb: #a2322a; --b-zb-bg: #f7dcd8;
+  /* Paleta "Manhã no Aterro": #12355B texto, #4FA3D9 apoio, #F5A623 destaque, #F3E9DA areia, fundo branco. */
+  --paper: #ffffff; --sheet: #ffffff; --ink: #12355B; --muted: #4a6483; --rule: #e6dac6; --stripe: #f9f4ec;
+  --caixa: #12355B; --caixa-ink: #ffffff;
+  --pick: #F5A623; --pick-ink: #12355B;
+  --pen: #1d6fa5; --warn: #8a5800; --warn-soft: #fdeccb; --vx: #4FA3D9;
+  --ok: #1b6a9e; --bad: #94600a;
+  --b-sf: #ffffff; --b-sf-bg: #12355B;
+  --b-fv: #12355B; --b-fv-bg: #b4d8f0;
+  --b-nr: #12355B; --b-nr-bg: #F3E9DA;
+  --b-su: #12355B; --b-su-bg: #fbdc9f;
+  --b-zb: #12355B; --b-zb-bg: #F5A623;
   --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --f-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -39,18 +31,20 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #111820; --sheet: #18212b; --ink: #e6edf5; --muted: #98a6b6; --rule: #2c3947; --stripe: #1d2934;
-    --caixa: #2b6fc0; --pick: #e8554a; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
-    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
-    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+    --paper: #0f2a48; --sheet: #15365b; --ink: #F3E9DA; --muted: #b9c9da; --rule: #2e547f; --stripe: #1a406a;
+    --caixa: #4FA3D9; --caixa-ink: #0f2a48; --pick: #F5A623; --pick-ink: #12355B; --pen: #9fd2f5; --vx: #4FA3D9; --warn: #ffc45e; --warn-soft: #4a3c22;
+    --ok: #8fd0f7; --bad: #ffc45e;
+    --b-sf: #12355B; --b-sf-bg: #F3E9DA; --b-fv: #0f2a48; --b-fv-bg: #4FA3D9; --b-nr: #F3E9DA; --b-nr-bg: #2e547f;
+    --b-su: #F3E9DA; --b-su-bg: #6b521f; --b-zb: #12355B; --b-zb-bg: #F5A623;
   }
 }
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #111820; --sheet: #18212b; --ink: #e6edf5; --muted: #98a6b6; --rule: #2c3947; --stripe: #1d2934;
-  --caixa: #2b6fc0; --pick: #e8554a; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
-  --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
-  --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+    color-scheme: dark;
+    --paper: #0f2a48; --sheet: #15365b; --ink: #F3E9DA; --muted: #b9c9da; --rule: #2e547f; --stripe: #1a406a;
+    --caixa: #4FA3D9; --caixa-ink: #0f2a48; --pick: #F5A623; --pick-ink: #12355B; --pen: #9fd2f5; --vx: #4FA3D9; --warn: #ffc45e; --warn-soft: #4a3c22;
+    --ok: #8fd0f7; --bad: #ffc45e;
+    --b-sf: #12355B; --b-sf-bg: #F3E9DA; --b-fv: #0f2a48; --b-fv-bg: #4FA3D9; --b-nr: #F3E9DA; --b-nr-bg: #2e547f;
+    --b-su: #F3E9DA; --b-su-bg: #6b521f; --b-zb: #12355B; --b-zb-bg: #F5A623;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -136,12 +130,12 @@ table.caixa tr.jogo[aria-expanded="true"] td { background: color-mix(in srgb, va
 .pc.zb { color: var(--b-zb); background: var(--b-zb-bg); border-color: transparent; }
 .pc.fav { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
 .pc.marcado { outline: 2px solid var(--pen); outline-offset: 2px; }
-/* Depois do resultado: verde = acertou, vermelho = resultado fora da marcação, cinza = cobertura que não saiu.
+/* Depois do resultado: azul = acertou, âmbar = resultado fora da marcação, cinza = cobertura que não saiu.
    Cor + texto (✓ / ✗) para não depender só da cor. */
-.pc.marcado.acertou { outline: 3px solid var(--b-fv); }
-.pc.marcado.acertou::before { content: "✓ "; font-weight: 700; color: var(--b-fv); }
-.pc.marcado.errou { outline: 3px solid var(--b-zb); }
-.pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: var(--b-zb); }
+.pc.marcado.acertou { outline: 3px solid var(--ok); }
+.pc.marcado.acertou::before { content: "✓ "; font-weight: 700; color: inherit; }
+.pc.marcado.errou { outline: 3px solid var(--bad); }
+.pc.marcado.errou::before { content: "✗ "; font-weight: 700; color: inherit; }
 /* 'sobra' (cobertura que não saiu) sem contorno: deixa a tela limpa. Só ✓ e ✗ aparecem. */
 .pc .z { margin-left: 4px; }
 .pc small.bols { font: 600 12px var(--f-data); color: var(--muted); }
@@ -186,8 +180,8 @@ tr.ficha dd { margin: 0; font-variant-numeric: tabular-nums; }
 .panel .lead { color: var(--muted); font-size: 14px; margin: 0; }
 td.jogo { font: 600 16px var(--f-display); }
 .pill { font: 600 12px var(--f-data); padding: 2px 6px; border-radius: 3px; }
-.pill.hit { background: var(--b-fv-bg); color: var(--b-fv); }
-.pill.miss { background: var(--b-zb-bg); color: var(--b-zb); }
+.pill.hit { background: color-mix(in srgb, var(--ok) 14%, var(--sheet)); color: var(--ink); }
+.pill.miss { background: color-mix(in srgb, var(--bad) 18%, var(--sheet)); color: var(--ink); }
 .pill.wait { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
 .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 10px 0 18px; }
 .graf { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; min-width: 0; }
@@ -240,9 +234,9 @@ td.jogo { font: 600 16px var(--f-display); }
 .mk small { font: 500 11px var(--f-data); color: var(--muted); }
 .mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
 .mk[aria-pressed="true"] small { color: var(--sheet); opacity: .85; }
-.mk.acertou[aria-pressed="true"] { background: var(--b-fv); border-color: var(--b-fv); color: var(--sheet); }
+.mk.acertou[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
 .mk.acertou b::after { content: " ✓"; }
-.mk.errou[aria-pressed="true"] { background: var(--b-zb); border-color: var(--b-zb); color: var(--sheet); }
+.mk.errou[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
 .mk.errou b::after { content: " ✗"; }
 .mk.sobra[aria-pressed="true"] { background: var(--muted); border-color: var(--muted); color: var(--sheet); }
 .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -251,8 +245,8 @@ td.jogo { font: 600 16px var(--f-display); }
 .primario:disabled { opacity: .45; cursor: default; }
 .sec { background: transparent; color: var(--caixa); }
 .aviso { border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 14px; }
-.aviso.ok { border-color: var(--b-fv); background: var(--b-fv-bg); }
-.aviso.ruim { border-color: var(--b-zb); background: var(--b-zb-bg); }
+.aviso.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--sheet)); }
+.aviso.ruim { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--sheet)); }
 .empty { background: var(--sheet); border: 1px dashed var(--rule); border-radius: 6px; padding: 24px; display: grid; gap: 8px; }
 .empty h2 { font: 700 22px var(--f-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); }
@@ -331,8 +325,8 @@ table.lin5 td.c1, table.lin5 td.c2, table.lin5 td.c3 { width: 76px; padding-left
 table.lin5 td.n small.hora { display: block; font: 400 11px var(--f-data); }
 table.lin5 span.mk { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; min-height: 44px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--rule); background: var(--sheet); box-sizing: border-box; }
 table.lin5 span.mk[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
-table.lin5 span.mk.acertou { background: var(--b-fv); border-color: var(--b-fv); color: #fff; }
-table.lin5 span.mk.errou { background: var(--b-zb); border-color: var(--b-zb); color: #fff; }
+table.lin5 span.mk.acertou { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+table.lin5 span.mk.errou { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
 table.lin5 span.mk.sobra { background: var(--muted); border-color: var(--muted); color: #fff; }
 table.lin5 span.mk small { font: 400 11px var(--f-data); }
 table.lin5.vivo .resbtns button { min-width: 52px; min-height: 44px; }
@@ -380,7 +374,7 @@ table.fontes ul.flist li .nm { color: var(--ink); white-space: nowrap; overflow:
 table.fontes ul.flist li .vs { white-space: nowrap; color: var(--muted); }
 table.fontes ul.flist li .vs i { font-style: normal; opacity: .5; margin: 0 2px; }
 table.fontes ul.flist li .vs .fv { color: var(--ink); font-weight: 700; }
-table.fontes ul.flist li .vs .rok { color: var(--b-fv); font-weight: 700; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+table.fontes ul.flist li .vs .rok { color: var(--ok); font-weight: 700; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
 table.fontes ul.flist li.publico .nm { color: var(--muted); }
 table.fontes ul.flist li.sep { font: 600 10.5px var(--f-data); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 4px; border-top: 1px dashed var(--rule); padding-top: 3px; }
 table.fontes td.ex { min-width: 240px; }
@@ -394,8 +388,8 @@ table.fontes td.ex { min-width: 240px; }
 .tablewrap { background:
   linear-gradient(to right, var(--sheet) 30%, transparent) left / 28px 100% no-repeat local,
   linear-gradient(to left, var(--sheet) 30%, transparent) right / 28px 100% no-repeat local,
-  radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.28), transparent) left / 12px 100% no-repeat scroll,
-  radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.28), transparent) right / 12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 0 50%, rgba(18,53,91,.25), transparent) left / 12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgba(18,53,91,.25), transparent) right / 12px 100% no-repeat scroll,
   var(--sheet); }
 .tablewrap:has(> table.cards) { background: transparent; }
 .barra { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; margin: 8px 0 4px; }
@@ -488,7 +482,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
           <dt>👥↓ valor escondido</dt><dd>a multidão aposta bem menos que o mercado num resultado com pelo menos 15%. Vale se o mercado for 1,25 vez a multidão ou 8 pontos acima dela. O número ao lado é o resultado (1, X ou 2).</dd>
           <dt>⚠️ inflado</dt><dd>a multidão aposta mais de 10 pontos acima do mercado no resultado. Muita gente no mesmo lugar: é alerta de público, não de probabilidade.</dd>
           <dt>par-moeda</dt><dd>os dois resultados mais prováveis estão a menos de 2 pontos um do outro.</dd>
-          <dt>✓ / ✗</dt><dd>depois do resultado: ✓ verde = sua marcação acertou; ✗ vermelho = o resultado saiu fora da sua marcação.</dd>
+          <dt>✓ / ✗</dt><dd>depois do resultado: ✓ azul = sua marcação acertou; ✗ âmbar = o resultado saiu fora da sua marcação.</dd>
           <dt>contorno azul</dt><dd>cartão do Claude (a cor da borda identifica a aposta na tabela).</dd>
         </dl>
         <p class="muted">Todos esses alertas são estimativas e sinais de público, não garantia. A regra do projeto: zebra e valor escondido precisam de evidência antes de entrar no cartão, e o registro só serve para medir depois de 30 concursos.</p>
@@ -787,7 +781,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     // * = quadro incompleto: o detalhe por jogo está na aba Decisão
   }
 
-  // Uma célula de probabilidade: a escolha (favorito do mercado) vai em vermelho.
+  // Uma célula de probabilidade: a escolha (favorito do mercado) vai em destaque.
   function celulaPick(valor, cls, marcado, resultado, letra, fallback) {
     const z = valor != null && valor <= 12 ? '<span class="z" title="zebra: até 12% no mercado">🦓</span>' : "";
     const r = resultado === letra ? `<span class="res">${letra}</span>` : "";
@@ -1360,7 +1354,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
         <div class="compare">
           <div class="stat"><span>Prêmio de 14 ${PREV.usaCaixa ? "(previsão da Caixa)" : PREV.informado ? "(valor informado)" : "(26,95% da arrecadação)"}</span><b>${reais(PREV.prev14)}</b><span>${decididos.length} de ${jogos.length} jogos com resultado</span></div>
           <div class="stat"><span>Apostas vivas para os 14 agora</span><b>${C * frac < 1 ? "< 1" : fmtN(C * frac)}</b><span>de ${fmtN(C)} apostas · ${pctTxt(frac)} ainda no páreo</span></div>
-          <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--b-zb)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção pelo mercado e pela enquete: ≈ " + fmtN(m14) + " apostas devem acertar os 14"}</span>`}</div>
+          <div class="stat"><span>14 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span>${acum ? `<b style="color:var(--bad)">${fim ? "Acumulou (estimado)" : "Tende a acumular"}</b><span>menos de 1 ganhador estimado${fora14 ? " · você já errou" : ""}</span>` : `<b>${reais(Math.round(PREV.prev14 / (dv + m14)))}</b><span>${decididos.length ? (fora14 ? "você já errou " + erros + " jogo(s) e está fora do 14; ≈ " + fmtN(m14) + " devem acertar sem você" : "no fim, ≈ " + fmtN(m14) + " devem acertar além de você") : "nenhum jogo começou: ninguém acertou ainda. Projeção pelo mercado e pela enquete: ≈ " + fmtN(m14) + " apostas devem acertar os 14"}</span>`}</div>
           <div class="stat"><span>13 acertos · ${decididos.length ? "estimativa por ganhador" : "PROJEÇÃO antes dos jogos"}</span><b>${reais(Math.round(premio13(fora13 ? Math.max(m13, 1) - 1 : m13)))}</b><span>${decididos.length ? (fora13 ? "você já errou " + erros + " jogos e está fora do 13; ≈ " + fmtN(m13) + " devem acertar sem você" : "≈ " + fmtN(m13) + " devem acertar além de você") : "projeção: ≈ " + fmtN(m13) + " apostas com 13, nenhuma confirmada"}</span></div>
           ${cenFav}
           ${seu}
@@ -1575,7 +1569,7 @@ sup.inc { color: var(--warn); font-weight: 700; cursor: help; }
     .observe(document.body, { childList: true, subtree: true });
   // DIÁRIO ---------------------------------------------------------------
   const TIPOS = { aprendizado: "💡 Aprendizado", decisao: "⚖️ Decisão", erro: "⚠️ Erro", ideia: "🎯 Ideia para testar", regra: "📌 Regra nova" };
-  const CORES = { joao: "var(--pen)", claude: "var(--pick)", vovoteca_bolao: "var(--b-fv)", mercado: "var(--caixa)", multidao: "var(--warn)", base: "var(--muted)" };
+  const CORES = { joao: "var(--ink)", claude: "var(--pick)", vovoteca_bolao: "var(--vx)", mercado: "var(--pen)", multidao: "var(--warn)", base: "var(--muted)" };
   function grafLinha(titulo, sub, series, fmt) {
     const pts = series.flatMap((s) => s.pts);
     if (!pts.length) return `<div class="graf"><h4>${titulo}</h4><p class="sub">${sub}</p><p class="muted">Sem concurso apurado ainda.</p></div>`;
