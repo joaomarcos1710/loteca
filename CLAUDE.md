@@ -225,3 +225,8 @@ Regras definidas **antes** dos resultados, para o Claude cobrar quando a emoçã
 ## Sábado após o fechamento (desde o 1291)
 - Gravar no volante a parcial de `<concurso>-PLACAR.png` do Vovoteca (`m1/mx/m2` e `enquetes`): sem ela a aba Rateio não mostra as apostas vivas.
 - Pedido do João (26/12/2026): agendar conferências do placar cerca de 20 min após o fim dos jogos e lançar o resultado oficial no volante.
+
+## Identidade visual das peças do João: "Manhã no Aterro" (pedido em 01/01/2027)
+- `#12355B` texto e títulos · `#4FA3D9` apoio · `#F5A623` destaque (com texto `#12355B`) · `#F3E9DA` areia · fundo branco.
+- **Não usar vermelho e preto** nas peças dele.
+- Contraste: `#4FA3D9` sobre branco é fraco para texto pequeno; usar só em fundo, linha ou detalhe.
