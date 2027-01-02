@@ -41,6 +41,7 @@ Analisar os 14 jogos de cada concurso e montar o volante com base em evidência:
   | Claude (teórico, não apostado) | 1281–1288 | R$ 2.652 | R$ 11,18 (1286) | −R$ 2.640,82 |
   | Vovô (bolão inteiro) | 1282–1288 | R$ 6.448 | R$ 202,98 (1282: 70,58; 1284: 121,22; 1286: 11,18) | −R$ 6.245,02 |
 
+  **Após o 1291 (João e Claude; Vovô ainda não lido desde o 1289):** João: gasto R$ 3.722,40 (+96 no 1289, +288 no 1290, +864 no 1291, todos sem prêmio; o 1291 foi só dele), prêmios R$ 46,47, saldo **−R$ 3.675,93**. Claude (teórico): gasto R$ 3.516 (+288 em cada um dos três), prêmios R$ 11,18, saldo **−R$ 3.504,82**.
   **Caixa em bolão (confirmado pelo João em 10/12/2026):** o caixa dele usa o valor pago de fato. No 1287 ele **não pagou tarifa** nas 9 cotas (R$ 230,40 = 9 × R$ 25,60, sem tarifa). Se um dia pagar tarifa de lotérica (até 35% sobre a cota, regra da Caixa), o caixa usa o valor com tarifa; o duelo e a eficiência seguem com o custo do cartão inteiro, sem tarifa.
   **Cartaz dos bolões do Vovô (resolvido em 17/12/2026):** o preço por cota do cartaz inclui a tarifa de 35%: custo do cartão ÷ cotas × 1,35 (1288: 768 ÷ 12 × 1,35 = R$ 86,40, ou seja, R$ 1.036,80 no total; 1282: 1.024 ÷ 14 × 1,35 = R$ 98,74). O custo do cartão (e a disputa) segue sem tarifa.
   **Bolão do trabalho (desde o 1287):** quando o cartão do João é um bolão com colegas, o duelo e a eficiência usam o cartão inteiro (custo e P(14) do cartão), e o caixa usa só a parte dele (no 1287: 9 de 20 cotas = R$ 230,40 e 45% do prêmio).

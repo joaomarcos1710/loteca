@@ -46,6 +46,8 @@ O triplo do jogo 14 (R$ 576 a mais) não mudou o placar: saiu o 1, já coberto p
 
 No 13, o ×6 superestimou 3,6 vezes e a conta bruta subestimou 1,7 vez. Um concurso não recalibra o fator; a decisão sobre o ×6 segue pendente.
 
+**Caixa:** o cartão de R$ 864 foi só do João (confirmado em 02/01/2027), sem cotas: conta inteiro no caixa dele.
+
 ## Falta
 - Ler o bolão do Vovô e fechar os três placares.
-- Tabela de caixa e histórico do CLAUDE.md (pendentes desde o 1289).
+- Histórico do CLAUDE.md (1291) e a linha do Vovô na tabela de caixa.
