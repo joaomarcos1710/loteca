@@ -12,7 +12,7 @@ Análise semanal da **Loteca** (Caixa): relatórios pré-concurso, cartões apos
 | `cartoes/` | Cartões efetivamente apostados |
 | `apuracoes/` | Resultados, comparação entre cartões, calibração, aprendizados |
 | `radares/` | Notícias e adendos entre o relatório e o prazo |
-| `metodologia/` | Protocolo completo (`loteca-metodologia-v2.md`) |
+| `metodologia/` | Estudos (`estudos-2026-11-05.md`); protocolo em `docs/protocolo-v1.md` |
 | `scripts/` | Modelo: remoção de margem (Shin, proporcional, potência), cenários, otimizador de duplos/triplos |
 | `volante/` | Volante interativo em HTML |
 

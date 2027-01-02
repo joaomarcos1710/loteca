@@ -1,0 +1,37 @@
+# Loteca 1289 — notícias e escalações (briefing do Muse, 09/12/2026, ~12h BRT)
+
+Concurso 1289 · jogos sáb 12/12 e dom 13/12 · **registro até sáb 12/12, 11h** (Caixa/Jornalheiros/ValorFinal; página da Caixa ainda diz 14h, desatualizada) · prêmio estimado R$ 1 mi.
+Não existe sorteio: vale o resultado dos 14 jogos (o briefing cita "sorteio sábado 12h", ignorado).
+Fonte: briefing colado pelo João (Muse). **Não verificado por mim jogo a jogo**; fatos com fonte e data citados pelo briefing. Ajuste por notícia no cartão = zero (protocolo v1).
+**Vale rechecar na manhã de sábado:** nenhum jogo tinha coletiva ou onze provável oficial; os jogos de quarta 09/12 (Arsenal x Real, Liverpool x Porto, Betis x Como, Dortmund x Inter, PSV x Atlético, Rayo x Athletic) mudam desgaste, lesões e suspensões.
+
+## Pontos que cruzam com o preço do Kalshi (08/12 21h57)
+| Jogo | Kalshi 1/X/2 | O que a notícia diz | Alerta |
+|---|---|---|---|
+| 1 City x Chelsea | 61,2 / 20,4 / 18,4 | City perdeu 1-2 pro Barça ontem (10º na Champions), Kovacic e Semenyo (não 100%) dúvidas; Chelsea: James, Hato fora, João Pedro dúvida | City favorito forte com time desgastado: conferir outras fontes |
+| 4 Málaga x Barça | 5,5 / 7,5 / 87,0 | Málaga 20º, 0 vitórias em 15, levou 6-1 do Sevilla; Barça sem Yamal, Pedri, De Jong (ganhou do City sem eles). Flick: "descansa um e joga o outro"; Copa del Rey terça 15/12 | Preço extremo **coerente** com a tabela; risco é rotação |
+| 6 Lazio x Roma | 26,5 / 26,5 / **47,0** | **Lazio líder (36 pts), invicta há 14 jogos, em casa; Roma 2ª (33).** Lazio sem Dele-Bashiru (suspenso), Sutalo, Marusic; Roma sem Wesley (até 2027), Pellegrini, Rensch | **Preço estranho**: Roma favorita fora e Lazio líder em casa. Conferir se o Kalshi não está invertido e comparar com Polymarket e casas |
+| 13 Napoli x Milan | 42,7 / 27,6 / 29,6 | Napoli 9º, com Lobotka, Meret, Buongiorno, Neres fora (De Bruyne e Di Lorenzo voltaram); Milan 4º, 5 vitórias seguidas, sem Rabiot, Gabbia; Milan joga Liga Europa na quinta (Modric poupado) | Napoli favorito parece generoso: conferir |
+| 14 Real x Osasuna | 85,1 / 9,5 / 5,5 | Tchouaméni suspenso (só liga); Mbappé dúvida (coxa), mas relacionado p/ Arsenal; Real joga em Londres na quarta | Favorito forte, risco de rotação |
+| 11 Palace x Man Utd | 29,2 / 24,8 / 46,0 | 20º x 19º; Palace 8 jogos sem vencer; Maguire, Shaw, Mainoo, L. Martínez dúvidas; Palace joga Liga Europa na quinta (viagem à Polônia) | Jogo de times mal; sinal de empate ou zebra |
+
+## Resumo por jogo (fato, jornal, data)
+1. **Man City x Chelsea** (sáb 14h30, Etihad). City 2º/27, Chelsea 7º/22. City: Kovacic dúvida (pancada). Chelsea: R. James (joelho, volta 03/01), Hato, Anselmino fora; João Pedro dúvida; Lacroix voltou a treinar. Forma City D-E-V-E-E, Chelsea V-V-D-D-D (venceu o Liverpool por 3-0, Football.London). Fontes: Sports Mole 09/12, Football.London 09/12. 5°C, chuva leve.
+2. **Liverpool x Leeds** (sáb 12h, Anfield). Liverpool 3º/25, Leeds 5º/23. Liverpool: **Barcola e Mac Allister suspensos** (site oficial), Gravenberch, Ekitike, Leoni, Bradley, Jaros fora; Gakpo dúvida (voltou a treinar 08/12), Frimpong dúvida leve. Leeds: James, Joseph fora; Okafor dúvida leve. Liverpool joga o Porto na quarta (09/12). Fonte: Sports Mole 08–09/12; Liverpool.com 08/12.
+3. **Villarreal x Rayo** (sáb 12h15, Cerámica). Villarreal 7º/21, Rayo 13º/18. Villarreal: Saliba (até fev), Diatta (até abr) fora; Foyth, Akhomach, Veiga fontes divergem. Rayo: Batalla (até jan), Luiz Felipe (até ago) fora; Camello disponível (RotoWire 05/12), sites divergem. Rayo joga o Athletic na quarta (3 dias de descanso, FotMob 09/12). Villarreal 4-2 Sabah (08/12).
+4. **Málaga x Barcelona** (sáb 14h30, La Rosaleda). Ver tabela. Málaga: Dotor, Lobete fora; Aznou, Pastor dúvidas. Barça: Yamal (fora até fim do ano), Pedri, De Jong, Bardghji, Espart fora; Christensen dúvida. Provável (opinião, Més Gazette 09/12): García; Koundé, Cubarsí, E. García, Balde; Gavi, Rodri, Fermín; Adeyemi, Raphinha, Gordon.
+5. **Como x Bologna** (sáb 16h45, Sinigaglia). Como 5º/29, Bologna 8º/22. Como: Kean, J. Rodríguez, Milla fora (Caqueret divergente). Bologna: Holm, El Azzouzi, De Silvestri, Enem fora na semana passada (sem confirmação atual). Como joga o Betis na quarta (3 dias de descanso); Bologna 8 dias. Bologna invicto há 5.
+6. **Lazio x Roma** (dom 8h30, Olimpico). Ver tabela. Taylor e Nuno Tavares (Lazio) dúvidas; Hermoso e Malen (Roma) pequenas dúvidas. Roma empatou 0-0 com o Sporting na Champions (25ª na fase de liga). Descanso: Lazio 6 dias, Roma 4. Boato Roma/Udogie: não confirmado.
+7. **Arsenal x Bournemouth** (dom 11h, Emirates). Arsenal líder/31, Bournemouth 8º/22. Arsenal: Saka fora; Zubimendi fora contra o Real, retorno incerto; **Ødegaard dúvida** (saiu doente contra o Tottenham). Bournemouth: Araujo, Juanlu, Tóth fora. Arsenal vem de 5 empates seguidos e joga o Real na quarta; Bournemouth joga Liga Europa na quinta. 10°C, chuva.
+8. **Brighton x Everton** (dom 11h, Amex). Brighton 4º/24, Everton 13º/18. Brighton: Mitoma, Dunk fora; sem marcar em 4 dos últimos 5. Everton: Nørgaard fora; Tarkowski voltou da suspensão; Moyes vaiado (4 jogos sem vencer). Brighton joga o Monaco na Conference na quinta. Listas não oficiais divergem. 11°C, vento 26 km/h.
+9. **Atlético x Valencia** (dom 10h, Metropolitano). Atlético 3º/34, Valencia 15º/16. Atlético: Lookman (só depois das festas), Sørloth fora; Giuliano Simeone dúvida; perdeu 5-6 do Betis (Simeone criticou a desorganização). Valencia: Cañós, Diego López, Dieng, Vázquez fora. Atlético joga o PSV na quarta; Copa del Rey 16/12.
+10. **Inter x Torino** (dom 11h, San Siro). Inter 3ª/33, Torino 13º/15. Inter: Carlos Augusto fora (comunicado 07/12); Bastoni, Çalhanoğlu, Bisseck (fontes divergem); J. Martínez dúvida. Torino: Cacciamani, Israel, Rodríguez, Pellegri, Belghali fora. Inter joga o Dortmund na quarta (3 dias de descanso); Torino 7. Torino D-D-D-E-D.
+11. **Crystal Palace x Man Utd** (dom 16h, Selhurst). Palace 20º/8, United 19º/11. Palace: Riad, Sarr fora; Tomiyasu, Mitchell dúvidas; Pino suspenso na Liga Europa (Premier: sem confirmação). United: Yoro, Baleba, Šeško, Ugarte, Rashford fora; Maguire, Shaw, Mainoo, L. Martínez dúvidas; Tielemans suspenso só na Champions. Palace joga na Polônia na quinta; United empatou 1-1 com o Leipzig.
+12. **Lyon x Marselha** (dom 16h45, Groupama). Lyon 4º/23, Marselha 2º/24. Lyon com 7 fora (Šulc, Ouédraogo, Morton, Bidstrup, Duranville, Openda, Mata). Marselha: Cornelius, Emerson, Koum fora; Kondogbia voltou. Os dois jogam Liga Europa na quinta (Lyon com 2 dias de descanso, Marselha 3). 1°C.
+13. **Napoli x Milan** (dom 16h45, Maradona). Ver tabela. Gila dúvida. Hojlund fez "shush" para Allegri (fato); "crise" é interpretação da imprensa. Napoli: Copa Itália 16/12.
+14. **Real Madrid x Osasuna** (dom 17h, Bernabéu). Real 2º/37 (8 atrás do Barça), Osasuna 11º/19. Real: Rodrygo (até jan/2027), Asencio fora; **Tchouaméni suspenso**; Mbappé dúvida (coxa, mas viajou); Konaté relacionado; Endrick volta (fontes divergem). Osasuna: Bretones, A. Fernández, Yeboah fora; Bonel dúvida. Real joga em Londres na quarta.
+
+## A rechecar no sábado de manhã (antes das 11h)
+- Resultado e desgaste dos jogos de quarta: Arsenal, Liverpool, Rayo, Como, Inter, Atlético, Real.
+- Coletivas de sexta (Arteta, Iraola, Flick, Gasperini/Gattuso, Allegri, Mourinho).
+- Preço do jogo 6 (Lazio x Roma) em outras fontes.

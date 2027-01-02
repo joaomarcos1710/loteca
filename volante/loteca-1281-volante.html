@@ -1,0 +1,1136 @@
+<title>Volante Loteca 1281</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: um volante impresso (14 linhas, colunas 1·X·2) — a tinta impressa é o mercado, a caneta azul é o João. Ficha do jogo abre sob a linha. */
+:root {
+  --paper: #f2f4ee;
+  --sheet: #fbfcf8;
+  --ink: #1c2a23;
+  --muted: #5d6b63;
+  --rule: #cfd8cd;
+  --print: #2f6b4f;        /* tinta do volante: probabilidades */
+  --print-soft: #dcebe1;
+  --vx: #8a2be2;            /* valor escondido (roxo) */
+  --pen: #1f46c9;          /* caneta azul: leitura do João */
+  --warn: #a15c00;
+  --warn-soft: #f6e7cc;
+  --bad: #a2322a;
+  --bad-soft: #f5dcd8;
+  --ok: #2f6b4f;
+  /* faixas de probabilidade (ideia da Bolsa do Vovoteca, paleta própria) */
+  --b-sf: #1f6b45; --b-sf-bg: #cfe8d9;   /* super favorito 70–100 */
+  --b-fv: #4f8a2a; --b-fv-bg: #e2efcf;   /* favorito 45–69 */
+  --b-nr: #3d6680; --b-nr-bg: #dde9f0;   /* normal 26–44 */
+  --b-su: #9a6a00; --b-su-bg: #f7ebc4;   /* surpresa 13–25 */
+  --b-zb: #a2322a; --b-zb-bg: #f5d9d5;   /* zebra 0–12 */
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
+    --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
+    --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
+    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121a16; --sheet: #18221d; --ink: #e3ebe5; --muted: #95a59b; --rule: #2d3b34;
+  --print: #7cc29d; --print-soft: #22382c; --pen: #8aa8ff; --vx: #c79bff; --warn: #e3a64a; --warn-soft: #3a2d17;
+  --bad: #f08a80; --bad-soft: #3d2220; --ok: #7cc29d; color-scheme: dark;
+    --b-sf: #7fd3a4; --b-sf-bg: #173a29; --b-fv: #a9d27a; --b-fv-bg: #263418; --b-nr: #8fbad6; --b-nr-bg: #1c2c37;
+    --b-su: #e6be5c; --b-su-bg: #3a2f12; --b-zb: #f08a80; --b-zb-bg: #3d2220;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+header.top { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--f-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 .num { color: var(--print); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.status { font-family: var(--f-data); font-size: 12px; color: var(--muted); min-height: 1.2em; }
+.status.alert { color: var(--warn); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+.sw.print { background: var(--print); }
+.sw.pen { border: 2px solid var(--pen); border-radius: 50%; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button {
+  font: 600 13px var(--f-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+button:focus-visible, .row:focus-visible, textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* Volante */
+.volante { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.vhead, .row {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) 168px minmax(0, 1fr) 190px; gap: 10px; align-items: center;
+  padding: 8px 12px;
+}
+.vhead { font-family: var(--f-data); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 2px solid var(--print); }
+.vhead .cols { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; color: var(--print); font-weight: 600; }
+.row { border-top: 1px solid var(--rule); cursor: pointer; }
+.row:first-of-type { border-top: 0; }
+.row:hover { background: color-mix(in srgb, var(--print-soft) 45%, transparent); }
+.row[aria-expanded="true"] { background: var(--print-soft); }
+.n { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--print); text-align: center; font-variant-numeric: tabular-nums; }
+.team { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
+.team.home { text-align: right; }
+.posl { display: flex !important; gap: 6px; align-items: center; margin-top: 3px; font-family: var(--f-data) !important; font-size: 11.5px !important; }
+.team.home .posl { justify-content: flex-end; }
+.posb { font: 700 11.5px var(--f-data); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; }
+.meta-s { flex-basis: 100%; text-align: right; font: 11px var(--f-data); color: var(--muted); white-space: nowrap; }
+@media (max-width: 720px) { .meta-s { text-align: left; } .team.home .posl { justify-content: flex-start; } .team.away .posl { justify-content: flex-end; } }
+.team small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--muted); }
+.cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cell {
+  position: relative; height: 40px; border: 1.5px solid var(--print); border-radius: 4px; display: grid; place-items: center;
+  font-family: var(--f-data); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); overflow: hidden;
+}
+.cell .fill { position: absolute; inset: auto 0 0 0; background: var(--bc, var(--print)); opacity: .28; }
+.cell.fav { border-width: 2.5px; }
+.cell.fav .fill { opacity: .42; }
+.cell[data-b="sf"] { --bc: var(--b-sf); background: var(--b-sf-bg); border-color: var(--b-sf); }
+.cell[data-b="fv"] { --bc: var(--b-fv); background: var(--b-fv-bg); border-color: var(--b-fv); }
+.cell[data-b="nr"] { --bc: var(--b-nr); background: var(--b-nr-bg); border-color: var(--b-nr); }
+.cell[data-b="su"] { --bc: var(--b-su); background: var(--b-su-bg); border-color: var(--b-su); }
+.cell[data-b="zb"] { --bc: var(--b-zb); background: var(--b-zb-bg); border-color: var(--b-zb); }
+.bands { display: flex; flex-wrap: wrap; gap: 0; border-radius: 4px; overflow: hidden; font: 600 11px var(--f-data); }
+.bands span { padding: 4px 9px; }
+.bands .sf { background: var(--b-sf-bg); color: var(--b-sf); } .bands .fv { background: var(--b-fv-bg); color: var(--b-fv); }
+.bands .nr { background: var(--b-nr-bg); color: var(--b-nr); } .bands .su { background: var(--b-su-bg); color: var(--b-su); }
+.bands .zb { background: var(--b-zb-bg); color: var(--b-zb); }
+.views { display: flex; gap: 0; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; width: max-content; }
+.views button { font: 600 13px var(--f-body); background: transparent; color: var(--ink); border: 0; padding: 6px 14px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; }
+.summary b { color: var(--ink); font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.bolsa-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+table.bolsa { width: 100%; min-width: 1040px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.bolsa th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 6px; border-bottom: 2px solid var(--print); text-align: center; }
+table.bolsa td { padding: 6px; border-top: 1px solid var(--rule); text-align: center; font-family: var(--f-data); font-size: 13px; }
+table.bolsa td.t { font-family: var(--f-display); font-size: 17px; font-weight: 600; text-align: left; }
+table.bolsa td.t.h { text-align: right; }
+table.bolsa td.p { font-weight: 600; }
+table.bolsa td.p[data-b="sf"] { background: var(--b-sf-bg); color: var(--b-sf); } table.bolsa td.p[data-b="fv"] { background: var(--b-fv-bg); color: var(--b-fv); }
+table.bolsa td.p[data-b="nr"] { background: var(--b-nr-bg); color: var(--b-nr); } table.bolsa td.p[data-b="su"] { background: var(--b-su-bg); color: var(--b-su); }
+table.bolsa td.p[data-b="zb"] { background: var(--b-zb-bg); color: var(--b-zb); }
+table.bolsa td.o.fav { font-weight: 600; color: var(--print); }
+table.bolsa td.mu { color: var(--muted); font-size: 12.5px; }
+table.bolsa td.mu.top { color: var(--pen); font-weight: 600; }
+table.bolsa td.mu.sub { background: var(--b-su-bg); color: var(--b-su); font-weight: 700; }
+/* Blocos da Bolsa: cada grupo com fundo próprio e separador forte à esquerda */
+table.bolsa td.g-mu { background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa td.g-sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa td.g-od { background: var(--sheet); }
+table.bolsa .gs { border-left: 4px solid var(--paper); }
+/* valor escondido: contorno roxo + seta, para não confundir com a cor da faixa */
+table.bolsa td.vx { box-shadow: inset 0 0 0 2px var(--vx); }
+table.bolsa th.grp { font-size: 11.5px; padding: 8px 6px 4px; border-bottom: 0; }
+table.bolsa th.grp.mk { color: var(--print); box-shadow: inset 0 3px 0 var(--print); }
+table.bolsa th.grp.mu { color: var(--pen); box-shadow: inset 0 3px 0 var(--pen); background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa th.grp.sf { color: var(--ink); box-shadow: inset 0 3px 0 var(--muted); background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa th.grp.od { color: var(--muted); box-shadow: inset 0 3px 0 var(--rule); }
+table.bolsa th.sub2 { font-size: 10px; padding: 2px 6px 6px; }
+table.bolsa th.sub2.mu { background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
+table.bolsa th.sub2.sf { background: color-mix(in srgb, var(--muted) 12%, var(--sheet)); }
+table.bolsa th .q2 { display: block; font: 400 9.5px var(--f-data); text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+table.bolsa td.t .sf { font: 400 10.5px var(--f-data); color: var(--muted); margin-top: 2px; white-space: nowrap; }
+table.bolsa.st { min-width: 520px; }
+table.bolsa.st tbody.jogo { border-top: 3px solid var(--print); }
+table.bolsa.st tr.gh td { background: var(--paper); border-top: 0; text-align: left; }
+table.bolsa td.aaz { box-shadow: inset 0 0 0 2px var(--ink); }
+table.bolsa .tg { font: 600 9px var(--f-data); text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+table.bolsa td.vv { font: 700 13px var(--f-data); color: var(--ink); background: color-mix(in srgb, var(--warn) 18%, var(--sheet)); }
+table.bolsa.st td.jn { font: 700 15px var(--f-data); vertical-align: top; padding-top: 10px; width: 36px; }
+table.bolsa.st td.gt { font-family: var(--f-display); font-size: 17px; padding: 8px 6px 6px; }
+table.bolsa.st td.gt .x { color: var(--muted); font-weight: 400; }
+table.bolsa.st td.gt .qd { font: 400 11px var(--f-data); color: var(--muted); margin-left: 8px; }
+table.bolsa.st td.gt .sf { white-space: normal; }
+table.bolsa.st tr.src th { text-align: left; font: 600 12px var(--f-data); text-transform: none; letter-spacing: 0; color: var(--ink); padding: 6px; border-top: 1px solid var(--rule); border-bottom: 0; width: 34%; }
+table.bolsa.st tr.src td { width: 18%; }
+.meu { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; overflow-x: auto; }
+.meu-top { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
+.meu-top .q { color: var(--muted); font-size: 12px; }
+.meu-top .lim { font-weight: 700; padding: 6px 10px; border-radius: 6px; width: fit-content; }
+.meu-top .lim.dentro { background: var(--b-fv-bg); color: var(--b-fv); } .meu-top .lim.fora { background: var(--b-zb-bg); color: var(--b-zb); }
+.meu-top .cen { border-left: 4px solid var(--warn); padding: 6px 10px; background: var(--warn-soft, transparent); border-radius: 4px; }
+.meu-top .lim.meio { background: var(--b-su-bg); color: var(--b-su); }
+button.rv { width: 54px; height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 700 16px var(--f-data); cursor: pointer; display: grid; place-items: center; line-height: 1.05; }
+button.rv small { font: 400 9.5px var(--f-data); color: var(--pen); }
+button.rv.meu { border: 2px dashed var(--pen); }
+button.rv.on { background: var(--ink); color: var(--paper); } button.rv.on small { color: var(--paper); }
+button.rv:disabled { cursor: default; opacity: .85; }
+table.vivo-t tr.hit td { background: var(--b-fv-bg); } table.vivo-t tr.miss td { background: var(--b-zb-bg); }
+table.vivo-t td.st .ok { color: var(--b-fv); font-weight: 700; font-size: 18px; } table.vivo-t td.st .no { color: var(--b-zb); font-weight: 700; font-size: 18px; }
+button.lk { font: 600 12px var(--f-data); border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+table.vivo-t td.pl { white-space: nowrap; text-align: center; }
+.stp { display: inline-flex; align-items: center; gap: 4px; }
+button.gb { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 700 16px var(--f-data); cursor: pointer; }
+button.gb:disabled { opacity: .35; cursor: default; }
+b.gl { font: 700 20px var(--f-data); min-width: 20px; display: inline-block; text-align: center; }
+.xx { color: var(--muted); margin: 0 8px; }
+table.vivo-t button.rv { width: 40px; height: 40px; }
+button.lk.enc { background: var(--print); color: var(--paper); border-color: var(--print); }
+table.sug-t tr.bs td { background: color-mix(in srgb, var(--pen) 8%, var(--sheet)); }
+table.sug-t tr.ruim td { color: var(--muted); }
+.dc { margin: 6px 0; font-size: 12px; } .err { color: var(--b-zb); font-weight: 600; }
+.placar { font: 700 20px var(--f-data); } .vcard.pr { border: 2px solid var(--print); }
+table.meu-t tr.h1 td { border-top: 2px solid var(--print); }
+.hb { display: inline-block; width: 120px; height: 10px; background: var(--rule); border-radius: 5px; vertical-align: middle; overflow: hidden; }
+.hb i { display: block; height: 100%; background: var(--print); }
+.meu h3.vc { font: 600 15px var(--f-data); margin: 18px 0 8px; }
+.vcard { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+.vmarks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.vmarks span { font: 700 13px var(--f-data); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+.vmarks i { font-style: normal; font-weight: 400; color: var(--muted); margin-right: 4px; font-size: 11px; }
+.meu-top .err { color: var(--b-zb); font-weight: 600; } .meu-top .ok { color: var(--print); font-weight: 600; }
+table.meu-t { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.meu-t th { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px; border-bottom: 2px solid var(--print); }
+table.meu-t td { padding: 5px 4px; border-top: 1px solid var(--rule); text-align: center; }
+table.meu-t td.t { font-family: var(--f-display); font-size: 16px; font-weight: 600; text-align: left; } table.meu-t td.t.h { text-align: right; }
+table.meu-t td.jn { font-family: var(--f-data); font-weight: 700; }
+table.meu-t td.tp { font: 600 12px var(--f-data); } table.meu-t td.tp.falta { color: var(--b-zb); }
+table.meu-t td.cb { font: 12px var(--f-data); color: var(--muted); }
+button.mv { width: 54px; height: 44px; border-radius: 6px; border: 1px solid var(--rule); font: 700 16px var(--f-data); cursor: pointer; display: grid; place-items: center; line-height: 1.05; opacity: .55; }
+button.mv small { font: 400 10px var(--f-data); }
+button.mv[data-b="sf"] { background: var(--b-sf-bg); color: var(--b-sf); } button.mv[data-b="fv"] { background: var(--b-fv-bg); color: var(--b-fv); }
+button.mv[data-b="nr"] { background: var(--b-nr-bg); color: var(--b-nr); } button.mv[data-b="su"] { background: var(--b-su-bg); color: var(--b-su); }
+button.mv[data-b="zb"] { background: var(--b-zb-bg); color: var(--b-zb); }
+button.mv.on { opacity: 1; outline: 3px solid var(--pen); outline-offset: 1px; box-shadow: inset 0 0 0 30px color-mix(in srgb, var(--pen) 14%, transparent); }
+table.bolsa tr.click { cursor: pointer; } table.bolsa tr.click:hover td.t { color: var(--print); }
+.cell span { position: relative; font-weight: 600; }
+.cell.lean { outline: 3px solid var(--pen); outline-offset: 2px; }
+.cell.lean::before {
+  content: "✓"; position: absolute; top: -9px; left: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pen); color: var(--sheet); font: 700 11px/18px var(--f-body); text-align: center; z-index: 2;
+}
+.cell { overflow: visible !important; }
+.cell .fill { border-radius: 0 0 3px 3px; }
+.row.has-lean { box-shadow: inset 5px 0 0 var(--pen); }
+.chip.pen { background: var(--pen) !important; color: var(--sheet) !important; border: 0 !important; font-size: 12px; order: -1; }
+.cell .zb { position: absolute; top: -1px; right: 1px; font-size: 13px; line-height: 1; }
+.chip.zebra { background: var(--b-su-bg); color: var(--b-su); }
+.cellwrap { display: grid; gap: 3px; min-width: 0; }
+.crowd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font: 10.5px var(--f-data); text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crowd .hi { color: var(--pen); font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.chip { font: 600 11px var(--f-data); padding: 2px 6px; border-radius: 3px; background: var(--print-soft); color: var(--print); white-space: nowrap; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.pen { background: transparent; color: var(--pen); border: 1px solid var(--pen); }
+.meter { font: 11px var(--f-data); color: var(--muted); }
+
+/* Ficha */
+.ficha { border-top: 1px solid var(--rule); background: var(--paper); padding: 16px 14px 20px; display: grid; gap: 16px; }
+.ficha-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+.ficha-head h2 { font-family: var(--f-display); font-size: 26px; margin: 0; line-height: 1.05; text-wrap: balance; }
+.ficha-head .when { font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 14px 16px; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.box h3 { margin: 0; font: 600 12px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--print); display: flex; justify-content: space-between; gap: 8px; }
+.box h3 .src { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.box p { margin: 0; }
+.box ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+.side { font: 700 16px var(--f-display); color: var(--ink); letter-spacing: .02em; margin-top: 6px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+.side ~ .side { margin-top: 14px; }
+.fx { display: grid; gap: 7px; font-size: 14.5px; line-height: 1.55; }
+.fx .ln { margin: 0; }
+.fx .k { font: 600 11px var(--f-data); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 2px; }
+.fx ul.res { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.fx ul.res li { display: flex; gap: 8px; align-items: baseline; }
+.fx ul.lst { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.r { font: 700 11px var(--f-data); min-width: 22px; text-align: center; border-radius: 3px; padding: 1px 0; flex: none; }
+.r.v { background: var(--b-sf-bg); color: var(--b-sf); }
+.r.e { background: var(--b-nr-bg); color: var(--b-nr); }
+.r.d { background: var(--b-zb-bg); color: var(--b-zb); }
+.r.n { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+.q { font-size: 12px; color: var(--muted); }
+.num { font-family: var(--f-data); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.fx b.lb { font-weight: 700; }
+.h2h-sum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.h2h-sum .pill { font: 600 12.5px var(--f-data); padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.pill.v { background: var(--b-sf-bg); color: var(--b-sf); } .pill.e { background: var(--b-nr-bg); color: var(--b-nr); } .pill.d { background: var(--b-zb-bg); color: var(--b-zb); }
+.h2h-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.h2h-stats div { background: var(--paper); border-radius: 4px; padding: 6px 8px; font-size: 12px; color: var(--muted); }
+.h2h-stats b { display: block; font: 600 15px var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; }
+table.h2h { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.h2h td { padding: 4px 4px; border-top: 1px solid var(--rule); vertical-align: middle; }
+table.h2h td.dt { font: 12px var(--f-data); color: var(--muted); white-space: nowrap; }
+table.h2h td.hm { text-align: right; } table.h2h td.sc { text-align: center; font: 700 13.5px var(--f-data); white-space: nowrap; }
+table.h2h td.cp { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.h2h-wrap { overflow-x: auto; }
+.mapa { border-color: var(--pen); background: color-mix(in srgb, var(--pen) 4%, var(--sheet)); }
+.mapa h3 { color: var(--pen); }
+.mapa .passo { display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: start; }
+.mapa .passo .ic { font-size: 18px; line-height: 1.3; }
+.mapa .passo b { font-family: var(--f-display); font-size: 15px; letter-spacing: .02em; }
+.mapa .gal { display: grid; gap: 3px; margin-top: 2px; }
+.mapa .fruto { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mapa .cob { font: 700 13px var(--f-data); background: var(--pen); color: var(--sheet); border-radius: 4px; padding: 2px 8px; }
+.mapa .pri { font: 600 12px var(--f-data); color: var(--muted); }
+.mapa .alerta { font-weight: 600; }
+.adv { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 4%, var(--sheet)); }
+.adv h3 { color: var(--bad); }
+.adv .nums { display: flex; flex-wrap: wrap; gap: 6px; }
+.adv .nums span { font: 600 12px var(--f-data); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 7px; }
+.adv .tese { font-size: 15px; font-style: italic; }
+.radar { background: var(--sheet); border: 1.5px solid var(--bad); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; }
+.radar h2 { margin: 0; font: 700 20px var(--f-display); color: var(--bad); }
+.radar ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.radar .sv { font-size: 14px; }
+.src { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; border-top: 1px dashed var(--rule); padding-top: 5px; }
+.st { font: 600 10px var(--f-data); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; }
+.st.fora, .st.suspenso { background: var(--bad-soft); color: var(--bad); }
+.st.duvida { background: var(--warn-soft); color: var(--warn); }
+.st.volta { background: var(--print-soft); color: var(--print); }
+table.odds { width: 100%; border-collapse: collapse; font-family: var(--f-data); font-size: 13px; font-variant-numeric: tabular-nums; }
+table.odds th { text-align: left; font-weight: 400; color: var(--muted); padding: 3px 4px 3px 0; }
+table.odds td { text-align: right; padding: 3px 0 3px 6px; }
+.news { list-style: none; padding: 0 !important; }
+.news li { border-left: 3px solid var(--rule); padding-left: 8px; }
+.news li.fato { border-color: var(--print); }
+.news li.duvida { border-color: var(--warn); }
+.news li.opiniao { border-color: var(--muted); }
+.news .k { font: 600 10px var(--f-data); text-transform: uppercase; color: var(--muted); }
+.news a, .box a { color: var(--print); overflow-wrap: anywhere; }
+.logica { border-color: var(--print); }
+.logica p { font-size: 15.5px; }
+
+/* Leitura do João */
+.mine { border: 1.5px dashed var(--pen); background: color-mix(in srgb, var(--pen) 5%, var(--sheet)); }
+.mine h3 { color: var(--pen); }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pick button {
+  font: 600 15px var(--f-data); min-width: 44px; height: 38px; border-radius: 4px; border: 1.5px solid var(--pen);
+  background: transparent; color: var(--pen); cursor: pointer;
+}
+.pick button[aria-pressed="true"] { background: var(--pen); color: var(--sheet); }
+.pick .lbl { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.mine textarea {
+  width: 100%; min-height: 72px; font: 15px var(--f-body); color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 8px; resize: vertical;
+}
+.save-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.save { font: 600 14px var(--f-body); background: var(--pen); color: var(--sheet); border: 0; border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+.save:disabled { opacity: .45; cursor: default; }
+.saved { font: 12px var(--f-data); color: var(--muted); }
+
+.foot { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+
+@media (max-width: 720px) {
+  .vhead { display: none; }
+  .row { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "n home away" "n cells cells" "n tags tags"; row-gap: 8px; }
+  .row .n { grid-area: n; align-self: start; font-size: 20px; }
+  .row .home { grid-area: home; text-align: left; }
+  .row .away { grid-area: away; text-align: right; }
+  .row .cellwrap { grid-area: cells; }
+  .row .tags { grid-area: tags; justify-content: flex-start; }
+  .team { font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ficha { animation: open .18s ease-out; }
+  @keyframes open { from { opacity: .4; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Loteca · análise jogo a jogo</div>
+    <h1>Loteca <span class="num">1281</span></h1>
+    <div class="meta">
+      <span>Jogos: <b>dom 08/11/2026</b></span>
+      <span>Prazo: <b>10h de domingo</b></span>
+      <span id="countdown"></span>
+      <span>Fichas com os 9 blocos preenchidos: <b id="filled">–</b></span>
+      <span>Jogos com a sua leitura marcada: <b id="leans">–</b></span>
+    </div>
+    <div class="status" id="status" role="status">Carregando as fichas…</div>
+  </header>
+
+  <div class="bands" aria-label="Faixas de probabilidade">
+    <span class="sf">Super favorito 70–100%</span><span class="fv">Favorito 45–69%</span><span class="nr">Normal 26–44%</span><span class="su">Surpresa 13–25%</span><span class="zb">Zebra 0–12%</span>
+  </div>
+  <div class="summary" id="summary"><span>Odd total dos favoritos: <b>–</b></span></div>
+  <div class="legend">
+    <span><i class="sw print"></i>cor da casa = faixa da probabilidade do mercado (sem margem); borda grossa = favorito</span>
+    <span>🦓 = zebra pela regra do Vovoteca: resultado com 0% a 12% no mercado</span>
+    <span>👥↓ = valor escondido: mercado ≥ 15% e alavancagem (mercado ÷ multidão) ≥ 1,25 ou 8+ p.p. acima da multidão · ⚠️ inflado = multidão 10+ p.p. acima do mercado. Não são zebra.</span>
+    <span>Botão "Bolsa", cores: <b>📊 Mercado</b> = cor da faixa (verde escuro super favorito · verde favorito · azul normal · amarelo surpresa · vermelho 🦓 zebra) · <b>👥 Apostador da Loteca</b> e <b>🌍 Sofascore</b>: mesmas cores de faixa, aplicadas à % de votos · <b>contorno roxo com ↓</b> = valor escondido (votado bem abaixo do que o mercado indica). No Sofascore o X sai roxo em quase todo jogo porque a enquete "quem vencerá?" quase ignora o empate · <b>Odds</b>: verde = favorito</span>
+    <span><i class="sw pen"></i>contorno azul com ✓ e faixa azul na lateral = a sua leitura (abra o jogo para marcar)</span>
+    <span>"ficha 8/9" = quantos dos 9 blocos da ficha já têm dado (odds, desfalques, elenco, forma, defesa, tabu, clima, contexto, notícias)</span>
+  </div>
+
+  <div class="views" role="group" aria-label="Modo de visualização">
+    <button type="button" data-v="vivo" aria-pressed="false">🔴 Ao vivo</button>
+    <button type="button" data-v="meu" aria-pressed="false">📝 Meu volante</button>
+    <button type="button" data-v="sug" aria-pressed="false">🤖 Volante do Claude</button>
+    <button type="button" data-v="volante" aria-pressed="true">Jogos</button>
+    <button type="button" data-v="hist" aria-pressed="false">📈 Histórico</button>
+    <button type="button" data-v="bolsa" aria-pressed="false">Bolsa</button>
+    <button type="button" data-v="radar" aria-pressed="false">⚖️ Radar de Zebras</button>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrar jogos">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="moeda" aria-pressed="false">Par-moeda</button>
+    <button type="button" data-f="rotacao" aria-pressed="false">Rotação</button>
+    <button type="button" data-f="incerto" aria-pressed="false">Favorito &lt; 45%</button>
+    <button type="button" data-f="faltam" aria-pressed="false">Faltam dados</button>
+    <button type="button" data-f="sem-leitura" aria-pressed="false">Sem sua leitura</button>
+    <button type="button" data-f="zebras" aria-pressed="false">🦓 Zebras</button>
+    <button type="button" data-f="sub" aria-pressed="false">👥↓ Valor escondido</button>
+  </div>
+
+  <section class="radar" id="radar" hidden></section>
+  <div class="bolsa-wrap" id="bolsa" hidden></div>
+  <section class="meu" id="meu" hidden aria-label="Meu volante"></section>
+  <section class="meu" id="vivo" hidden aria-label="Ao vivo"></section>
+  <section class="meu" id="sug" hidden aria-label="Volante do Claude"></section>
+  <section class="meu" id="hist" hidden aria-label="Histórico de acertos"></section>
+  <section class="volante" id="volante" aria-label="Os 14 jogos">
+    <div class="vhead"><span>#</span><span style="text-align:right">Coluna 1</span><span class="cols"><span>1</span><span>X</span><span>2</span></span><span>Coluna 2</span><span style="text-align:right">alertas</span></div>
+    <div id="rows">
+      <div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">As fichas dos 14 jogos aparecem aqui assim que o banco responde. O Claude preenche e atualiza cada ficha conforme coleta odds, desfalques e notícias.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Probabilidades: odds sem a margem (método de Shin). Estimativa, não promessa. Fato, dúvida e opinião aparecem separados nas notícias.</span>
+    <span>Regulamento: em concurso regular, sem acertador de 14 o prêmio ACUMULA (os de 13 só levam o deles); o fundo do 14 vai para os de 13 só em concurso de distribuição obrigatória. Rateios publicados já saem líquidos de 30% de IR. Jogo adiado tem resultado definido por sorteio.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const CONCURSO = 1281;
+  const PRAZO = new Date("2026-11-08T10:00:00-03:00");
+  const BLOCOS = ["odds", "desfalques", "elenco", "forma", "defesa", "h2h", "clima", "contexto", "noticias"];
+  const R = ["1", "X", "2"];
+
+  let jogos = [];          // docs da coleção jogos
+  let sent = {};           // sentimentos por id
+  let filtro = "todos";
+  let aberto = null;
+  let db = null;
+  let podeEscrever = true;
+  const drafts = {};
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (x) => (x == null ? "–" : (100 * x).toFixed(1).replace(".", ",") + "%");
+  const idOf = (n) => `${CONCURSO}-${String(n).padStart(2, "0")}`;
+  const status = (t, alert) => { const el = $("#status"); el.textContent = t; el.classList.toggle("alert", !!alert); };
+
+  function tick() {
+    const ms = PRAZO - Date.now();
+    const el = $("#countdown");
+    if (ms <= 0) { el.innerHTML = "<b>Apostas encerradas</b>"; return; }
+    const h = Math.floor(ms / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4);
+    el.innerHTML = `Faltam <b>${h}h ${String(m).padStart(2, "0")}min</b>`;
+  }
+  tick(); setInterval(tick, 30000);
+
+  const vazio = (v) => v == null || v === "" || (Array.isArray(v) && !v.length) ||
+    (typeof v === "object" && !Array.isArray(v) && Object.values(v).every(vazio));
+  const preenchidos = (j) => BLOCOS.filter((b) => !vazio(j[b])).length;
+  const ordem = (p) => [0, 1, 2].sort((a, b) => p[b] - p[a]);
+  const faixa = (x) => (x >= 0.70 ? "sf" : x >= 0.45 ? "fv" : x >= 0.26 ? "nr" : x >= 0.13 ? "su" : "zb");
+  const NOME_FAIXA = { sf: "super favorito", fv: "favorito", nr: "normal", su: "surpresa", zb: "zebra" };
+  let modo = "volante";
+  let radarPronto = false;
+  // 🦓 ZEBRA = regra do Vovoteca: resultado com probabilidade de mercado entre 0% e 12%.
+  const zebras = (j) => (j.prob || []).map((x, i) => [x, i]).filter(([x]) => x != null && x <= 0.12).map(([, i]) => i);
+  // Skill v2 (João, 05/11): 👥↓ VALOR ESCONDIDO = P_mercado ≥ 15% e (Lev ≥ 1,25 ou Δ ≥ 8 p.p.)
+  //                          ⚠️ PÚBLICO INFLADO = P_multidão > P_mercado + 10 p.p.
+  const SUB_PP = 8;
+  // Média simples das enquetes (cada enquete = 1 fonte, como nas fontes de mercado).
+  const mediaEnq = (j) => {
+    const ps = [...(j.multidao_enquetes || []).map((e) => e.p), ...(j.sofascore ? [j.sofascore.p] : [])];
+    return [0, 1, 2].map((i) => ps.reduce((a, p) => a + Number(p[i]), 0) / ps.length);
+  };
+  const sofaTime = (t) => (t ? `${t.pos}º · ${t.pts} pts · ${esc(t.forma)} · nota ${Number(t.nota).toFixed(2).replace(".", ",")}` : "");
+  const lev = (j, i) => (j.multidao_pct && j.multidao_pct[i] > 0 ? (100 * j.prob[i]) / j.multidao_pct[i] : null);
+  const subapostados = (j) => {
+    const p = j.prob || [], c = j.multidao_pct;
+    if (!c) return [];
+    return [0, 1, 2].filter((i) => p[i] != null && p[i] >= 0.15 && ((lev(j, i) ?? 0) >= 1.25 || 100 * p[i] - c[i] >= SUB_PP));
+  };
+  // Mesma regra do 👥↓, aplicada à torcida do Sofascore (só para exibir na Bolsa).
+  const subSofa = (j) => {
+    const p = j.prob || [], c = j.sofascore?.p;
+    if (!c) return [];
+    return [0, 1, 2].filter((i) => p[i] != null && p[i] >= 0.15 && c[i] > 0 && ((100 * p[i]) / c[i] >= 1.25 || 100 * p[i] - c[i] >= SUB_PP));
+  };
+  const inflados = (j) => {
+    const p = j.prob || [], c = j.multidao_pct;
+    if (!c) return [];
+    return [0, 1, 2].filter((i) => p[i] != null && c[i] - 100 * p[i] > 10);
+  };
+  const moeda = (p) => { const o = ordem(p); return Math.abs(p[o[1]] - p[o[2]]) < 0.02; };
+
+  function visivel(j) {
+    const p = j.prob || [0, 0, 0];
+    switch (filtro) {
+      case "moeda": return moeda(p);
+      case "rotacao": return (j.tags || []).some((t) => /rotac|meio-semana/.test(t));
+      case "incerto": return Math.max(...p) < 0.45;
+      case "faltam": return preenchidos(j) < BLOCOS.length;
+      case "sem-leitura": return !sent[idOf(j.n)]?.lean;
+      case "zebras": return zebras(j).length > 0;
+      case "sub": return subapostados(j).length > 0;
+      default: return true;
+    }
+  }
+
+  // "2º · 28 pts" -> selo "2º" + "28 pts"
+  function posTag(t) {
+    if (!t) return "";
+    const m = String(t).match(/^(\d+º)\s*·\s*(.+)$/);
+    return m ? `<small class="posl"><span class="posb">${m[1]}</span><span>${esc(m[2])}</span></small>` : `<small>${esc(t)}</small>`;
+  }
+  // "dom 08/11 · 17h" -> "dom 17h"
+  const curto = (q) => String(q || "").replace(/(\w{3})\s+\d{2}\/\d{2}\s*·\s*/, "$1 ");
+
+  function chips(j) {
+    const out = [];
+    const p = j.prob || [0, 0, 0];
+    if (j.fase && /volta|ida/i.test(j.fase)) out.push(`<span class="chip bad" title="${esc(j.fase)}">🏆 ${/volta/i.test(j.fase) ? "volta" : "ida"}${(j.fase.match(/ida: ([^·]+)/) || [])[1] ? " · ida " + esc(j.fase.match(/ida: ([^(·]+)/)[1].trim()) : ""}</span>`);
+    if (moeda(p)) out.push('<span class="chip warn">par-moeda</span>');
+    const zb = zebras(j);
+    if (zb.length) out.push(`<span class="chip bad" title="Zebra (regra do Vovoteca): probabilidade de mercado de 0% a 12%">🦓 ${zb.map((i) => R[i]).join("·")}</span>`);
+    const sb = subapostados(j);
+    if (sb.length) out.push(`<span class="chip zebra" title="Valor escondido: mercado ≥ 15% e alavancagem ≥ 1,25 ou ${SUB_PP}+ p.p. acima da multidão (${sb.map((i) => `${R[i]}: Lev ${lev(j, i).toFixed(2).replace(".", ",")}`).join("; ")}). Se sair, pouca gente divide o prêmio. Não é zebra.">👥↓ ${sb.map((i) => R[i]).join("·")}</span>`);
+    const inf = inflados(j);
+    if (inf.length) out.push(`<span class="chip warn" title="Público inflado: a multidão marca mais de 10 p.p. acima do mercado">⚠️ inflado ${inf.map((i) => R[i]).join("·")}</span>`);
+    const NOME_TAG = { rotacao: "rotação", classico: "clássico", "desfalques-multiplos": "desfalques", "desfalque-confirmado": "desfalque", "champions-meio-semana": "Champions na semana", "serieB-reta-final": "reta final", "mata-mata": "mata-mata", copa: "copa", tabu: "tabu" };
+    (j.tags || []).forEach((t) => {
+      const cls = /adiamento/.test(t) ? "bad" : /rotac|meio-semana|mata/.test(t) ? "warn" : "";
+      out.push(`<span class="chip ${cls}">${esc(NOME_TAG[t] || t)}</span>`);
+    });
+    return out.join("");
+  }
+
+  function lista(itens) {
+    if (!itens || !itens.length) return '<p class="empty">nenhum registrado</p>';
+    return "<ul>" + itens.map((d) => `<li>${esc(d.nome)}${d.status ? `<span class="st ${esc(d.status)}">${esc(d.status)}</span>` : ""}${d.motivo ? ` — ${esc(d.motivo)}` : ""}${d.fonte ? ` <span class="meter">(${esc(d.fonte)})</span>` : ""}</li>`).join("") + "</ul>";
+  }
+
+  function porLado(v, j, render) {
+    if (vazio(v)) return '<p class="empty">a coletar</p>';
+    if (typeof v === "string") return `<p>${esc(v)}</p>`;
+    let h = "";
+    if (!vazio(v.mandante)) h += `<div class="side">${esc(j.mandante)}</div>` + render(v.mandante);
+    if (!vazio(v.visitante)) h += `<div class="side">${esc(j.visitante)}</div>` + render(v.visitante);
+    if (!vazio(v.geral)) h += render(v.geral);
+    return h || '<p class="empty">a coletar</p>';
+  }
+  // Formata textos densos: separa fonte, frases, listas de jogos (com selo V/E/D) e destaca campanhas.
+  const SRC_RE = /consulta|via |ESPN|FotMob|FBref|Mole|Meteo|MET |Norway|\bge\b|UEFA|Sky|Gazzetta|predictions|LiveScore|Squawka|Povo|Noticio|Trivela|Olympics|Oddspedia|Climatempo|INMET|NETVASCO|UOL/i;
+  function destacar(t) {
+    return esc(t)
+      .replace(/(\d+\s?J\s+\d+\s?V\s?-\s?\d+\s?E\s?-\s?\d+\s?D|\d+V\s?-\s?\d+E\s?-\s?\d+D)/g, '<span class="num">$1</span>')
+      .replace(/(\d+\s?GP\s?\/\s?\d+\s?GC)/g, '<span class="num">$1</span>')
+      .replace(/(\d+[.,]\d+\s?(?:gols?|gol)\s?(?:sofridos?\s?)?(?:por jogo|\/jogo))/gi, '<span class="num">$1</span>');
+  }
+  function itemJogo(it) {
+    let t = it.trim().replace(/\.$/, "");
+    let badge = '<span class="r n">·</span>', extra = "";
+    const m = t.match(/\s*\(([^()]*)\)\s*$/);
+    if (m) {
+      const partes = m[1].split(/,\s*/);
+      const r = partes.find((x) => /^(V|E|D)$/.test(x.trim()));
+      if (r) badge = `<span class="r ${r.trim().toLowerCase()}">${r.trim()}</span>`;
+      extra = partes.filter((x) => !/^(V|E|D)$/.test(x.trim())).join(", ");
+      t = t.slice(0, m.index);
+    }
+    if (badge.includes("r n")) {
+      const g = t.match(/(\d+)\s?x\s?(\d+)/);
+      if (g && g[1] === g[2]) badge = '<span class="r e">E</span>';
+    }
+    return `<li>${badge}<span>${destacar(t)}${extra ? ` <span class="q">${esc(extra)}</span>` : ""}</span></li>`;
+  }
+  function fmt(raw) {
+    let s = String(raw ?? "").trim(), fonte = "";
+    if (s.endsWith(")")) {
+      let depth = 0;
+      for (let i = s.length - 1; i >= 0; i--) {
+        if (s[i] === ")") depth++;
+        else if (s[i] === "(" && --depth === 0) {
+          const inner = s.slice(i + 1, -1);
+          if (inner.length > 14 && SRC_RE.test(inner)) { fonte = inner; s = s.slice(0, i).trim(); }
+          break;
+        }
+      }
+    }
+    const frases = s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“])/).filter(Boolean);
+    let h = "";
+    for (const f of frases) {
+      const m = f.match(/^([^:;]{2,45}):\s*(.+)$/);
+      const corpo = m ? m[2] : f;
+      const itens = corpo.split(/;\s+/);
+      if (itens.length >= 3 && itens.filter((x) => /\d{1,2}\/\d{1,2}|\dx\d/.test(x)).length >= 2) {
+        if (m) h += `<div class="k">${esc(m[1])}</div>`;
+        h += `<ul class="res">${itens.map(itemJogo).join("")}</ul>`;
+      } else if (itens.length >= 3) {
+        if (m) h += `<div class="k">${esc(m[1])}</div>`;
+        h += `<ul class="lst">${itens.map((x) => `<li>${destacar(x.replace(/\.$/, ""))}</li>`).join("")}</ul>`;
+      } else {
+        h += `<p class="ln">${m ? `<b class="lb">${esc(m[1])}:</b> ${destacar(m[2])}` : destacar(f)}</p>`;
+      }
+    }
+    if (fonte) h += `<p class="src">Fonte: ${esc(fonte)}</p>`;
+    return `<div class="fx">${h}</div>`;
+  }
+  const txt = (x) => (Array.isArray(x) ? x.map(fmt).join("") : fmt(x));
+
+  function h2hBox(h, j) {
+    if (!h || typeof h !== "object" || !h.jogos) return null;
+    const c = h.casa || [0, 0, 0];
+    const rows = h.jogos.map((g) => `<tr><td class="dt">${esc(g.data)}</td><td class="hm">${esc(g.casa)}</td><td class="sc">${esc(g.gc)} x ${esc(g.gf)}</td><td>${esc(g.fora)}</td><td class="cp">${esc(g.comp)}</td><td><span class="r ${esc(String(g.r).toLowerCase())}">${esc(g.r)}</span></td></tr>`).join("");
+    return `<div class="fx">
+      <div class="h2h-sum"><span class="lbl" style="font-size:13px">Últimos ${esc(h.n)} confrontos de liga, na visão do ${esc(h.mandante)}:</span>
+        <span class="pill v">${esc(h.v)} vitórias</span><span class="pill e">${esc(h.e)} empates</span><span class="pill d">${esc(h.d)} derrotas</span></div>
+      <div class="h2h-stats">
+        <div>Jogando em casa<b>${esc(c[0])}V ${esc(c[1])}E ${esc(c[2])}D</b></div>
+        <div>Média de gols<b>${esc(h.media_gols ?? "–")}</b></div>
+        <div>Mais de 2,5 gols<b>${esc(h.over25)}/${esc(h.n)}</b></div>
+        <div>Ambos marcam<b>${esc(h.btts)}/${esc(h.n)}</b></div>
+      </div>
+      <div class="h2h-wrap"><table class="h2h">${rows}</table></div>
+      ${h.obs ? `<p class="ln"><b class="lb">Observação:</b> ${esc(h.obs)}</p>` : ""}
+      <p class="src">Fonte: ${esc(h.fonte || "")}. V/E/D = resultado para o ${esc(h.mandante)}, que é o mandante neste concurso.</p>
+    </div>`;
+  }
+
+  function fontesBox(j) {
+    if (!j.fontes || !j.fontes.length) return null;
+    const d = j.dispersao || [0, 0, 0];
+    const lin = j.fontes.map((f) => `<tr><th>${esc(f.nome)} <span class="q">${esc(f.hora || "")}</span></th>${f.p.map((x) => `<td>${pct(x)}</td>`).join("")}</tr>`).join("");
+    const maxd = Math.max(...d);
+    return `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${lin}
+      <tr style="border-top:2px solid var(--print)"><th><b>Média (base do modelo)</b></th>${(j.prob || []).map((x) => `<td><b>${pct(x)}</b></td>`).join("")}</tr>
+      <tr><th>Dispersão (máx − mín)</th>${d.map((x) => `<td>${(100 * x).toFixed(1).replace(".", ",")}</td>`).join("")}</tr></table>
+      <p class="meter">${maxd >= 0.03 ? "⚠️ As fontes discordam 3 p.p. ou mais: sinal de notícia ou mercado pouco líquido." : "As fontes concordam (diferença menor que 3 p.p.)."} Odds sem margem (Shin); Kalshi já vem em %. As fontes não são totalmente independentes: casas copiam umas às outras.</p>`;
+  }
+
+  function mapaBox(mp) {
+    if (!mp) return "";
+    const g = mp.galhos || {};
+    const lis = (x) => (Array.isArray(x) ? x : [x]).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+    const f = mp.fruto || {};
+    return `<section class="box mapa"><h3><span>🤓 O Professor</span><span class="src">o plano jogo a jogo (skill mapeador-caminhos)</span></h3>
+      ${mp.alerta ? `<p class="alerta">⚡ ${esc(mp.alerta)}</p>` : ""}
+      <div class="passo"><span class="ic">🌳</span><div><b>Tronco</b> · ${esc(mp.tronco || "")}</div></div>
+      <div class="passo"><span class="ic">🌿</span><div><b>Galhos</b><div class="gal">
+        ${g.A ? `<span><b>A</b> · ${esc(g.A)}</span>` : ""}${g.B ? `<span><b>B</b> · ${esc(g.B)}</span>` : ""}${g.C ? `<span><b>C</b> · ${esc(g.C)}</span>` : ""}</div></div></div>
+      <div class="passo"><span class="ic">🪱</span><div><b>Raízes</b><ul class="lst">${lis(mp.raizes)}</ul></div></div>
+      <div class="passo"><span class="ic">🍎</span><div><b>Fruto</b><div class="fruto"><span class="cob">${esc(f.cobertura || "")}</span>${f.prioridade ? `<span class="pri">prioridade de cobertura ${esc(f.prioridade)}/14</span>` : ""}</div><p class="ln">${esc(f.porque || "")}</p></div></div>
+      <p class="src">O plano do Professor: roteiro do João aplicado por um agente sobre os dados da ficha. É análise (estimativa e opinião), não muda as probabilidades. A estrutura do cartão é decidida junto, perto do fechamento.</p>
+    </section>`;
+  }
+
+  function advBox(a) {
+    if (!a) return "";
+    const n = (x, suf = "%") => (x == null || x === "" ? "–" : `${String(x).replace(".", ",")}${suf}`);
+    return `<section class="box adv"><h3><span>⚖️ Advogado do Azarão</span><span class="src">${esc(a.classe || "")}</span></h3>
+      ${a.tese ? `<p class="tese">“${esc(a.tese)}”</p>` : ""}
+      <div class="nums"><span>favorito: ${esc(a.favorito || "–")}</span><span>quebra mercado ${n(a.quebra_merc)} × multidão ${n(a.quebra_mult)}</span><span>Lev quebra ${n(a.lev_quebra, "")}</span><span>quebra no X ${n(a.fracao_x)}</span><span>over 2,5: ${esc(a.over25 || "–")}</span><span>fragilidade ${esc(a.score ?? "–")}/8</span></div>
+      ${a.gatilhos && a.gatilhos.length ? `<ul class="lst">${a.gatilhos.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+      <p class="ln"><b class="lb">Onde o tropeço mora:</b> ${esc(a.anatomia || "–")} · <b class="lb">Cobertura sugerida:</b> ${esc(a.cobertura || "–")}</p>
+      <p class="src">Contraditório: a melhor tese honesta contra o favorito (skill radar-zebras). É opinião e tag para o banco; não muda as probabilidades.</p>
+    </section>`;
+  }
+
+  function box(titulo, corpo, src, extra = "") {
+    return `<section class="box ${extra}"><h3><span>${titulo}</span>${src ? `<span class="src">${esc(src)}</span>` : ""}</h3>${corpo}</section>`;
+  }
+
+  function ficha(j) {
+    const id = idOf(j.n);
+    const s = drafts[id] || sent[id] || {};
+    const o = j.odds || {};
+    const k = j.kalshi;
+    const oddsBody = vazio(o) ? '<p class="empty">a coletar</p>' : `
+      <table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>
+      <tr><th>odds</th>${(o.v || []).map((x) => `<td>${Number(x).toFixed(2)}</td>`).join("")}</tr>
+      <tr><th>prob.</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr>
+      ${k ? `<tr><th>Kalshi</th>${k.map((x) => `<td>${x.toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>` : ""}</table>
+      ${o.historico ? `<p class="meter">${esc(o.historico)}</p>` : ""}`;
+    const news = vazio(j.noticias) ? '<p class="empty">a coletar</p>' : '<ul class="news">' + j.noticias.map((x) =>
+      `<li class="${esc(x.tipo)}"><span class="k">${esc(x.tipo)} · ${esc(x.data || "")}</span><br>${esc(x.texto)}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.fonte || "fonte")}</a>` : x.fonte ? ` <span class="meter">(${esc(x.fonte)})</span>` : ""}</li>`).join("") + "</ul>";
+
+    return `<div class="ficha" id="ficha-${j.n}">
+      <div class="ficha-head"><h2>${esc(j.mandante)} x ${esc(j.visitante)}</h2><span class="when">${esc(j.competicao || "")} · ${esc(j.quando || "")}${j.local ? " · " + esc(j.local) : ""}</span></div>
+      ${j.pos || j.fase ? `<p class="ln" style="margin:0;font-size:14px">${j.pos ? `<b>${esc(j.mandante)}</b> ${esc(j.pos.mandante)} e <b>${esc(j.visitante)}</b> ${esc(j.pos.visitante)} no ${esc(j.pos.liga)}` : ""}${j.fase ? ` · ${esc(j.fase)}` : ""}<br><span class="meter">Classificação: ${esc(j.pos?.fonte || "")}</span></p>` : ""}
+      ${mapaBox(j.mapa)}
+      ${advBox(j.advogado)}
+      ${j.logica ? box("Lógica do jogo", `<p>${esc(j.logica)}</p>`, j.classificacao, "logica") : ""}
+      <div class="grid">
+        ${box("Probabilidade por fonte", fontesBox(j) ?? oddsBody, j.fontes ? `${j.fontes.length} fontes` : [o.fonte, o.hora].filter(Boolean).join(" · "))}
+        ${box("Desfalques", porLado(j.desfalques, j, lista))}
+        ${box("Elenco / time misto", porLado(j.elenco, j, txt))}
+        ${box("Forma casa / fora", porLado(j.forma, j, txt))}
+        ${box("Defesa (gols sofridos)", porLado(j.defesa, j, txt))}
+        ${box("Confronto direto (H2H)", h2hBox(j.h2h, j) ?? porLado(j.h2h, j, txt))}
+        ${box("Clima no estádio", porLado(j.clima, j, txt))}
+        ${box("🟨 Arbitragem", j.arbitro ? txt(j.arbitro) : '<p class="empty">[PENDENTE NA COLETA]</p>', "coleta de sábado")}
+        ${box("Contexto e motivação", porLado(j.contexto, j, txt))}
+        ${box("Tabela (classificação)", porLado(j.tabela, j, txt), "calculada dos resultados")}
+        ${box("Multidão (onde o público aposta)", (j.multidao_pct ? `<table class="odds"><tr><th></th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th></tr>${(j.multidao_enquetes || []).map((e) => `<tr><th>${esc(e.nome)} <span class="q">${esc(e.n)} votos</span></th>${e.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr>`).join("")}${j.sofascore ? `<tr><th>Sofascore <span class="q">${esc(j.sofascore.votos)} votos · torcida global</span></th>${j.sofascore.p.map((x) => `<td>${Number(x).toFixed(1).replace(".", ",")}%</td>`).join("")}</tr><tr style="border-top:2px solid var(--pen)"><th><b>Média das 3 enquetes</b> <span class="q">peso igual, regra das fontes</span></th>${mediaEnq(j).map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr>` : ""}<tr${j.sofascore ? "" : ' style="border-top:2px solid var(--pen)"'}><th><b>Multidão Loteca</b> <span class="q">Vovo + Guia, ponderada · usada no rateio e no 👥↓</span></th>${j.multidao_pct.map((x) => `<td><b>${x.toFixed(1).replace(".", ",")}%</b></td>`).join("")}</tr><tr><th>Alavancagem (mercado ÷ multidão)</th>${[0, 1, 2].map((i) => `<td>${lev(j, i) != null ? lev(j, i).toFixed(2).replace(".", ",") : "–"}</td>`).join("")}</tr><tr><th>mercado</th>${(j.prob || []).map((x) => `<td>${pct(x)}</td>`).join("")}</tr></table><p class="meter">${esc(j.multidao_fonte || "")}${j.sofascore ? `; Sofascore: ${esc(j.sofascore.fonte)}. O Sofascore entra só na média simples: é torcida global, a pergunta "quem vencerá?" quase apaga o empate e, ponderado por votos, engoliria as enquetes da Loteca` : ""}. Serve para o rateio (com quantos você divide o prêmio), não para a probabilidade.</p>${subapostados(j).length ? `<p class="ln">👥↓ <b class="lb">Valor escondido:</b> ${subapostados(j).map((i) => `${R[i]} — mercado ${pct(j.prob[i])}, multidão ${j.multidao_pct[i].toFixed(1).replace(".", ",")}%`).join("; ")}.</p>` : ""}` : "") + (vazio(j.multidao) ? "" : porLado(j.multidao, j, txt)) || '<p class="empty">a coletar</p>', "Guia da Loteria / Vovoteca")}
+        ${j.analistas ? box("Analistas (opinião)", txt(j.analistas), "só pesa se trouxer fato novo") : ""}
+      </div>
+      ${box("Notícias", news)}
+      <section class="box mine" aria-label="Sua leitura">
+        <h3><span>Sua leitura (caneta)</span>${s.em ? `<span class="src">salvo ${esc(new Date(s.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))}</span>` : ""}</h3>
+        <div class="pick" role="group" aria-label="Resultado que você sente">
+          <span class="lbl">Sinto:</span>
+          ${["1", "X", "2", "1X", "X2", "12", "1X2"].map((r) => `<button type="button" data-lean="${r}" aria-pressed="${s.lean === r}">${r}</button>`).join("")}
+        </div>
+        <div class="pick" role="group" aria-label="Confiança">
+          <span class="lbl">Confiança:</span>
+          ${[1, 2, 3, 4, 5].map((c) => `<button type="button" data-conf="${c}" aria-pressed="${s.conf === c}">${c}</button>`).join("")}
+        </div>
+        <label for="nota-${j.n}" class="lbl" style="font-size:13px;color:var(--muted)">O que você está vendo (coisas grandes e coisas que parecem bobas)</label>
+        <textarea id="nota-${j.n}" placeholder="Ex.: Vasco joga com São Januário lotado e precisa vencer; chuva prevista deixa o gramado pesado…">${esc(s.nota || "")}</textarea>
+        <div class="save-row"><button type="button" class="save" ${podeEscrever ? "" : "disabled"}>Salvar leitura</button><span class="saved" id="saved-${j.n}"></span></div>
+      </section>
+    </div>`;
+  }
+
+  function render() {
+    const ord = [...jogos].sort((a, b) => a.n - b.n);
+    const com = ord.filter((j) => preenchidos(j) === BLOCOS.length).length;
+    $("#filled").textContent = jogos.length ? `${com} de ${jogos.length}` : "–";
+    $("#leans").textContent = jogos.length ? `${ord.filter((j) => sent[idOf(j.n)]?.lean).length} de ${jogos.length}` : "–";
+    if (!jogos.length) return;
+    resumo(ord);
+    $("#bolsa").hidden = modo !== "bolsa";
+    $("#volante").hidden = ["bolsa", "radar", "meu", "vivo", "sug", "hist"].includes(modo);
+    $("#hist").hidden = modo !== "hist";
+    $("#sug").hidden = modo !== "sug";
+    $("#meu").hidden = modo !== "meu";
+    $("#vivo").hidden = modo !== "vivo";
+    $("#radar").hidden = modo !== "radar" || !radarPronto;
+    document.querySelector(".filters").hidden = ["radar", "meu", "vivo", "sug", "hist"].includes(modo);
+    if (modo === "hist") { historico(); return; }
+    if (modo === "sug") { sugestao(ord); return; }
+    if (modo === "vivo") { aoVivo(ord); return; }
+    if (modo === "radar") return;
+    if (modo === "meu") { meuVolante(ord); return; }
+    if (modo === "bolsa") { bolsa(ord.filter(visivel)); return; }
+    const html = ord.filter(visivel).map((j) => {
+      const p = j.prob || [0, 0, 0];
+      const fav = ordem(p)[0];
+      const lean = sent[idOf(j.n)]?.lean || "";
+      const exp = aberto === j.n;
+      const zb = zebras(j);
+      const cells = p.map((x, i) => `<div class="cell ${i === fav ? "fav" : ""} ${lean.includes(R[i]) ? "lean" : ""}" ${zb.includes(i) ? 'data-zebra="1"' : ""} data-b="${faixa(x)}" title="${R[i]}: ${NOME_FAIXA[faixa(x)]}" aria-label="${R[i]} ${pct(x)}, ${NOME_FAIXA[faixa(x)]}"><i class="fill" style="height:${Math.round(100 * x)}%"></i><span>${pct(x)}</span>${zb.includes(i) ? '<i class="zb" title="Zebra (regra do Vovoteca): 0% a 12%">🦓</i>' : ""}</div>`).join("");
+      const conf = sent[idOf(j.n)]?.conf;
+      return `<div class="row${lean ? " has-lean" : ""}" tabindex="0" role="button" aria-expanded="${exp}" data-n="${j.n}">
+        <span class="n">${j.n}</span>
+        <span class="team home">${esc(j.mandante)}${posTag(j.pos?.mandante)}</span>
+        <div class="cellwrap"><div class="cells">${cells}</div></div>
+        <span class="team away">${esc(j.visitante)}${posTag(j.pos?.visitante)}</span>
+        <span class="tags"><span class="meta-s">${esc((j.pos?.liga || j.competicao || "").replace("Premier League", "Premier"))} · ${esc(curto(j.quando))}</span>${lean ? `<span class="chip pen" title="Sua leitura">✎ você: ${esc(lean)}${conf ? ` · ${esc(conf)}/5` : ""}</span>` : ""}${chips(j)}<span class="meter" title="Blocos da ficha com dado: ${BLOCOS.filter((b) => !vazio(j[b])).join(', ')}. Faltam: ${BLOCOS.filter((b) => vazio(j[b])).join(', ') || 'nenhum'}">ficha ${preenchidos(j)}/${BLOCOS.length}</span></span>
+      </div>${exp ? ficha(j) : ""}`;
+    }).join("");
+    $("#rows").innerHTML = html || '<div class="row" style="cursor:default"><span></span><span class="empty" style="grid-column: 2 / -1">Nenhum jogo neste filtro.</span></div>';
+  }
+
+  function resumo(ord) {
+    const comOdds = ord.filter((j) => j.odds?.v?.length === 3 && j.prob);
+    if (!comOdds.length) return;
+    let odd = 1, pfav = 1;
+    const cont = { sf: 0, fv: 0, nr: 0, su: 0, zb: 0 };
+    comOdds.forEach((j) => { const f = ordem(j.prob)[0]; odd *= j.odds.v[f]; pfav *= j.prob[f]; cont[faixa(j.prob[f])]++; });
+    const fmt = (x) => x.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+    $("#summary").innerHTML = `<span title="Produto das odds sem margem dos 14 favoritos (= 1 / chance de todos vencerem). O Vovoteca mostra 8.392 porque multiplica cotas com a margem das casas.">Odd total justa dos favoritos (sem margem): <b>${fmt(1 / pfav)}</b> <span class=\"q\">· Vovoteca, com margem: 8.392</span></span>
+      <span>Chance de todos os favoritos vencerem: <b>${(100 * pfav).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}%</b> (1 em ${fmt(1 / pfav)})</span>
+      <span>Favoritos por faixa: <b>${cont.sf}</b> super · <b>${cont.fv}</b> favorito · <b>${cont.nr}</b> normal</span>`;
+  }
+
+  // Bolsa: por jogo, uma fonte embaixo da outra (o que cada fonte diz sobre 1, X e 2).
+  function bolsa(lista) {
+    const lin = (rot, sub, cels) => `<tr class="src"><th>${rot}${sub ? `<span class="q2">${sub}</span>` : ""}</th>${cels}</tr>`;
+    const pc = (x, cls, extra = "") => `<td class="p${cls}" data-b="${faixa(x)}">${Math.round(100 * x)}%${extra}</td>`;
+    const corpo = lista.map((j) => {
+      const p = j.prob || [0, 0, 0], v = j.odds?.v || [], f = ordem(p)[0], zb = zebras(j);
+      const c = j.multidao_pct, sb = subapostados(j), so = j.sofascore, ss = subSofa(j);
+      const az = (j.fontes || []).find((x) => /Arena/i.test(x.nome || ""));
+      const azPal = sugest?.linhas?.find((l) => /^Arena/.test(l.estrutura))?.marcas?.[j.n] || "";
+      const linhas = [
+        lin("📊 Mercado (média)", `${(j.fontes || []).length || 4} fontes, sem margem · inclui o Arena do AZ`, p.map((x, i) => pc(x, i === f ? " fav" : "", zb.includes(i) ? " 🦓" : "")).join("")),
+        lin("🏟️ Arena do AZ", `bet365 ${esc(az?.hora || "")}${azPal ? ` · palpite deles: <b>${esc(azPal)}</b>` : ""}`, az ? az.p.map((x, i) => pc(x, azPal.includes(R[i]) ? " aaz" : "", azPal.includes(R[i]) ? ' <span class="tg">palpite</span>' : "")).join("") : '<td colspan="3" class="mu">–</td>'),
+        lin("🎥 Vídeo Vovoteca", j.video_vovo ? `${j.video_vovo.marca ? `palpite: <b>${esc(j.video_vovo.marca)}</b> · ${esc(j.video_vovo.tipo)}` : "sem palpite claro"}<br>${esc(j.video_vovo.nota || "")}` : "não analisado",
+          R.map((r) => { const m = j.video_vovo?.marca || ""; return m.includes(r) ? `<td class="vv">✓ ${r}</td>` : '<td class="mu">·</td>'; }).join("")),
+        lin("👥 Apostador da Loteca", "Vovo + Guia", c ? c.map((x, i) => pc(x / 100, sb.includes(i) ? " vx" : "", sb.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
+        lin("🌍 Torcida Sofascore", so ? `${esc(so.votos)} votos · global` : "", so ? so.p.map((x, i) => pc(x / 100, ss.includes(i) ? " vx" : "", ss.includes(i) ? " ↓" : "")).join("") : '<td colspan="3" class="mu">–</td>'),
+        lin("Odds ref.", "com margem", v.length ? v.map((x, i) => `<td class="o${i === f ? " fav" : ""}">${Number(x).toFixed(2).replace(".", ",")}</td>`).join("") : '<td colspan="3" class="mu">–</td>'),
+      ].join("");
+      const sm = so?.mandante ? sofaTime(so.mandante) : "", sv = so?.visitante ? sofaTime(so.visitante) : "";
+      return `<tbody class="jogo"><tr class="gh click" data-n="${j.n}"><td class="jn" rowspan="7">${String(j.n).padStart(2, "0")}</td>
+        <td colspan="4" class="gt"><b>${esc(j.mandante)}</b> <span class="x">x</span> <b>${esc(j.visitante)}</b> <span class="qd">${esc(j.quando || "")}</span>
+        ${sm || sv || so?.obs ? `<div class="sf">${sm ? `${esc(j.mandante)}: ${sm}` : ""}${sm && sv ? " &nbsp;|&nbsp; " : ""}${sv ? `${esc(j.visitante)}: ${sv}` : ""}${so?.obs ? esc(so.obs) : ""}</div>` : ""}</td></tr>${linhas}</tbody>`;
+    }).join("");
+    $("#bolsa").innerHTML = `<table class="bolsa st"><thead><tr><th>Jg</th><th style="text-align:left">Fonte</th><th>1<span class="q2">casa</span></th><th>X<span class="q2">empate</span></th><th>2<span class="q2">fora</span></th></tr></thead>${corpo}</table>`;
+  }
+
+  // Meu volante: o cartão que vou apostar. Marca a coluna clicando; salva como a sua leitura.
+  // ---------- Ao vivo ----------
+  let resultados = {};       // coleção "resultados": doc <N>-NN = {res, encerrado}
+  const editando = new Set(); // jogos encerrados reabertos pelo botão Editar (só nesta tela)
+  const ARREC = 500000 / 0.2695, COMB = ARREC / 2, CALIB = 6;   // prêmio estimado Caixa → arrecadação; fator do 1280
+  let simCache = { key: "", out: null };
+  function simular(ord, res) {
+    // Monte Carlo (jogos independentes): resultados que faltam sorteados pelo mercado; multidão = enquetes da Loteca.
+    const key = JSON.stringify(res);
+    if (simCache.key === key) return simCache.out;
+    const N = 20000, W = ord.map((j) => (j.multidao_pct || [33.3, 33.3, 33.3]).map((x) => Math.max(x / 100, 0.001)));
+    let vivo = 1; const wk = [];
+    ord.forEach((j, i) => { const r = res[j.n]; if (r) { const w = W[i][R.indexOf(r)]; vivo *= w; wk.push(w); } });
+    const falta = ord.map((j, i) => i).filter((i) => !res[ord[i].n]);
+    const e14 = new Float64Array(N), e13 = new Float64Array(N);
+    let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const baseK = wk.reduce((a, w) => a + (1 - w) / w, 0);
+    for (let s = 0; s < N; s++) {
+      let p = vivo, q = baseK;
+      for (const i of falta) {
+        const pr = ord[i].prob || [1 / 3, 1 / 3, 1 / 3], u = rnd(), k = u < pr[0] ? 0 : u < pr[0] + pr[1] ? 1 : 2, w = W[i][k];
+        p *= w; q += (1 - w) / w;
+      }
+      e14[s] = COMB * p; e13[s] = COMB * p * q;
+    }
+    const med = (a) => { const b = Float64Array.from(a).sort(); return b[Math.floor(b.length / 2)]; };
+    const acum = (k) => e14.reduce((a, x) => a + Math.exp(-k * x), 0) / N;
+    // Cenário "Vovô": os favoritos do mercado vencem todos os jogos que faltam.
+    let pf = vivo, qf = baseK;
+    for (const i of falta) { const pr = ord[i].prob || [1 / 3, 1 / 3, 1 / 3], k = pr.indexOf(Math.max(...pr)), w = W[i][k]; pf *= w; qf += (1 - w) / w; }
+    const trop = falta.reduce((a, i) => a + 1 - Math.max(...(ord[i].prob || [1 / 3, 1 / 3, 1 / 3])), 0);
+    const out = { trop, fav14: COMB * pf, fav13: COMB * pf * qf, nFalta: falta.length, vivas: COMB * vivo, frac: vivo, e14: med(e14), e13: med(e13), acum1: acum(1), acumK: acum(CALIB) };
+    simCache = { key, out };
+    return out;
+  }
+  const liq13 = (x) => (x > 2259.2 ? 0.7 * x : x);
+  function aoVivo(ord) {
+    const res = {}; ord.forEach((j) => { const r = resultados[idOf(j.n)]; if (r?.res) res[j.n] = r.res; });
+    const nRes = Object.keys(res).length, nEnc = ord.filter((j) => resultados[idOf(j.n)]?.encerrado).length;
+    // Meu cartão
+    let erros = 0, acertos = 0, marcados = 0, pResto14 = 1;
+    const pend = [];
+    ord.forEach((j) => {
+      const l = leanDe(j.n); if (l) marcados++;
+      const r = res[j.n];
+      if (r) { if (l.includes(r)) acertos++; else erros++; }
+      else { const c = R.reduce((a, x, i) => a + (l.includes(x) ? (j.prob || [])[i] || 0 : 0), 0); pResto14 *= c; pend.push(c); }
+    });
+    // P(≥13) a partir daqui: no máximo 1 erro no total
+    let p0 = pResto14, p1 = 0;
+    pend.forEach((c) => { if (c > 0) p1 += (pResto14 / c) * (1 - c); });
+    const p13plus = erros === 0 ? p0 + p1 : erros === 1 ? p0 : 0;
+    const est = erros === 0 ? (nRes === 14 ? "🏆 FEZ 14!" : "🟢 Vivo para 14") : erros === 1 ? (nRes === 14 ? "🥈 Fez 13" : "🟡 Vivo para 13 (1 erro)") : "🔴 Fora do prêmio (2+ erros)";
+    const sim = simular(ord, res), fmtP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const brl = (x) => x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const n0 = (x) => Math.round(x).toLocaleString("pt-BR");
+    const linhas = ord.map((j) => {
+      const id = idOf(j.n), r = resultados[id] || {}, l = leanDe(j.n), trav = r.encerrado && !editando.has(j.n);
+      const st = !r.res ? "" : l.includes(r.res) ? '<span class="ok">✓</span>' : l ? '<span class="no">✗</span>' : "";
+      return `<tr class="${r.res ? (l.includes(r.res) ? "hit" : l ? "miss" : "") : ""}"><td class="jn">${String(j.n).padStart(2, "0")}</td>
+        <td class="t h">${esc(j.mandante)}</td>
+        <td class="pl">${placar(j.n, r, trav)}</td>
+        <td class="t">${esc(j.visitante)}</td>
+        ${R.map((x, i) => `<td><button type="button" class="rv${r.res === x ? " on" : ""}${l.includes(x) ? " meu" : ""}" data-rv="${j.n}:${x}" ${trav ? "disabled" : ""} title="${l.includes(x) ? "você marcou " + x : ""}">${x}${l.includes(x) ? "<small>seu</small>" : "<small>&nbsp;</small>"}</button></td>`).join("")}
+        <td class="st">${st}</td>
+        <td class="ac">${trav ? `🔒 <button type="button" class="lk" data-ed="${j.n}">✎ editar</button>` : r.res ? `<button type="button" class="lk enc" data-enc="${j.n}">Encerrar</button>` : '<span class="q">aguardando</span>'}</td></tr>`;
+    }).join("");
+    $("#vivo").innerHTML = `<div class="meu-top">
+        <div class="lim ${erros === 0 ? "dentro" : erros === 1 ? "meio" : "fora"}">${est} · <b>${acertos}</b> acerto(s), <b>${erros}</b> erro(s) em ${nRes} jogo(s) com resultado${marcados < 14 ? ` · ⚠️ seu volante tem ${marcados} de 14 jogos marcados` : ""}</div>
+        ${marcados === 14 && nRes < 14 ? `<div>Chance de fechar <b>14</b> daqui: <b>${erros ? "0%" : fmtP(pResto14)}</b> · de fechar <b>13 ou 14</b>: <b>${fmtP(p13plus)}</b></div>` : ""}
+        <div>Combinações ainda vivas na Loteca: <b>${n0(sim.vivas)}</b> de ${n0(COMB)} (${fmtP(sim.frac)}) · ganhadores de 14 esperados: <b>${sim.e14.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> a <b>${(CALIB * sim.e14).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> · de 13: <b>${n0(sim.e13)}</b> a <b>${n0(CALIB * sim.e13)}</b></div>
+        <div>Chance de ACUMULAR (ninguém fazer 14): <b>${Math.round(100 * sim.acumK)}%</b> a <b>${Math.round(100 * sim.acum1)}%</b> · prêmio de 14 por ganhador (mediana): <b>${brl(0.2695 * ARREC / Math.max(CALIB * sim.e14, 1))}</b> a <b>${brl(0.2695 * ARREC / Math.max(sim.e14, 1))}</b></div>
+        ${sim.nFalta ? `<div class="cen">🧓 <b>Conta do Vovô</b> (se os favoritos do mercado vencerem os ${sim.nFalta} jogo(s) que faltam): ganhadores de 14 <b>${n0(sim.fav14)}</b> a <b>${n0(CALIB * sim.fav14)}</b> (prêmio ~${brl(0.2695 * ARREC / Math.max(CALIB * sim.fav14, 1))} a ${brl(0.2695 * ARREC / Math.max(sim.fav14, 1))}) · de 13: <b>${n0(sim.fav13)}</b> a <b>${n0(CALIB * sim.fav13)}</b> (prêmio ~${brl(liq13(0.055 * ARREC / Math.max(CALIB * sim.fav13, 1)))} a ${brl(liq13(0.055 * ARREC / Math.max(sim.fav13, 1)))})<br>⚠️ Mas o mercado espera <b>${sim.trop.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b> tropeço(s) de favorito nesses ${sim.nFalta} jogo(s) (soma das chances de o favorito não vencer). "Zebra zero" é o ponto de partida, não a previsão: a cada tropeço, a realidade se aproxima da mediana acima.</div>` : ""}
+        <div>Prêmio de 13 por ganhador (mediana): <b>${brl(liq13(0.055 * ARREC / Math.max(CALIB * sim.e13, 1)))}</b> a <b>${brl(liq13(0.055 * ARREC / Math.max(sim.e13, 1)))}</b> <span class="q">(5,5% da arrecadação; 30% de IR acima de R$ 2.259,20. Se ninguém fizer 14, os de 13 continuam levando só esse valor: o 14 acumula)</span></div>
+        <div class="q">Faixas: o 1º número é o modelo bruto (jogos independentes), que bate com o histórico dos últimos 100 concursos (acumulou em 50%, mediana de 0,5 ganhador de 14 e 25 a 34 de 13); o 2º é ×6, o que aconteceu no 1280 (um concurso só, lado pessimista: muita gente acertando). Arrecadação estimada pelo prêmio estimado da Caixa (R$ 500 mil → ~${brl(ARREC)}). Ordem de grandeza, não promessa. ${nEnc} de 14 jogos encerrados.</div>
+      </div>
+      <table class="meu-t vivo-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>Placar</th><th style="text-align:left">Visitante</th><th>1</th><th>X</th><th>2</th><th>Seu</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">Toque em <b>⚽ começou</b> e use <b>+</b> / <b>−</b> a cada gol: o 1, X ou 2 aparece sozinho. Se souber só o resultado, toque direto em 1, X ou 2. Quando o jogo terminar, toque em <b>Encerrar</b>: ele trava. Para corrigir, <b>✎ editar</b> destrava. Os botões com "seu" são as suas marcações do Meu volante.</p>`;
+  }
+  const resDoPlacar = (gm, gv) => (gm > gv ? "1" : gm < gv ? "2" : "X");
+  function placar(n, r, trav) {
+    const tem = r.gm != null && r.gv != null;
+    if (!tem) return trav ? "–" : `<button type="button" class="lk" data-ini="${n}">⚽ começou (0 x 0)</button>`;
+    const lado = (k, v) => trav ? `<b class="gl">${v}</b>` : `<span class="stp"><button type="button" class="gb" data-gol="${n}:${k}:-1" ${v ? "" : "disabled"} aria-label="tirar gol">−</button><b class="gl">${v}</b><button type="button" class="gb" data-gol="${n}:${k}:1" aria-label="gol">+</button></span>`;
+    return `${lado("gm", r.gm)}<span class="xx">x</span>${lado("gv", r.gv)}`;
+  }
+  async function gravarResultado(n, dados) {
+    const id = idOf(n), atual = resultados[id] || {};
+    const body = { concurso: CONCURSO, n, res: atual.res || "", gm: atual.gm ?? null, gv: atual.gv ?? null, encerrado: !!atual.encerrado, ...dados, em: new Date().toISOString() };
+    resultados[id] = body; render();
+    if (!db || !podeEscrever) return;
+    try { await db.collection("resultados").doc(id).set(body); } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
+  }
+  // ---------- Volante do Claude (sugestões) ----------
+  let sugest = null, sugAberta = null;
+  function sugestao(ord) {
+    const el = $("#sug");
+    if (!sugest?.linhas?.length) { el.innerHTML = '<p class="empty">As sugestões ainda não foram lançadas.</p>'; return; }
+    const fP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const brl = (x) => x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const L = sugest.linhas;
+    const grade = (mk) => `<div class="vmarks">${ord.map((j) => `<span title="${esc(j.mandante)} x ${esc(j.visitante)}"><i>${j.n}</i>${esc(mk[j.n] || "–")}</span>`).join("")}</div>`;
+    const chips = (l) => [l.base ? '<span class="chip pen">★ jogo-base</span>' : "", l.tipo === "desdobre" ? '<span class="chip">desdobre</span>' : "",
+      l.dominada ? `<span class="chip warn" title="${esc(l.dominada_por || "existe opção mais barata com P(14) maior")}">dominada</span>` : "",
+      l.acima_teto ? '<span class="chip warn">acima do teto R$ 600</span>' : ""].join(" ");
+    const linhas = L.map((l, k) => `<tr class="${l.base ? "bs" : ""}${l.dominada || l.acima_teto ? " ruim" : ""}">
+        <td class="t" style="font-size:14px">${esc(l.estrutura)}</td><td>${l.cartelas}</td><td>${brl(l.custo)}</td>
+        <td><b>${fP(l.p14)}</b><br><span class="q">1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}</span></td>
+        <td class="q">1 em ${Math.round(3 ** 14 / l.comb).toLocaleString("pt-BR")}</td>
+        <td>${fP(l.p13)}</td><td>${l.retorno != null ? Math.round(100 * l.retorno) + "%" : "–"}</td>
+        <td style="text-align:left">${chips(l)}</td>
+        <td><button type="button" class="lk" data-sug="${k}">${sugAberta === k ? "fechar" : "ver"}</button></td></tr>
+        ${sugAberta === k ? `<tr><td colspan="9" style="text-align:left">${l.tipo === "cartao" ? `${grade(l.marcas)}<p><button type="button" class="lk enc" data-copia="${k}">Copiar para o Meu volante</button> <span class="q">substitui as suas marcações nos 14 jogos</span></p>` :
+          `<p class="q">Jogos desdobrados: ${(l.jogos?.desdobrados || []).join(", ")}${l.jogos?.triplo_fixo?.length ? " · triplo fixo: " + l.jogos.triplo_fixo.join(", ") : ""}${l.jogos?.duplo_fixo?.length ? " · duplo fixo: " + l.jogos.duplo_fixo.join(", ") : ""}. São ${l.cartelas} cartelas:</p>${(l.cartoes || []).map((c, i) => `<div class="dc"><b>Cartela ${i + 1}</b>${grade(c)}</div>`).join("")}`}${l.dominada_por ? `<p class="q">Dominada por ${esc(l.dominada_por)}.</p>` : ""}</td></tr>` : ""}`).join("");
+    const b = L.filter((l) => l.base);
+    const pr = sugest.principal;
+    el.innerHTML = `${pr ? `<div class="vcard pr"><b>🏆 Aposta principal do Claude: ${esc(pr.estrutura)}</b> · ${(pr.custo || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · chance de 14 <b>${fP(pr.p14)}</b>${pr.provisoria ? ' · <span class="err">provisória: confirmo no sábado, depois da leitura final</span>' : ""}<br><span class="q">${esc(pr.porque || "")}</span>${grade(pr.marcas || {})}</div>` : ""}<div class="meu-top"><div><b>Jogos-base:</b> ${b.map((l) => `${esc(l.estrutura)} (${brl(l.custo)}, chance de 14 ${fP(l.p14)})`).join(" e ")}</div>
+      <div class="q">Calculado em ${new Date(sugest.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${esc(sugest.premissas || "")}. Atualiza no sábado, depois da leitura final de odds e notícias.</div></div>
+      ${b.map((l) => `<div class="vcard"><b>★ ${esc(l.estrutura)}</b> · ${brl(l.custo)} · chance de 14 <b>${fP(l.p14)}</b> (1 em ${Math.round(1 / l.p14).toLocaleString("pt-BR")}) · 13 ou 14: ${fP(l.p13)}${l.dominada ? ` · <span class="err">⚠️ dominada por ${esc(l.dominada_por || "")}</span>` : ""}${grade(l.marcas || {})}</div>`).join("")}
+      <h3 class="vc">Todas as opções combinadas (ordem de custo)</h3>
+      <table class="meu-t sug-t"><thead><tr><th style="text-align:left">Estrutura</th><th>Cartelas</th><th>Custo</th><th>Chance de 14</th><th title="Tabela da Caixa: chance de 14 no chute (1/3 para cada resultado)">Caixa (chute)</th><th>13 ou 14</th><th title="prêmio esperado ÷ custo, com a multidão da Loteca (estimativa grosseira)">Retorno</th><th></th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+      <p class="meter">"Dominada" = existe opção que custa igual ou menos e tem chance de 14 maior. Os desdobres usam códigos de Hamming (garantem 13 se os secos e fixos baterem), mas no 1281 perdem para o cartão único do mesmo preço nas duas contas. Retorno abaixo de 100% = valor esperado negativo, em todas.</p>`;
+  }
+  // ---------- Histórico de acertos (coleção "historico", 1 doc por concurso) ----------
+  let hist = [];
+  function historico() {
+    const el = $("#hist");
+    const brl = (x) => (x == null ? "–" : x.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }));
+    const pct = (x) => (x != null ? (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%" : "–");
+    // compatibilidade: docs antigos têm os campos do João na raiz
+    const L = [...hist].sort((a, b) => b.concurso - a.concurso).map((h) => ({ concurso: h.concurso,
+      joao: h.joao || { cartao: h.cartao, custo: h.custo, acertos: h.acertos, premio: h.premio, p14: h.p14, obs: h.obs }, claude: h.claude || null }));
+    const resumo = (quem) => {
+      const r = L.map((h) => h[quem]).filter((x) => x && x.acertos != null);
+      const g = r.reduce((a, x) => a + (x.custo || 0), 0), p = r.reduce((a, x) => a + (x.premio || 0), 0);
+      return { n: r.length, melhor: r.length ? Math.max(...r.map((x) => x.acertos)) : null,
+        media: r.length ? r.reduce((a, x) => a + x.acertos, 0) / r.length : null, c14: r.filter((x) => x.acertos === 14).length,
+        c13: r.filter((x) => x.acertos === 13).length, g, p };
+    };
+    const J = resumo("joao"), C = resumo("claude");
+    let vj = 0, vc = 0, emp = 0;
+    L.forEach((h) => { const a = h.joao?.acertos, b = h.claude?.acertos; if (a == null || b == null) return; a > b ? vj++ : b > a ? vc++ : emp++; });
+    const barra = (n) => (n == null ? '<span class="q">não registrado</span>' : `<span class="hb"><i style="width:${(100 * n) / 14}%"></i></span> <b>${n}</b>/14`);
+    const linha = (rot, x, vence) => `<td style="text-align:left">${rot}${vence ? " 🏆" : ""}</td><td style="text-align:left">${esc(x?.cartao || "–")}</td><td>${brl(x?.custo)}</td><td style="text-align:left">${barra(x?.acertos)}</td><td>${pct(x?.p14)}</td><td>${brl(x?.premio)}</td><td style="text-align:left" class="q">${esc(x?.obs || "")}</td>`;
+    const card = (rot, r) => `<div class="vcard"><b>${rot}</b> · ${r.n} concurso(s) · melhor <b>${r.melhor ?? "–"}</b> · média <b>${r.media != null ? r.media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–"}</b> · 14: <b>${r.c14}</b> · 13: <b>${r.c13}</b> · gasto ${brl(r.g)} · prêmios ${brl(r.p)} · saldo <b>${brl(r.p - r.g)}</b></div>`;
+    el.innerHTML = `<div class="meu-top"><div class="placar">👤 João <b>${vj}</b> × <b>${vc}</b> Claude 🤖 <span class="q">${emp} empate(s) · vence quem fizer mais acertos no concurso</span></div></div>
+      ${card("👤 Sua aposta", J)}${card("🤖 Aposta principal do Claude", C)}
+      <p class="q">⚠️ Acerto depende do custo: um cartão mais caro tende a acertar mais. Compare também a chance de 14 prevista e o saldo. Mínimo de 30 concursos antes de concluir qualquer coisa.</p>
+      <table class="meu-t"><thead><tr><th>Concurso</th><th style="text-align:left">Quem</th><th style="text-align:left">Cartão</th><th>Custo</th><th style="text-align:left">Acertos</th><th>Chance de 14 prevista</th><th>Prêmio</th><th style="text-align:left">Observação</th></tr></thead><tbody>
+      ${L.map((h) => { const a = h.joao?.acertos, b = h.claude?.acertos, ok = a != null && b != null;
+        return `<tr class="h1"><td class="jn" rowspan="2">${h.concurso}</td>${linha("👤 João", h.joao, ok && a > b)}</tr><tr>${linha("🤖 Claude", h.claude || { obs: h.concurso < 1281 ? "não havia aposta principal do Claude" : "" }, ok && b > a)}</tr>`; }).join("") || '<tr><td colspan="8" class="empty">Sem registros ainda.</td></tr>'}
+      </tbody></table>
+      <p class="meter">Fonte: CLAUDE.md e apurações do repositório. Os cartões de 1275 a 1278 não estão no repositório (aparecem como "não registrado"). A disputa começa no 1281: a aposta principal do Claude é escolhida na véspera, depois da leitura final, e fica registrada antes dos jogos.</p>`;
+  }
+  let volClaude = null;    // volantes recomendados pelo Claude (doc concurso/<N>, campo "volantes")
+  const MAX_DUPLOS = [9, 8, 6, 5, 3, 1, 0];   // por nº de triplos (tabela de preços da Caixa)
+  const leanDe = (n) => { const id = idOf(n); return (drafts[id]?.lean ?? sent[id]?.lean) || ""; };
+  function melhorMesmaEstrutura(ord, D, T) {
+    // DP: escolhe onde pôr D duplos e T triplos para maximizar P(14) (jogos independentes).
+    let dp = { "0,0": 0 };
+    for (const j of ord) {
+      const q = [...(j.prob || [1 / 3, 1 / 3, 1 / 3])].sort((a, b) => b - a), nx = {};
+      for (const [k, v] of Object.entries(dp)) {
+        const [d, t] = k.split(",").map(Number);
+        const op = [[d, t, Math.log(q[0])], [d + 1, t, Math.log(q[0] + q[1])], [d, t + 1, 0]];
+        for (const [d2, t2, g] of op) if (d2 <= D && t2 <= T) { const kk = d2 + "," + t2; nx[kk] = Math.max(nx[kk] ?? -Infinity, v + g); }
+      }
+      dp = nx;
+    }
+    return Math.exp(dp[D + "," + T] ?? -Infinity);
+  }
+  function meuVolante(ord) {
+    let D = 0, T = 0, falta = 0, P = 1;
+    const fmtP = (x) => (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 3 }) + "%";
+    const linhas = ord.map((j) => {
+      const l = leanDe(j.n), p = j.prob || [0, 0, 0], k = l.length;
+      if (k === 2) D++; else if (k === 3) T++; else if (k === 0) falta++;
+      const cob = R.reduce((a, r, i) => a + (l.includes(r) ? p[i] : 0), 0);
+      if (k) P *= cob;
+      const tipo = ["—", "seco", "duplo", "triplo"][k];
+      return `<tr><td class="jn">${String(j.n).padStart(2, "0")}</td><td class="t h">${esc(j.mandante)}</td>
+        ${R.map((r, i) => `<td><button type="button" class="mv${l.includes(r) ? " on" : ""}" data-mv="${j.n}:${r}" data-b="${faixa(p[i])}" aria-pressed="${l.includes(r)}" title="${r}: ${pct(p[i])} no mercado">${r}<small>${Math.round(100 * p[i])}%</small></button></td>`).join("")}
+        <td class="t">${esc(j.visitante)}</td><td class="tp ${k ? "" : "falta"}">${tipo}</td><td class="cb">${k ? pct(cob) : "–"}</td></tr>`;
+    }).join("");
+    const comb = 2 ** D * 3 ** T, custo = 2 * comb;
+    const erros = [];
+    if (falta) erros.push(`faltam ${falta} jogo(s) sem marcação`);
+    if (T > 6) erros.push("máximo de 6 triplos");
+    else if (D > MAX_DUPLOS[T]) erros.push(`com ${T} triplo(s) o máximo é ${MAX_DUPLOS[T]} duplo(s)`);
+    if (comb < 2) erros.push("aposta mínima: 1 duplo (R$ 4,00)");
+    if (custo > 600) erros.push(`passa do teto de R$ 600 (custo ${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })})`);
+    const best = !falta && T <= 6 ? melhorMesmaEstrutura(ord, D, T) : null;
+    const efic = best ? P / best : null;
+    $("#meu").innerHTML = `<div class="meu-top">
+        <div><b>${D}</b> duplo(s) · <b>${T}</b> triplo(s) · <b>${comb.toLocaleString("pt-BR")}</b> combinações · custo <b>${custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b> <span class="q">(R$ 2,00 cada · teto R$ 600)</span></div>
+        <div class="lim ${custo <= 600 ? "dentro" : "fora"}">${custo <= 600 ? `✓ Dentro do teto · sobram <b>${(600 - custo).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>` : `✗ Fora do teto: passou <b>${(custo - 600).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>`}</div>
+        <div>Chance de fazer 14 com este cartão: <b>${falta ? "– (marque os 14 jogos)" : fmtP(P)}</b>${falta ? "" : ` · ou seja, 1 em ${Math.round(1 / P).toLocaleString("pt-BR")} <span class="q">— a chance de TODOS os resultados que você marcou acontecerem (multiplica a parte coberta de cada jogo, pelo mercado)</span>`}</div>
+        ${comb >= 2 ? `<div>Tabela da Caixa (no chute, 1/3 para cada resultado): 14 → <b>1 em ${Math.round(3 ** 14 / comb).toLocaleString("pt-BR")}</b> · 13 → <b>1 em ${Math.round(3 ** 14 / (28 * comb)).toLocaleString("pt-BR")}</b> <span class="q">— pelo mercado, a chance de 14 deste cartão é ${falta ? "–" : "1 em " + Math.round(1 / P).toLocaleString("pt-BR")}</span></div>` : ""}
+        ${best ? `<div>Melhor cartão com a <b>mesma estrutura</b>: <b>${fmtP(best)}</b> · o seu tem <b>${Math.round(100 * efic)}%</b> dessa chance${efic < 0.999 ? ' <span class="q">— a diferença está em escolher secos/duplos fora dos resultados mais prováveis (pode ser de propósito, por rateio; registre o motivo)</span>' : ""}</div>` : ""}
+        ${erros.length ? `<div class="err">⚠️ ${erros.join(" · ")}</div>` : '<div class="ok">✓ Estrutura válida e dentro do teto. Confira na fronteira (scripts/fronteira.py) se ela não é dominada.</div>'}
+      </div>
+      <table class="meu-t"><thead><tr><th>Jg</th><th style="text-align:right">Mandante</th><th>1</th><th>X</th><th>2</th><th style="text-align:left">Visitante</th><th>Tipo</th><th>Cobre</th></tr></thead><tbody>${linhas}</tbody></table>
+      <h3 class="vc">🤖 Volantes do Claude</h3>
+      <p class="q">As sugestões completas (estruturas, desdobres e chances) estão na aba <b>🤖 Volante do Claude</b>; dá para copiar uma delas para cá.</p>
+      ${volClaude?.length ? volClaude.map((v) => `<div class="vcard"><b>${esc(v.nome || "")}</b> · ${esc(v.estrutura || "")} · ${esc(v.custo || "")} · chance de 14 ${esc(v.p14 || "")}
+        <div class="vmarks">${ord.map((j) => `<span><i>${j.n}</i>${esc(v.marcas?.[j.n] || "–")}</span>`).join("")}</div>${v.porque ? `<p class="meter">${esc(v.porque)}</p>` : ""}</div>`).join("") : '<p class="empty">Pendente: saem na véspera (sábado 07/11), depois da leitura final de odds, notícias e enquetes, e da fronteira de estruturas até R$ 600.</p>'}
+      <p class="meter">Clique em 1, X ou 2 para marcar ou desmarcar. Salva na hora como a sua leitura do jogo (a mesma da ficha). As cores são a faixa do mercado.</p>`;
+  }
+  async function salvarLean(n, lean) {
+    const id = idOf(n), base = { ...(sent[id] || {}), ...(drafts[id] || {}) };
+    drafts[id] = { ...base, lean };
+    render();
+    if (!db || !podeEscrever) return;
+    try {
+      const body = { concurso: CONCURSO, n, lean, conf: base.conf ?? null, nota: (base.nota || "").trim(), em: new Date().toISOString() };
+      await db.collection("sentimentos").doc(id).set(body);
+      sent[id] = body; delete drafts[id]; render();
+    } catch (err) { if (err?.code === "invalid_argument") podeEscrever = false; }
+  }
+
+  // Interação
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest(".filters button");
+    if (f) {
+      filtro = f.dataset.f;
+      document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === f));
+      render(); return;
+    }
+    const v = e.target.closest(".views button");
+    if (v) { modo = v.dataset.v; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b === v)); render(); return; }
+    const ini = e.target.closest("button[data-ini]");
+    if (ini) { gravarResultado(+ini.dataset.ini, { gm: 0, gv: 0, res: "X", encerrado: false }); return; }
+    const gb = e.target.closest("button[data-gol]");
+    if (gb && !gb.disabled) {
+      const [n, k, d] = gb.dataset.gol.split(":"), r = resultados[idOf(+n)] || {};
+      const g = { gm: r.gm ?? 0, gv: r.gv ?? 0 }; g[k] = Math.max(0, g[k] + Number(d));
+      gravarResultado(+n, { ...g, res: resDoPlacar(g.gm, g.gv) }); return;
+    }
+    const rv = e.target.closest("button.rv");
+    if (rv && !rv.disabled) { const [n, r] = rv.dataset.rv.split(":"); const at = resultados[idOf(+n)]?.res; gravarResultado(+n, { res: at === r ? "" : r, gm: null, gv: null, encerrado: false }); return; }
+    const enc = e.target.closest("button[data-enc]");
+    if (enc) { const n = +enc.dataset.enc; editando.delete(n); gravarResultado(n, { encerrado: true }); return; }
+    const ed = e.target.closest("button[data-ed]");
+    if (ed) { const n = +ed.dataset.ed; if (confirm("Reabrir o jogo " + n + " para corrigir o resultado?")) { editando.add(n); gravarResultado(n, { encerrado: false }); } return; }
+    const sb = e.target.closest("button[data-sug]");
+    if (sb) { const k = +sb.dataset.sug; sugAberta = sugAberta === k ? null : k; render(); return; }
+    const cp = e.target.closest("button[data-copia]");
+    if (cp) {
+      const l = sugest.linhas[+cp.dataset.copia];
+      if (confirm(`Copiar o cartão ${l.estrutura} (${l.custo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}) para o Meu volante? Suas marcações atuais nos 14 jogos serão substituídas.`)) {
+        (async () => { for (let n = 1; n <= 14; n++) await salvarLean(n, l.marcas[n] || ""); modo = "meu"; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "meu")); render(); })();
+      }
+      return;
+    }
+    const mv = e.target.closest("button.mv");
+    if (mv) {
+      const [n, r] = mv.dataset.mv.split(":"), atual = leanDe(+n);
+      const novo = R.filter((x) => (x === r ? !atual.includes(x) : atual.includes(x))).join("");
+      salvarLean(+n, novo); return;
+    }
+    const tr = e.target.closest("tr.click");
+    if (tr) { aberto = +tr.dataset.n; modo = "volante"; document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === "volante")); render(); document.getElementById("ficha-" + aberto)?.scrollIntoView({ block: "start" }); return; }
+    const row = e.target.closest(".row[data-n]");
+    if (row) { const n = +row.dataset.n; aberto = aberto === n ? null : n; render(); return; }
+    const fic = e.target.closest(".ficha");
+    if (!fic) return;
+    const n = +fic.id.split("-")[1], id = idOf(n);
+    const d = (drafts[id] = drafts[id] || { ...(sent[id] || {}) });
+    const nota = $("textarea", fic); if (nota) d.nota = nota.value;
+    if (e.target.dataset.lean) { d.lean = d.lean === e.target.dataset.lean ? "" : e.target.dataset.lean; render(); return; }
+    if (e.target.dataset.conf) { const c = +e.target.dataset.conf; d.conf = d.conf === c ? null : c; render(); return; }
+    if (e.target.classList.contains("save")) salvar(n, e.target);
+  });
+  document.addEventListener("keydown", (e) => {
+    const row = e.target.closest?.(".row[data-n]");
+    if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); row.click(); }
+  });
+  document.addEventListener("input", (e) => {
+    const fic = e.target.closest?.(".ficha");
+    if (fic && e.target.tagName === "TEXTAREA") {
+      const id = idOf(+fic.id.split("-")[1]);
+      (drafts[id] = drafts[id] || { ...(sent[id] || {}) }).nota = e.target.value;
+    }
+  });
+
+  async function salvar(n, btn) {
+    const id = idOf(n);
+    const d = drafts[id] || {};
+    const msg = $(`#saved-${n}`);
+    if (!db) { msg.textContent = "Banco indisponível nesta visualização: nada foi salvo."; return; }
+    btn.disabled = true; msg.textContent = "Salvando…";
+    const body = { concurso: CONCURSO, n, lean: d.lean || "", conf: d.conf ?? null, nota: (d.nota || "").trim(), em: new Date().toISOString() };
+    try {
+      await db.collection("sentimentos").doc(id).set(body);
+      delete drafts[id];
+      msg.textContent = "Leitura salva. O Claude lê isso na próxima análise.";
+    } catch (err) {
+      if (err?.code === "invalid_argument") { podeEscrever = false; msg.textContent = "Você só pode ler este volante: a leitura não foi salva."; }
+      else msg.textContent = "Não foi possível salvar agora. Tente de novo em instantes.";
+    } finally { btn.disabled = !podeEscrever; }
+  }
+
+  // Dados
+  (async () => {
+    const timer = setTimeout(() => status("O banco ainda não respondeu. As fichas aparecem assim que ele responder.", true), 10000);
+    db = await window.claude?.use?.("db") ?? null;
+    if (!db) { clearTimeout(timer); status("Este modo de visualização não acessa o banco das fichas. Abra o volante no claude.ai.", true); return; }
+    try {
+      const u = await window.claude.use("user");
+      const w = u ? await u.can("data.write") : null;
+      if (w === false) podeEscrever = false;
+    } catch (_) {}
+    db.collection("jogos").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
+      jogos = snap.docs.map((d) => d.data());
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      const ult = jogos.map((j) => j.atualizado).filter(Boolean).sort().pop();
+      status(jogos.length ? `Fichas atualizadas${ult ? " em " + new Date(ult).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : ""}.` : "O Claude ainda não lançou as fichas deste concurso.");
+      render();
+    }, () => { clearTimeout(timer); status("A conexão com o banco caiu. Recarregue a página para tentar de novo.", true); });
+    db.collection("concurso").doc(String(CONCURSO)).onSnapshot((snap) => {
+      volClaude = snap.exists ? snap.data().volantes || null : null;
+      sugest = snap.exists ? snap.data().sugestoes || null : null;
+      if (modo === "meu" || modo === "sug") render();
+      const r = snap.exists ? snap.data().radar : null, el = $("#radar");
+      if (!r) { el.hidden = true; return; }
+      const jn = (n) => { const j = jogos.find((x) => x.n === n); return j ? `${n}. ${esc(j.mandante)} x ${esc(j.visitante)}` : `Jogo ${n}`; };
+      el.innerHTML = `<h2>⚖️ Radar de Zebras · o Advogado do Azarão</h2>
+        ${r.sobrevivencia ? `<p class="sv">📊 ${esc(r.sobrevivencia.frase || "")}</p>` : ""}
+        ${r.ranking?.length ? `<div><b>🎯 Top alvos de quebra</b><ol>${r.ranking.map((x) => `<li><b>${jn(x.jogo)}</b> · ${esc(x.favorito || "")} · Lev ${String(x.lev_quebra ?? "–").replace(".", ",")} · fragilidade ${esc(x.score ?? "–")}/8 · ${esc(x.onde || "")}<br><span class="meter">${esc(x.resumo || "")} ${x.fruto ? "→ " + esc(x.fruto) : ""}</span></li>`).join("")}</ol></div>` : ""}
+        ${r.blindados?.length ? `<div><b>🛡️ Blindados (não gastar duplo)</b><ul class="lst">${r.blindados.map((x) => `<li><b>${jn(x.jogo)}</b>: ${esc(x.porque || "")}</li>`).join("")}</ul></div>` : ""}
+        <p class="src">Contraditório gerado por agente (skill radar-zebras). Opinião e tag; as probabilidades continuam as do mercado.</p>`;
+      radarPronto = true;
+      el.hidden = modo !== "radar";
+    }, () => {});
+    db.collection("historico").onSnapshot((snap) => { hist = snap.docs.map((d) => d.data()); if (modo === "hist") render(); }, () => {});
+    db.collection("resultados").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
+      resultados = {}; snap.docs.forEach((d) => (resultados[d.id] = d.data())); if (modo === "vivo") render();
+    });
+    db.collection("sentimentos").where("concurso", "==", CONCURSO).onSnapshot((snap) => {
+      sent = {}; snap.docs.forEach((d) => (sent[d.id] = d.data())); render();
+    }, () => {});
+  })();
+})();
+</script>
