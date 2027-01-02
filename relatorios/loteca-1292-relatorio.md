@@ -47,3 +47,5 @@ Triplos em 6 e 13; duplos em 1, 10, 11 e 14, os jogos em que o favorito tem meno
 - Kalshi 01/01 22h36 BRT (`dados/odds/`), Polymarket ~22h40 (jogos 1, 2, 3, 4, 6, 7, 14), Bolsa Vovoteca 01/01.
 - Polymarket e parte do Kalshi com pouco volume. Única divergência >= 3 p.p.: jogo 6 (Bolsa x demais).
 - Jogos supostos independentes. Nada aqui é promessa de ganho.
+
+**Decisão do João (02/01):** teto de R$ 288 (4D+2T). As marcas podem mudar na recoleta de segunda.
